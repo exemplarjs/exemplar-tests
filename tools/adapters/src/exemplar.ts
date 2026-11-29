@@ -191,6 +191,8 @@ function saxWriter(writer: CanonicalWriter, dtdProcessingInstructions = true): S
     },
     endElement: (_uri, _localName, qName) => writer.endElement(qName),
     characters: (text) => (cdata ? writer.cdata(text) : writer.text(text)),
+    // Whitespace in element content is still text of the canonical form, as the other APIs give it.
+    ignorableWhitespace: (text) => writer.text(text),
     startCDATA: () => {
       cdata = true;
     },
