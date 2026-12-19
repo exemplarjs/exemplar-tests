@@ -4,12 +4,9 @@ The W3C conformance suites, the differential and fuzz tests, and the benchmarks 
 
 ## Which exemplar
 
-The tests run on exemplar's build, never its sources:
+The tests run on exemplar's build, never its sources, from a checkout of exemplar at `../exemplar`, on a matching branch. `pnpm-workspace.yaml` links every `@exemplarjs` package to it. Build it first, with `pnpm install` and `pnpm compile` there, and again after each change. exemplar's CI, which runs the suites on each of its changes and releases, checks out both repositories side by side. This repository's own pull requests check format and root lint only ([docs/testing.md](docs/testing.md#where-it-runs)).
 
-- **Beside an exemplar checkout.** When `../exemplar` holds a checkout, `.pnpmfile.mjs` links every `@exemplarjs` package to it, so the tests run on its build. Build it first, with `pnpm install` and `pnpm compile` there, and again after each change. The lockfile records these links, so exemplar's CI, which runs the suites on each of its changes and releases, checks out both repositories side by side. This repository's own pull requests check format and root lint only ([docs/testing.md](docs/testing.md#where-it-runs)).
-- **On its own.** Without `../exemplar`, `pnpm install` installs the latest published release of each package instead. That changes the lockfile, which is not committed that way.
-
-Run `pnpm install` again after adding or removing the checkout.
+Without the checkout, `pnpm install` still succeeds, but the links lead nowhere and nothing that imports exemplar runs.
 
 ## The repository
 
@@ -26,7 +23,7 @@ Run `pnpm install` again after adding or removing the checkout.
 
 | Command                                      | What it does                                                                                                 |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `pnpm install`                               | Installs everything, linking exemplar's packages to `../exemplar` when it is there                           |
+| `pnpm install`                               | Installs everything, linking exemplar's packages to `../exemplar`                                            |
 | `pnpm compile`                               | Type-checks and builds the shared config and the adapters                                                    |
 | `pnpm typecheck`, `pnpm lint`, `pnpm format` | Type-checks, lints and formats                                                                               |
 | `pnpm conformance`                           | Runs the W3C suites, with the consistency checks and a short fuzz run                                        |

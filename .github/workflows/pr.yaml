@@ -20,13 +20,7 @@ jobs:
         with:
           node-version-file: .node-version
           cache: pnpm
-      # The lockfile links exemplar's packages to a checkout beside this one; empty packages stand in for it.
-      - name: Stand in for the exemplar checkout
-        run: |
-          for name in $(grep -o "'@exemplarjs/[a-z-]*'" pnpm-workspace.yaml | tr -d "'" | cut -d/ -f2); do
-            mkdir -p "../exemplar/packages/$name"
-            echo "{\"name\":\"@exemplarjs/$name\",\"version\":\"0.0.0\"}" > "../exemplar/packages/$name/package.json"
-          done
+      # exemplar's packages are links to a checkout that is missing here, which pnpm allows; these checks need none.
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
       - run: pnpm lint:root

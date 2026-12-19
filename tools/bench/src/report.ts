@@ -46,14 +46,14 @@ export function environment(): Pick<BenchReport, 'machine' | 'runtime' | 'commit
   };
 }
 
-/** The exemplar under test: the commit of the checkout it is linked from, noting uncommitted changes, or the release installed. */
+/** The exemplar under test: the commit of the checkout it is linked from, noting uncommitted changes, or its version in a copy without history. */
 export function exemplarVersion(): string {
   const installed = realpathSync(path.join(PACKAGE, 'node_modules', '@exemplarjs', 'xml'));
-  const release = (): string =>
-    `release ${(JSON.parse(readFileSync(path.join(installed, 'package.json'), 'utf8')) as { version: string }).version}`;
-  if (installed.includes(`${path.sep}node_modules${path.sep}`)) return release();
   const git = spawnSync('/usr/bin/git', ['rev-parse', 'HEAD'], { cwd: installed, encoding: 'utf8' });
-  if (git.status !== 0) return release();
+  if (git.status !== 0) {
+    const { version } = JSON.parse(readFileSync(path.join(installed, 'package.json'), 'utf8')) as { version: string };
+    return `unknown (version ${version})`;
+  }
   const changed =
     spawnSync('/usr/bin/git', ['status', '--porcelain'], { cwd: installed, encoding: 'utf8' }).stdout !== '';
   return git.stdout.trim() + (changed ? ' with uncommitted changes' : '');

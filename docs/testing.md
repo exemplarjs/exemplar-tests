@@ -6,7 +6,7 @@ These tests have three jobs:
 - keep its results identical at every chunk size, through every API and on every runtime;
 - check it against libxml2 and the JDK's Xerces.
 
-They run on exemplar's build, never its sources: the build of an `exemplar` checkout beside this one, or else the latest published release ([README](../README.md#which-exemplar)). [exemplar's own repository](https://github.com/exemplarjs/exemplar) holds its unit and property tests, and the documents that describe its design and API. [benchmarking.md](benchmarking.md) describes the benchmarks.
+They run on exemplar's build, never its sources: the build of the `exemplar` checkout beside this one ([README](../README.md#which-exemplar)). [exemplar's own repository](https://github.com/exemplarjs/exemplar) holds its unit and property tests, and the documents that describe its design and API. [benchmarking.md](benchmarking.md) describes the benchmarks.
 
 The runner lives in `tools/conformance` and the adapters it drives in `tools/adapters`; the [README](../README.md#the-repository) lists every package.
 
