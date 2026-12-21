@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_use_a_publishing_template" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Use a Publishing Template in a PDF Transformation</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+		<section class="- topic/section " id="section_qt1_ptl_nhb">
+			<title class="- topic/title ">From Oxygen XML Editor/Author</title>
+			<p class="- topic/p " id="p_yzp_cgk_54b">A publishing template can be used for PDF output from the <uicontrol class="+ topic/ph ui-d/uicontrol " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</uicontrol> transformation scenario (or from the <uicontrol class="+ topic/ph ui-d/uicontrol " keyref="single-topic-pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css ope">DITA PDF - based on HTML5 &amp; CSS</uicontrol> transformation scenario).</p>
+			<p class="- topic/p " id="p_zzp_cgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Templates</uicontrol> tab in the transformation scenario dialog box displays
+        all the templates that are available in your template gallery. To use a particular template
+        in the transformation scenario, simply select it from this tab and then continue configuring
+        the transformation using the other tabs to suit your needs.</p>
+			<p class="- topic/p " id="add-to-gallery">To add the publishing template to your templates gallery, follow these
+					steps:<ol class="- topic/ol " id="ol_ebh_qtl_nhb">
+					<li class="- topic/li " id="li_a1q_cgk_54b">Open the transformation scenario dialog box by editing a <uicontrol class="+ topic/ph ui-d/uicontrol " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</uicontrol> transformation (or a <uicontrol class="+ topic/ph ui-d/uicontrol " keyref="single-topic-pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css ope">DITA PDF - based on HTML5 &amp; CSS</uicontrol> transformation scenario).</li>
+					<li class="- topic/li " id="li_b1q_cgk_54b">
+            <p class="- topic/p " id="p_c1q_cgk_54b">In the <uicontrol class="+ topic/ph ui-d/uicontrol ">Templates</uicontrol> tab, click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Configure
+                Publishing Templates Gallery</uicontrol> link to.</p>
+            <p class="- topic/p " id="p_d1q_cgk_54b">
+              <b class="+ topic/ph hi-d/b ">Step Result:</b> This will open the preferences page.</p>
+          </li>
+					<li class="- topic/li " id="li_e1q_cgk_54b">
+            <p class="- topic/p " id="p_f1q_cgk_54b">Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Add</uicontrol> button and specify the location of your template
+              directory.</p>
+            <p class="- topic/p " id="p_g1q_cgk_54b">
+              <b class="+ topic/ph hi-d/b ">Step Result:</b> Your template directory is now added to the <uicontrol class="+ topic/ph ui-d/uicontrol ">Additional
+                Publishing Templates Galleries</uicontrol> list.</p>
+          </li>
+					<li class="- topic/li " id="li_h1q_cgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to return to the transformation scenario dialog box.</li>
+				</ol></p>
+      <p class="- topic/p " id="p_i1q_cgk_54b">
+        <b class="+ topic/ph hi-d/b ">Result:</b> All the templates contained in your template directory will be displayed in
+        the preview pane along with all the built-in templates.</p>
+		</section>
+		<section class="- topic/section " id="section_h1n_rtl_nhb">
+			<title class="- topic/title ">From a Command Line</title>
+			<p class="- topic/p " id="p_j1q_cgk_54b">You can use the <codeph class="+ topic/ph pr-d/codeph ">pdf.publishing.template</codeph> parameter to point
+        to the <i class="+ topic/ph hi-d/i ">*.opt</i> (publishing template)
+        file:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_k1q_cgk_54b" outputclass="language-perl" xml:space="preserve">dita.bat 
+	--input=map\test.ditamap" 
+	"-Dpdf.publishing.template=full_path_to_template_dir/my_template.opt" 
+	--format=pdf-css-html5 
+	...</codeblock>Or use the two parameters to indicate the folder containing the publishing
+        templates and the name of the publishing template file relative to that folder:
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_l1q_cgk_54b" outputclass="language-perl" xml:space="preserve">dita.bat 
+	--input=map\test.ditamap" 
+	"-Dpdf.publishing.template=full_path_to_template_dir" 
+	"-Dpdf.publishing.template.descriptor=my_template.opt"
+	--format=pdf-css-html5 
+	...</codeblock></p>
+		</section>
+    <note class="- topic/note " id="note_m1q_cgk_54b" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor pdf-css webhelp-responsive ope" type="tip">You can also start the <codeph class="+ topic/ph pr-d/codeph ">dita</codeph> process by passing it a <xref class="- topic/xref " format="html" href="https://www.dita-ot.org/dev/topics/using-project-files.html" scope="external"><?ditaot usertext?>DITA OT Project File</xref>. Inside the project file you can specify as
+      parameters for the <codeph class="+ topic/ph pr-d/codeph ">webhelp-responsive</codeph> transformation type the WebHelp-related
+      parameters.</note>
+  </body>
+	<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr-publishing-template.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Publishing Templates</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Explains how to use Oxygen Publishing Templates to define the layout and style of
+        the output</desc></link><link class="- topic/link " format="dita" href="whr_edit-publishing-template.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Edit a Packed Publishing Template</linktext></link><link class="- topic/link " format="dita" href="whr-share-tempates.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Share a Publishing Template</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="dcpp_parameters.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Transformation Parameters</linktext></link>
+    </linklist>
+	</related-links>
+</topic>

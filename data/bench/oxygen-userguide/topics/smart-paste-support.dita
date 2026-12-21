@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="smart-paste-support" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Smart Paste in Author Mode</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Author editing mode<indexterm class="- topic/indexterm ">Smart Paste</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XML documents<indexterm class="- topic/indexterm ">Author Mode editing<indexterm class="- topic/indexterm ">Smart
+            Paste</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Smart Paste support in Author Mode</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_tbx_bgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> editing mode includes a <term class="- topic/term ">Smart
+        Paste</term> feature that preserves certain style and structure information when copying
+      content and pasting it into document types that support the feature. You can copy content from
+      various sources, including web pages, external applications (such as Office-type
+      applications), Markdown documents, or other types of documents and then paste it into DITA,
+      TEI, DocBook, JATS, and XHTML documents. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> preserves the original text
+      styling (such as bold, italics, underline) and formatting (such as lists, tables, paragraphs)
+      and considers various pasting solutions to keep the resulting document valid.</p>
+    <p class="- topic/p " id="p_ubx_bgk_54b">The styles and general layout of the pasted content are converted to the equivalent XML
+      markup for the target document type while preserving certain style and structure information.
+      For example, if you copy content that includes multiple paragraphs and then paste it in
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, the multiple paragraph structure is preserved. If you
+      paste the content in a location where the resulting XML would not be valid, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will attempt to place it in a valid location, and may prompt you with one
+      or more choices for where to place it.</p>
+    <note class="- topic/note " id="note_vbx_bgk_54b" othertype="Notes" type="other">
+      <ul class="- topic/ul " id="ul_bjf_ycn_15b">
+        <li class="- topic/li " id="li_cjf_ycn_15b">When pasting text fragments formatted with the <i class="+ topic/ph hi-d/i ">Courier New</i>
+          font, the <term class="- topic/term ">Smart Paste</term> mechanism will wrap it in an inline code element (for
+          example, in DITA it would be wrapped in a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">codeph</xmlelement> element).</li>
+        <li class="- topic/li " id="li_kvr_ycn_15b">Review comments that exist in the copied Word content are
+          intentionally ignored when pasting the content in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode.</li>
+      </ul>
+    </note>
+    <section class="- topic/section " id="smart_paste_options">
+      <title class="- topic/title ">Smart Paste Options</title>
+      <p class="- topic/p " id="p_wbx_bgk_54b">By default, the <term class="- topic/term ">Smart Paste</term> feature is enabled in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.
+        There are several options in the <xref class="- topic/xref " href="preferences-schema-aware.dita#preferences-schema-aware" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Schema
+            Aware</uicontrol> preferences page</xref> that control the <term class="- topic/term ">Smart Paste</term> mechanism:<ul class="- topic/ul " id="ul_xbx_bgk_54b">
+          <li class="- topic/li " id="li_ybx_bgk_54b"><xref class="- topic/xref " href="preferences-schema-aware.dita#preferences-schema-aware/smart-paste-drag-drop" type="li"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Smart paste and drag and drop</uicontrol></xref> - This option
+            determines whether or not <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will try to find an appropriate insert
+            position when the current location is not valid for the pasted content. This option is
+            selected by default.</li>
+          <li class="- topic/li " id="li_zbx_bgk_54b"><xref class="- topic/xref " href="preferences-schema-aware.dita#preferences-schema-aware/reject-action" type="li"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Reject action when its result is invalid</uicontrol></xref> - If you
+            select this option, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will not let you paste content into a
+            position where it would be invalid. This option is deselected by default.</li>
+          <li class="- topic/li " id="li_acx_bgk_54b"><xref class="- topic/xref " href="preferences-schema-aware.dita#preferences-schema-aware/convert_external_content_on_paste" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert external content on paste</uicontrol></xref> - This option
+            determines whether or not <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will convert the styling and formatting
+            of copied content from external sources when pasting it into a document type that
+            supports the feature. This option is selected by default.</li>
+          <li class="- topic/li " id="li_bcx_bgk_54b"><xref class="- topic/xref " href="preferences-schema-aware.dita#preferences-schema-aware/convert-even-space-preserve" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert even when pasting inside space-preserve
+              elements</uicontrol></xref> - If you select this option, the <term class="- topic/term ">Smart Paste</term>
+            feature will also work when pasting external content into a <term class="- topic/term ">space-preserve</term>
+            element (such as a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">codeblock</xmlelement>). This option is deselected by
+            default.</li>
+        </ul></p>
+    </section>
+    <section class="- topic/section " id="doc-types-sp-p">
+      <title class="- topic/title ">Smart Paste Supported Document Types</title>
+      <p class="- topic/p " id="p_ccx_bgk_54b">The <term class="- topic/term ">Smart Paste</term> feature is supported for the following document types (<xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">frameworks</term></xref>):<ul class="- topic/ul " id="ul_dcx_bgk_54b">
+          <li class="- topic/li " id="li_ecx_bgk_54b">DITA</li>
+          <li class="- topic/li " id="li_fcx_bgk_54b">DocBook 4</li>
+          <li class="- topic/li " id="li_gcx_bgk_54b">DocBook 5</li>
+          <li class="- topic/li " id="li_hcx_bgk_54b">TEI</li>
+          <li class="- topic/li " id="li_icx_bgk_54b">XHTML</li>
+          <li class="- topic/li " id="li_jcx_bgk_54b">JATS</li>
+        </ul></p>
+    </section>
+    <section class="- topic/section " id="section_vms_yx2_w5b">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_kcx_bgk_54b">For more information about the <term class="- topic/term ">Smart Paste</term> support, watch
+        our video demonstration:</p>
+      <p class="- topic/p " id="p_lcx_bgk_54b"><object class="- topic/object " data="https://www.youtube.com/embed/bpiXZQwzBfA" height="250" outputclass="iframe" width="450">
+          <param class="- topic/param " name="allowfullscreen" value="true"/>
+        </object></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="editing-xml-documents-author.dita" mapclass="- map/topicref " product="author editor authorEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing XML Documents in Author Mode</linktext></link><link class="- topic/link " format="dita" href="author-drag-drop.dita" mapclass="- map/topicref " product="author editor authorEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Drag and Drop in Author Mode</linktext></link><link class="- topic/link " format="dita" href="selecting-content-author.dita" mapclass="- map/topicref " product="author editor authorEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Selecting Content in Author Mode</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="author-customize-smart-paste.dita#author-customize-smart-paste" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Customizing Smart Paste Support</linktext></link>
+      <link class="- topic/link " href="ooxml-to-dita.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Migrating MS Office Documents to DITA</linktext></link>
+      <link class="- topic/link " format="html" href="https://github.com/oxygenxml/oxygen-resources-converter" scope="external"><?ditaot usertext?><linktext class="- topic/linktext "><b class="+ topic/ph hi-d/b ">Oxygen Batch Converter add-on</b> (Convert Markdown/HTML to DITA or
+          DocBook)</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

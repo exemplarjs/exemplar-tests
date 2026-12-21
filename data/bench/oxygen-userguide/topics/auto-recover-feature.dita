@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="auto-recover-feature" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Auto Recover Documents</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Auto recovery</indexterm>
+        <indexterm class="- topic/indexterm ">Backup file</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_uft_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes an <term class="- topic/term ">Auto Recover</term> feature to help prevent losing
+      unsaved content if you encounter an application or system crash. The feature is enabled by
+      default and it automatically saves documents you are working on to a specified auto-recover
+      file location. At every specified interval, all documents that have been modified since the
+      last auto-save are saved to the specified location.</p>
+    <p class="- topic/p " id="p_vft_bgk_54b">This feature is controlled by two options in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Save</uicontrol> preferences
+      page. You can disable it, or configure how often content is saved by selecting the desired
+      value in the drop-down list of the <xref class="- topic/xref " href="preferences-editor-save.dita#preferences-editor-save/save-auto-recover" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Save auto-recover information every</uicontrol> option</xref>, and you can
+      specify the location of the saved documents in the <xref class="- topic/xref " href="preferences-editor-save.dita#preferences-editor-save/auto-recover-location" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Auto-recover file location</uicontrol> option</xref>.</p>
+    <p class="- topic/p " id="p_wft_bgk_54b">In the event of an application or system crash, once you restart the application, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> looks for an auto-recover file for each document that is either
+      automatically or manually reopened. If an auto-recover file is found, a dialog box is
+      displayed with options for how to handle the recovered information.</p>
+    <p class="- topic/p " id="p_xft_bgk_54b">
+      <fig class="- topic/fig " id="fig_yft_bgk_54b">
+        <title class="- topic/title ">Auto Recover Dialog Box</title>
+        <image class="- topic/image " href="../img/auto-recover-dialog.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_zft_bgk_54b">The dialog box offers the following choices:<ul class="- topic/ul " id="ul_agt_bgk_54b">
+        <li class="- topic/li " id="li_bgt_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Open recovered content in a new tab</uicontrol> - Opens the recovered
+          document in a new tab.<note class="- topic/note " id="note_cgt_bgk_54b" type="tip">You can use the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DiffFiles16.png" placement="inline"/>Compare Files</uicontrol> tool (available in the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Tools</uicontrol> menu) to compare the recovered content with the last
+            saved version of the document.</note></li>
+        <li class="- topic/li " id="li_dgt_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Replace current file content with recovered content</uicontrol> - Replaces
+          the content of the last saved version of the document with the content of the recovered
+          version of the document and removes the auto-recover file from disk.</li>
+        <li class="- topic/li " id="li_egt_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Use current file content and discard recovered content</uicontrol> - Discards
+          the recovered document and retains the last saved version of the document.</li>
+      </ul></p>
+    <note class="- topic/note " id="note_fgt_bgk_54b" othertype="Notes About the Auto-Recover Feature" type="other">
+      <ul class="- topic/ul " id="ul_ggt_bgk_54b">
+        <li class="- topic/li " id="li_hgt_bgk_54b">The <term class="- topic/term ">Auto Recover</term> feature works for both local and remote files.</li>
+        <li class="- topic/li " id="li_igt_bgk_54b">For DITA projects, the <term class="- topic/term ">Auto Recover</term> feature also works for DITA maps opened
+          in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>.</li>
+        <li class="- topic/li " id="li_jgt_bgk_54b">The <term class="- topic/term ">Auto Recover</term> feature does NOT work if there is not enough space
+          available on the disk where the <xref class="- topic/xref " href="preferences-editor-save.dita#preferences-editor-save/auto-recover-location" type="dlentry"><?ditaot usertext?>auto-recover file location is specified</xref>.</li>
+        <li class="- topic/li " id="li_kgt_bgk_54b">The <term class="- topic/term ">Auto Recover</term> feature does NOT work on files opened in the <xref class="- topic/xref " href="huge-file-editor.dita" type="topic"><?ditaot usertext?><term class="- topic/term ">huge file editor</term></xref> (if you select the
+            <xref class="- topic/xref " href="editing-large-documents.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Optimize loading for huge
+              files</uicontrol> option when opening large documents</xref>).</li>
+      </ul>
+    </note>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="opening-and-closing-documents.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating, Opening, Saving, and Closing Documents</linktext></link><link class="- topic/link " format="dita" href="saving-documents.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Saving Documents</linktext></link><link class="- topic/link " format="dita" href="closing-documents.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Closing Documents</linktext></link></linkpool></related-links></topic>

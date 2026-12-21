@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="canonicalizing-files" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Canonicalizing Files</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Digital Signature<indexterm class="- topic/indexterm ">Canonicalize files</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Canonicalize files tool</indexterm></keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_dn1_cgk_54b">You can select the <xref class="- topic/xref " href="../glossary/canonicalize.dita" keyref="glossentry_canonicalize" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">canonicalization</term></xref> algorithm to be used for a document from the dialog
+      box that is displayed by using the <uicontrol class="+ topic/ph ui-d/uicontrol ">Canonicalize</uicontrol> action that is
+      available from the <uicontrol class="+ topic/ph ui-d/uicontrol ">Source</uicontrol> submenu when invoking the contextual menu in
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> mode<ph class="- topic/ph " product="author developer editor"> or from the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Tools</uicontrol> menu</ph>.</p>
+    <p class="- topic/p " id="p_en1_cgk_54b">
+      <fig class="- topic/fig " id="fig_fn1_cgk_54b" product="editor author developer">
+        <title class="- topic/title ">Canonicalization Settings Dialog Box</title>
+        <image class="- topic/image " href="../img/sa_canonicalize_dialog.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_gn1_cgk_54b">
+      
+    </p>
+    <p class="- topic/p " id="p_in1_cgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Canonicalize</uicontrol> dialog box allows you to set the following
+      options:</p>
+    <ul class="- topic/ul " id="ul_jn1_cgk_54b">
+      <li class="- topic/li " id="li_kn1_cgk_54b" product="author developer editor developerEclipse editorEclipse"><uicontrol class="+ topic/ph ui-d/uicontrol ">Input
+          URL</uicontrol> - Available if the <uicontrol class="+ topic/ph ui-d/uicontrol ">Canonicalize</uicontrol> action was selected
+        from the <uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor">Tools</uicontrol> menu. It allows you to
+        specify the location of the input file.</li>
+      <li class="- topic/li " id="li_ln1_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Exclusive</uicontrol> - If selected, the exclusive (uncommented) <xref class="- topic/xref " href="../glossary/canonicalize.dita" keyref="glossentry_canonicalize" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">canonicalization</term></xref> method is used.<note class="- topic/note " id="note_mn1_cgk_54b"><term class="- topic/term ">Exclusive Canonicalization</term> just copies the namespaces you
+      are actually using (the ones that are a part of the XML syntax). It does not look into
+      attribute values or element content, so the namespace declarations required to process these
+      are not copied. This is useful if you have a signed XML document that you want to insert into
+      other XML documents (or you need self-signed structures that support placement within various
+      XML contexts), as it will ensure the signature is verified correctly each time.</note></li>
+      <li class="- topic/li " id="li_nn1_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Exclusive with comments</uicontrol> - If selected, the exclusive with comments
+          <xref class="- topic/xref " href="../glossary/canonicalize.dita" keyref="glossentry_canonicalize" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">canonicalization</term></xref> method is
+        used.</li>
+      <li class="- topic/li " id="li_on1_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Inclusive</uicontrol> - If selected, the inclusive (uncommented) <xref class="- topic/xref " href="../glossary/canonicalize.dita" keyref="glossentry_canonicalize" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">canonicalization</term></xref> method is used.<note class="- topic/note " id="note_pn1_cgk_54b"><term class="- topic/term ">Inclusive Canonicalization</term> copies all the declarations,
+      even if they are defined outside of the scope of the signature, and all the declarations you
+      might use will be unambiguously specified. Inclusive <term class="- topic/term ">Canonicalization</term> is useful
+      when it is less likely that the signed data will be inserted in other XML document and it is
+      the safer method from the security standpoint because it requires no knowledge of the data
+      that are to be secured to safely sign them. A problem may occur if the signed document is
+      moved into another XML document that has other declarations because the Inclusive
+        <term class="- topic/term ">Canonicalization</term> will copy them and the signature will be invalid.</note></li>
+      <li class="- topic/li " id="li_qn1_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Inclusive with comments</uicontrol> - If selected, the inclusive with comments
+          <xref class="- topic/xref " href="../glossary/canonicalize.dita" keyref="glossentry_canonicalize" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">canonicalization</term></xref> method is
+        used.</li>
+      <li class="- topic/li " id="li_rn1_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">XPath</uicontrol> - The XPath expression provides the fragments of the XML
+        document to be signed.</li>
+      <li class="- topic/li " id="li_sn1_cgk_54b" product="author developer editor developerEclipse editorEclipse"><uicontrol class="+ topic/ph ui-d/uicontrol ">Output</uicontrol> - Available if the <uicontrol class="+ topic/ph ui-d/uicontrol ">Canonicalize</uicontrol>
+        action was selected from the <uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor">Tools</uicontrol> menu. It allows you to specify the output file path where the signed XML
+        document will be saved.</li>
+      <li class="- topic/li " id="li_tn1_cgk_54b" product="author developer editor developerEclipse editorEclipse"><uicontrol class="+ topic/ph ui-d/uicontrol ">Open in
+          editor</uicontrol> - If selected, the output file will be opened in the editor.</li>
+    </ul>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="digital-signature.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XML Digital Signatures</linktext></link><link class="- topic/link " format="dita" href="certificates.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Certificates</linktext></link><link class="- topic/link " format="dita" href="signing-files.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Signing Files</linktext></link></linkpool>
+    <linklist class="- topic/linklist "><title class="- topic/title ">Related Information:</title><link class="- topic/link " href="digital-signature-overview.dita#digital-signature-overview" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Digital Signatures Overview</linktext></link></linklist>
+  </related-links>
+</topic>

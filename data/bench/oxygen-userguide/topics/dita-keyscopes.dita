@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dita-keyscopes" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Working with DITA 1.3 Key Scopes</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Reusing content<indexterm class="- topic/indexterm ">Key
+          Scopes</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_etm_dgk_54b">DITA 1.3 includes the possibility of using a concept called <i class="+ topic/ph hi-d/i ">Key Scopes</i> (or scoped
+      keys). It allows you to reuse a topic in multiple places within the same <xref class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA map</term></xref>, but with slightly different
+      content in each instance.</p>
+    <section class="- topic/section " id="key_scopes_usecase">
+      <title class="- topic/title ">Key Scopes Use-Case</title>
+      <p class="- topic/p " id="p_ftm_dgk_54b">Suppose that you develop a software product and you have a topic in your user guide that
+        explains how to install your product on a Windows operating system. Suppose that the steps
+        are exactly the same for installing it on Linux and the only difference is the name of the
+        operating system. Therefore, it would be helpful if you could reuse the exact same content
+        in two different topics, but with the name of the operating system different in each
+        instance. In DITA 1.2, this is not possible since keys can only be resolved to a single
+        value. However, with the DITA 1.3 <i class="+ topic/ph hi-d/i ">Key Scopes</i> mechanism, you can define multiple
+        values for the same key depending on the context.</p>
+    </section>
+    <section class="- topic/section " id="how_to_use_key_scopes_in">
+      <title class="- topic/title ">How to Use Key Scopes in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></title>
+      <p class="- topic/p " id="p_gtm_dgk_54b">To use DITA 1.3 key scopes in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, follow these steps:<ol class="- topic/ol " id="ol_htm_dgk_54b">
+          <li class="- topic/li " id="li_itm_dgk_54b"><xref class="- topic/xref " href="eppo-background-keys.dita#eppo-background-keys" type="topic"><?ditaot usertext?>Define the keys</xref> to
+            be used in multiple places within your <term class="- topic/term ">DITA map</term>.</li>
+          <li class="- topic/li " id="li_jtm_dgk_54b">For each particular topic that contains the keys, define the key scopes:<ol class="- topic/ol " id="ol_ktm_dgk_54b">
+              <li class="- topic/li " id="li_ltm_dgk_54b">Right-click the topic in the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol></xref> and select <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DockableFrameProperties16.png" placement="inline"/>Edit properties</uicontrol>.</li>
+              <li class="- topic/li " id="li_mtm_dgk_54b">In the <xref class="- topic/xref " href="dita-edit-properties.dita#dita-edit-properties/keys_tab" type="section"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Keys</uicontrol> tab</xref>, enter a value (or multiple values) in
+                the <uicontrol class="+ topic/ph ui-d/uicontrol ">Key scopes</uicontrol> field.</li>
+              <li class="- topic/li " id="li_ntm_dgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to save your changes.</li>
+            </ol></li>
+          <li class="- topic/li " id="li_otm_dgk_54b">
+            <p class="- topic/p " id="p_ptm_dgk_54b">Save the <term class="- topic/term ">DITA map</term>.</p>
+            <p class="- topic/p " id="p_qtm_dgk_54b"><b class="+ topic/ph hi-d/b ">Result:</b> In the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol></xref>, you can now see the key scopes
+              in brackets and when you open each topic reference. </p>
+            <p class="- topic/p " id="p_rtm_dgk_54b">
+              <fig class="- topic/fig " id="fig_stm_dgk_54b">
+                <title class="- topic/title ">Key Scopes in DITA Maps Manager</title>
+                <image class="- topic/image " href="../img/wa_keyscopes.png" placement="inline"/>
+              </fig>
+            </p>
+            <p class="- topic/p " id="p_ttm_dgk_54b">The content will also be expanded in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode according to
+              the context of the key scope you defined for that particular topic. Also, when you
+              transform the <term class="- topic/term ">DITA map</term>, the scoped keys will be reflected in the
+              published content.</p>
+          </li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="resources">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_utm_dgk_54b">
+        <ul class="- topic/ul " id="ul_vtm_dgk_54b">
+          <li class="- topic/li " id="li_wtm_dgk_54b">You can find a more detailed example and download samples for reuse possibilities
+            based on key scopes in the <xref class="- topic/xref " format="html" href="https://blog.oxygenxml.com/keyscopes/keyscopesBlog.html" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">DITA 1.3 Key Scopes - Next Generation of
+              Reuse</i></xref> blog post.</li>
+          <li class="- topic/li " id="li_xtm_dgk_54b">You can also watch our <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/demo/DITA_13.html" scope="external"><?ditaot usertext?>DITA 1.3 video tutorial</xref> to see how key scopes
+            can be used in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.</li>
+          <li class="- topic/li " id="li_ytm_dgk_54b">
+            <p class="- topic/p " id="p_ztm_dgk_54b">For more information about key scopes and other advanced DITA reuse concepts, watch
+              our Webinar: <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/events/2021/webinar_working_with_dita_in_oxygen_advanced_profiling_and_reuse_strategies.html" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b "><b class="+ topic/ph hi-d/b ">Working with DITA in Oxygen - Advanced
+                    Profiling and Reuse Strategies</b></b></xref>.</p>
+          </li>
+          <li class="- topic/li " id="li_yv3_vwt_t3c">The <filepath class="+ topic/ph sw-d/filepath ">smartphone</filepath> subfolder inside the
+                <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/samples/dita</filepath> folder contains a sample that uses key scopes and branch
+            filtering.</li>
+        </ul>
+      </p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="eppo-pathfinder-reuse.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Reusing DITA Content</linktext></link><link class="- topic/link " format="dita" href="eppo-variables.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working with Variable Text in DITA</linktext></link><link class="- topic/link " format="dita" href="dita-branch-filtering.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working with DITA 1.3 Branch Filtering</linktext></link></linkpool>
+      <link class="- topic/link " href="dita-branch-filtering.dita#dita-branch-filtering" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Working with DITA 1.3 Branch Filtering</linktext></link>
+      <link class="- topic/link " format="html" href="https://blog.oxygenxml.com/keyscopes/keyscopesBlog.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">Oxygen XML Blog: DITA 1.3 Key Scopes - Next Generation of Reuse</linktext></link>
+      <link class="- topic/link " format="html" href="https://www.oxygenxml.com/demo/DITA_13.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">Oxygen Video Tutorial: DITA 1.3 (Key Scopes, Branch Filtering)</linktext></link>
+    <link class="- topic/link " format="html" href="https://stefan-jung.org/dita-introduction/topics/key-scopes.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">Doctales - Key Scopes</linktext></link>
+  </related-links>
+</topic>

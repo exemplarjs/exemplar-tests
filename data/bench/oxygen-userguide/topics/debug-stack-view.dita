@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="debug-stack-view" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Stack View</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Debugging XSLT<indexterm class="- topic/indexterm ">Information views<indexterm class="- topic/indexterm ">Stack
+            view</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XSLT Debugger perspective<indexterm class="- topic/indexterm ">Information views<indexterm class="- topic/indexterm ">Stack
+              view</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Debugging XQuery<indexterm class="- topic/indexterm ">Information views<indexterm class="- topic/indexterm ">Stack
+            view</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XQuery Debugger perspective<indexterm class="- topic/indexterm ">Information views<indexterm class="- topic/indexterm ">Stack
+              view</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_whz_cgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Stack</uicontrol> view shows the current execution stack of both source and
+      XSLT/XQuery nodes. <ph class="- topic/ph ">If the view is not displayed, it can be opened by selecting it from the <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Window</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Show View</uicontrol>
+        </menucascade> menu.</ph></p>
+    <p class="- topic/p " id="p_xhz_cgk_54b">During the transformation, two stacks are managed. One for source nodes being processed and
+      the other for XSLT/XQuery nodes being processed. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> shows both node types
+      in one common stack. The source (XML) nodes are preceded by a red color icon while XSLT/XQuery
+      nodes are preceded by a green color icon. The advantage of this approach is that you can
+      always see the source scope on which an XSLT/XQuery instruction is executed (the last red
+      color node on the stack). The stack is oriented upside down.</p>
+    <p class="- topic/p " id="p_yhz_cgk_54b">
+      <fig class="- topic/fig " id="the-stack-view-oxygen" product="editor developer">
+        <title class="- topic/title ">Stack View</title>
+        <image class="- topic/image " href="../img/sa_stack_view.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_zhz_cgk_54b">
+      
+    </p>
+    <p class="- topic/p " id="p_a3z_cgk_54b">The contextual menu contains one action: <uicontrol class="+ topic/ph ui-d/uicontrol ">Go to</uicontrol>, which moves the
+      selection in the editor panel to the line containing the XSLT element that is displayed on the
+      selected line from the view.</p>
+    <table class="- topic/table " colsep="1" frame="all" id="table_b3z_cgk_54b" rowsep="1">
+      <title class="- topic/title ">Stack Columns</title>
+      <tgroup class="- topic/tgroup " cols="2">
+        <colspec class="- topic/colspec " colname="col1" colnum="1" colwidth="1*"/>
+        <colspec class="- topic/colspec " colname="col2" colnum="2" colwidth="3*"/>
+        <thead class="- topic/thead ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="1">Column</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="1">Description</entry>
+          </row>
+        </thead>
+        <tbody class="- topic/tbody ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2">#</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2">Order number, represents the depth of the node (0 is the stack base).</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="3">XML/XSLT/XQuery Node</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3">Node from source or stylesheet document currently being processed. One particular
+              stack node is the document root, noted as <uicontrol class="+ topic/ph ui-d/uicontrol ">#document</uicontrol>.</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="4">Attributes</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="4">Attributes of the node (a list of <i class="+ topic/ph hi-d/i ">id="value"</i> pairs).</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="5">Resource</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="5">Resource file where the node is located. <ph class="- topic/ph " product="editor developer">The
+                entire path is available as tooltip.</ph></entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+    <note class="- topic/note " id="note_c3z_cgk_54b" type="important">Remarks:<ul class="- topic/ul " id="ul_d3z_cgk_54b">
+        <li class="- topic/li " id="li_e3z_cgk_54b">Clicking a record from the stack highlights that node's location inside resource.</li>
+        <li class="- topic/li " id="li_f3z_cgk_54b">Using Saxon, the stylesheet elements are qualified with XSL proxy, while using Xalan you
+          only see their names. (example: <codeph class="+ topic/ph pr-d/codeph ">xsl:template</codeph> using Saxon and
+            <codeph class="+ topic/ph pr-d/codeph ">template</codeph> using Xalan).</li>
+        <li class="- topic/li " id="li_g3z_cgk_54b">Only the Saxon processor shows element attributes.</li>
+        <li class="- topic/li " id="li_h3z_cgk_54b">The Xalan processor shows also the built-in rules.</li>
+      </ul></note>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="debug-info-view.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Debugging Information Views</linktext></link><link class="- topic/link " format="dita" href="debug-messages-view.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Messages View</linktext></link><link class="- topic/link " format="dita" href="debug-output-mapping-stack-view.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Output Mapping Stack View</linktext></link></linkpool></related-links></topic>

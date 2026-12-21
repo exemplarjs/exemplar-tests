@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Task//EN?><?doctype-system task.dtd?><task xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic task/task " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="scoring-properties-search-results" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Change Element Scoring in Search Results</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">Changing scoring values in search
+          results</indexterm></indexterm>
+        
+      </keywords>
+      <keywords class="- topic/keywords ">
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <taskbody class="- topic/body task/taskbody ">
+    <context class="- topic/section task/context ">
+      <p class="- topic/p " id="p_d24_cgk_54b">The WebHelp <uicontrol class="+ topic/ph ui-d/uicontrol ">Search</uicontrol> feature is enhanced with a rating mechanism that
+        computes scores for every page that matches the search criteria. HTML tag elements are
+        assigned a scoring value and these values are evaluated for the search results. The WebHelp
+        directory includes a properties file that defines the scoring values for tag elements and
+        this file can be edited to customize the values according to your needs.</p>
+      <p class="- topic/p " id="p_e24_cgk_54b">To edit the scoring values of HTML tag element for enhancing WebHelp search results, follow
+        these steps:</p>
+    </context>
+    <steps class="- topic/ol task/steps ">
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Edit the scoring properties file for DITA. The properties file includes instructions
+          and examples to help you with your customization. The file is located in: <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>\plugins\com.oxygenxml.webhelp.responsive\indexer\scoring.properties</filepath>.</cmd>
+        <info class="- topic/itemgroup task/info ">The following values can be edited in the <filepath class="+ topic/ph sw-d/filepath ">scoring.properties</filepath>
+          file:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_f24_cgk_54b" outputclass="language-ini" xml:space="preserve">h1 = 10
+h2 = 9
+h3 = 8
+h4 = 7
+h5 = 6
+h6 = 5
+b = 5
+strong = 5
+em = 3
+i=3
+u=3
+div.toc=-10
+title=20
+div.ignore=ignored
+meta_keywords = 20
+meta_indexterms = 20
+meta_description = 25
+shortdesc=25</codeblock></info>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Save your changes to the file.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Re-run your WebHelp transformation.</cmd>
+      </step>
+    </steps>
+  </taskbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr_searching.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Searching the Output</linktext></link></linkpool></related-links></task>

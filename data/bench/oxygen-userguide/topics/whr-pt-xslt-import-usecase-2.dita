@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr-pt-xslt-import-usecase-2" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Use Case 2: Display Footnotes Below Tables</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_k4w_4nq_pwb">Suppose you want to separate the footnotes displayed in the WebHelp
+      Responsive pages so that all footnotes are displayed at the end of the page except those
+      within tables that are displayed just after them.</p>
+    <p class="- topic/p " id="p_bn4_cgk_54b">To add this functionality using a <abbreviated-form class="+ topic/term abbrev-d/abbreviated-form " href="glossentry-wh-publishing-template.dita" keyref="glossentry-wh-publishing-template" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>Oxygen Publishing Template</abbreviated-form>, follow these steps:<ol class="- topic/ol " id="ol_kzc_tnq_pwb">
+        <li class="- topic/li " id="li_lzc_tnq_pwb">If you have not already created a Publishing Template, see <xref class="- topic/xref " href="ope-create-publishing-template.dita" type="topic"><?ditaot usertext?>How to Create a Publishing
+          Template</xref>.</li>
+        <li class="- topic/li " id="li_nf1_5nq_pwb">Link the folder associated with the publishing template to your
+          current project in the <uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor webhelp-responsive ope">Project</uicontrol> view.<p class="- topic/p " id="p_a2j_5nq_pwb"><b class="+ topic/ph hi-d/b ">Step Result:</b> You should
+            have the <filepath class="+ topic/ph sw-d/filepath ">custom_template</filepath> folder linked in your project.</p></li>
+        <li class="- topic/li " id="li_pkp_vnq_pwb">Using the <uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor webhelp-responsive ope">Project</uicontrol>
+          view, create an <filepath class="+ topic/ph sw-d/filepath ">xsl</filepath> folder inside the project root folder.<p class="- topic/p " id="p_fpl_wnq_pwb"><b class="+ topic/ph hi-d/b ">Step Result:</b> You should have the
+              <filepath class="+ topic/ph sw-d/filepath ">custom_template/xsl</filepath> folder in your project.</p></li>
+        <li class="- topic/li " id="li_evp_xnq_pwb">Create your customization stylesheet (for example,
+            <b class="+ topic/ph hi-d/b ">tablesFootnotes.xsl</b>) in the <filepath class="+ topic/ph sw-d/filepath ">custom_template/xsl</filepath> folder with
+          the following
+          content:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_cn4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  xmlns:oxy="http://www.oxygenxml.com/extensions/author"
+  exclude-result-prefixes="#all"
+  version="3.0"&gt;
+
+  &lt;!--
+    Match only top level tables (i.e tables that are not nested in other tables),
+    that contains some footnotes.
+  --&gt;
+  &lt;xsl:template match="
+      *[contains(@class, 'topic/table')]
+      [not(ancestor::*[contains(@class, 'topic/table')])]
+      [//*[contains(@class, 'topic/fn')]]"&gt;
+    &lt;xsl:variable name="top-level-table" select="."/&gt;
+    &lt;xsl:next-match&gt;
+      &lt;xsl:with-param name="top-level-table" select="$top-level-table" tunnel="yes"/&gt;
+    &lt;/xsl:next-match&gt;
+    &lt;!-- Create a list with all the footnotes from the current table. --&gt;
+    &lt;div outputclass="table-fn-container"&gt;
+      &lt;xsl:for-each select=".//*[contains(@class, 'topic/fn')]"&gt;
+        &lt;!--
+          Try to preserve the footnote ID, if available, so that the xrefs will have a target.
+        --&gt;
+        &lt;div id="{if(@id) then @id else generate-id(.)}"&gt;
+          &lt;xsl:variable name="unique-id" select="generate-id($top-level-table)"/&gt;
+          &lt;xsl:variable name="fn-id"&gt;
+            &lt;xsl:number from="$top-level-table" level="any"/&gt;
+          &lt;/xsl:variable&gt;
+
+          &lt;xsl:call-template name="commonattributes"/&gt;
+          &lt;a name="tbl_{$unique-id}_fntarg_{$fn-id}" href="#tbl_{$unique-id}_fnsrc_{$fn-id}"&gt;
+            &lt;sup&gt;
+              &lt;xsl:value-of select="$fn-id"/&gt;
+            &lt;/sup&gt;
+          &lt;/a&gt;
+          &lt;xsl:text&gt;  &lt;/xsl:text&gt;
+
+          &lt;xsl:apply-templates/&gt;
+        &lt;/div&gt;
+      &lt;/xsl:for-each&gt;
+    &lt;/div&gt;
+  &lt;/xsl:template&gt;
+
+  &lt;!-- 
+    Process footnotes both inside and outside tables (based on the top-level-table parameter).
+  --&gt;
+  &lt;xsl:template match="*[contains(@class, ' topic/fn ')]" name="topic.fn"&gt;
+    &lt;xsl:param name="xref"/&gt;
+    &lt;xsl:param name="top-level-table" tunnel="yes"/&gt;
+    &lt;!-- Footnotes with IDs must be ignored, they are accessible only through xrefs. --&gt;
+    &lt;xsl:if test="not(@id) or $xref = 'yes'"&gt;
+      &lt;xsl:variable name="unique-id" select="
+          if ($top-level-table) then
+            generate-id($top-level-table)
+          else
+            ()"/&gt;
+      &lt;xsl:variable name="fn-id" select="
+          if ($top-level-table) then
+            index-of($top-level-table//*[contains(@class, 'topic/fn')], .)
+          else
+            index-of(//*[contains(@class, 'topic/fn')]
+            [not(ancestor::*[contains(@class, 'topic/entry')])], .)"/&gt;
+      &lt;xsl:variable name="callout" select="@callout"/&gt;
+      &lt;xsl:variable name="converged-callout" select="
+          if (string-length($callout) &gt; 0) then
+            $callout
+          else
+            $fn-id"/&gt;
+      &lt;a&gt;
+        &lt;!-- Generate different attributes based on the presence of a parent table. --&gt;
+        &lt;xsl:attribute name="name" select="
+            if ($top-level-table) then
+              concat('tbl_', $unique-id,'_fnsrc_', $fn-id)
+            else
+              concat('fnsrc_', $fn-id)"/&gt;
+        &lt;xsl:attribute name="href" select="
+            if ($top-level-table) then
+              concat('#tbl_', $unique-id,'_fntarg_', $fn-id)
+            else
+              concat('#fntarg_', $fn-id)"/&gt;
+        &lt;sup&gt;
+          &lt;xsl:value-of select="$converged-callout"/&gt;
+        &lt;/sup&gt;
+      &lt;/a&gt;
+    &lt;/xsl:if&gt;
+  &lt;/xsl:template&gt;
+
+  &lt;!--
+    The xrefs to footnotes with IDs inside table-cells. We need to recalculate
+    their indexes if their referenced footnote is also in the table.
+  --&gt;
+  &lt;xsl:template match="
+      *[contains(@class, 'topic/xref')][@type = 'fn']
+      [ancestor::*[contains(@class, 'topic/entry')]]"&gt;
+    &lt;xsl:param name="top-level-table" tunnel="yes"/&gt;
+
+    &lt;xsl:variable name="topic-id" select="substring-after(@href, '#')"/&gt;
+    &lt;xsl:variable name="element-id" select="substring-after($topic-id, '/')"/&gt;
+    &lt;xsl:variable name="destination"&gt;
+      &lt;xsl:choose&gt;
+        &lt;xsl:when test="$element-id = ''"&gt;
+          &lt;xsl:value-of select="$topic-id"/&gt;
+        &lt;/xsl:when&gt;
+        &lt;xsl:otherwise&gt;
+          &lt;xsl:value-of select="$element-id"/&gt;
+        &lt;/xsl:otherwise&gt;
+      &lt;/xsl:choose&gt;
+    &lt;/xsl:variable&gt;
+
+    &lt;xsl:variable name="fn" select="
+        $top-level-table//*[contains(@class, 'topic/fn')][@id = $destination]"/&gt;
+    &lt;xsl:choose&gt;
+      &lt;xsl:when test="$fn"&gt;
+        &lt;xsl:variable name="unique-id" select="generate-id($top-level-table)"/&gt;
+        &lt;!-- There is a reference in the table, recalculate index. --&gt;
+        &lt;xsl:variable name="fn-id" select="
+            index-of($top-level-table//*[contains(@class, 'topic/fn')], $fn)"/&gt;
+        &lt;a name="tbl_{$unique-id}_fnsrc_{$fn-id}" href="#tbl_{$unique-id}_fntarg_{$fn-id}"&gt;
+          &lt;sup&gt;
+            &lt;xsl:value-of select="$fn-id"/&gt;
+          &lt;/sup&gt;
+        &lt;/a&gt;
+      &lt;/xsl:when&gt;
+      &lt;xsl:otherwise&gt;
+        &lt;!-- There is no reference in the table, keep original index. --&gt;
+        &lt;xsl:next-match/&gt;
+      &lt;/xsl:otherwise&gt;
+    &lt;/xsl:choose&gt;
+  &lt;/xsl:template&gt;
+
+  &lt;!--
+    Output footnotes below tables and at the end of the topic.
+  --&gt;
+  &lt;xsl:template match="*[contains(@class, ' topic/fn ')]" mode="genEndnote"&gt;
+    &lt;!-- Do not process footnotes from tables. --&gt;
+    &lt;xsl:if test="not(node()/ancestor::*[contains(@class, 'topic/table')])"&gt;
+      &lt;div&gt;
+        &lt;!-- Do not number footnotes from tables. --&gt;
+        &lt;xsl:variable name="fn-id" select="index-of(//*[contains(@class, 'topic/fn')]
+          [not(ancestor::*[contains(@class, 'topic/entry')])], .)"/&gt;
+        &lt;xsl:variable name="callout" select="@callout"/&gt;
+        &lt;xsl:variable name="converged-callout" select="
+            if (string-length($callout) &gt; 0) then
+              $callout
+            else
+              $fn-id"/&gt;
+
+        &lt;xsl:call-template name="commonattributes"/&gt;
+        &lt;xsl:choose&gt;
+          &lt;xsl:when test="@id and not(@id = '')"&gt;
+            &lt;xsl:variable name="topic-id" select="
+              ancestor::*[contains(@class, ' topic/topic ')][1]/@id"/&gt;
+            &lt;xsl:variable name="ref-id" select="concat($topic-id, '/', @id)"/&gt;
+            &lt;xsl:choose&gt;
+              &lt;xsl:when test="key('xref', $ref-id)"&gt;
+                &lt;a&gt;
+                  &lt;xsl:call-template name="setid"/&gt;
+                  &lt;sup&gt;
+                    &lt;xsl:value-of select="$converged-callout"/&gt;
+                  &lt;/sup&gt;
+                &lt;/a&gt;
+                &lt;xsl:text&gt;  &lt;/xsl:text&gt;
+              &lt;/xsl:when&gt;
+              &lt;xsl:otherwise&gt;
+                &lt;sup&gt;
+                  &lt;xsl:value-of select="$converged-callout"/&gt;
+                &lt;/sup&gt;
+                &lt;xsl:text&gt;  &lt;/xsl:text&gt;
+              &lt;/xsl:otherwise&gt;
+            &lt;/xsl:choose&gt;
+          &lt;/xsl:when&gt;
+          &lt;xsl:otherwise&gt;
+            &lt;a name="fntarg_{$fn-id}" href="#fnsrc_{$fn-id}"&gt;
+              &lt;sup&gt;
+                &lt;xsl:value-of select="$converged-callout"/&gt;
+              &lt;/sup&gt;
+            &lt;/a&gt;
+            &lt;xsl:text&gt;  &lt;/xsl:text&gt;
+          &lt;/xsl:otherwise&gt;
+        &lt;/xsl:choose&gt;
+
+        &lt;xsl:apply-templates/&gt;
+      &lt;/div&gt;
+    &lt;/xsl:if&gt;
+  &lt;/xsl:template&gt;
+
+&lt;/xsl:stylesheet&gt;</codeblock></li>
+        <li class="- topic/li " id="li_lgx_ynq_pwb">Open the <xref class="- topic/xref " href="whr_publishing_template_contents.dita#template_descritpor_file" type="topic"><?ditaot usertext?>template
+            descriptor file</xref> associated with your publishing template and set the XSLT
+          stylesheet created in the previous step with the
+            <term class="- topic/term ">com.oxygenxml.webhelp.xsl.dita2webhelp</term> XSLT extension
+          point.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_dn4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+    ...
+    &lt;webhelp&gt;
+        ...        
+        &lt;xslt&gt;
+            &lt;extension 
+            file="xslt/tablesFootnotes.xsl" 
+            id="com.oxygenxml.webhelp.xsl.dita2webhelp"/&gt;</codeblock></li>
+        <li class="- topic/li " id="li_bvd_14q_pwb">Open the <term class="- topic/term ">DITA Map WebHelp Responsive</term> transformation
+          scenario.</li>
+        <li class="- topic/li " id="li_g3p_14q_pwb">Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Choose Custom Publishing Template</uicontrol>
+          link and select your template.</li>
+        <li class="- topic/li " id="li_cfk_b4q_pwb">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to save the changes to the
+          transformation scenario.</li>
+        <li class="- topic/li " id="li_zsy_b4q_pwb">Run the transformation scenario.</li>
+      </ol></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr-pt-xslt-import.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Use XSLT Extension Points from a Publishing Template</linktext></link></linkpool></related-links></topic>

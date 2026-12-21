@@ -1,0 +1,20 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    "tools/conformance": {
+      "entry": [
+        "src/collect.ts",
+        "src/*/collect.ts",
+        "test/helpers/*/collect.ts",
+        "src/worker.ts",
+        "test/helpers/*setup.ts",
+        "src/pin.ts",
+        "test/**/*.test.ts"
+      ]
+    },
+    "tools/bench": { "entry": ["src/worker.ts", "src/check.ts"] },
+    "tools/adapters": { "entry": ["test/**/*.test.ts"], "ignoreDependencies": ["xslt3"] },
+    "tools/common": { "entry": ["test/**/*.test.ts"], "ignoreDependencies": ["@exemplarjs/java"] }
+  },
+  "ignore": ["data/**"]
+}

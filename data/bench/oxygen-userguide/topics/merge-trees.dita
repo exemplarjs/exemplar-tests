@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Task//EN?><?doctype-system task.dtd?><task xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic task/task " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="merge-trees" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Merge Two Different Trees</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <taskbody class="- topic/body task/taskbody ">
+    <context class="- topic/section task/context ">
+      <p class="- topic/p " id="p_cp3_dgk_54b">This merge type is useful when you need to duplicate changes from one child branch (for
+        example, <codeph class="+ topic/ph pr-d/codeph ">CB1</codeph>) to another child branch (<codeph class="+ topic/ph pr-d/codeph ">CB2</codeph>) from the same
+        parent branch. The SVN client will calculate the changes necessary to get from the
+          <codeph class="+ topic/ph pr-d/codeph ">HEAD</codeph> revision of the parent branch (or the <i class="+ topic/ph hi-d/i ">trunk</i>) to the
+          <codeph class="+ topic/ph pr-d/codeph ">HEAD</codeph> revision of one of its child branches (<codeph class="+ topic/ph pr-d/codeph ">CB1</codeph>), and
+        apply those changes to your working copy of the other branch (<codeph class="+ topic/ph pr-d/codeph ">CB2</codeph>). The
+        result is that the latter child branch (<codeph class="+ topic/ph pr-d/codeph ">CB2</codeph>) will also include the changes
+        made on the original child branch (<codeph class="+ topic/ph pr-d/codeph ">CB1</codeph>), although that branch was not
+        reintegrated into the parent branch.</p>
+      <p class="- topic/p " id="p_dp3_dgk_54b">This merge type could also be used to reintegrate a child branch back into its parent when
+        the repository does not support <i class="+ topic/ph hi-d/i ">merge tracking</i>.</p>
+      <note class="- topic/note " id="note_ep3_dgk_54b">If the server does not support <i class="+ topic/ph hi-d/i ">merge-tracking</i>, then this is the only way to merge
+        a branch back to its parent.</note>
+    </context>
+    <steps class="- topic/ol task/steps ">
+      <step class="- topic/li task/step " id="start-wizard">
+        <cmd class="- topic/ph task/cmd ">Go to menu <menucascade class="+ topic/ph ui-d/menucascade ">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Tools</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Merge</uicontrol>
+          </menucascade>.</cmd>
+        <stepresult class="- topic/itemgroup task/stepresult ">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Merge</uicontrol> wizard is opened.</stepresult>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Select the option <uicontrol class="+ topic/ph ui-d/uicontrol ">Merge two different trees</uicontrol>.</cmd>
+      </step>
+      <step class="- topic/li task/step " id="pre-merge-checks-step">
+        <cmd class="- topic/ph task/cmd ">It is recommended that you select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Perform pre-merge best practices
+            checks of the working copy target</uicontrol> option to make sure that the working copy
+          target item is ready for the merge operation.</cmd>
+        <substeps class="- topic/ol task/substeps " id="substeps_b4c_vqr_4r">
+          <substep class="- topic/li task/substep ">
+            <cmd class="- topic/ph task/cmd ">Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Next</uicontrol> button.</cmd>
+            <stepresult class="- topic/itemgroup task/stepresult ">If the <uicontrol class="+ topic/ph ui-d/uicontrol ">Perform pre-merge best practices checks of the working
+                copy target</uicontrol> option is selected, <xref class="- topic/xref " href="pre-merge-checks.dita#pre-merge-checks" type="topic"><?ditaot usertext?>the <uicontrol class="+ topic/ph ui-d/uicontrol ">Pre-Merge
+                  Checks</uicontrol> wizard page</xref> is displayed.<note class="- topic/note " id="note_fp3_dgk_54b">If errors are found you
+                need to solve them before proceeding.</note></stepresult>
+          </substep>
+        </substeps>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Next</uicontrol> button.</cmd>
+        <stepresult class="- topic/itemgroup task/stepresult ">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Merge two different trees</uicontrol> wizard is
+          displayed.</stepresult>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">In the <b class="+ topic/ph hi-d/b ">From (starting URL and revision)</b> section, enter <xref class="- topic/xref " href="entering-local-paths-urls.dita#entering-local-paths-urls/url-section" type="section"><?ditaot usertext?>the URL of
+            the first branch</xref>.</cmd>
+        <info class="- topic/itemgroup task/info ">You may also click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Browse</uicontrol> button to browse the repository
+          and find the desired branch. If you have previously merged from this branch, then you can
+          simply use the drop-down menu, which displays a history of previously used URLs.<p class="- topic/p " id="p_gp3_dgk_54b">
+            <note class="- topic/note " id="note_hp3_dgk_54b" type="tip">If you are using this method to merge a feature branch back to its
+              parent branch, you need to start the merge wizard from within a working copy of the
+              parent. In this field enter the full URL of the parent branch. This may sound wrong,
+              but remember that the parent is the starting point to which you want to add the branch
+              changes.</note>
+            <note class="- topic/note " id="different-repository-note" type="note">If the URL belongs to a different
+              repository than the working copy, the <uicontrol class="+ topic/ph ui-d/uicontrol ">Ignore ancestry / Disable merge
+                tracking</uicontrol> option (in the <xref class="- topic/xref " href="merge-options.dita#merge-options" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Merge Options</uicontrol> wizard page</xref>) will be selected
+              automatically (and you cannot change this). This is because the <xref class="- topic/xref " href="final-words-merge.dita#final-words-merge/merge-from-foreign-repositories" type="section"><?ditaot usertext?>Subversion client cannot track changes between different
+              repositories</xref>.</note>
+            <note class="- topic/note " id="note_ip3_dgk_54b" type="tip"><ph class="- topic/ph " id="merge-source-peg-revision">You can also specify a <xref class="- topic/xref " href="using-peg-revisions.dita#using-peg-revisions" type="topic"><?ditaot usertext?><term class="- topic/term ">peg
+                  revision</term></xref> at the end of the URL (for example,
+                  <codeph class="+ topic/ph pr-d/codeph ">URL@rev1234</codeph>).</ph> By default, the <codeph class="+ topic/ph pr-d/codeph ">HEAD</codeph> revision
+              is assumed.</note>
+          </p></info>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Enter the last revision number at which the two trees were synchronized by choosing
+          between <uicontrol class="+ topic/ph ui-d/uicontrol ">HEAD revision</uicontrol> and <uicontrol class="+ topic/ph ui-d/uicontrol ">other
+          revision</uicontrol>.</cmd>
+        <info class="- topic/itemgroup task/info ">
+          <p class="- topic/p " id="p_jp3_dgk_54b">
+            <ul class="- topic/ul " id="ul_jsx_1dy_4r">
+              <li class="- topic/li " id="li_kp3_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">HEAD revision</uicontrol> - Use this option if you are sure that no one
+                else has committed changes since the last synchronization.</li>
+              <li class="- topic/li " id="li_lp3_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">other revision</uicontrol> - Use this option to input a specific
+                revision number and avoid losing recent commits. You can use the
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">History</uicontrol> button to see a list of all revisions.</li>
+            </ul>
+          </p>
+        </info>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">In the <uicontrol class="+ topic/ph ui-d/uicontrol ">To (ending URL and revision)</uicontrol> section, enter <xref class="- topic/xref " href="entering-local-paths-urls.dita#entering-local-paths-urls/url-section" type="section"><?ditaot usertext?>the URL of
+            the second branch</xref>.</cmd>
+        <info class="- topic/itemgroup task/info ">You may also click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Browse</uicontrol> button to browse the repository
+          and find the desired branch. If you have previously merged from this branch, then you can
+          simply use the drop-down menu, which displays a history of previously used URLs.<note class="- topic/note " id="note_mp3_dgk_54b" type="tip">If you are using this method to merge a feature branch back to its parent
+            branch, enter the URL of the feature branch. This way, only the changes unique to this
+            branch will be merged, since the branch should have been periodically synchronized with
+            its parent.</note><note class="- topic/note " id="note_np3_dgk_54b" type="attention">The URL must point to the same repository as
+            the one in the <uicontrol class="+ topic/ph ui-d/uicontrol ">From (starting URL and revision)</uicontrol> field. Otherwise,
+            the operation will not be allowed, since Subversion cannot compute changes between items
+            from different repositories.</note><note class="- topic/note " id="note_op3_dgk_54b" type="tip">You can also specify a <xref class="- topic/xref " href="using-peg-revisions.dita#using-peg-revisions" type="topic"><?ditaot usertext?><term class="- topic/term ">peg revision</term></xref>
+            at the end of the URL (for example, <codeph class="+ topic/ph pr-d/codeph ">URL@rev1234</codeph>). By default, the
+              <codeph class="+ topic/ph pr-d/codeph ">HEAD</codeph> revision is assumed.</note></info>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Select a revision to compute all changes committed up to that point by choosing between
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">HEAD revision</uicontrol> and <uicontrol class="+ topic/ph ui-d/uicontrol ">other revision</uicontrol>.</cmd>
+        <info class="- topic/itemgroup task/info ">
+          <ul class="- topic/ul " id="ul_nn5_4dy_4r">
+            <li class="- topic/li " id="li_pp3_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">HEAD revision</uicontrol> - This is the default selected revision.</li>
+            <li class="- topic/li " id="li_qp3_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">other revision</uicontrol> - Use this option if you want to enter a
+              previous revision. You can use the <uicontrol class="+ topic/ph ui-d/uicontrol ">History</uicontrol> button to see a list
+              of all revisions.</li>
+          </ul>
+        </info>
+      </step>
+      <step class="- topic/li task/step " id="next-button">
+        <cmd class="- topic/ph task/cmd "><ph class="- topic/ph " id="config-options-ph">Optionally, if you want to <xref class="- topic/xref " href="merge-options.dita#merge-options" type="topic"><?ditaot usertext?>configure the options</xref> for
+          your merge, click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Next</uicontrol> button.</ph></cmd>
+        <stepresult class="- topic/itemgroup task/stepresult "><ph class="- topic/ph " id="options-set-result">The <xref class="- topic/xref " href="merge-options.dita#merge-options" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Merge Options</uicontrol>
+              wizard page</xref> is displayed that allows you to configure options for the
+            operation.</ph><note class="- topic/note " id="note_rp3_dgk_54b" type="warning">If the <uicontrol class="+ topic/ph ui-d/uicontrol ">Ignore ancestry / Disable merge
+              tracking</uicontrol> option is selected and you chose <uicontrol class="+ topic/ph ui-d/uicontrol ">all
+              revisions</uicontrol> in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Revisions to merge</uicontrol> section,
+            revisions that were previously merged will also be included, which may result in
+            conflicts.</note></stepresult>
+      </step>
+      <step class="- topic/li task/step " id="perform-merge">
+        <cmd class="- topic/ph task/cmd ">Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Merge</uicontrol> button.</cmd>
+        <stepresult class="- topic/itemgroup task/stepresult ">The merge operation is performed.</stepresult>
+      </step>
+    </steps>
+    <result class="- topic/section task/result " id="merge-result">
+      <p class="- topic/p " id="p_sp3_dgk_54b">If the merge is completed successfully, all the changes corresponding to the selected
+        revisions should be merged in your working copy.</p>
+    </result>
+    <postreq class="- topic/section task/postreq " id="merge-postreq">
+      <p class="- topic/p " id="p_tp3_dgk_54b">It is recommended to look at the results of the merge, in the working copy, to review the
+        changes and see if it meets your expectations. Since merging can sometimes be complicated,
+          <xref class="- topic/xref " format="dita" href="resolve-merge-conflicts.dita#resolve-merge-conflicts" type="topic"><?ditaot usertext?>you may need to resolve conflicts</xref> after making major changes.<note class="- topic/note " id="note_up3_dgk_54b" type="note"><ph class="- topic/ph " id="commit-merge-result">The merge result is only in your local working copy and needs
+            to be committed to the repository for it to be available to others.</ph></note></p>
+    </postreq>
+  </taskbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="merge-branches.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Merging</linktext></link><link class="- topic/link " format="dita" href="merge-branch.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Reintegrate a Branch</linktext></link><link class="- topic/link " format="dita" href="merge-options.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Merge Options</linktext></link></linkpool></related-links></task>

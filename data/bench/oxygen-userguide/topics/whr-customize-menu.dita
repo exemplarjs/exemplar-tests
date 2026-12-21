@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr-customize-menu" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Customize the Menu</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">Customizing the menu</indexterm></indexterm>
+        
+      </keywords>
+      <keywords class="- topic/keywords ">
+        
+        
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_rwn_cgk_54b">By default, the menu component is displayed in all WebHelp Responsive pages. However, you
+      might want to hide it completely, or only display some of its menu entries.</p>
+    <section class="- topic/section " id="how_to_hide_some_of_the_menu_entries">
+      <title class="- topic/title ">How to Hide Some of the Menu Entries</title>
+      <p class="- topic/p " id="p_swn_cgk_54b">There are two methods for doing this. One of them involves editing the <xref class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA map</term></xref> and marking the topics that do
+        not need to be included in the menu, and another one that uses a small CSS
+        customization.</p>
+      <sectiondiv class="- topic/sectiondiv "><b class="+ topic/ph hi-d/b ">Editing the DITA Map</b><p class="- topic/p " id="p_twn_cgk_54b">To edit the metadata in the <term class="- topic/term ">DITA map</term> to
+          control which topics will not be displayed in the menu, follow these steps:<ol class="- topic/ol " id="ol_uwn_cgk_54b">
+            <li class="- topic/li " id="li_vwn_cgk_54b">Open the <term class="- topic/term ">DITA map</term> in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> editing mode of
+                <ph class="- topic/ph " keyref="product" product="author developer editor authorEclipse developerEclipse editorEclipse">Oxygen XML Editor</ph>.</li>
+            <li class="- topic/li " id="li_wwn_cgk_54b">Add the following metadata information in the <codeph class="+ topic/ph pr-d/codeph ">topicref</codeph> element (or
+              any of its specializations) for each topic you do not want to be displayed in the
+              menu:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xwn_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;topicmeta&gt;
+  &lt;data name="wh-menu"&gt;
+    &lt;data name="hide" value="yes"/&gt;        
+  &lt;/data&gt;
+&lt;/topicmeta&gt;</codeblock></li>
+          </ol></p></sectiondiv>
+      <sectiondiv class="- topic/sectiondiv "><b class="+ topic/ph hi-d/b ">Customizing the CSS</b><p class="- topic/p " id="p_ywn_cgk_54b">To customize the CSS to control which topics will not
+          be displayed in the menu, follow these steps:<ol class="- topic/ol " id="ol_zwn_cgk_54b">
+            <li class="- topic/li " id="li_axn_cgk_54b">Make sure you set an ID on the topic that you do not want to include in the
+              menu.</li>
+            <li class="- topic/li " id="li_bxn_cgk_54b">Create a new CSS file that contains a rule that hides the menu entry generated for
+              the topic (identified by the topic ID <codeph class="+ topic/ph pr-d/codeph ">growing-flowers</codeph> in the
+              following example). The CSS file should have content that is similar to
+              this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_cxn_cgk_54b" outputclass="language-css" xml:space="preserve">.wh_top_menu *[data-id='growing-flowers'] {
+  display:none;
+}</codeblock></li>
+            <li class="- topic/li " id="li_dxn_cgk_54b">Reference the CSS file in a <term class="- topic/term ">WebHelp Responsive</term> transformation using
+                <xref class="- topic/xref " href="webhelp-customizing-with-css.dita#whr-custom-css-pt-oxy" type="topic"><?ditaot usertext?>an <term class="- topic/term ">Oxygen
+                  Publishing Template</term></xref> or <xref class="- topic/xref " href="webhelp-customizing-with-css.dita#whr-custom-css-param-oxy" type="topic"><?ditaot usertext?>the
+                  <codeph class="+ topic/ph pr-d/codeph ">args.css</codeph> parameter</xref>.</li>
+          </ol></p></sectiondiv>
+    </section>
+    <section class="- topic/section " id="how_to_hide_the_entire_menu"><title class="- topic/title ">How to Hide the Entire Menu</title><p class="- topic/p " id="p_exn_cgk_54b">If you do
+        not want to include a main menu in the pages of the WebHelp Responsive output, you can
+        instruct the transformation scenario to skip the menu generation completely.</p><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Using
+          a Publishing Template</b></u><p class="- topic/p " id="p_fxn_cgk_54b">To hide the menu using an <xref class="- topic/xref " collection-type="sequence" href="whr-publishing-template-2.dita" keyref="wh-publishing-template" type="topic"><?ditaot usertext?><term class="- topic/term ">Oxygen Publishing Template</term></xref>, follow
+        this procedure:<ol class="- topic/ol " id="ol_gxn_cgk_54b">
+          <li class="- topic/li " id="li_hxn_cgk_54b">If you have not already created a Publishing Template, see <xref class="- topic/xref " href="ope-create-publishing-template.dita" type="topic"><?ditaot usertext?>How to Create a Publishing
+            Template</xref>.</li>
+          <li class="- topic/li " id="li_ixn_cgk_54b">Open the <xref class="- topic/xref " href="whr_publishing_template_contents.dita#template_descritpor_file" type="topic"><?ditaot usertext?>template descriptor file</xref> associated with your publishing template and add the
+              <codeph class="+ topic/ph pr-d/codeph ">webhelp.show.top.menu</codeph> parameter in the <term class="- topic/term ">parameters</term>
+            section with its value set to
+            <codeph class="+ topic/ph pr-d/codeph ">no</codeph>.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jxn_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+    ...
+    &lt;webhelp&gt;
+        ...                
+        &lt;parameters&gt;
+            &lt;parameter name="webhelp.show.top.menu" value="no"/&gt;
+        &lt;/parameters&gt;
+    &lt;/webhelp&gt;</codeblock></li>
+          <li class="- topic/li " id="li_kxn_cgk_54b">Open the <term class="- topic/term ">DITA Map WebHelp Responsive</term> transformation scenario.</li>
+          <li class="- topic/li " id="li_lxn_cgk_54b">Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Choose Custom Publishing Template</uicontrol> link and select
+            your template.</li>
+          <li class="- topic/li " id="li_mxn_cgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to save the changes to the transformation
+            scenario.</li>
+          <li class="- topic/li " id="li_nxn_cgk_54b">Run the transformation scenario.</li>
+        </ol></p><p class="- topic/p " id="p_oxn_cgk_54b"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Using a Transformation Scenario in Oxygen XML
+        Editor/Author</b></u></p><p class="- topic/p " id="p_pxn_cgk_54b">To hide the menu using a transformation scenario from within
+          <b class="+ topic/ph hi-d/b ">Oxygen XML Editor/Author</b>, follow this procedure:<ol class="- topic/ol " id="ol_qxn_cgk_54b">
+          <li class="- topic/li " id="li_rxn_cgk_54b">Edit the <term class="- topic/term ">DITA Map WebHelp Responsive</term> transformation scenario and choose a
+              <i class="+ topic/ph hi-d/i ">template</i>.</li>
+          <li class="- topic/li " id="li_sxn_cgk_54b">Open the <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab and set the
+              <codeph class="+ topic/ph pr-d/codeph ">webhelp.show.top.menu</codeph> parameter to <codeph class="+ topic/ph pr-d/codeph ">no</codeph>.</li>
+          <li class="- topic/li " id="li_txn_cgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to save the changes to the transformation
+            scenario.</li>
+          <li class="- topic/li " id="li_uxn_cgk_54b">Run the transformation scenario.</li>
+        </ol></p></section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr_how_to_change_an_html_layout_page.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Change the Main Page Layout</linktext></link><link class="- topic/link " format="dita" href="whr-set-welcome-message.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Add a Welcome Message in the WebHelp Responsive Main Page</linktext></link></linkpool></related-links></topic>

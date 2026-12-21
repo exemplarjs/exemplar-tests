@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="working-with-special-characters" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Working with Special Characters and Encoding</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Special characters</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_tq5_bgk_54b">While regular characters make up the English and European alphabets and the corresponding
+      basic set of figures and symbols, there are many other <term class="- topic/term ">special characters</term> that
+      belong to various other language representations, such as Arabic, Indian, Japanese, Chinese,
+      or Korean. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> provides support for special characters in various ways:</p>
+    <p class="- topic/p " id="p_uq5_bgk_54b">
+      <dl class="- topic/dl " id="dl_vq5_bgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_wq5_bgk_54b">
+          <dt class="- topic/dt ">Opening and Saving Documents</dt>
+          <dd class="- topic/dd ">The <xref class="- topic/xref " format="html" href="http://unicode.org/standard/standard.html" scope="external"><?ditaot usertext?>Unicode standard</xref> provides support for all the character
+            symbols in all known languages and<ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+            <xref class="- topic/xref " href="working-with-unicode.dita" type="topic"><?ditaot usertext?>provides support for all Unicode
+              characters</xref>. There are various encoding options and features to help determine
+            how to handle <xref class="- topic/xref " href="open-save-Unicode-documents.dita#open-save-Unicode-documents" type="topic"><?ditaot usertext?>documents with unsupported characters</xref>.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_xq5_bgk_54b">
+          <dt class="- topic/dt ">Fonts</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_yq5_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> provides the ability to <xref class="- topic/xref " href="preferences-fonts.dita#preferences-fonts" type="topic"><?ditaot usertext?>choose the fonts to be used in the
+                various editing modes</xref>. In some cases, changing the font may be a solution
+              when special characters are not rendered as expected.</p>
+            <p class="- topic/p " id="p_zq5_bgk_54b">For special characters that are not included in any of the default
+              fonts, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> tries to find that symbol in a <xref class="- topic/xref " href="unicode-font-support.dita#unicode-font-support" type="topic"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">fallback</i>
+                font</xref>.<ph class="- topic/ph " product="author editor authorEclipse editorEclipse"> For the
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> editing mode, you can specify a set of fallback
+                fonts in the <codeph class="+ topic/ph pr-d/codeph ">font-family</codeph> CSS property (in the particular CSS file
+                used for rendering your documents). For more information, see the <xref class="- topic/xref " href="dg-css-support-in-author.dita" type="topic"><?ditaot gentext?>CSS Support in Author Mode</xref> section.</ph><note class="- topic/note " id="note_ar5_bgk_54b" type="tip">For documents written in languages that use special characters
+                (such as Japanese or Chinese), change the font to one that supports the specific
+                characters (a Unicode font). For the Windows platform, <i class="+ topic/ph hi-d/i ">Arial Unicode MS</i> or
+                  <i class="+ topic/ph hi-d/i ">MS Gothic</i> is recommended. To change the font in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph>, go to
+                  <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor json">
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Appearance</uicontrol>
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Fonts</uicontrol>
+                </menucascade>. You can select a font for each editing mode in this
+                preferences page.</note></p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_br5_bgk_54b">
+          <dt class="- topic/dt ">Navigation and Layout</dt>
+          <dd class="- topic/dd "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> supports bidirectional text, such as Arabic, Hebrew, and
+            certain Asian languages, or other special characters that are combined into a single
+              glyph.<ph class="- topic/ph " product="author developer editor"> In <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> mode, you
+              can enable or disable the support for special characters. See <xref class="- topic/xref " href="bidirectional-support.dita#bidirectional-support" type="topic"><?ditaot gentext?>Special Character Support in Text Mode</xref> for details about which
+              option to choose.</ph></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_cr5_bgk_54b" product="author developer editor authorEclipse developerEclipse editorEclipse">
+          <dt class="- topic/dt ">Editing</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_dr5_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes a contextual menu action that
+                <xref class="- topic/xref " href="text-mode-actions.dita#text-mode-actions/convert-hex-sequence" type="dlentry"><?ditaot usertext?>converts
+                a sequence of hexadecimal characters to the corresponding Unicode
+              character</xref>.</p>
+            <p class="- topic/p " id="p_er5_bgk_54b">If you do not have a special way of inserting special characters
+              using your keyboard, you can <xref class="- topic/xref " href="unicode-toolbar.dita#unicode-toolbar" type="topic"><?ditaot usertext?>insert
+                special characters using the <b class="+ topic/ph hi-d/b ">Character Map</b> feature</xref>.</p>
+          </dd>
+        </dlentry>
+      </dl>
+    </p>
+    <p class="- topic/p " id="p_fr5_bgk_54b" product="author editor authorEclipse editorEclipse">For more information
+      about working with special characters in specific editing modes, see the following
+        sections:<ul class="- topic/ul " id="ul_mbb_2v5_bkb">
+        <li class="- topic/li " id="li_gr5_bgk_54b"><xref class="- topic/xref " href="bidi-support.dita" type="topic"><?ditaot gentext?>Special Character Support in Author Mode</xref></li>
+        <li class="- topic/li " id="li_hr5_bgk_54b" product="author editor"><xref class="- topic/xref " href="bidirectional-support.dita" type="topic"><?ditaot gentext?>Special Character Support in Text Mode</xref></li>
+        <li class="- topic/li " id="li_ir5_bgk_54b" product="editor editorEclipse"><xref class="- topic/xref " href="grid-bidi.dita" type="topic"><?ditaot gentext?>Special Character Support in Grid Mode</xref></li>
+      </ul></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="working-with-documents.dita" mapclass="- map/topicref bookmap/chapter " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working With Documents</linktext><?ditaot usershortdesc?><desc class="- topic/desc "> General information about features available when working with
+        documents</desc></link><link class="- topic/link " format="dita" href="autocorrect.dita" mapclass="- map/topicref " product="author editor authorEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>AutoCorrect Misspelled Words</linktext></link><link class="- topic/link " format="dita" href="image-preview.dita" mapclass="- map/topicref " product="author developer editor author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Image Preview</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="working-with-unicode.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Unicode Support</linktext></link><link class="- topic/link " format="dita" href="open-save-Unicode-documents.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Opening and Saving Documents with Unsupported Characters</linktext></link><link class="- topic/link " format="dita" href="unicode-font-support.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Unicode Fallback Font Support</linktext></link><link class="- topic/link " format="dita" href="unicode-toolbar.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Inserting Special Characters with the Character Map</linktext></link></linkpool></linkpool></related-links></topic>

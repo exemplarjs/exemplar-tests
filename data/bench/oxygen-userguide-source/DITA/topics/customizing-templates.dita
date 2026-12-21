@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="customizing-templates">
+  <title>Customizing Document Templates</title>
+  <prolog>
+    <metadata>
+      <keywords>
+        <indexterm>Customize document templates</indexterm>
+        <indexterm>Document templates<indexterm>Customizing</indexterm></indexterm>
+        <indexterm>Document templates<indexterm>Properties file</indexterm></indexterm>
+        <indexterm>longDescriptionReference</indexterm>
+        <indexterm>categoryPath</indexterm>
+      </keywords>
+    </metadata>
+  </prolog>
+  <body>
+    <p id="p_dbt_bgk_54b"><ph keyref="product"/> allows you to customize certain aspects of built-in or custom document
+      templates. For example, you can customize the icons or specify a prefix/suffix that will be
+      used for the proposed file name in the <xref href="new-dialog-sa.dita#new-dialog-sa"
+        product="author developer editor"><uicontrol>New</uicontrol> document wizard</xref><xref
+        href="creating-from-templates.dita#creating-from-templates"
+        product="authorEclipse developerEclipse editorEclipse"><uicontrol>New from
+          templates</uicontrol> wizard</xref>.</p>
+    <section id="template_properties_reference">
+      <title>Template Properties File Reference</title>
+      <p id="p_template_props_intro">Each document, archive, or project template can have a sibling
+          <filepath>.properties</filepath> file with the <b>same base name</b> as the template file
+        (for example, <filepath>Concept.dita</filepath> and
+          <filepath>Concept.properties</filepath>). The properties file configures how the template
+        is displayed and behaves in the <xref href="new-dialog-sa.dita#new-dialog-sa"
+          product="author developer editor"><uicontrol>New</uicontrol> document wizard</xref><xref
+          href="creating-from-templates.dita#creating-from-templates"
+          product="authorEclipse developerEclipse editorEclipse"><uicontrol>New from
+            templates</uicontrol> wizard</xref> and in other new-document dialog boxes.</p>
+      <p id="p_template_props_comments">You can add comments in a properties file by starting a line
+        with <codeph>#</codeph>. Comment lines are ignored when the file is read.</p>
+      <p id="p_template_props_table">The following table lists all supported properties:</p>
+      <table frame="all" colsep="1" rowsep="1" id="table_template_properties">
+        <title>Supported Template Properties</title>
+        <tgroup cols="3">
+          <colspec colname="c1" colnum="1" colwidth="1.2*"/>
+          <colspec colname="c2" colnum="2" colwidth="2.2*"/>
+          <colspec colname="c3" colnum="3" colwidth="1.6*"/>
+          <thead>
+            <row>
+              <entry>Property</entry>
+              <entry>Description</entry>
+              <entry>Values / format</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row id="prop_type">
+              <entry><codeph>type</codeph></entry>
+              <entry>Classifies the template and controls where it appears. For DITA topic and map
+                templates, this property also enables DITA-specific behavior when creating new
+                files.</entry>
+              <entry>See <xref href="#customizing-templates/type_property_values"
+                  format="dita">supported <codeph>type</codeph> values</xref> below.</entry>
+            </row>
+            <row id="prop_smallIcon">
+              <entry><codeph>smallIcon</codeph></entry>
+              <entry>Icon shown next to the template in the <uicontrol>New</uicontrol> document
+                wizard tree and in the details area. The path is resolved relative to the template
+                file (or it can be absolute).</entry>
+              <entry>Image file path. Recommended size: <b>16×16</b> pixels. Supported formats: PNG,
+                GIF, JPEG. If omitted, <ph keyref="product"/> looks for
+                  <filepath>&lt;TemplateName&gt;Small.gif</filepath> in the same folder.</entry>
+            </row>
+            <row id="prop_bigIcon">
+              <entry><codeph>bigIcon</codeph></entry>
+              <entry>Larger icon path, stored with the template definition. Built-in templates
+                conventionally define a <codeph>bigIcon</codeph> alongside
+                  <codeph>smallIcon</codeph>.</entry>
+              <entry>Image file path. Recommended size: <b>48×48</b> pixels (some project templates
+                use 64×64). Same supported formats as <codeph>smallIcon</codeph>. If omitted,
+                  <ph keyref="product"/> looks for
+                  <filepath>&lt;TemplateName&gt;Big.png</filepath> in the same folder.</entry>
+            </row>
+            <row id="prop_displayName">
+              <entry><codeph>displayName</codeph></entry>
+              <entry>Label shown in the <uicontrol>New</uicontrol> document wizard instead of the
+                template file name.</entry>
+              <entry>Plain text, or <codeph>${i18n(tag)}</codeph> to look up a key in the
+                  <xref keyref="glossentry_framework"><term>framework</term></xref>'s
+                  <filepath>translation.xml</filepath> file.</entry>
+            </row>
+            <row id="prop_filenamePrefix">
+              <entry><codeph>filenamePrefix</codeph></entry>
+              <entry>Prefix added to the file name proposed when creating a document from the
+                template.</entry>
+              <entry>Any string. Supports <xref href="editor-variables.dita">editor
+                  variables</xref> that do not require user interaction (not
+                  <codeph>${ask()}</codeph> or <codeph>${answer()}</codeph>).</entry>
+            </row>
+            <row id="prop_filenameSuffix">
+              <entry><codeph>filenameSuffix</codeph></entry>
+              <entry>Suffix added to the file name proposed when creating a document from the
+                template.</entry>
+              <entry>Same rules as <codeph>filenamePrefix</codeph>.</entry>
+            </row>
+            <row id="prop_longDescriptionReference">
+              <entry><codeph>longDescriptionReference</codeph></entry>
+              <entry>Reference to an HTML file whose content is shown as a tooltip when you hover
+                over the template in the <uicontrol>New</uicontrol> document wizard. This is the
+                supported way to provide a long description for a template. There is <b>no</b>
+                property for writing the description directly inside the
+                  <filepath>.properties</filepath> file.</entry>
+              <entry>Relative path (for example,
+                  <filepath>../descriptions/topic/Concept.html</filepath>), absolute file path, or
+                URL. The referenced file typically contains a short HTML fragment (for example,
+                  <codeph>&lt;p&gt;...&lt;/p&gt;</codeph>). Built-in DITA templates store these
+                files under a <filepath>descriptions</filepath> folder next to the
+                  <filepath>templates</filepath> folders.</entry>
+            </row>
+            <row id="prop_tags">
+              <entry><codeph>tags</codeph></entry>
+              <entry>Comma-separated labels associated with the template. The value
+                  <codeph>popular</codeph> is interpreted by <ph keyref="product"/> to also show the
+                template in the <uicontrol>Popular</uicontrol> category of the <uicontrol>New</uicontrol>
+                wizard. Other tag values (for example, <codeph>advanced</codeph>) are stored but not
+                interpreted by the application.</entry>
+              <entry>For example: <codeph>popular</codeph>,
+                <codeph>popular,advanced</codeph>.</entry>
+            </row>
+            <row id="prop_categoryPath">
+              <entry><codeph>categoryPath</codeph></entry>
+              <entry>Overrides the folder path under which templates from a templates subfolder are
+                grouped in the <uicontrol>New</uicontrol> wizard. This property is <b>not</b> set in
+                individual template properties files. Instead, create a
+                  <filepath>category.properties</filepath> file inside the templates
+                subfolder.</entry>
+              <entry>Slash-separated path (for example, <codeph>DITA/Topics</codeph> or
+                  <codeph>DocBook/DocBook 5.1</codeph>). To include a literal slash in a segment,
+                escape it with a backslash.</entry>
+            </row>
+            <row id="prop_expandEditorVariablesIncludeFilter" product="author editor">
+              <entry><codeph>expandEditorVariablesIncludeFilter</codeph></entry>
+              <entry>For <xref href="project-templates.dita">project templates</xref> only. Glob
+                patterns (relative to the new project directory) that select which copied project
+                files should have <xref href="editor-variables.dita">editor variables</xref>
+                expanded after the project is created.</entry>
+              <entry>For example: <codeph>topics/*, *.ditamap</codeph></entry>
+            </row>
+            <row id="prop_expandEditorVariablesExcludeFilter" product="author editor">
+              <entry><codeph>expandEditorVariablesExcludeFilter</codeph></entry>
+              <entry>For <xref href="project-templates.dita">project templates</xref> only. Glob
+                patterns that exclude files from editor-variable expansion. Applied after the
+                include filter.</entry>
+              <entry>For example: <codeph>topics/templates</codeph></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <p id="type_property_values"><b>Supported <codeph>type</codeph> values:</b></p>
+      <table frame="all" colsep="1" rowsep="1" id="table_type_property_values">
+        <title>Values for the <codeph>type</codeph> Property</title>
+        <tgroup cols="2">
+          <colspec colname="c1" colnum="1" colwidth="1*"/>
+          <colspec colname="c2" colnum="2" colwidth="2.5*"/>
+          <thead>
+            <row>
+              <entry>Value</entry>
+              <entry>When to use</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><codeph>dita</codeph></entry>
+              <entry>DITA topic and map templates (<filepath>.dita</filepath>,
+                  <filepath>.ditamap</filepath>, <filepath>.bookmap</filepath>, and similar). <ph
+                  product="author editor authorEclipse editorEclipse">Required for the template to
+                  appear in the <xref href="dita-maps-manager.dita#dita-maps-manager"
+                      ><uicontrol>DITA Maps Manager</uicontrol></xref>
+                  <uicontrol>New</uicontrol> actions and in the <xref
+                    href="fast-create-topics.dita#fast-create-topics"><uicontrol>Fast Create
+                      Topics</uicontrol></xref> dialog box</ph>.</entry>
+            </row>
+            <row>
+              <entry><codeph>general</codeph></entry>
+              <entry>All non-DITA document templates (DocBook, TEI, XSLT, JSON, etc.).</entry>
+            </row>
+            <row>
+              <entry><codeph>ditaval</codeph></entry>
+              <entry>DITAVAL filter templates (<filepath>.ditaval</filepath>).</entry>
+            </row>
+            <row>
+              <entry><codeph>project</codeph></entry>
+              <entry>Generic project templates (<filepath>.zxpr</filepath> archives or
+                  <filepath>.dxpr</filepath> folders).</entry>
+            </row>
+            <row>
+              <entry><codeph>dita-ot-project</codeph></entry>
+              <entry>DITA Open Toolkit project descriptor templates.</entry>
+            </row>
+            <row>
+              <entry><codeph>dita-plugin</codeph></entry>
+              <entry>DITA-OT plugin templates.</entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <p id="p_template_props_example">The following example shows a typical properties file for a
+        custom DITA topic template:</p>
+      <codeblock outputclass="language-ini" id="codeblock_template_properties_example"># Icons (paths relative to the template file)
+smallIcon=../icons/MyTopic_16.png
+bigIcon=../icons/MyTopic_48.png
+
+# Required for DITA topic/map templates
+type=dita
+
+# Optional display name and file-name defaults
+displayName=My Custom Topic
+# filenamePrefix=prod_
+# filenameSuffix=_draft
+
+# Tooltip description (external HTML file, not inline text)
+longDescriptionReference=../descriptions/MyTopic.html
+
+# Optional tag; use "popular" to also show the template in the Popular category
+tags=advanced</codeblock>
+      <note type="tip" id="note_template_props_category">To change the category path for an entire
+        templates subfolder, create <filepath>category.properties</filepath> in that folder (not next
+        to an individual template) with a line such as
+          <codeph>categoryPath=My Company/DITA/Topics</codeph>.</note>
+    </section>
+    <section id="create-properties-file">
+      <title>How to Customize the Icons for a Document Template</title>
+      <p id="p_ebt_bgk_54b">If you want to customize the icons to be used for document templates, use a properties file
+        to specify the icons using the following procedure:<ol id="ol_fbt_bgk_54b">
+          <li id="li_gbt_bgk_54b">Create a new properties file or edit an existing one following these guidelines:<ol id="ol_hbt_bgk_54b">
+              <li id="li_ibt_bgk_54b">If you want to create a new properties file, you can use the <b>Properties</b>
+                template found in the <uicontrol>New Document</uicontrol> folder in the <xref
+                  href="new-dialog-sa.dita#new-dialog-sa" product="author developer editor"
+                    ><uicontrol>New</uicontrol> document wizard</xref><xref
+                  href="creating-from-templates.dita#creating-from-templates"
+                  product="authorEclipse developerEclipse editorEclipse"><uicontrol>New from
+                    templates</uicontrol> wizard</xref>. If you want to edit an existing template,
+                you can find them within the subfolders in the <filepath>templates</filepath> folder
+                for each framework (for example, the DITA topic properties file is located in:
+                  <filepath>OXYGEN_INSTALL_DIR/frameworks/dita/templates/topic/topic.properties</filepath>).</li>
+              <li id="li_jbt_bgk_54b">Use the same name as your custom template file except with a
+                  <filepath>.properties</filepath> extension (for example,
+                  <filepath>MyTemplate.properties</filepath>).</li>
+              <li id="li_kbt_bgk_54b">In this properties file, specify the paths to the icons that
+                will be used in the new file wizard. The properties file should look like
+                  this:<codeblock outputclass="language-ini" id="codeblock_lbt_bgk_54b">type=general
+smallIcon=../icons/Article_16.png
+bigIcon=../icons/Article_48.png</codeblock><note type="tip" id="note_mbt_bgk_54b"
+                  >For DITA files, the <codeph>type</codeph> property must be set to <b>dita</b>.
+                  Otherwise, the template will not appear in the dialog box for creating new DITA
+                    topics<ph product="author editor authorEclipse editorEclipse"> from the <xref
+                      href="dita-maps-manager.dita#dita-maps-manager"><uicontrol>DITA Maps
+                        Manager</uicontrol></xref></ph>. For all other types of files, set it to
+                    <b>general</b>. The icons specified in this properties file will only be used
+                  for the new file wizards and not in any other part of the interface. Use PNG or
+                  GIF images (a size of 16×16 pixels is recommended for <codeph>smallIcon</codeph>
+                  and 48×48 pixels for <codeph>bigIcon</codeph>). For a complete list of properties,
+                  see <xref href="#customizing-templates/template_properties_reference"
+                    format="dita">Template Properties File Reference</xref>.</note><note
+                  type="important" id="note_nbt_bgk_54b">If you created a new template and chose to
+                  use a custom directory for the new template (in <xref
+                    href="create-your-own-templates.dita#create-your-own-templates/step2">step 2 of
+                    the new template procedure</xref>), make sure that the path to the icons is
+                  relative to that directory.</note></li>
+            </ol></li>
+          <li id="li_obt_bgk_54b">Save the properties file in the same directory as your custom template.</li>
+          <li id="li_pbt_bgk_54b">Open the new file wizard (<menucascade product="author developer editor">
+              <uicontrol>File</uicontrol>
+              <uicontrol>New</uicontrol>
+            </menucascade><menucascade product="authorEclipse developerEclipse editorEclipse">
+              <uicontrol>File</uicontrol>
+              <uicontrol>New</uicontrol>
+              <uicontrol>New from Templates</uicontrol>
+            </menucascade>) and you should see your custom icons next to the document template in
+            the appropriate folder.</li>
+        </ol></p>
+    </section>
+    <section id="add_a_prefix_or_suffix_to_file_names_for_a_custom">
+      <title>How to Add a Prefix or Suffix to File Names for a Document Template</title>
+      <p id="p_qbt_bgk_54b">You can use a properties file for each document template to add a prefix or suffix to the
+        file name that is proposed in certain dialog boxes when you create a new file from that
+        template. This applies to the following new document dialog boxes: <ul
+          id="new-doc-dialog-boxes-ul">
+          <li product="author developer editor" id="li_rbt_bgk_54b">The new document dialog box that appears when you
+            click the <uicontrol><image href="../img/New16.png" id="image_hy1_zdp_sr"
+              />New</uicontrol> button on the toolbar (or <menucascade>
+              <uicontrol>File</uicontrol>
+              <uicontrol>New</uicontrol>
+            </menucascade>). The prefix or suffix is added to the name of the file in the
+              <uicontrol>Save as</uicontrol> field.</li>
+          <li product="authorEclipse developerEclipse editorEclipse" id="li_sbt_bgk_54b">The new document dialog box
+            that appears when you click the <uicontrol><image href="../img/EclipseNew.png"
+                id="image_nbd_fkf_wr"/>New</uicontrol> button on the toolbar (or <menucascade>
+              <uicontrol>File</uicontrol>
+              <uicontrol>New</uicontrol>
+              <uicontrol>Other</uicontrol>
+              <uicontrol keyref="product"/>
+            </menucascade>). The prefix or suffix is added to the name of the file in the
+              <uicontrol>File</uicontrol> field.</li>
+          <li product="author developer editor" id="li_tbt_bgk_54b">The new document dialog box that appears when you
+            select <menucascade>
+              <uicontrol>New</uicontrol>
+              <uicontrol>File</uicontrol>
+            </menucascade> from the contextual menu in the <xref
+              href="using-the-project-view.dita#using-the-project-view"
+                ><uicontrol>Project</uicontrol> view</xref>. The prefix or suffix is added to the
+            name of the file in the <uicontrol>File name</uicontrol> field.</li>
+          <li product="authorEclipse developerEclipse editorEclipse" id="li_ubt_bgk_54b">The new document dialog box
+            that appears when you select <menucascade>
+              <uicontrol>New</uicontrol>
+              <uicontrol>New from Templates</uicontrol>
+              <uicontrol>[Template Name]</uicontrol>
+              <uicontrol>Next</uicontrol>
+            </menucascade> from the contextual menu in the <xref
+              href="using-the-project-view.dita#using-the-project-view"
+                ><uicontrol>Project Explorer</uicontrol> view</xref>. The prefix or suffix is added to the
+            name of the file in the <uicontrol>File</uicontrol> field.</li>
+          <li product="author editor authorEclipse editorEclipse" id="li_vbt_bgk_54b">For DITA files, it also applies to
+            the new document dialog box that appears when you select <menucascade>
+              <uicontrol>Append Child</uicontrol>
+              <uicontrol>New</uicontrol>
+            </menucascade>, <menucascade>
+              <uicontrol>Insert Before</uicontrol>
+              <uicontrol>New</uicontrol>
+            </menucascade>, or <menucascade>
+              <uicontrol>Insert After</uicontrol>
+              <uicontrol>New</uicontrol>
+            </menucascade> from the <xref href="dita-maps-manager.dita#dita-maps-manager"
+                ><uicontrol>DITA Maps Manager</uicontrol></xref>. The prefix or suffix is added to
+            the name of the file in the <uicontrol>Save as</uicontrol> field.</li>
+          <li product="author editor authorEclipse editorEclipse" id="li_wbt_bgk_54b">For DITA files, it also applies to
+            the <xref href="fast-create-topics.dita#fast-create-topics"><uicontrol>Fast Create
+                Topics</uicontrol> dialog box</xref> that you can use to create multiple skeleton
+            topics at once. </li>
+        </ul></p>
+      <p id="p_xbt_bgk_54b">To add a prefix or suffix to the file names for a document template, follow these steps:<ol id="ol_ybt_bgk_54b">
+          <li id="li_zbt_bgk_54b">
+            <p id="p_act_bgk_54b">Create a new properties file or edit an existing one.<ul id="ul_b3c_hm1_x3b">
+                <li id="li_bct_bgk_54b">
+                  <p id="p_cct_bgk_54b">If you create a new properties file, use the same name as
+                    the template file except with a <filepath>.properties</filepath> extension (for
+                    example, <filepath>MyTemplate.properties</filepath>). This properties file
+                    specifies the prefix/suffix that will be used to propose the file name in the
+                    new file wizards.</p>
+                  <p id="define-pre-suf">When defining the prefix/suffix, the properties file should
+                    look something like
+                    this:<codeblock outputclass="language-ini" id="codeblock_dct_bgk_54b">type=general
+filenamePrefix=prod_
+filenameSuffix=_test</codeblock></p>
+                  <p id="p_ect_bgk_54b">
+                    <note type="important" id="note_fct_bgk_54b">For DITA files, the
+                        <codeph>type</codeph> property must be set to <b>dita</b>. For all other
+                      types of files, set it to <b>general</b>.</note>
+                  </p>
+                </li>
+                <li id="li_gct_bgk_54b">If you edit an existing template, simply define the prefix/suffix as specified
+                    <xref href="#customizing-templates/define-pre-suf" format="dita"
+                  >above</xref>.</li>
+              </ul></p>
+          </li>
+          <li id="li_hct_bgk_54b">Save the properties file in the same directory as the document template.</li>
+          <li id="li_ict_bgk_54b">Open the new document wizard (<xref
+              href="#customizing-templates/new-doc-dialog-boxes-ul" format="dita">using the methods
+              described above</xref>) and when you select the appropriate template, you should see
+            your prefix or suffix in the file name that is proposed in that dialog box.</li>
+        </ol></p>
+      <note id="note_gws_qqv_gpb">The <codeph>filenamePrefix</codeph> and
+          <codeph>filenameSuffix</codeph> properties can also have <xref
+          href="editor-variables.dita">editor variables</xref> that do not require user interaction
+        (i.e. editor variables that have <codeph>${ask()}</codeph> and <codeph>${answer()}</codeph>
+        as values cannot be used).</note>
+    </section>
+    <section id="configure_the_displayed_names_for_document_templa">
+      <title>How to Configure the Displayed Names for Document Templates</title>
+      <p id="p_jct_bgk_54b">To change the name that is displayed for a document template, use the following procedure:<ol id="ol_kct_bgk_54b">
+          <li id="li_lct_bgk_54b">Create a new properties file or edit an existing one. If you create a new properties
+            file, use the same name as the template file except with a
+              <filepath>.properties</filepath> extension (for example,
+              <filepath>MyTemplate.properties</filepath>).</li>
+          <li id="li_mct_bgk_54b">
+            <p id="p_nct_bgk_54b">Add a <codeph>displayName</codeph> property in the properties
+              file:<codeblock outputclass="language-ini" id="codeblock_oct_bgk_54b">displayName=My Template Name</codeblock></p>
+            <p id="p_pct_bgk_54b">
+              <note type="tip" id="note_qct_bgk_54b">The names for <xref keyref="glossentry_framework"
+                    ><term>framework</term></xref>-specific document templates (such as DITA
+                  <i>Topic</i> or DocBook <i>Article</i>, as you would see in the
+                  <uicontrol>Framework templates</uicontrol> folder in the
+                  <uicontrol>New</uicontrol> file wizard) can be translated via the
+                internationalization support. In this case, the properties file should contain
+                something
+                  like:<codeblock outputclass="language-ini" id="codeblock_rct_bgk_54b">displayName=${i18n(tag)}</codeblock><p id="p_sct_bgk_54b">where
+                    <i>tag</i> refers to an entry in the <filepath>translation.xml</filepath> file
+                  for that specific framework (for example,
+                    <filepath>OXYGEN_INSTALL_DIR/frameworks/dita/i18n/translation.xml</filepath> for
+                  DITA).</p></note>
+            </p>
+          </li>
+          <li id="li_tct_bgk_54b">Save the properties file in the same directory as the document template.</li>
+          <li id="li_uct_bgk_54b">Open the new file wizard (<menucascade product="author developer editor">
+              <uicontrol>File</uicontrol>
+              <uicontrol>New</uicontrol>
+            </menucascade><menucascade product="authorEclipse developerEclipse editorEclipse">
+              <uicontrol>File</uicontrol>
+              <uicontrol>New</uicontrol>
+              <uicontrol>New from Templates</uicontrol>
+            </menucascade>) and you should see the new name for the template.</li>
+        </ol></p>
+    </section>
+    <section id="configure_long_description_for_document_templates">
+      <title>How to Add a Long Description (Tooltip) for a Document Template</title>
+      <p id="p_long_desc_intro">You can provide additional information about a template that is
+        shown as a tooltip when users hover over the template in the <xref
+          href="new-dialog-sa.dita#new-dialog-sa" product="author developer editor"
+            ><uicontrol>New</uicontrol> document wizard</xref><xref
+          href="creating-from-templates.dita#creating-from-templates"
+          product="authorEclipse developerEclipse editorEclipse"><uicontrol>New</uicontrol> document
+          wizard</xref>. The description is stored in a separate HTML file and referenced from the
+        properties file using the <codeph>longDescriptionReference</codeph> property. You cannot
+        write the description text directly in the <filepath>.properties</filepath> file.</p>
+      <p id="p_long_desc_steps">To add a long description for a document template, follow these
+        steps:<ol id="ol_long_desc_steps">
+          <li id="li_long_desc_html">Create an HTML file that contains the description. A simple
+            HTML fragment is sufficient, for
+              example:<codeblock outputclass="language-xml" id="codeblock_long_desc_html">&lt;p&gt;
+  The DITA Concept topic type provides conceptual information to support
+  the performance of tasks.
+&lt;/p&gt;</codeblock><p id="p_long_desc_html_location">Store the file in a folder
+              that is easy to reference from the template (for example, a
+                <filepath>descriptions</filepath> subfolder next to your
+                <filepath>templates</filepath> folder).</p></li>
+          <li id="li_long_desc_properties">In the sibling <filepath>.properties</filepath> file for
+            the template, add the <codeph>longDescriptionReference</codeph> property pointing to the
+            HTML
+              file:<codeblock outputclass="language-ini" id="codeblock_long_desc_properties">type=dita
+longDescriptionReference=../descriptions/MyTopic.html</codeblock></li>
+          <li id="li_long_desc_test">Open the <uicontrol>New</uicontrol> document wizard, hover over
+            the template, and verify that the tooltip shows the HTML content.</li>
+        </ol></p>
+      <note type="tip" id="note_long_desc_builtin">Built-in DITA templates use this mechanism. For
+        example, <filepath>OXYGEN_INSTALL_DIR/frameworks/dita/templates/topic/Concept.properties</filepath>
+        references <filepath>../descriptions/topic/Concept.html</filepath>.</note>
+    </section>
+    <section id="configure_template_category_path">
+      <title>How to Customize the Category Path for Templates</title>
+      <p id="p_category_path_intro">By default, templates are grouped in the <xref
+          href="new-dialog-sa.dita#new-dialog-sa" product="author developer editor"
+            ><uicontrol>New</uicontrol> document wizard</xref><xref
+          href="creating-from-templates.dita#creating-from-templates"
+          product="authorEclipse developerEclipse editorEclipse"><uicontrol>New</uicontrol> document
+          wizard</xref> according to the physical folder structure under the framework's
+          <filepath>templates</filepath> directory. You can override the displayed category path for
+        an entire templates subfolder by creating a <filepath>category.properties</filepath> file in
+        that folder.</p>
+      <p id="p_category_path_steps">To customize the category path:<ol id="ol_category_path_steps">
+          <li id="li_category_path_file">In the templates subfolder whose category you want to
+            customize, create a file named <filepath>category.properties</filepath>.</li>
+          <li id="li_category_path_value">Add the <codeph>categoryPath</codeph> property with the
+            desired path, using slashes as
+              separators:<codeblock outputclass="language-ini" id="codeblock_category_path">categoryPath=DITA/Topics</codeblock><p
+              id="p_category_path_example">For example, built-in DITA topic templates use
+                <filepath>OXYGEN_INSTALL_DIR/frameworks/dita/templates/topic/category.properties</filepath>
+              with <codeph>categoryPath=DITA/Topics</codeph>, so the templates appear under
+                <i>DITA &gt; Topics</i> regardless of the physical folder name.</p></li>
+          <li id="li_category_path_test">Open the <uicontrol>New</uicontrol> wizard and verify that
+            the templates from that folder appear under the new category path.</li>
+        </ol></p>
+    </section>
+    <section id="adding_placeholders_or_hints_in_a_document_templa">
+      <title>How to Add Placeholders or Hints in a Document Template</title>
+      <p id="p_vct_bgk_54b">If a document template contains empty elements, it may not be clear to
+        the Author what should be inserted in them. You can define placeholders in document
+        templates that provide hints for Authors to help them understand what type of content should
+        be added in any particular empty element within the document. The placeholder text is
+        specified using a processing instruction and the placeholders are removed when the Author
+        inserts content in the corresponding element.</p>
+      <p id="p_wct_bgk_54b">To define placeholders in a document template to provide authors with hints, follow this procedure:<ol id="ol_xct_bgk_54b">
+          <li id="li_yct_bgk_54b">Edit the document template.</li>
+          <li id="li_zct_bgk_54b">Add placeholders in the form of processing instructions within the
+            elements where you want hints to be displayed when an Author creates a document from the
+            template. For
+              example:<codeblock outputclass="language-xml" id="codeblock_adt_bgk_54b">&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+&lt;topic id="pi">
+  &lt;title>&lt;?oxy-placeholder content="Enter a title"?>&lt;/title>
+    &lt;shortdesc>&lt;?oxy-placeholder content="Writing short descriptions 
+         induces the writer to clarify the main thesis of the topic.
+         We recommended a 50 word limit."?>&lt;/shortdesc>
+  &lt;body>
+    &lt;p>&lt;?oxy-placeholder content="A paragraph element should be a self-contained
+         unit dealing with one idea or point."?>&lt;/p>
+  &lt;/body>
+&lt;/topic></codeblock><note id="note_abd_sd3_spb" type="important">The elements that
+              contain the placeholder processing instructions cannot contain other content/text, not
+              even whitespace used for indentation. Otherwise, the placeholder will not be rendered
+              properly.</note></li>
+          <li id="li_bdt_bgk_54b">Save the template file.</li>
+          <li id="li_cdt_bgk_54b">Use the <xref href="new-dialog-sa.dita#new-dialog-sa"
+              product="author developer editor"><uicontrol>New</uicontrol> document
+              wizard</xref><xref href="creating-from-templates.dita#creating-from-templates"
+              product="authorEclipse developerEclipse editorEclipse"><uicontrol>New from
+                templates</uicontrol> wizard</xref> to create a new document using your customized
+            template and you should see the hints in the open document.</li>
+        </ol></p>
+    </section>
+    <section id="how_to_add_a_template_in_the_popular_category_of_">
+      <title>How to Add a Template in the Popular Category of the New Document Wizard</title>
+      <p>The <xref href="new-dialog-sa.dita#new-dialog-sa" product="author developer editor"
+            ><uicontrol>New</uicontrol> document wizard</xref><xref
+          href="creating-from-templates.dita#creating-from-templates"
+          product="authorEclipse developerEclipse editorEclipse"><uicontrol>New</uicontrol> document
+          wizard</xref> contains a <uicontrol>Popular</uicontrol> category that includes many of the
+        most common new document templates for various built-in document types (frameworks). It is
+        possible to add more templates to this <uicontrol>Popular</uicontrol> category.</p>
+      <p>The templates in this category are marked as <i>popular</i> using a properties file that
+        contains <codeph>popular</codeph> as one of the values for the <codeph>tags</codeph>
+        property. For example, for the
+          <filepath>OXYGEN_INSTALL_DIR/frameworks/dita/templates/topic/Topic.dita</filepath>
+        template, there is a <filepath>Topic.properties</filepath> sibling file that contains
+          <codeph>tags=popular,advanced</codeph>.</p>
+      <p>To add another template to the <uicontrol>Popular</uicontrol> category, create/edit the
+        sibling properties file for the particular template and include <codeph>popular</codeph> in
+        the <codeph>tags</codeph> property (for example,
+          <codeph>tags=popular</codeph> or <codeph>tags=popular,advanced</codeph>). For details about
+        all supported properties, see <xref
+          href="#customizing-templates/template_properties_reference" format="dita">Template
+          Properties File Reference</xref>.</p>
+    </section>
+    <section id="section_v54_rr5_ypb">
+      <title>Resources</title>
+      <p id="p_w54_rr5_ypb">To see a visual demonstration of how to customize document templates and
+        to get more ideas for other advanced customization possibilities, watch our Webinar: <xref
+          href="https://www.oxygenxml.com/events/2021/webinar_working_with_dita_in_oxygen_customizing_the_editing_experience.html"
+          format="html" scope="external"><b>Working with DITA in Oxygen - Customizing the Editing
+            Experience</b></xref>.</p>
+    </section>
+  </body>
+  <related-links>
+      <link href="create-your-own-templates.dita#create-your-own-templates"/>
+      <link href="sharing-templates.dita"/>
+  </related-links>
+</topic>

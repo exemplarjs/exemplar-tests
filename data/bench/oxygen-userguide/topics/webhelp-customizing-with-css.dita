@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="webhelp-customizing-with-css" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Use CSS Styling to Customize the Output</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">CSS styling</indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">Customizing output with CSS</indexterm></indexterm>
+        
+        
+      </keywords>
+      <keywords class="- topic/keywords ">
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_jrn_cgk_54b">The most common way to customize WebHelp Responsive output is to use custom CSS styling. This
+      method can be used to make small, simple styling changes or more advanced, precise changes. To
+      implement the styling in your WebHelp output, you simply need to create the custom CSS file
+      and reference it in your transformation scenario (using an <xref class="- topic/xref " href="glossentry-wh-publishing-template.dita" keyref="glossentry-wh-publishing-template" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Oxygen Publishing Template</term></xref> or
+      a transformation parameter). This custom file will be the final CSS to be applied so its
+      content will override the styles in the other pre-existing CSS files.</p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr_layout.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Changing the Layout and Styles</linktext></link><link class="- topic/link " format="dita" href="wh-add-custom-html.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Insert Custom HTML Content</linktext></link></linkpool></related-links><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr-browser-inspect" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Using CSS Inspector to Identify Content for Custom CSS File</title>
+    <body class="- topic/body ">
+      <p class="- topic/p " id="p_krn_cgk_54b">You can use your browser's CSS inspector to identify the pertinent code in the current CSS
+        files and you can even make changes directly in the CSS inspector to test the results so
+        that you know exactly what content to use in your custom CSS file.</p>
+      <p class="- topic/p " id="p_lrn_cgk_54b">In most popular browsers (such as Chrome, Firefox, and Edge), you can access the CSS
+        inspector by using <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">F12</shortcut></uicontrol> or by selecting
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Inspect Element</uicontrol> (or simply <uicontrol class="+ topic/ph ui-d/uicontrol ">Inspect</uicontrol>) from the
+        contextual menu.<note class="- topic/note " id="note_mrn_cgk_54b" type="tip">When using Safari on macOS, you must first enable the
+          Develop menu by going to the Advanced settings and selecting <uicontrol class="+ topic/ph ui-d/uicontrol ">Show Develop menu
+            in menu bar</uicontrol>. Then you can select <uicontrol class="+ topic/ph ui-d/uicontrol ">Show Web Inspector</uicontrol>
+          from the Develop menu or click <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Command + Option +
+            I</shortcut></uicontrol>.</note></p>
+    </body>
+  </topic>
+  <topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr-create-custom-css" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Create the Custom CSS</title>
+    <body class="- topic/body ">
+      <p class="- topic/p " id="p_nrn_cgk_54b">As a practical example, the following procedure changes the background
+        color of the footer bar in the WebHelp output:<ol class="- topic/ol " id="ol_orn_cgk_54b">
+          <li class="- topic/li " id="li_prn_cgk_54b">Use the browser's CSS inspector to identify the current CSS code
+            that styles the footer bar. In this particular case, the pertinent code that would be
+            identified is:<itemgroup class="- topic/itemgroup ">
+              <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qrn_cgk_54b" outputclass="language-css" xml:space="preserve">.wh_footer {
+  font-size: 15px;
+  line-height: 1.7em;
+  background-color: #000;
+}</codeblock>
+            </itemgroup></li>
+          <li class="- topic/li " id="li_rrn_cgk_54b">If you want to test the color you want to apply as the background
+            of this particular element, use the browser's CSS inspector to change the value of the
+              <codeph class="+ topic/ph pr-d/codeph ">background-color</codeph> attribute. After you find a suitable color, copy
+            that new code. </li>
+          <li class="- topic/li " id="li_srn_cgk_54b">Create a custom CSS file and paste or enter the copied code. For example:<itemgroup class="- topic/itemgroup ">
+              <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_trn_cgk_54b" outputclass="language-css" xml:space="preserve">.wh_footer {
+  background-color: #255890;
+}</codeblock>
+            </itemgroup></li>
+          <li class="- topic/li " id="li_urn_cgk_54b">Save the custom CSS file at a location of your convenience.</li>
+          <li class="- topic/li " id="li_vrn_cgk_54b">Reference the CSS file in a <term class="- topic/term ">WebHelp Responsive</term>
+            transformation using an <xref class="- topic/xref " format="dita" href="#whr-custom-css-pt-oxy" type="topic"><?ditaot usertext?><term class="- topic/term ">Oxygen
+                Publishing Template</term></xref> or the <xref class="- topic/xref " format="dita" href="#whr-custom-css-param-oxy" type="topic"><?ditaot usertext?><codeph class="+ topic/ph pr-d/codeph ">args.css</codeph> parameter</xref>.</li>
+        </ol><note class="- topic/note " id="note_ist_yws_vvb" type="fastpath">Regenerating the output to see the changes
+          made in the CSS is not required. Instead, you can directly edit the files in
+              <filepath class="+ topic/ph sw-d/filepath "><abbreviated-form class="+ topic/term abbrev-d/abbreviated-form " href="../glossary/glossentry-wh-out-dir.dita" keyref="glossentry-wh-out-dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webhelp-responsive ope" type="glossentry"><?ditaot gentext?>WebHelp Output Directory</abbreviated-form>/oxygen-webhelp/template</filepath> and reload the page in your browser. Once you
+          obtained the desired output, simply copy the stylesheet back to your publishing template
+          folder.</note></p>
+    </body>
+  </topic>
+  <topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr-custom-css-pt-oxy" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Referencing the CSS Using a Publishing Template</title>
+    <body class="- topic/body ">
+      <p class="- topic/p " id="p_wrn_cgk_54b">
+        <ol class="- topic/ol " id="ol_xrn_cgk_54b">
+          <li class="- topic/li " id="li_yrn_cgk_54b">If you have not already created a Publishing Template, see <xref class="- topic/xref " href="ope-create-publishing-template.dita" type="topic"><?ditaot usertext?>How to Create a Publishing
+            Template</xref>.</li>
+          <li class="- topic/li " id="li_zrn_cgk_54b">Using the <uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor webhelp-responsive ope">Project</uicontrol> view, copy your custom CSS in a folder inside the publishing
+            template root folder (for example, in the
+              <filepath class="+ topic/ph sw-d/filepath ">custom_footer_template/resources</filepath> folder).</li>
+          <li class="- topic/li " id="li_asn_cgk_54b">Open the <xref class="- topic/xref " href="whr_publishing_template_contents.dita#template_descritpor_file" type="topic"><?ditaot usertext?>template descriptor file</xref> associated with your publishing template and add your
+            custom CSS in the <term class="- topic/term ">resources</term>
+            section.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_bsn_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+    ...
+    &lt;webhelp&gt;
+        ...                
+        &lt;resources&gt;            
+            ...          
+            &lt;css file="resources/MyCustom.css"/&gt;</codeblock></li>
+          <li class="- topic/li " id="li_csn_cgk_54b">Open the <term class="- topic/term ">DITA Map WebHelp Responsive</term> transformation scenario.</li>
+          <li class="- topic/li " id="li_dsn_cgk_54b">Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Choose Custom Publishing Template</uicontrol> link and select
+            your template.</li>
+          <li class="- topic/li " id="li_esn_cgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to save the changes to the transformation
+            scenario.</li>
+          <li class="- topic/li " id="li_fsn_cgk_54b">Run the transformation scenario.</li>
+        </ol>
+      </p>
+      <p class="- topic/p " id="p_gsn_cgk_54b"><b class="+ topic/ph hi-d/b ">Result:</b> Your custom CSS will be applied as a final layer on top of any existing CSS
+        rules and the output will reflect the changes you made.</p>
+    </body>
+  </topic>
+  <topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr-custom-css-param-oxy" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Referencing the CSS Using the args.css Parameter</title>
+    <body class="- topic/body ">
+      <p class="- topic/p " id="p_hsn_cgk_54b">
+        <ol class="- topic/ol " id="ol_isn_cgk_54b">
+          <li class="- topic/li " id="li_jsn_cgk_54b">Edit the <term class="- topic/term ">DITA Map WebHelp Responsive</term> transformation scenario and open the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab.</li>
+          <li class="- topic/li " id="li_ksn_cgk_54b">Set the <codeph class="+ topic/ph pr-d/codeph ">args.css</codeph> parameter to the path of your custom CSS file.</li>
+          <li class="- topic/li " id="li_lsn_cgk_54b">Set the <codeph class="+ topic/ph pr-d/codeph ">args.copycss</codeph> parameter to <codeph class="+ topic/ph pr-d/codeph ">yes</codeph> to
+            automatically copy your custom CSS in the output folder when the transformation scenario
+            is processed.</li>
+          <li class="- topic/li " id="li_msn_cgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to save the changes to the transformation
+            scenario.</li>
+          <li class="- topic/li " id="li_nsn_cgk_54b">Run the transformation scenario.</li>
+        </ol>
+      </p>
+      <p class="- topic/p " id="p_osn_cgk_54b"><b class="+ topic/ph hi-d/b ">Result:</b> Your custom CSS will be applied as a final layer on top of any existing CSS
+        rules and the output will reflect the changes you made.</p>
+    </body>
+  </topic>
+</topic>

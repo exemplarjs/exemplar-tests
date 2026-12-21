@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="view-diffs" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">View Differences</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords "><indexterm class="- topic/indexterm ">SVN Client<indexterm class="- topic/indexterm ">Synchronize with the SVN repository<indexterm class="- topic/indexterm ">View
+              differences</indexterm></indexterm></indexterm></keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_fb3_dgk_54b">One of the most common requirements in project development is to see what changes have been
+      made to the files from your Working Copy or to the files from the repository. You can examine
+      these changes after a synchronize operation with the repository, by using the <uicontrol class="+ topic/ph ui-d/uicontrol ">Open
+        in compare editor</uicontrol> action from the contextual menu.</p>
+    <p class="- topic/p " id="p_gb3_dgk_54b">The text files are compared using a built-in <xref class="- topic/xref " href="diff-view.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Compare</uicontrol> view</xref> that uses a line differencing algorithm or a
+      specified external diff application (if such an application is set in the <xref class="- topic/xref " href="preferences-svn-diff.dita#preferences-svn-diff" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">SVN Diff</uicontrol>
+        preferences page</xref>). When a file with outgoing status is involved, the compare is
+      performed between the file from the working copy and the BASE revision of the file. When a
+      file with incoming or conflict status is involved, the differences are computed using a
+      three-way algorithm that means that the local file and the repository file are each compared
+      with the BASE revision of the file. The results are displayed in the same view. The
+      differences obtained from the local file comparison are considered outgoing changes and the
+      ones obtained from the repository file comparison are considered incoming changes. If any of
+      the incoming changes overlap outgoing changes then they are in conflict.</p>
+    <p class="- topic/p " id="p_hb3_dgk_54b">A special case of difference is a <i class="+ topic/ph hi-d/i ">diff pseudo-conflict</i>. This is the case when the left
+      and the right sections are identical but the BASE revision does not contain the changes in
+      that section. By default, this type of changes are ignored. If you want to change this, you
+      can go to the <uicontrol class="+ topic/ph ui-d/uicontrol ">SVN</uicontrol> preferences page and select the <xref class="- topic/xref " href="preferences-svn.dita#preferences-svn/allow-unversioned-obstructions" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Allow
+          unversioned obstructions</uicontrol> option</xref>.</p>
+    <p class="- topic/p " id="p_ib3_dgk_54b">The right editor of the internal compare view presents either the BASE revision or a revision
+      from the repository of the file so its content cannot be modified. By default, when opening a
+      synchronized file in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Compare</uicontrol> view, a compare is automatically
+      performed. After modifying and saving the content of the local file presented in the left
+      editor, another compare is performed. You will also see the new refreshed status in the <xref class="- topic/xref " href="working-copy-view.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Working Copy</uicontrol> view</xref>. </p>
+    <p class="- topic/p " id="p_jb3_dgk_54b">
+      <fig class="- topic/fig " id="fig_kb3_dgk_54b">
+        <title class="- topic/title ">Compare View</title>
+        <image class="- topic/image " href="../img/sa_svn_compare_view.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_lb3_dgk_54b">At the top of each of the two editors, there are presented the name of the open file, the
+      corresponding SVN revision number (for remote resources) and the author who committed the
+      associated revision.</p>
+    <p class="- topic/p " id="p_mb3_dgk_54b"> There are three types of differences: <ul class="- topic/ul " id="ul_nb3_dgk_54b">
+        <li class="- topic/li " id="li_ob3_dgk_54b">Incoming changes - Changes committed by other users and not present yet in your working
+          copy file. They are marked with a blue highlight and on the middle divider the arrows
+          point from right to left.</li>
+        <li class="- topic/li " id="li_pb3_dgk_54b">Outgoing changes - Changes you have done in the content of the working copy file. They
+          are marked with a gray highlight and the arrows on the divider are pointing from left to
+          right.</li>
+        <li class="- topic/li " id="li_qb3_dgk_54b">Conflicting changes - This is the case when the same section of text that you already
+          modified in the local file has been modified and committed by some other person. They are
+          marked with a red highlight and red diamonds on the divider.</li>
+      </ul></p>
+    <p class="- topic/p " id="p_rb3_dgk_54b">There are numerous actions and options available in the <xref class="- topic/xref " href="diff-toolbar.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Compare View</uicontrol> toolbar</xref> or in the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Compare</uicontrol> menu from the main menu. You can decide that some changes
+      need adjusting or that new ones must be made. After you perform the adjustments, you may want
+      to perform a new compare between the files. For this case there is an action called
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Perform files differencing</uicontrol>. After each files differencing operation
+      the first found change will be selected. You can navigate from one change to another by using
+      the actions <uicontrol class="+ topic/ph ui-d/uicontrol ">Go to first</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Go to previous</uicontrol>,
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Go to next</uicontrol> and <uicontrol class="+ topic/ph ui-d/uicontrol ">Go to last modification</uicontrol>. If you
+      decide that some incoming change needs to be present in your working file you can use the
+      action <uicontrol class="+ topic/ph ui-d/uicontrol ">Copy change from right to left</uicontrol>. This is useful also when you
+      want to override the outgoing modifications contained in a conflicting section. The
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Copy all non-conflicting changes from right to left</uicontrol> action copies all
+      incoming changes that are not contained inside a conflicting section in your local file.</p>
+    <p class="- topic/p " id="p_sb3_dgk_54b">Suppose that only a few words or letters are changed. Considering that the differences are
+      performed taking whole lines of text into account, the change will contain all the lines
+      involved. To find exactly what words or letters have changed, the <uicontrol class="+ topic/ph ui-d/uicontrol ">Word
+        Details</uicontrol> and <uicontrol class="+ topic/ph ui-d/uicontrol ">Character Details</uicontrol> dialog boxes are available.
+      They present a more detailed comparison result when you double-click the middle divider of a
+      difference.</p>
+    <p class="- topic/p " id="p_tb3_dgk_54b">When you want to examine only the changes in the real text content of the files, while
+      disregarding the changes in the number of white spaces between words or lines, there is an
+      option available in the <xref class="- topic/xref " href="preferences-svn.dita" type="topic"><?ditaot usertext?>SVN Preferences</xref> that allows
+      you to enable or disable the white space ignoring feature of the compare algorithm.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="synchronize-with-repos.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Synchronize with Repository</linktext></link><link class="- topic/link " format="dita" href="resolving-conflicts.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Conflicts</linktext></link></linkpool></related-links></topic>

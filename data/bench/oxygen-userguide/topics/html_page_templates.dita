@@ -1,0 +1,1102 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="html_page_templates" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">HTML Page Layout Files</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">Publishing template HTML page layout
+          files</indexterm></indexterm>
+        
+      </keywords>
+      <keywords class="- topic/keywords ">
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_akn_cgk_54b">The HTML page layout files define the default layout of the generated
+      pages in the output for the built-in template. There are four types of pages (<i class="+ topic/ph hi-d/i ">main</i>,
+        <i class="+ topic/ph hi-d/i ">search</i>, <i class="+ topic/ph hi-d/i ">topic</i>, <i class="+ topic/ph hi-d/i ">index</i>) and each type of page is a simple HTML file. Each
+      page type has various components that appear by default and each component has a corresponding
+      element and when that element is included in the HTML file, the corresponding components will
+      appear in the output.<note class="- topic/note " id="note_bkn_cgk_54b" type="warning">It is no longer recommended
+        for you to customize these files because if you upgrade to a newer version of <b class="+ topic/ph hi-d/b ">Oxygen</b>,
+        those files may no longer produce the desired results and if new components have been added,
+        you won't have access to them. Instead, use any of the other methods described in <xref class="- topic/xref " href="whr_publishing_template_contents.dita" type="topic"><?ditaot gentext?>Publishing Template Package Contents for WebHelp Responsive Customizations</xref>.</note></p>
+    <p class="- topic/p " id="p_ckn_cgk_54b">If you do choose to customize these HTML files, each type of page is
+      defined inside an <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">html-page-layout-files</xmlelement> element in the descriptor
+      file.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_dkn_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+      ...
+      &lt;webhelp&gt;
+      ...
+      &lt;!-- HTML page layout files --&gt;
+      &lt;html-page-layout-files&gt;
+        &lt;page-layout-file page="main" file="page-templates/wt_index.html"/&gt;
+        &lt;page-layout-file page="search" file="page-templates/wt_search.html"/&gt;
+        &lt;page-layout-file page="topic" file="page-templates/wt_topic.html"/&gt;
+        &lt;page-layout-file page="index-terms" file="page-templates/wt_terms.html"/&gt;
+      &lt;/html-page-layout-files&gt;</codeblock></p>
+    <p class="- topic/p " id="p_ekn_cgk_54b">If you do use the <b class="+ topic/ph hi-d/b ">html-page-layout-files</b> element, you must specify
+      all four types of pages (<i class="+ topic/ph hi-d/i ">main</i>, <i class="+ topic/ph hi-d/i ">search</i>, <i class="+ topic/ph hi-d/i ">topic</i>, <i class="+ topic/ph hi-d/i ">index</i>). When not
+      specified, the files from the <filepath class="+ topic/ph sw-d/filepath "><abbreviated-form class="+ topic/term abbrev-d/abbreviated-form " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</abbreviated-form>/plugins/com.oxygenxml.webhelp.responsive/oxygen-webhelp/page-templates</filepath> folder
+      will be used to define the layout of each type of page.</p>
+    <p class="- topic/p " id="p_fkn_cgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">HTML Page Components</u></b></p>
+    <p class="- topic/p " id="p_gkn_cgk_54b">Each type of page contains various components that control the layout of
+      that page. The rendering of each component depends on the context where it is placed and its
+      content depends on the transformed <xref class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA
+        map</term></xref>.</p>
+    <p class="- topic/p " id="p_hkn_cgk_54b">Some of the components can be used in all four types of pages, while some
+      are only available for certain pages. For instance, the <i class="+ topic/ph hi-d/i ">Publication Title</i> component can
+      be used in all pages, but the <i class="+ topic/ph hi-d/i ">Navigation Breadcrumb</i> component can only be used in the
+        <b class="+ topic/ph hi-d/b ">Topic Page</b>.</p>
+    <p class="- topic/p " id="p_ikn_cgk_54b">To include a component in the output of a particular type of page, you
+      have to reference a specific element in that particular HTML file. All the elements associated
+      with a component should belong to the
+        <codeph class="+ topic/ph pr-d/codeph ">http://www.oxygenxml.com/webhelp/components</codeph> namespace.</p>
+    <p class="- topic/p " id="p_jkn_cgk_54b">Every component can contain custom content or reference another component.
+      To specify where the component content will be located in the output, you can use the
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:component_content</xmlelement> element as a descendant of the component
+      element. It can specify the location as before, after, or it can wrap the component content.
+      The following snippet contains an example of
+      each:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_kkn_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_search_input class="navbar-form wh_main_page_search"
+    role="form" &gt;
+    &lt;div class="custom-content-before"&gt;Enter search terms here:&lt;/div&gt; 
+    &lt;div class="custom-wrapper"&gt;
+        &lt;whc:component_content/&gt;
+    &lt;/div&gt;
+    &lt;div class="custom-content-after"&gt;Results will be displayed in a new window.&lt;/div&gt;
+&lt;/whc:webhelp_search_input&gt;</codeblock></p>
+    <section class="- topic/section " id="main-page">
+      <title class="- topic/title ">Main Page</title>
+      <p class="- topic/p " id="p_lkn_cgk_54b">The <term class="- topic/term ">Main Page</term> is the home page generated in the WebHelp
+        Responsive output. The name of the HTML file that defines this page is
+          <filepath class="+ topic/ph sw-d/filepath ">wt_index.html</filepath> and it is located in the following directory:
+            <filepath class="+ topic/ph sw-d/filepath "><abbreviated-form class="+ topic/term abbrev-d/abbreviated-form " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</abbreviated-form>/plugins/com.oxygenxml.webhelp.responsive/oxygen-webhelp/page-templates</filepath>.</p>
+      <p class="- topic/p " id="p_mkn_cgk_54b">The main function of the home page is to display top-level information
+        and provide links that help you easily navigate to any of the top-level topics of the
+        publication. These links can be rendered in either a <i class="+ topic/ph hi-d/i ">Tiles</i> or <i class="+ topic/ph hi-d/i ">Tree</i> style of
+        layout. The HTML page produced for the home page also consists of various other components,
+        such as a logo, title, menu, search field, or index link.</p>
+      <p class="- topic/p " id="p_nkn_cgk_54b">
+        <fig class="- topic/fig " id="fig_okn_cgk_54b">
+          <title class="- topic/title ">Example of Main Page Components for a Tiles Style of Layout</title>
+          <p class="- topic/p " id="p_pkn_cgk_54b">
+            <imagemap class="+ topic/fig ut-d/imagemap " id="imagemap_fc1_z2l_n4b">
+              <image class="- topic/image " href="../img/webhelp_main_page2.png" id="image_scg_fyy_5cb" placement="inline"/>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">15, 46, 15, 110, 73, 110, 72, 41, 149, 41, 149, 4, 73, 4</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/main-logo" type="dlentry"><?ditaot usertext?>Publication Logo</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">85, 85, 85, 106, 213, 106, 213, 85, 152, 85, 186, 56, 288, 56, 288, 17, 185,
+                  17, 122, 85</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/main-title" type="dlentry"><?ditaot usertext?>Publication Title</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">61, 143, 61, 172, 725, 170, 725, 142, 217, 142, 249, 105, 344, 105, 344, 68,
+                  249, 68, 180, 142</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/main-search-input" type="dlentry"><?ditaot usertext?>Search
+                  Input</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">349, 85, 350, 108, 700, 106, 700, 86, 513, 85, 513, 18, 444, 18, 378,
+                  85</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/main-menu" type="dlentry"><?ditaot usertext?>Main Menu</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">704, 86, 704, 105, 726, 105, 726, 86, 653, 17, 553, 16, 553, 53, 656,
+                  53</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/main-index-terms-link" type="dlentry"><?ditaot usertext?>Index Terms
+                  Link</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">690, 18, 690, 54, 730, 54, 733, 105, 749, 105, 749, 54, 780, 54, 780,
+                  18</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/main-print" type="dlentry"><?ditaot usertext?>Print Link</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">754, 86, 772, 86, 774, 172, 797, 172, 797, 200, 705, 200, 704, 173, 753,
+                  172, 753, 131</coords>
+                <xref class="- topic/xref " href="#html_page_templates/main-switch-theme-button" type="dlentry"><?ditaot usertext?>Switch Theme
+                  Button</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">36, 213, 37, 323, 276, 322, 276, 420, 376, 420, 405, 322, 752, 322, 752,
+                  213</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/main-tiles" type="dlentry"><?ditaot usertext?>Topic Tiles</xref>
+              </area>
+            </imagemap>
+          </p>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_qkn_cgk_54b">
+        <fig class="- topic/fig " id="fig_rkn_cgk_54b">
+          <title class="- topic/title ">Example of Main Page Components for a Tree Style of Layout</title>
+          <p class="- topic/p " id="p_skn_cgk_54b">
+            <imagemap class="+ topic/fig ut-d/imagemap " id="imagemap_ffc_2gl_n4b">
+              <image class="- topic/image " href="../img/webhelp_main_page_tree2.png" id="image_z21_dd1_vcb" placement="inline"/>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">17, 60, 17, 125, 74, 125, 73, 50, 149, 50, 149, 14, 74, 14</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/main-logo" type="dlentry"><?ditaot usertext?>Publication Logo</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">80, 82, 80, 101, 206, 102, 206, 81, 213, 49, 288, 49, 288, 12, 210, 12, 144,
+                  82</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/main-title" type="dlentry"><?ditaot usertext?>Publication Title</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">146, 157, 146, 188, 653, 188, 653, 157, 213, 158, 253, 110, 312, 110, 313,
+                  72, 212, 73, 212, 112</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/main-search-input" type="dlentry"><?ditaot usertext?>Search
+                  Input</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">320, 81, 320, 102, 706, 101, 706, 81, 565, 81, 488, 12, 385, 12, 385,
+                  48</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/main-menu" type="dlentry"><?ditaot usertext?>Main Menu</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">713, 84, 712, 101, 742, 101, 742, 81, 674, 13, 570, 12, 570, 50, 672,
+                  50</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/main-index-terms-link" type="dlentry"><?ditaot usertext?>Index Terms
+                  Link</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">74, 244, 72, 418, 546, 418, 581, 482, 697, 482, 697, 448, 548, 377, 548,
+                  245</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/main-main-toc" type="dlentry"><?ditaot usertext?>Table of
+                  Contents</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">704, 132, 745, 132, 772, 102, 772, 81, 790, 81, 793, 170, 704, 170</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/main-switch-theme-button" type="dlentry"><?ditaot usertext?>Switch
+                  Theme Button</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">705, 14, 705, 49, 748, 49, 749, 102, 768, 102, 768, 49, 790, 49, 790,
+                  14</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/main-print" type="dlentry"><?ditaot usertext?>Print Link</xref>
+              </area>
+            </imagemap>
+          </p>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_tkn_cgk_54b">The following components can be referenced in the <term class="- topic/term ">Main Page</term>
+          (<filepath class="+ topic/ph sw-d/filepath ">wt_index.html</filepath>) file: <dl class="- topic/dl " id="dl_ukn_cgk_54b">
+          <dlentry class="- topic/dlentry " id="main-title">
+          <dt class="- topic/dt ">Publication Title (<codeph class="+ topic/ph pr-d/codeph ">webhelp_publication_title</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_mbl_bgk_54b">This component generates the publication title in the output. To generate this
+              component, the <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_publication_title</xmlelement> element must be
+              specified in the HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_nbl_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_publication_title 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_obl_bgk_54b">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_publication_title</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="main-logo">
+          <dt class="- topic/dt ">Publication Logo (<codeph class="+ topic/ph pr-d/codeph ">webhelp_logo</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_ibl_bgk_54b">This component generates a logo image in the output. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_logo</xmlelement> element must be specified in the HTML file
+              as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jbl_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_logo 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_kbl_bgk_54b">In addition, you must also specify the path of the logo image in the
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">webhelp.logo.image</codeph> transformation parameter (in the
+                <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab in the transformation scenario). You can set
+              the <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">webhelp.logo.image.target.url</codeph> parameter to generate a link to a
+              URL when you click the logo image.</p>
+            <p class="- topic/p " id="p_lbl_bgk_54b">In the output, you will find an element with the class: <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_logo</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="main-search-input">
+          <dt class="- topic/dt ">Search Input (<codeph class="+ topic/ph pr-d/codeph ">webhelp_search_input</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_qbl_bgk_54b">This component is used to generate the input widget associated with search function
+              in the output. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_search_input</xmlelement> element must be specified in the
+              HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rbl_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_search_input 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_sbl_bgk_54b">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_search_input</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="main-print">
+          <dt class="- topic/dt ">Print Link (<codeph class="+ topic/ph pr-d/codeph ">webhelp_print_link</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_fbl_bgk_54b">This component is used to generate a print icon that opens the print dialog box for
+              your particular browser. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_print_link</xmlelement> element must be specified in the
+              HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_gbl_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_print_link 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_hbl_bgk_54b">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_print_link</codeph>.</p>
+          </dd>
+        </dlentry>
+            <dlentry class="- topic/dlentry " id="main-switch-theme-button">
+          <dt class="- topic/dt ">Switch Theme Button (<codeph class="+ topic/ph pr-d/codeph ">webhelp_theme_button</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_vlp_vgj_mfc">This component is used to generate a button that opens a drop-down
+              menu for selecting the theme. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_theme_button</xmlelement> element must be specified in the
+              HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_mwx_vgj_mfc" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_theme_button 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_dpf_wgj_mfc">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_theme</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="main-menu">
+          <dt class="- topic/dt ">Main Menu (<codeph class="+ topic/ph pr-d/codeph ">webhelp_top_menu</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_o1l_bgk_54b">This component generates a menu with all the documentation topics. To generate this
+              component, the <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_top_menu</xmlelement> element must be specified
+              in the HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_p1l_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_top_menu 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_q1l_bgk_54b">In the output, you will find an element with the class:
+              <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_top_menu</codeph>.</p>
+            <p class="- topic/p " id="p_r1l_bgk_54b">You can control the maximum level of topics that will be included in the menu using
+              the <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">webhelp.top.menu.depth</codeph> transformation parameter (in the
+                <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab of the transformation scenario).</p>
+            <p class="- topic/p " id="p_s1l_bgk_54b">For information about customizing the menu, see <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="whr-customize-menu.dita#whr-customize-menu" type="topic"><?ditaot gentext?>How to Customize the Menu</xref>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="main-tiles">
+          <dt class="- topic/dt ">Main Page Topic Tiles (<codeph class="+ topic/ph pr-d/codeph ">webhelp_tiles</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_w1l_bgk_54b">This component generates the tiles section in the main page. This section will
+              contain a tile for each root topic of the published documentation. Each topic tile has
+              three sections that correspond to the topic title, short description, and image. To
+              generate this component, the <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_tiles</xmlelement> element must
+              be specified in the HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_x1l_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_tiles 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_y1l_bgk_54b">In the output, you will find an element with the class:
+              <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_tiles</codeph>.</p>
+            <p class="- topic/p " id="p_z1l_bgk_54b">If you want to control the HTML structure that is generated for a WebHelp tile you
+              can also specify the template for a tile by using the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_tile</xmlelement> component, as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_abl_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_tile class="col-md-4"&gt;                    
+  &lt;!-- Place holder for tile's image --&gt;
+  &lt;whc:webhelp_tile_image/&gt;                        
+                    
+  &lt;div class="wh_tile_text"&gt;
+    &lt;!-- Place holder for tile's title --&gt;
+     &lt;whc:webhelp_tile_title/&gt;
+                       
+     &lt;!-- Place holder for tile's shordesc --&gt;
+     &lt;whc:webhelp_tile_shortdesc/&gt;
+  &lt;/div&gt;
+&lt;/whc:webhelp_tile&gt;</codeblock></p>
+            <p class="- topic/p " id="p_bbl_bgk_54b">For information about customizing the tiles, see <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="whr-configure-tiles.dita#whr-configure-tiles" type="topic"><?ditaot gentext?>How to Configure the Tiles on the WebHelp Responsive Main Page</xref>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="main-main-toc">
+          <dt class="- topic/dt ">Main Page Table of Contents (<codeph class="+ topic/ph pr-d/codeph ">webhelp_main_page_toc</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_t1l_bgk_54b">This component generates a simplified Table of Contents. It is simplified because it
+              contains only two levels from the documentation hierarchy. To generate this component,
+              the <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_main_page_toc</xmlelement> element must be specified in
+              the HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_u1l_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_main_page_toc 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_v1l_bgk_54b">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_main_page_toc</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="main-index-terms-link">
+          <dt class="- topic/dt ">Index Terms Link (<codeph class="+ topic/ph pr-d/codeph ">webhelp_indexterms_link</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_i1l_bgk_54b">This component can be used to generate a link to the index terms page
+                (<codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">indexterms.html</codeph>). If the published documentation does not contain
+              any index terms, then the link will not be generated. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_indexterms_link</xmlelement> element must be specified in
+              the HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_j1l_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_indexterms_link 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_k1l_bgk_54b">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_indexterms_link</codeph>. This component will contain a link to the
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">indexterms.html</codeph> page.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="main-resources">
+          <dt class="- topic/dt ">Link to Skins Resources (<codeph class="+ topic/ph pr-d/codeph ">webhelp_skin_resources</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_l1l_bgk_54b">This component can be used to add a link to resources for the current WebHelp skin
+              (such as the CSS file). To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_skin_resources</xmlelement> element must be specified in the
+              HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_m1l_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_skin_resources/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_n1l_bgk_54b">In the output, you will find a link to the skin resources.</p>
+          </dd>
+        </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="topic-page">
+      <title class="- topic/title ">Topic Page</title>
+      <p class="- topic/p " id="p_vkn_cgk_54b">The <term class="- topic/term ">Topic Page</term> is the page generated for each DITA topic in
+        the WebHelp Responsive output. The name of the HTML file that defines this page is
+          <filepath class="+ topic/ph sw-d/filepath ">wt_topic.html</filepath> and it is located in the following directory:
+            <filepath class="+ topic/ph sw-d/filepath "><abbreviated-form class="+ topic/term abbrev-d/abbreviated-form " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</abbreviated-form>/plugins/com.oxygenxml.webhelp.responsive/oxygen-webhelp/page-templates</filepath>.</p>
+      <p class="- topic/p " id="p_wkn_cgk_54b">The HTML pages produced for each topic consist of the topic content
+        along with various other additional components, such as a title, menu, navigation
+        breadcrumb, print icon, or side table of contents.</p>
+      <p class="- topic/p " id="p_xkn_cgk_54b">
+        <fig class="- topic/fig " id="fig_ykn_cgk_54b">
+          <title class="- topic/title ">Example of Topic Page Components</title>
+          <p class="- topic/p " id="p_zkn_cgk_54b">
+            <imagemap class="+ topic/fig ut-d/imagemap " id="imagemap_kyx_vhl_n4b">
+              <image class="- topic/image " href="../img/whr-topic-page-layout.png" id="image_s5n_ft1_vcb" placement="inline"/>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">74, 14, 16, 60, 17, 125, 72, 125, 72, 60, 148, 52, 148, 14</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/topic-logo" type="dlentry"><?ditaot usertext?>Publication Logo</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">213, 13, 145, 82, 80, 82, 80, 101, 206, 102, 206, 81, 174, 82, 214, 50, 288,
+                  50, 288, 13</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/topic-title" type="dlentry"><?ditaot usertext?>Publication Title</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">210, 72, 210, 109, 164, 157, 138, 156, 138, 185, 653, 185, 653, 157, 201,
+                  156, 242, 109, 309, 109, 309, 72</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/topic-search-input" type="dlentry"><?ditaot usertext?>Search
+                  Input</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">337, 12, 336, 50, 320, 82, 320, 101, 706, 101, 706, 81, 512, 81, 440,
+                  12</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/topic-menu" type="dlentry"><?ditaot usertext?>Main Menu</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">560, 12, 560, 50, 652, 50, 714, 81, 715, 102, 738, 102, 738, 81, 652,
+                  13</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/topic-index-terms-link" type="dlentry"><?ditaot usertext?>Index Terms
+                  Link</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">701, 13, 793, 13, 793, 49, 764, 81, 764, 102, 746, 102, 744, 81, 702,
+                  49</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/topic-switch-theme-button" type="dlentry"><?ditaot usertext?>Switch
+                  Theme Button</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">487, 216, 685, 216, 686, 238, 487, 240</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/topic-full-width-link" type="dlentry"><?ditaot usertext?>Maximize/Restore width Component</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">558, 188, 558, 212, 689, 212, 690, 237, 718, 237, 717, 213, 702,
+                  188</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/topic-nav-links" type="dlentry"><?ditaot usertext?>Navigation
+                  Links</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">552, 249, 552, 288, 653, 288, 653, 266, 737, 266, 737, 220, 721, 220, 721,
+                  248, 652, 248</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/topic-expand-collapse" type="dlentry"><?ditaot usertext?>Expand/Collapse All Sections</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">681, 156, 681, 182, 704, 182, 741, 218, 742, 237, 761, 237, 760, 217, 721,
+                  182, 743, 182, 743, 156</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/topic-print" type="dlentry"><?ditaot usertext?>Print Link</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">720, 116, 796, 116, 796, 150, 781, 150, 782, 238, 765, 238, 764, 150, 720,
+                  150</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/markdown-menu" type="dlentry"><?ditaot usertext?>Markdown Export Menu</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">480, 240, 480, 216, 16, 217, 16, 241, 307, 241, 366, 288, 480, 288</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/topic-breadcrumb" type="dlentry"><?ditaot usertext?>Breadcrumb</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">34, 481, 34, 520, 154, 520, 154, 482, 106, 481, 106, 444, 178, 444, 178,
+                  246, 16, 246, 16, 444, 74, 444, 74, 481</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/topic-publication-toc" type="dlentry"><?ditaot usertext?>Publication
+                  Table of Contents</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">361, 518, 461, 518, 462, 444, 678, 444, 678, 294, 361, 294, 301, 246, 186,
+                  246, 186, 444, 362, 444</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/topic-content" type="dlentry"><?ditaot usertext?>Topic Content</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">742, 245, 742, 269, 688, 269, 688, 444, 722, 444, 724, 480, 684, 480, 684,
+                  517, 786, 518, 786, 481, 752, 480, 752, 444, 782, 444, 781, 245</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/topic-topic-toc" type="dlentry"><?ditaot usertext?>Topic Table of
+                  Contents</xref>
+              </area>
+            </imagemap>
+          </p>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_aln_cgk_54b">The following components can be referenced in the <term class="- topic/term ">Topic
+          Page</term> (<filepath class="+ topic/ph sw-d/filepath ">wt_topic.html</filepath>) file:</p>
+      <p class="- topic/p " id="p_bln_cgk_54b">
+        <dl class="- topic/dl " id="dl_cln_cgk_54b">
+          <dlentry class="- topic/dlentry " id="topic-title">
+          <dt class="- topic/dt ">Publication Title (<codeph class="+ topic/ph pr-d/codeph ">webhelp_publication_title</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e451">This component generates the publication title in the output. To generate this
+              component, the <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_publication_title</xmlelement> element must be
+              specified in the HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e456" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_publication_title 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e459">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_publication_title</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="topic-logo">
+          <dt class="- topic/dt ">Publication Logo (<codeph class="+ topic/ph pr-d/codeph ">webhelp_logo</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e413">This component generates a logo image in the output. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_logo</xmlelement> element must be specified in the HTML file
+              as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e418" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_logo 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e421">In addition, you must also specify the path of the logo image in the
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">webhelp.logo.image</codeph> transformation parameter (in the
+                <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab in the transformation scenario). You can set
+              the <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">webhelp.logo.image.target.url</codeph> parameter to generate a link to a
+              URL when you click the logo image.</p>
+            <p class="- topic/p " id="d666e433">In the output, you will find an element with the class: <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_logo</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="topic-index-terms-link">
+          <dt class="- topic/dt ">Index Terms Link (<codeph class="+ topic/ph pr-d/codeph ">webhelp_indexterms_link</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e148">This component can be used to generate a link to the index terms page
+                (<codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">indexterms.html</codeph>). If the published documentation does not contain
+              any index terms, then the link will not be generated. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_indexterms_link</xmlelement> element must be specified in
+              the HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e156" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_indexterms_link 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e159">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_indexterms_link</codeph>. This component will contain a link to the
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">indexterms.html</codeph> page.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="topic-switch-theme-button">
+          <dt class="- topic/dt ">Switch Theme Button (<codeph class="+ topic/ph pr-d/codeph ">webhelp_theme_button</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e494">This component is used to generate a button that opens a drop-down
+              menu for selecting the theme. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_theme_button</xmlelement> element must be specified in the
+              HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e499" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_theme_button 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e502">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_theme</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="topic-search-input">
+          <dt class="- topic/dt ">Search Input (<codeph class="+ topic/ph pr-d/codeph ">webhelp_search_input</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e520">This component is used to generate the input widget associated with search function
+              in the output. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_search_input</xmlelement> element must be specified in the
+              HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e525" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_search_input 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e528">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_search_input</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="topic-menu">
+          <dt class="- topic/dt ">Main Menu (<codeph class="+ topic/ph pr-d/codeph ">webhelp_top_menu</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e204">This component generates a menu with all the documentation topics. To generate this
+              component, the <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_top_menu</xmlelement> element must be specified
+              in the HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e209" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_top_menu 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e212">In the output, you will find an element with the class:
+              <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_top_menu</codeph>.</p>
+            <p class="- topic/p " id="d666e218">You can control the maximum level of topics that will be included in the menu using
+              the <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">webhelp.top.menu.depth</codeph> transformation parameter (in the
+                <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab of the transformation scenario).</p>
+            <p class="- topic/p " id="d666e227">For information about customizing the menu, see <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="whr-customize-menu.dita#whr-customize-menu" type="topic"><?ditaot gentext?>How to Customize the Menu</xref>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="topic-breadcrumb">
+          <dt class="- topic/dt ">Topic Breadcrumb (<codeph class="+ topic/ph pr-d/codeph ">webhelp_breadcrumb</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_wbl_bgk_54b">This component generates a breadcrumb that displays the path of the current topic. To
+              generate this component, the <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_breadcrumb</xmlelement> element
+              must be specified in the HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xbl_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_breadcrumb 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_ybl_bgk_54b">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_breadcrumb</codeph>. This component will contain a list with items that
+              correspond to the topics in the path. The first item in the list has a link to the
+              main page with the <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">home</codeph> class. The last item in the list corresponds
+              to the current topic and has the <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">active</codeph> class set.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="topic-full-width-link">
+          <dt class="- topic/dt ">Maximize to full width/Restore to normal width Link
+              (<codeph class="+ topic/ph pr-d/codeph ">webhelp_full_width_link</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_epy_rfj_mfc">This component is used to maximizes or restores the topic content
+              to use the entire page space. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_full_width_link</xmlelement> element must be specified in
+              the HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_eyk_sfj_mfc" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_full_width_link 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_rrw_sfj_mfc">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">webhelp_full_width_link</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="topic-nav-links">
+          <dt class="- topic/dt ">Navigation Links (<codeph class="+ topic/ph pr-d/codeph ">webhelp_navigation_links</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_cbl_bgk_54b">This component generates navigation links to the next and previous topics. To
+              generate this component, the <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_navigation_links</xmlelement>
+              element must be specified in the HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_dbl_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_navigation_links 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_ebl_bgk_54b">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_navigation_links</codeph>. This component will contain the links to the
+              next and previous topics.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="topic-print">
+          <dt class="- topic/dt ">Print Link (<codeph class="+ topic/ph pr-d/codeph ">webhelp_print_link</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e361">This component is used to generate a print icon that opens the print dialog box for
+              your particular browser. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_print_link</xmlelement> element must be specified in the
+              HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e366" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_print_link 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e369">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_print_link</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="markdown-menu">
+          <dt class="- topic/dt ">Markdown Export Menu (<codeph class="+ topic/ph pr-d/codeph ">whc:webhelp_md_menu</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_tym_wtg_xgc">This component is used to generate a menu with "Copy as Markdown"
+              and "View as Markdown" actions. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_md_menu</xmlelement> element must be specified in the HTML
+              file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_bbz_ktg_xgc" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_md_menu
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_w4p_c5g_xgc">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh-md-menu</codeph>.</p></dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="topic-content">
+          <dt class="- topic/dt ">Topic Content (<codeph class="+ topic/ph pr-d/codeph ">webhelp_topic_content</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_zbl_bgk_54b">This component generates the content of a topic and it represent the content of the
+              HTML files as they are produced by the DITA-OT processor. To generate this component,
+              the <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_topic_content</xmlelement> element must be specified in
+              the HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_acl_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_topic_content 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_bcl_bgk_54b">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_topic_content</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="topic-publication-toc">
+          <dt class="- topic/dt ">Publication TOC (<codeph class="+ topic/ph pr-d/codeph ">webhelp_publication_toc</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_dcl_bgk_54b">This component generates a mini table of contents for the current topic (on the left
+              side). It will contain links to the children of the current topic, its siblings, and
+              all of its ancestors. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_publication_toc</xmlelement> element must be specified in
+              the HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ecl_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_publication_toc 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_fcl_bgk_54b">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_publication_toc</codeph>. This component will contain links to the topics
+              referenced in the DITA map. It also includes an expand/collapse button (either <image xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/image " href="../img/WA_open_arrow.png" placement="inline"/> to collapse or the <image xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/image " href="../img/WA-right-arrow.png" placement="inline"/> to expand).</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="topic-topic-toc">
+          <dt class="- topic/dt ">Topic TOC (<codeph class="+ topic/ph pr-d/codeph ">webhelp_topic_toc</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_gcl_bgk_54b">This component generates a topic table of contents for the current topic (on the
+              right side) with a heading named <b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">On this page</b>. It contains links to each
+              section within the current topic and the section corresponding to the current scroll
+              position is highlighted. The topic must contain at least two
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">section</xmlelement> elements and each <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">section</xmlelement>
+              must have an <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">id</xmlatt> attribute. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_topic_toc</xmlelement> element must be specified in the HTML
+              file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_hcl_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_topic_toc 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_icl_bgk_54b">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_topic_toc</codeph>. This component will contain links to the sections
+              within the current topic. It also includes an expand/collapse button (either <image xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/image " href="../img/WA-right-arrow.png" placement="inline"/> to collapse or the <image xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/image " href="../img/WA_open_arrow.png" placement="inline"/> to expand).</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="topic-expand-collapse">
+          <dt class="- topic/dt ">Expand/Collapse Sections (<codeph class="+ topic/ph pr-d/codeph ">webhelp_expand_collapse_sections</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_zzk_bgk_54b">This component is used to generate an icon that expands or collapses sections listed
+              in the side table of contents within a topic. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_expand_collapse_sections</xmlelement> element must be
+              specified in the HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_a1l_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_expand_collapse_sections 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_b1l_bgk_54b">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">webhelp_expand_collapse_sections</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="topic-feedback">
+          <dt class="- topic/dt ">Topic Feedback (<codeph class="+ topic/ph pr-d/codeph ">webhelp_feedback</codeph>)</dt>
+          <dd class="- topic/dd ">This component generates a placeholder for where the comments section will be
+            presented. To generate this component, the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_feedback</xmlelement>
+            element must be specified in the HTML file as in the following
+            example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ccl_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_feedback 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="topic-child-links">
+          <dt class="- topic/dt ">Child Links (<codeph class="+ topic/ph pr-d/codeph ">webhelp_child_links</codeph>)</dt>
+          <dd class="- topic/dd ">For all topics with subtopics (child topics), this component generates a list of links
+            to each child topic. To generate this component, the
+              <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_child_links</xmlelement> element must be specified in the HTML
+            file as in the following
+            example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_yzk_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_child_links 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="topic-related-links">
+          <dt class="- topic/dt ">Related Links (<codeph class="+ topic/ph pr-d/codeph ">webhelp_related_links</codeph>)</dt>
+          <dd class="- topic/dd ">For all topics that contain related links, this component generates a list of related
+            links that will appear in the output. To generate this component, the
+              <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_related_links</xmlelement> element must be specified in the
+            HTML file as in the following
+            example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_pbl_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_related_links 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="topic-resources">
+          <dt class="- topic/dt ">Link to Skins Resources (<codeph class="+ topic/ph pr-d/codeph ">webhelp_skin_resources</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e180">This component can be used to add a link to resources for the current WebHelp skin
+              (such as the CSS file). To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_skin_resources</xmlelement> element must be specified in the
+              HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e185" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_skin_resources/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e188">In the output, you will find a link to the skin resources.</p>
+          </dd>
+        </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="search-results-page">
+      <title class="- topic/title ">Search Results Page</title>
+      <p class="- topic/p " id="p_dln_cgk_54b">The <term class="- topic/term ">Search Results Page</term> is the page generated that presents
+        search results in the WebHelp Responsive output. The name of the HTML file that defines this
+        page is <filepath class="+ topic/ph sw-d/filepath ">wt_search.html</filepath> and it is located in the following directory:
+            <filepath class="+ topic/ph sw-d/filepath "><abbreviated-form class="+ topic/term abbrev-d/abbreviated-form " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</abbreviated-form>/plugins/com.oxygenxml.webhelp.responsive/oxygen-webhelp/page-templates</filepath>.</p>
+      <p class="- topic/p " id="p_eln_cgk_54b">The HTML page that is produced consists of a search results component
+        along with various other additional components, such as a title, menu, or index link.</p>
+      <p class="- topic/p " id="p_fln_cgk_54b">
+        <fig class="- topic/fig " id="fig_gln_cgk_54b">
+          <title class="- topic/title ">Example of Search Results Page Components</title>
+          <p class="- topic/p " id="p_hln_cgk_54b">
+            <imagemap class="+ topic/fig ut-d/imagemap " id="imagemap_rnm_b4l_n4b">
+              <image class="- topic/image " href="../img/webhelp_search_page2.png" id="image_snm_b4l_n4b" placement="inline"/>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">74, 13, 17, 62, 17, 126, 73, 126, 73, 60, 148, 49, 148, 13</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/search-logo" type="dlentry"><?ditaot usertext?>Publication Logo</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">210, 13, 144, 81, 80, 81, 80, 101, 208, 101, 208, 81, 181, 81, 214, 52, 285,
+                  52, 285, 13</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/search-title" type="dlentry"><?ditaot usertext?>Publication
+                  Title</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">214, 70, 214, 108, 168, 156, 146, 157, 145, 185, 653, 185, 653, 157, 202,
+                  156, 244, 109, 314, 108, 314, 70</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/search-search-input" type="dlentry"><?ditaot usertext?>Search
+                  Input</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">386, 13, 386, 82, 318, 83, 318, 104, 708, 104, 708, 82, 561, 82, 486,
+                  13</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/search-menu" type="dlentry"><?ditaot usertext?>Main Menu</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">564, 14, 564, 52, 666, 52, 713, 82, 713, 102, 734, 102, 733, 82, 662,
+                  14</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/search-index-terms-link" type="dlentry"><?ditaot usertext?>Index Terms
+                  Link</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">14, 224, 14, 481, 320, 482, 320, 538, 417, 538, 474, 482, 778, 482, 778,
+                  224, 649, 225, 649, 308, 157, 308, 157, 224</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/search-results" type="dlentry"><?ditaot usertext?>Search Results</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">697, 12, 697, 49, 737, 49, 739, 104, 756, 104, 756, 49, 789, 49, 789,
+                  12</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/search-print" type="dlentry"><?ditaot usertext?>Print Link</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">761, 82, 761, 104, 690, 132, 690, 169, 782, 169, 781, 82</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/search-switch-theme-button" type="dlentry"><?ditaot usertext?>Switch Theme Button</xref>
+              </area>
+            </imagemap>
+          </p>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_iln_cgk_54b">The following components can be referenced in the <term class="- topic/term ">Search Results
+          Page</term> (<filepath class="+ topic/ph sw-d/filepath ">wt_search.html</filepath>) file:</p>
+      <p class="- topic/p " id="p_jln_cgk_54b">
+        <dl class="- topic/dl " id="dl_kln_cgk_54b">
+          <dlentry class="- topic/dlentry " id="search-title">
+          <dt class="- topic/dt ">Publication Title (<codeph class="+ topic/ph pr-d/codeph ">webhelp_publication_title</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e451">This component generates the publication title in the output. To generate this
+              component, the <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_publication_title</xmlelement> element must be
+              specified in the HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e456" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_publication_title 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e459">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_publication_title</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="search-logo">
+          <dt class="- topic/dt ">Publication Logo (<codeph class="+ topic/ph pr-d/codeph ">webhelp_logo</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e413">This component generates a logo image in the output. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_logo</xmlelement> element must be specified in the HTML file
+              as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e418" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_logo 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e421">In addition, you must also specify the path of the logo image in the
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">webhelp.logo.image</codeph> transformation parameter (in the
+                <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab in the transformation scenario). You can set
+              the <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">webhelp.logo.image.target.url</codeph> parameter to generate a link to a
+              URL when you click the logo image.</p>
+            <p class="- topic/p " id="d666e433">In the output, you will find an element with the class: <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_logo</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="search-search-input">
+          <dt class="- topic/dt ">Search Input (<codeph class="+ topic/ph pr-d/codeph ">webhelp_search_input</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e520">This component is used to generate the input widget associated with search function
+              in the output. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_search_input</xmlelement> element must be specified in the
+              HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e525" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_search_input 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e528">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_search_input</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="search-results">
+          <dt class="- topic/dt ">Search Results (<codeph class="+ topic/ph pr-d/codeph ">webhelp_search_results</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_tbl_bgk_54b">This component is used to generate a placeholder to signal where the search results
+              will be presented in the output. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_search_results</xmlelement> element must be specified in the
+              HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ubl_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_search_results 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_vbl_bgk_54b">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_search_results</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="search-print">
+          <dt class="- topic/dt ">Print Link (<codeph class="+ topic/ph pr-d/codeph ">webhelp_print_link</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e361">This component is used to generate a print icon that opens the print dialog box for
+              your particular browser. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_print_link</xmlelement> element must be specified in the
+              HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e366" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_print_link 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e369">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_print_link</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="search-switch-theme-button">
+          <dt class="- topic/dt ">Switch Theme Button (<codeph class="+ topic/ph pr-d/codeph ">webhelp_theme_button</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e494">This component is used to generate a button that opens a drop-down
+              menu for selecting the theme. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_theme_button</xmlelement> element must be specified in the
+              HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e499" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_theme_button 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e502">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_theme</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="search-menu">
+          <dt class="- topic/dt ">Main Menu (<codeph class="+ topic/ph pr-d/codeph ">webhelp_top_menu</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e204">This component generates a menu with all the documentation topics. To generate this
+              component, the <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_top_menu</xmlelement> element must be specified
+              in the HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e209" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_top_menu 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e212">In the output, you will find an element with the class:
+              <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_top_menu</codeph>.</p>
+            <p class="- topic/p " id="d666e218">You can control the maximum level of topics that will be included in the menu using
+              the <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">webhelp.top.menu.depth</codeph> transformation parameter (in the
+                <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab of the transformation scenario).</p>
+            <p class="- topic/p " id="d666e227">For information about customizing the menu, see <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="whr-customize-menu.dita#whr-customize-menu" type="topic"><?ditaot gentext?>How to Customize the Menu</xref>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="search-index-terms-link">
+          <dt class="- topic/dt ">Index Terms Link (<codeph class="+ topic/ph pr-d/codeph ">webhelp_indexterms_link</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e148">This component can be used to generate a link to the index terms page
+                (<codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">indexterms.html</codeph>). If the published documentation does not contain
+              any index terms, then the link will not be generated. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_indexterms_link</xmlelement> element must be specified in
+              the HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e156" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_indexterms_link 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e159">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_indexterms_link</codeph>. This component will contain a link to the
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">indexterms.html</codeph> page.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="search-resources">
+          <dt class="- topic/dt ">Link to Skins Resources (<codeph class="+ topic/ph pr-d/codeph ">webhelp_skin_resources</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e180">This component can be used to add a link to resources for the current WebHelp skin
+              (such as the CSS file). To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_skin_resources</xmlelement> element must be specified in the
+              HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e185" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_skin_resources/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e188">In the output, you will find a link to the skin resources.</p>
+          </dd>
+        </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="index-terms-page">
+      <title class="- topic/title ">Index Terms Page</title>
+      <p class="- topic/p " id="p_lln_cgk_54b">The <term class="- topic/term ">Index Terms Page</term> is the page generated that presents
+        index terms in the WebHelp Responsive output. The name of the HTML file that defines this
+        page is <filepath class="+ topic/ph sw-d/filepath ">wt_terms.html</filepath> and it is located in the following directory:
+            <filepath class="+ topic/ph sw-d/filepath "><abbreviated-form class="+ topic/term abbrev-d/abbreviated-form " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</abbreviated-form>/plugins/com.oxygenxml.webhelp.responsive/oxygen-webhelp/page-templates</filepath>.</p>
+      <p class="- topic/p " id="p_mln_cgk_54b">The HTML page that is produced consists of an index terms section along
+        with various other additional components, such as a title, menu, or search field.</p>
+      <p class="- topic/p " id="p_nln_cgk_54b">An alphabet that contains the first letter of the documentation index
+        terms is generated at the top of the index page. Each letter represents a link to a specific
+        indices section.</p>
+      <p class="- topic/p " id="p_oln_cgk_54b">
+        <fig class="- topic/fig " id="fig_pln_cgk_54b">
+          <title class="- topic/title ">Example of Index Terms Page Components</title>
+          <p class="- topic/p " id="p_qln_cgk_54b">
+            <imagemap class="+ topic/fig ut-d/imagemap " id="imagemap_fwh_44l_n4b">
+              <image class="- topic/image " href="../img/webhelp_terms_page2.png" id="image_kjb_kz1_vcb" placement="inline"/>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">74, 13, 17, 60, 16, 123, 73, 123, 73, 53, 149, 52, 149, 13</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/index-logo" type="dlentry"><?ditaot usertext?>Publication Logo</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">212, 13, 138, 83, 80, 83, 80, 103, 208, 103, 208, 84, 174, 84, 212, 51, 288,
+                  51, 288, 13</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/index-title" type="dlentry"><?ditaot usertext?>Publication Title</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">225, 65, 225, 147, 144, 147, 144, 173, 652, 173, 652, 147, 288, 147, 288,
+                  65</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/index-search-input" type="dlentry"><?ditaot usertext?>Search
+                  Input</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">338, 12, 338, 83, 309, 83, 309, 103, 698, 103, 698, 83, 518, 83, 437,
+                  12</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/index-menu" type="dlentry"><?ditaot usertext?>Main Menu</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">560, 12, 560, 51, 660, 51, 704, 83, 704, 101, 732, 101, 732, 83, 658,
+                  13</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/index-index-terms-link" type="dlentry"><?ditaot usertext?>Index Terms
+                  Link</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">698, 11, 698, 49, 738, 49, 739, 102, 754, 102, 754, 49, 788, 49, 788,
+                  11</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/index-print" type="dlentry"><?ditaot usertext?>Print Link</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">poly</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">758, 83, 758, 101, 690, 133, 690, 172, 782, 171, 780, 83</coords>
+                <xref class="- topic/xref " format="dita" href="#html_page_templates/index-switch-theme-button" type="dlentry"><?ditaot usertext?>Switch Theme Button</xref>
+              </area>
+            </imagemap>
+          </p>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_rln_cgk_54b">The following components can be referenced in the <term class="- topic/term ">Index Terms
+          Page</term> (<filepath class="+ topic/ph sw-d/filepath ">wt_terms.html</filepath>) file:</p>
+      <p class="- topic/p " id="p_sln_cgk_54b">
+        <dl class="- topic/dl " id="dl_tln_cgk_54b">
+          <dlentry class="- topic/dlentry " id="index-title">
+          <dt class="- topic/dt ">Publication Title (<codeph class="+ topic/ph pr-d/codeph ">webhelp_publication_title</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e451">This component generates the publication title in the output. To generate this
+              component, the <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_publication_title</xmlelement> element must be
+              specified in the HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e456" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_publication_title 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e459">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_publication_title</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="index-logo">
+          <dt class="- topic/dt ">Publication Logo (<codeph class="+ topic/ph pr-d/codeph ">webhelp_logo</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e413">This component generates a logo image in the output. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_logo</xmlelement> element must be specified in the HTML file
+              as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e418" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_logo 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e421">In addition, you must also specify the path of the logo image in the
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">webhelp.logo.image</codeph> transformation parameter (in the
+                <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab in the transformation scenario). You can set
+              the <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">webhelp.logo.image.target.url</codeph> parameter to generate a link to a
+              URL when you click the logo image.</p>
+            <p class="- topic/p " id="d666e433">In the output, you will find an element with the class: <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_logo</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="index-search-input">
+          <dt class="- topic/dt ">Search Input (<codeph class="+ topic/ph pr-d/codeph ">webhelp_search_input</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e520">This component is used to generate the input widget associated with search function
+              in the output. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_search_input</xmlelement> element must be specified in the
+              HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e525" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_search_input 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e528">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_search_input</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="index-print">
+          <dt class="- topic/dt ">Print Link (<codeph class="+ topic/ph pr-d/codeph ">webhelp_print_link</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e361">This component is used to generate a print icon that opens the print dialog box for
+              your particular browser. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_print_link</xmlelement> element must be specified in the
+              HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e366" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_print_link 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e369">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_print_link</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="index-switch-theme-button">
+          <dt class="- topic/dt ">Switch Theme Button (<codeph class="+ topic/ph pr-d/codeph ">webhelp_theme_button</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e494">This component is used to generate a button that opens a drop-down
+              menu for selecting the theme. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_theme_button</xmlelement> element must be specified in the
+              HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e499" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_theme_button 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e502">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_theme</codeph>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="index-menu">
+          <dt class="- topic/dt ">Main Menu (<codeph class="+ topic/ph pr-d/codeph ">webhelp_top_menu</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e204">This component generates a menu with all the documentation topics. To generate this
+              component, the <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_top_menu</xmlelement> element must be specified
+              in the HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e209" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_top_menu 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e212">In the output, you will find an element with the class:
+              <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_top_menu</codeph>.</p>
+            <p class="- topic/p " id="d666e218">You can control the maximum level of topics that will be included in the menu using
+              the <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">webhelp.top.menu.depth</codeph> transformation parameter (in the
+                <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab of the transformation scenario).</p>
+            <p class="- topic/p " id="d666e227">For information about customizing the menu, see <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="whr-customize-menu.dita#whr-customize-menu" type="topic"><?ditaot gentext?>How to Customize the Menu</xref>.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="index-index-terms-link">
+          <dt class="- topic/dt ">Index Terms Link (<codeph class="+ topic/ph pr-d/codeph ">webhelp_indexterms_link</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e148">This component can be used to generate a link to the index terms page
+                (<codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">indexterms.html</codeph>). If the published documentation does not contain
+              any index terms, then the link will not be generated. To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_indexterms_link</xmlelement> element must be specified in
+              the HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e156" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_indexterms_link 
+     xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e159">In the output, you will find an element with the class:
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh_indexterms_link</codeph>. This component will contain a link to the
+                <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">indexterms.html</codeph> page.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_uln_cgk_54b">
+          <dt class="- topic/dt ">Link to Skins Resources (<codeph class="+ topic/ph pr-d/codeph ">webhelp_skin_resources</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d666e180">This component can be used to add a link to resources for the current WebHelp skin
+              (such as the CSS file). To generate this component, the
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:webhelp_skin_resources</xmlelement> element must be specified in the
+              HTML file as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="d666e185" outputclass="language-xml" xml:space="preserve">&lt;whc:webhelp_skin_resources/&gt;</codeblock></p>
+            <p class="- topic/p " id="d666e188">In the output, you will find a link to the skin resources.</p>
+          </dd>
+        </dlentry>
+        </dl>
+      </p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr_publishing_template_contents.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Publishing Template Package Contents for WebHelp Responsive Customizations</linktext></link></linkpool></related-links></topic>

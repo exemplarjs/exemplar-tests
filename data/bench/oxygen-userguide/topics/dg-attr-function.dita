@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-attr-function" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">attr() Function: Properties Values Collected from the Edited Document</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">CSS attr() function</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_p2c_dgk_54b">In CSS Level 2.1 you may collect attribute values and use them as content <i class="+ topic/ph hi-d/i ">only</i> for the
+      pseudo-elements. For instance, the <codeph class="+ topic/ph pr-d/codeph ">:before</codeph> pseudo-element can be used to
+      insert some content before an element. This is valid in CSS 2.1:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_q2c_dgk_54b" outputclass="language-css" xml:space="preserve">title:before{
+  content: "[Audience Level: " attr(audience) "]";
+}</codeblock>
+    <p class="- topic/p " id="p_r2c_dgk_54b">If the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">title</xmlelement> element from the XML document is:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_s2c_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;title audience="Expert"&gt;Changing the Timing Belt&lt;/title&gt;</codeblock>
+    <p class="- topic/p " id="p_t2c_dgk_54b">Then the title will be displayed as:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_u2c_dgk_54b" outputclass="language-ini" xml:space="preserve">[Audience Level: Expert] Changing the Timimg Belt</codeblock>
+    <p class="- topic/p " id="p_v2c_dgk_54b">In <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, the use of <codeph class="+ topic/ph pr-d/codeph ">attr()</codeph> function is available not only
+      for the <codeph class="+ topic/ph pr-d/codeph ">content</codeph> property, but also for any other property. This is similar to
+      the CSS Level 3 working draft: <xref class="- topic/xref " format="html" href="http://www.w3.org/TR/2006/WD-css3-values-20060919/#functional" scope="external"/>. The arguments of the function are:</p>
+    <p class="- topic/p " id="p_w2c_dgk_54b">
+      <syntaxdiagram class="+ topic/fig pr-d/syntaxdiagram ">
+        <groupseq class="+ topic/figgroup pr-d/groupseq ">
+          <kwd class="+ topic/keyword pr-d/kwd ">attr</kwd>
+          <sep class="+ topic/ph pr-d/sep ">(</sep>
+          <kwd class="+ topic/keyword pr-d/kwd ">attribute_name</kwd>
+          <sep class="+ topic/ph pr-d/sep ">,</sep>
+          <kwd class="+ topic/keyword pr-d/kwd ">attribute_type</kwd>
+          <sep class="+ topic/ph pr-d/sep ">,</sep>
+          <kwd class="+ topic/keyword pr-d/kwd ">default_value</kwd>
+          <sep class="+ topic/ph pr-d/sep ">)</sep>
+        </groupseq>
+      </syntaxdiagram>
+    </p>
+    <p class="- topic/p " id="p_x2c_dgk_54b">
+      <dl class="- topic/dl " id="dl_y2c_dgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_z2c_dgk_54b">
+          <dt class="- topic/dt ">attribute_name</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_afc_dgk_54b">The attribute name. This argument is required.</p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_bfc_dgk_54b">
+          <dt class="- topic/dt ">attribute_type</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_cfc_dgk_54b">The attribute type. This argument is optional. If it is missing, argument's type is
+              considered <codeph class="+ topic/ph pr-d/codeph ">string</codeph>. This argument indicates what is the meaning of the
+              attribute value and helps to perform conversions of this value. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+              accepts one of the following types:</p>
+            <p class="- topic/p " id="p_dfc_dgk_54b">
+              <dl class="- topic/dl " id="dl_efc_dgk_54b">
+                <dlentry class="- topic/dlentry " id="dlentry_ffc_dgk_54b">
+                  <dt class="- topic/dt ">color</dt>
+                  <dd class="- topic/dd ">
+                    <p class="- topic/p " id="p_gfc_dgk_54b">The value represents a color. The attribute may specify a color in various
+                      formats. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> supports colors specified either by name
+                        (<codeph class="+ topic/ph pr-d/codeph ">red</codeph>, <codeph class="+ topic/ph pr-d/codeph ">blue</codeph>, <codeph class="+ topic/ph pr-d/codeph ">green</codeph>, etc.)
+                      or as an <ph class="- topic/ph ">RGB</ph> hexadecimal value <codeph class="+ topic/ph pr-d/codeph ">#FFEEFF</codeph>.</p>
+                  </dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_hfc_dgk_54b">
+                  <dt class="- topic/dt ">url</dt>
+                  <dd class="- topic/dd ">
+                    <p class="- topic/p " id="p_ifc_dgk_54b">The value is a URL pointing to a media object. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+                      supports only images. The attribute value can be a complete URL, or a relative
+                      one to the XML document. Note that this URL is also resolved through the
+                      catalog resolver.</p>
+                  </dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_jfc_dgk_54b">
+                  <dt class="- topic/dt ">integer</dt>
+                  <dd class="- topic/dd ">
+                    <p class="- topic/p " id="p_kfc_dgk_54b">The value must be interpreted as an integer.</p>
+                  </dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_lfc_dgk_54b">
+                  <dt class="- topic/dt ">number</dt>
+                  <dd class="- topic/dd ">
+                    <p class="- topic/p " id="p_mfc_dgk_54b">The value must be interpreted as a float number.</p>
+                  </dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_nfc_dgk_54b">
+                  <dt class="- topic/dt ">length</dt>
+                  <dd class="- topic/dd ">
+                    <p class="- topic/p " id="p_ofc_dgk_54b">The value must be interpreted as an integer.</p>
+                  </dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_pfc_dgk_54b">
+                  <dt class="- topic/dt ">percentage</dt>
+                  <dd class="- topic/dd ">
+                    <p class="- topic/p " id="p_qfc_dgk_54b">The value must be interpreted relative to another value (length, size)
+                      expressed in percents.</p>
+                  </dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_rfc_dgk_54b">
+                  <dt class="- topic/dt ">em</dt>
+                  <dd class="- topic/dd ">
+                    <p class="- topic/p " id="p_sfc_dgk_54b">The value must be interpreted as a size. 1 em is equal to the
+                        <i class="+ topic/ph hi-d/i ">font-size</i> of the relevant font.</p>
+                  </dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_tfc_dgk_54b">
+                  <dt class="- topic/dt ">ex</dt>
+                  <dd class="- topic/dd ">
+                    <p class="- topic/p " id="p_ufc_dgk_54b">The value must be interpreted as a size. 1 ex is equal to the <i class="+ topic/ph hi-d/i ">height</i>
+                      of the <b class="+ topic/ph hi-d/b ">x</b> character of the relevant font.</p>
+                  </dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_vfc_dgk_54b">
+                  <dt class="- topic/dt ">px</dt>
+                  <dd class="- topic/dd ">
+                    <p class="- topic/p " id="p_wfc_dgk_54b">The value must be interpreted as a size expressed in pixels relative to the
+                      viewing device.</p>
+                  </dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_xfc_dgk_54b">
+                  <dt class="- topic/dt ">mm</dt>
+                  <dd class="- topic/dd ">
+                    <p class="- topic/p " id="p_yfc_dgk_54b">The value must be interpreted as a size expressed in millimeters.</p>
+                  </dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_zfc_dgk_54b">
+                  <dt class="- topic/dt ">cm</dt>
+                  <dd class="- topic/dd ">
+                    <p class="- topic/p " id="p_agc_dgk_54b">The value must be interpreted as a size expressed in centimeters.</p>
+                  </dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_bgc_dgk_54b">
+                  <dt class="- topic/dt ">in</dt>
+                  <dd class="- topic/dd ">
+                    <p class="- topic/p " id="p_cgc_dgk_54b">The value must be interpreted as a size expressed in inches. 1 inch is equal
+                      to 2.54 centimeters.</p>
+                  </dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_dgc_dgk_54b">
+                  <dt class="- topic/dt ">pt</dt>
+                  <dd class="- topic/dd ">
+                    <p class="- topic/p " id="p_egc_dgk_54b">The value must be interpreted as a size expressed in points. The points used
+                      by CSS2 are equal to 1/72th of an inch.</p>
+                  </dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_fgc_dgk_54b">
+                  <dt class="- topic/dt ">pc</dt>
+                  <dd class="- topic/dd ">
+                    <p class="- topic/p " id="p_ggc_dgk_54b">The value must be interpreted as a size expressed in picas. 1 pica is equal
+                      to 12 points.</p>
+                  </dd>
+                </dlentry>
+              </dl>
+            </p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_hgc_dgk_54b">
+          <dt class="- topic/dt ">default_value</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_igc_dgk_54b">This argument specifies a value that is used by default if the attribute value is
+              missing. This argument is optional.</p>
+          </dd>
+        </dlentry>
+      </dl>
+    </p>
+    <p class="- topic/p " id="p_jgc_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: <term class="- topic/term ">attr</term> Function</u></b></p>
+    <p class="- topic/p " id="p_kgc_dgk_54b">Consider the following XML
+      instance:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_lgc_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;sample&gt;
+   &lt;para bg_color="#AAAAFF"&gt;Blue paragraph.&lt;/para&gt;
+   &lt;para bg_color="red"&gt;Red paragraph.&lt;/para&gt;
+   &lt;para bg_color="red" font_size="2"&gt;Red paragraph with large font.&lt;/para&gt;
+   &lt;para bg_color="#00AA00" font_size="0.8" space="4"&gt;
+        Green paragraph with small font and margin.&lt;/para&gt;
+&lt;/sample&gt;</codeblock></p>
+    <p class="- topic/p " id="p_mgc_dgk_54b">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">para</xmlelement> elements have <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">bg_color</xmlatt> attributes with RGB
+      color values (such as <codeph class="+ topic/ph pr-d/codeph ">#AAAAFF</codeph>). You can use the <codeph class="+ topic/ph pr-d/codeph ">attr()</codeph>
+      function to change the elements appearance in the editor based on the value of this
+      attribute:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ngc_dgk_54b" outputclass="language-css" xml:space="preserve">background-color:attr(bg_color, color);</codeblock></p>
+    <p class="- topic/p " id="p_ogc_dgk_54b">The <codeph class="+ topic/ph pr-d/codeph ">font_size</codeph> represents the font size in <i class="+ topic/ph hi-d/i ">em</i> units. You can use this
+      value to change the style of the
+      element:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_pgc_dgk_54b" outputclass="language-css" xml:space="preserve">font-size:attr(font_size, em);</codeblock></p>
+    <p class="- topic/p " id="p_qgc_dgk_54b">The complete CSS rule
+      is:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rgc_dgk_54b" outputclass="language-css" xml:space="preserve">para{
+ display:block;
+ background-color:attr(bg_color, color);
+ font-size:attr(font_size, em);
+ margin:attr(space, em);
+}</codeblock></p>
+    <p class="- topic/p " id="p_sgc_dgk_54b">The document is rendered as:</p>
+    <p class="- topic/p " id="p_tgc_dgk_54b">
+      <image class="- topic/image " href="../img/dg_attr_usage_sample.png" placement="break"/>
+    </p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-properties-support.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Supported CSS Properties</linktext></link><link class="- topic/link " format="dita" href="transparent-colors.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Transparent Colors</linktext></link><link class="- topic/link " format="dita" href="dg-target-counter-function.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>CSS Level 3 target-counter() and target-counters() Functions</linktext></link></linkpool></related-links></topic>

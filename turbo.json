@@ -2,41 +2,31 @@
   "$schema": "https://turborepo.com/schema.json",
   "tasks": {
     "typecheck": {
-      // Needs upstream declarations, which `compile` emits.
+      // Needs upstream declarations, which `compile` emits, and those of the exemplar checkout beside this one.
       "dependsOn": ["^compile"],
-      "inputs": ["$TURBO_DEFAULT$", "!README.md"],
+      "inputs": ["$TURBO_DEFAULT$", "!README.md", "$TURBO_ROOT$/../exemplar/packages/*/dist/**/*.d.ts"],
       "outputLogs": "new-only"
     },
     "compile": {
       // Gated on this package's own typecheck, so type errors fail before anything is emitted.
       "dependsOn": ["^compile", "typecheck"],
       "inputs": ["$TURBO_DEFAULT$", "!README.md"],
-      "outputs": ["dist/**"]
-    },
-    "test": {
-      "dependsOn": ["^compile"],
-      "env": ["EXEMPLAR_FUZZ_SCALE", "EXEMPLAR_FUZZ_SEED", "EXEMPLAR_FUZZ_PATH"]
-    },
-    "conformance": {
-      "dependsOn": ["^compile"],
-      "outputs": ["reports/**"],
-      "env": ["XMLLINT", "JAVA_HOME", "EXEMPLAR_FUZZ_SCALE", "EXEMPLAR_FUZZ_SEED", "EXEMPLAR_FUZZ_PATH"]
-    },
-    "bench": {
-      "dependsOn": ["^compile"],
-      "cache": false,
-      "passThroughEnv": ["EXEMPLAR_BASELINE", "EXEMPLAR_COMMIT"]
+      // The adapters' build, and the Java jar.
+      "outputs": ["dist/**", "target/*.jar"],
+      "outputLogs": "new-only"
     },
     "lint": {
       // Type-aware rules read upstream declarations, which `compile` emits.
       "dependsOn": ["^compile"],
-      "inputs": ["$TURBO_DEFAULT$", "!README.md", "$TURBO_ROOT$/.oxlintrc.json"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!README.md",
+        "$TURBO_ROOT$/.oxlintrc.json",
+        "$TURBO_ROOT$/../exemplar/packages/*/dist/**/*.d.ts"
+      ],
       "outputLogs": "new-only"
     },
     // Root files that belong to no package.
-    "//#lint:root": {
-      "inputs": [".github/**", ".oxlintrc.json"],
-      "outputLogs": "new-only"
-    }
+    "//#lint:root": { "inputs": [".github/**", "vitest.config.ts", ".oxlintrc.json"], "outputLogs": "new-only" }
   }
 }

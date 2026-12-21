@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="bidirectional-support" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Special Character Support in Text Mode</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Text editing mode<indexterm class="- topic/indexterm ">Bidirectional text</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Bidirectional text in Text mode</indexterm>
+        <indexterm class="- topic/indexterm ">Text editing mode<indexterm class="- topic/indexterm ">Special characters</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Special characters in Text mode</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_pjw_bgk_54b">If bidirectional text, such as Arabic or Hebrew languages, certain Asian languages (such as
+      Devanagari, Bengali, Gurmukhi, Gujarati, Oriya, Tamil, Telugu, Kannada, Malayalam, Sinhala,
+      Thai, Khmer), or other special characters (such as combining characters) are detected in a
+      document, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> displays a <uicontrol class="+ topic/ph ui-d/uicontrol ">Special Characters Detected</uicontrol>
+      dialog box that prompts you to <uicontrol class="+ topic/ph ui-d/uicontrol ">Enable</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">Disable</uicontrol>
+      support for these special characters (you can also enable or disable the support for special
+      characters in the <xref class="- topic/xref " href="preferences-editor-open.dita#preferences-editor-open/support-for-special-characters" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Open</uicontrol> preferences page</xref>.</p>
+    <p class="- topic/p " id="p_qjw_bgk_54b">
+      <dl class="- topic/dl " id="dl_rjw_bgk_54b">
+        <dlentry class="- topic/dlentry " id="enabled">
+          <dt class="- topic/dt ">Enabled</dt>
+          <dd class="- topic/dd ">If you choose to enable support for special characters and as long as you <xref class="- topic/xref " href="preferences-fonts.dita#preferences-fonts" type="topic"><?ditaot usertext?>chose a font</xref> that supports the
+            particular special characters, this means that the <xref class="- topic/xref " format="html" href="https://en.wikipedia.org/wiki/Glyph" scope="external"><?ditaot usertext?><term class="- topic/term ">glyphs</term></xref> will be rendered properly in <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol>
+            mode and the cursor navigation mechanism will recognize them as they are shown.</dd>
+          <dd class="- topic/dd "><b class="+ topic/ph hi-d/b ">Example:</b> The Ậ glyph could be inserted using a consecutive combination of two
+            characters (<b class="+ topic/ph hi-d/b ">U+00C2</b> followed by <b class="+ topic/ph hi-d/b ">U+0323</b>). With the special characters
+            support enabled and the <b class="+ topic/ph hi-d/b ">SansSerif</b> font chosen, that glyph will be rendered
+            properly (a capital letter A with a circumflex above it and a dot below) and you can
+            navigate through the glyph in one step (pressing the right/left arrow key once).</dd>
+        </dlentry>
+      </dl>
+      <note class="- topic/note " id="note_sjw_bgk_54b" type="restriction">When support for special characters is enabled, the <xref class="- topic/xref " href="folding-of-the-xml-elements.dita#folding-of-the-xml-elements" type="topic"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">folding</i>
+          support</xref> is not available.</note>
+      <dl class="- topic/dl " id="dl_tjw_bgk_54b">
+        <dlentry class="- topic/dlentry " id="disabled">
+          <dt class="- topic/dt ">Disabled</dt>
+          <dd class="- topic/dd ">If you choose to disable support for special characters, it may affect text rendering,
+            cursor navigation, and text management operations. However, this is helpful if you need
+            to open <xref class="- topic/xref " format="dita" href="editing-large-documents.dita#editing-large-documents" type="topic"><?ditaot usertext?>very large documents</xref> since disabling the bidirectional editing support can
+            enhance performance.</dd>
+          <dd class="- topic/dd "><b class="+ topic/ph hi-d/b ">Example:</b> The Ậ glyph could be inserted using a consecutive combination of two
+            characters (<b class="+ topic/ph hi-d/b ">U+00C2</b> followed by <b class="+ topic/ph hi-d/b ">U+0323</b>). With the special characters
+            support disabled, that glyph may or may not be rendered properly and when navigating
+            through the glyph, it would take two steps (pressing the right/left arrow key
+            twice).</dd>
+        </dlentry>
+      </dl>
+    </p>
+    <p class="- topic/p " id="p_ujw_bgk_54b">
+      <note class="- topic/note " id="note_vjw_bgk_54b" type="restriction">Bidirectional content in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> mode cannot
+        be rendered using <uicontrol class="+ topic/ph ui-d/uicontrol ">Bold</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">Italic</uicontrol>.</note>
+    </p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="xml-editor-specific-actions.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing XML Documents in Text Mode</linktext></link><link class="- topic/link " format="dita" href="locking-and-unlocking-XML-markup.dita" mapclass="- map/topicref " product="editor author developer author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Locking and Unlocking XML Markup</linktext></link><link class="- topic/link " format="dita" href="inserting-a-file-at-caret-position.dita" mapclass="- map/topicref " product="editor author developer author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Inserting or Opening a File at Cursor Location</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="bidi-support.dita#bidi-support" product="author editor" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Special Character Support in Author Mode</linktext></link>
+      <link class="- topic/link " href="grid-bidi.dita" product="developer editor" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Special Character Support in Grid Mode</linktext></link>
+      <link class="- topic/link " href="unicode-toolbar.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Inserting Special Characters with the Character Map</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

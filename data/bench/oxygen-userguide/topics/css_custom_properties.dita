@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="css_custom_properties" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Custom CSS Properties (CSS Variables)</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_b3c_dgk_54b"><term class="- topic/term ">Custom properties</term> (also referred to as <term class="- topic/term ">CSS variables</term>) are
+      properties defined by CSS authors that contain specific values to be reused throughout a
+      document.</p>
+    <p class="- topic/p " id="p_c3c_dgk_54b">Complex websites have many CSS rules, often with a lot of repeated values. For example, the
+      same color might be used in dozens of different places, requiring a global search-and-replace
+      operation if that color needs to be changed. Custom properties allow a value to be stored in
+      one place, then referenced in multiple other places. An additional benefit is semantic
+      identifiers. For example, <codeph class="+ topic/ph pr-d/codeph ">--main-text-color</codeph> is easier to understand than
+        <codeph class="+ topic/ph pr-d/codeph ">#00ff00</codeph>, especially if this same color is also used in other contexts.</p>
+    <p class="- topic/p " id="p_d3c_dgk_54b"><term class="- topic/term ">Custom properties</term> follow the same rules as other CSS properties, so you are able
+      to define and use them at multiple levels, following standard CSS cascading and specificity
+      rules. </p>
+    <section class="- topic/section " id="section_l4w_ljy_q4b">
+      <title class="- topic/title ">Usage</title>
+      <p class="- topic/p " id="p_e3c_dgk_54b">A custom property name begins with a double hyphen (<codeph class="+ topic/ph pr-d/codeph ">--</codeph>) and its value that
+        can be any valid CSS value. You use the custom property value by specifying your custom
+        property name inside the <term class="- topic/term ">var()</term> function, in place of a regular property
+        value:</p>
+    </section>
+    <example class="- topic/example " id="example_knk_4jy_q4b">
+      <title class="- topic/title "><u class="+ topic/ph hi-d/u ">Defining a Custom Property</u></title>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_wyc_qjy_q4b" outputclass="language-css" xml:space="preserve">element {
+  --main-bg-color: brown;
+  background-color: var(--main-bg-color);
+}
+</codeblock>
+    </example>
+    <note class="- topic/note " id="note_og4_4ky_q4b">Custom property names are case sensitive: <i class="+ topic/ph hi-d/i ">--my-color</i> will be
+      treated as a separate custom property from <i class="+ topic/ph hi-d/i ">--My-color</i>.</note>
+    <section class="- topic/section " id="section_chv_cmy_q4b">
+      <title class="- topic/title ">Inheritance of Custom Properties</title>
+      <p class="- topic/p " id="p_f3c_dgk_54b">If you define a custom property on an element, you will be able to access it on all of its
+        descendents.</p>
+    </section>
+    <example class="- topic/example " id="example_xf5_qny_q4b">
+      <title class="- topic/title "><u class="+ topic/ph hi-d/u ">Inheritance</u></title>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_w1m_rny_q4b" outputclass="language-xml" xml:space="preserve">&lt;one&gt;
+  &lt;two&gt;
+    &lt;three/&gt;
+    &lt;four/&gt;
+  &lt;/two&gt;
+&lt;/one&gt;</codeblock>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_udn_zny_q4b" outputclass="language-css" xml:space="preserve">one {
+  --color:green;
+}
+
+three {
+  --color:red;
+}
+
+* {
+  color: var(--color);
+}</codeblock>
+      <p class="- topic/p " id="p_g3c_dgk_54b"><b class="+ topic/ph hi-d/b ">Result:</b><ul class="- topic/ul " id="ul_evf_1py_q4b">
+          <li class="- topic/li " id="li_h3c_dgk_54b"><xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">one</xmlelement> has the color green. </li>
+          <li class="- topic/li " id="li_i3c_dgk_54b"><xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">two</xmlelement> has the color green.</li>
+          <li class="- topic/li " id="li_j3c_dgk_54b"><xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">three</xmlelement> has the color red.</li>
+          <li class="- topic/li " id="li_k3c_dgk_54b"><xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">four</xmlelement> has the color green.</li>
+        </ul></p>
+    </example>
+    <section class="- topic/section " id="section_ojh_gpy_q4b">
+      <title class="- topic/title ">Custom Properties Fallback Values</title>
+      <p class="- topic/p " id="p_l3c_dgk_54b">The <term class="- topic/term ">var()</term> function has two arguments. The first argument is the name of the
+        custom property to be substituted. The second argument (optional) is a fallback value, which
+        is used as the substitution value when the referenced custom property is invalid or
+        undefined.</p>
+    </section>
+    <example class="- topic/example " id="example_mmy_xpy_q4b">
+      <title class="- topic/title "><u class="+ topic/ph hi-d/u ">Specifying a Fallback Value</u></title>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_tkl_1qy_q4b" outputclass="language-css" xml:space="preserve">one {
+  color: var(--color, blue);
+}
+
+one {
+  color: var(--color, var(--fallback-color, red));
+}
+</codeblock>
+    </example>
+    <section class="- topic/section " id="section_cfl_kl2_r4b">
+      <title class="- topic/title ">Dependencies</title>
+      <p class="- topic/p " id="p_m3c_dgk_54b">A custom property can reference the value of another custom property through the<term class="- topic/term ">
+          var()</term> function.</p>
+    </section>
+    <example class="- topic/example " id="example_jcj_wm2_r4b">
+      <title class="- topic/title "><u class="+ topic/ph hi-d/u ">A Custom Property Safely Using a Variable</u></title>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jqf_zm2_r4b" outputclass="language-css" xml:space="preserve">:root {
+  --border-color: red;
+  --main-border: 1px solid var(--border-color, green);
+}
+
+p {
+  border: var(--main-border);
+}</codeblock>
+    </example>
+    <example class="- topic/example " id="example_qrb_p42_r4b">
+      <title class="- topic/title "><u class="+ topic/ph hi-d/u ">Combining Custom Variables with <codeph class="+ topic/ph pr-d/codeph ">calc()</codeph></u></title>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ynd_q42_r4b" outputclass="language-css" xml:space="preserve">:root {
+  --foo: 10px;
+  --bar: calc(var(--foo) + 10px); 
+}
+
+p {
+  font-size: var(--bar);
+}</codeblock>
+    </example>
+    <note class="- topic/note " id="note_flp_m42_r4b" type="caution"> This can create cyclic dependencies where two or more custom
+      properties each attempt to reference each other.</note>
+    <example class="- topic/example " id="example_smn_3n2_r4b">
+      <title class="- topic/title "><u class="+ topic/ph hi-d/u ">An Invalid Situation of Variables Depending on Each Other</u></title>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rjg_wn2_r4b" outputclass="language-css" xml:space="preserve">:root {
+  --color:    var(--bg-color);
+  --bg-color: var(--color);
+}</codeblock>
+    </example>
+
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-standard-css-support.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Standard W3C CSS Supported Features</linktext></link><link class="- topic/link " format="dita" href="dg-properties-support.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Supported CSS Properties</linktext></link></linkpool></related-links></topic>

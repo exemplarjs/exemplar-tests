@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Troubleshooting//EN?><?doctype-system troubleshooting.dtd?><troubleshooting xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic troubleshooting/troubleshooting " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic troubleshooting++task) (topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="dcpp_highlights_are_spanning_too_much" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Highlights Span Unexpectedly to the End of the Page</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Troubleshooting<indexterm class="- topic/indexterm ">Highlights span off
+          page</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <troublebody class="- topic/body troubleshooting/troublebody ">
+    <condition class="- topic/section troubleshooting/condition " id="d390e30">
+      <title class="- topic/title ">Problem</title>
+      <p class="- topic/p " id="p_myt_cgk_54b">Tracked changes and highlights span beyond what is expected.</p>
+    </condition><troubleSolution class="- topic/bodydiv troubleshooting/troubleSolution "><cause class="- topic/section troubleshooting/cause " id="cause">
+        <title class="- topic/title ">Cause</title>
+        <p class="- topic/p " id="p_nyt_cgk_54b">If the change tracking insertions, comments, or highlights span over an area that is
+          larger than expected, the markup that signals their end is missing.</p>
+      </cause>
+      <remedy class="- topic/section troubleshooting/remedy " id="solution">
+        <title class="- topic/title ">Solution</title>
+        <steps-informal class="- topic/section task/steps-informal ">
+          <p class="- topic/p " id="p_oyt_cgk_54b">To fix this, open the topic where the highlights start and check if
+            the XML processing instructions that define the end of the highlighted interval are
+            correct (it is easiest to see them in <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> mode). The intervals
+            are defined as follows:</p>
+          <p class="- topic/p " id="p_pyt_cgk_54b">For highlights:</p>
+          <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qyt_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?oxy_custom_start type="oxy_content_highlight" color="140,255,140"?&gt;
+&lt;?oxy_custom_end?&gt;           </codeblock>
+          <p class="- topic/p " id="p_ryt_cgk_54b">For comments:</p>
+          <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_syt_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?oxy_comment_start author="dan" timestamp="20201102T092905+0200" comment="Test"?&gt;
+&lt;?oxy_comment_end?&gt;</codeblock>
+          <p class="- topic/p " id="p_tyt_cgk_54b">For inserted text:</p>
+          <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_uyt_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?oxy_insert_start author="dan" timestamp="20201102T093034+0200"?&gt;
+&lt;?oxy_insert_end?&gt;</codeblock>
+          <p class="- topic/p " id="p_vyt_cgk_54b">Make sure all the ending processing instructions are located before the root element
+            end tag.</p>
+        </steps-informal>
+      </remedy></troubleSolution></troublebody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_troubleshooting.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Troubleshooting</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Information about fixing publishing issues</desc></link><link class="- topic/link " format="dita" href="dcpp_the_xpath_function_format_date_does_not_format_using_the_specified_locale.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>The format-date() XPath Function Does Not Respect the Specified Locale</linktext></link><link class="- topic/link " format="dita" href="dcpp_unexpected_page_break_before_after_element.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Unexpected Page Break Before or After an Element</linktext></link></linkpool></related-links></troubleshooting>

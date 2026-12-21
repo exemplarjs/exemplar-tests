@@ -1,0 +1,834 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr_publishing_template_contents" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Publishing Template Package Contents for WebHelp Responsive Customizations</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">Publishing template package</indexterm></indexterm>
+        
+      </keywords>
+      <keywords class="- topic/keywords ">
+        
+        
+        
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_shn_cgk_54b">An <term class="- topic/term ">Oxygen Publishing Template</term> package for WebHelp output must contain a template
+      descriptor file and at least one CSS file, and may contain other resources (such as graphics,
+      XHTML files, XSLT files, etc.). All the template resources can be stored in either a ZIP
+      archive or in a folder. It is recommended to use a ZIP archive because it is easier to share
+      with others.</p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr-publishing-template-2.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Publishing Templates</linktext></link><link class="- topic/link " format="dita" href="whr-pt-feature-gallery.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Publishing Templates Gallery</linktext></link><linkpool class="- topic/linkpool "><link class="- topic/link " format="dita" href="html_page_templates.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>HTML Page Layout Files</linktext></link></linkpool></linkpool></related-links><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="template_descritpor_file" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Template Descriptor File</title>
+    <prolog class="- topic/prolog ">
+      <metadata class="- topic/metadata ">
+        <keywords class="- topic/keywords ">
+          <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">Publishing template descriptor
+            file</indexterm></indexterm>
+          
+        </keywords>
+      </metadata>
+    </prolog>
+    <body class="- topic/body ">
+      <p class="- topic/p " id="p_thn_cgk_54b">Each publishing template includes a descriptor file that defines the meta-data associated
+        with the template. It is an XML file that defines all the resources included in a template
+        (such as CSS files, images, JS files, and transformation parameters).</p>
+      <note class="- topic/note " id="note_qvn_fqv_ckc" type="important">The template descriptor file must have the
+          <filepath class="+ topic/ph sw-d/filepath ">.opt</filepath> file extension and must be located in the template's root
+        folder.</note>
+      <p class="- topic/p " id="p_vhn_cgk_54b">A template descriptor might look like this:</p>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_whn_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+    &lt;name&gt;Flowers&lt;/name&gt;
+
+    &lt;webhelp&gt;
+        &lt;tags&gt;
+            &lt;tag&gt;tree&lt;/tag&gt;
+            &lt;tag&gt;light&lt;/tag&gt;
+        &lt;/tags&gt;
+        &lt;preview-image file="flowers-tree.png"/&gt;
+        
+        &lt;!-- Resources (CSS, favicon, logo and others) --&gt;
+        &lt;resources&gt;
+            &lt;!-- Main CSS file --&gt;
+            &lt;css file="flowers.css"/&gt;
+            
+             &lt;!-- Resources to copy to the output folder --&gt;
+            &lt;fileset&gt;
+                &lt;include name="resources/**/*"/&gt;
+                &lt;exclude name="resources/**/.svn"/&gt;
+                &lt;exclude name="resources/**/.git"/&gt;
+            &lt;/fileset&gt;
+        &lt;/resources&gt;
+        
+        &lt;parameters&gt;
+            &lt;parameter name="webhelp.show.main.page.tiles" value="no"/&gt;
+            &lt;parameter name="webhelp.show.main.page.toc" value="yes"/&gt;
+            &lt;parameter name="webhelp.top.menu.depth" value="3"/&gt;
+        &lt;/parameters&gt;
+    &lt;/webhelp&gt;
+&lt;/publishing-template&gt;</codeblock>
+      <note class="- topic/note " id="note_xhn_cgk_54b" type="tip">It is recommended to edit the template descriptor in <b class="+ topic/ph hi-d/b ">Oxygen XML
+          Editor/Author</b> because it provides content completion and validation support.</note>
+      <section class="- topic/section " id="template_name_and_description">
+        <title class="- topic/title ">Template Name and Description</title>
+        <p class="- topic/p " id="p_yhn_cgk_54b">Each template descriptor file requires a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">name</xmlelement> element. This
+          information is displayed as the name of the template in the transformation scenario dialog
+          box. </p>
+        <p class="- topic/p " id="p_zhn_cgk_54b">Optionally, you can include a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">description</xmlelement> and it displayed when
+          the user hovers over the template in the transformation scenario dialog box.</p>
+        <p class="- topic/p " id="p_a3n_cgk_54b">
+          <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_b3n_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+    &lt;name&gt;Lorem Ipsum&lt;/name&gt;
+    &lt;description&gt;Lorem ipsum dolor sit amet, consectetur adipiscing elit&lt;/description&gt;
+    ...</codeblock>
+        </p>
+      </section>
+      <section class="- topic/section " id="template_author">
+        <title class="- topic/title ">Template Author</title>
+        <p class="- topic/p " id="p_c3n_cgk_54b">Optionally, you can include author information in the descriptor file and it displayed
+          when the user hovers over the template in the transformation scenario dialog box. This
+          information might be useful if users run into an issue or have questions about a certain
+          template.</p>
+        <p class="- topic/p " id="p_d3n_cgk_54b">If you include the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">author</xmlelement> element, a
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">name</xmlelement> is required and optionally you can include
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">email</xmlelement>, <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">organization</xmlelement>, and
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">organizationUrl</xmlelement> information.</p>
+        <p class="- topic/p " id="p_e3n_cgk_54b">
+          <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_f3n_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+    ...
+    &lt;author&gt;
+      &lt;name&gt;John Doe&lt;/name&gt;
+      &lt;email&gt;jdoe@example.com&lt;/email&gt;
+      &lt;organization&gt;ACME&lt;/organization&gt;
+      &lt;organizationUrl&gt;http://www.example.com/jdoe&lt;/organizationUrl&gt;
+    &lt;/author&gt;
+    ...</codeblock>
+        </p>
+      </section>
+      <section class="- topic/section " id="webhelp_element">
+        <title class="- topic/title ">Webhelp Element</title>
+        <p class="- topic/p " id="p_g3n_cgk_54b">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">webhelp</xmlelement> element contains various details
+          that define the WebHelp Responsive output. It is a required element if you intend on using
+          a WebHelp Responsive transformation scenario. The elements that are allowed in this
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">webhelp</xmlelement> section specify the <xref class="- topic/xref " format="dita" href="#template_descritpor_file/template_tags" type="section"><?ditaot usertext?>template tags</xref>, <xref class="- topic/xref " format="dita" href="#template_descritpor_file/template_preview_image" type="section"><?ditaot usertext?>template preview
+            image</xref>, <xref class="- topic/xref " format="dita" href="#template_resources" type="topic"><?ditaot usertext?>resources</xref> (such as
+          CSS, JS, fonts, logos), <xref class="- topic/xref " format="dita" href="#transformation_parameters" type="topic"><?ditaot usertext?>transformation parameters</xref>, <xref class="- topic/xref " format="dita" href="#html_fragment_extension_points" type="topic"><?ditaot usertext?>HTML fragment extensions</xref> (used to add fragments to placeholders),
+            <xref class="- topic/xref " format="dita" href="#xslt_extension_points" type="topic"><?ditaot usertext?>XSLT extensions</xref>, or <xref class="- topic/xref " href="html_page_templates.dita" type="topic"><?ditaot usertext?>HTML page layout files</xref>.</p>
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_h3n_cgk_54b" outputclass="language-xml" xml:space="preserve">    &lt;webhelp&gt;
+        &lt;tags&gt;
+          ...
+        &lt;/tags&gt;
+        &lt;preview-image file="MyPreview.png"/&gt;
+
+        &lt;resources&gt;
+          ...
+        &lt;/resources&gt;
+
+        &lt;html-page-layout-files&gt;
+          ...
+        &lt;/html-page-layout-files&gt;
+
+        &lt;parameters&gt;
+          ...
+        &lt;/parameters&gt;
+    &lt;/webhelp&gt;</codeblock>
+      </section>
+      <section class="- topic/section " id="template_tags">
+        <title class="- topic/title ">Template Tags</title>
+        <p class="- topic/p " id="p_i3n_cgk_54b">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">tags</xmlelement> section provides meta information about the template
+          (such as layout type or color theme). Each <i class="+ topic/ph hi-d/i ">tag</i> is displayed at the top of the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Templates</uicontrol> tab window in the transformation scenario dialog box
+          and they help the user filter and find particular templates.</p>
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_j3n_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+    ...
+    &lt;webhelp&gt;
+      &lt;tags&gt;
+        &lt;tag&gt;tree&lt;/tag&gt;
+        &lt;tag&gt;dark&lt;/tag&gt;
+      &lt;/tags&gt;</codeblock>
+      </section>
+      <section class="- topic/section " id="template_preview_image">
+        <title class="- topic/title ">Template Preview Image</title>
+        <p class="- topic/p " id="p_k3n_cgk_54b">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">preview-image</xmlelement> element is used to specify an image that will
+          be displayed in the transformation scenario dialog box. It provides a visual
+          representation of the template to help the user select the right template. The image
+          dimensions should be <codeph class="+ topic/ph pr-d/codeph ">200 x 115</codeph> pixels and the supported image formats
+          are: <codeph class="+ topic/ph pr-d/codeph ">JPEG</codeph>, <codeph class="+ topic/ph pr-d/codeph ">PNG</codeph>, or <codeph class="+ topic/ph pr-d/codeph ">GIF</codeph>.</p>
+        <p class="- topic/p " id="p_l3n_cgk_54b">You can also include an <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">online-preview-url</xmlelement> element to specify
+          the URL of a published sample of your template. This will display an <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/OnlinePreview16.png" placement="inline"/>Online preview</uicontrol> icon in the bottom-right
+          corner the image in the transformation scenario dialog box and if the user clicks that
+          icon, it will open the specified URL in their default
+          browser.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_m3n_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+    ...
+    &lt;webhelp&gt;
+      ...
+      &lt;preview-image file="ashes/ashes-tree.png"/&gt;
+      &lt;online-preview-url&gt;https://www.example.com/samples/tiles/ashes&lt;/online-preview-url&gt;</codeblock></p>
+      </section>
+    </body>
+  </topic>
+  <topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="template_resources" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Template Resources</title>
+    <prolog class="- topic/prolog ">
+      <metadata class="- topic/metadata ">
+        <keywords class="- topic/keywords ">
+          <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">Publishing template resources</indexterm></indexterm>
+          
+        </keywords>
+      </metadata>
+    </prolog>
+    <body class="- topic/body ">
+      <p class="- topic/p " id="p_n3n_cgk_54b">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">resources</xmlelement> section of the descriptor file specifies a set of
+        resources (CSS, JS, fonts, logos, graphics, etc.) that are used to customize various
+        components in the generated output. These resources will be copied to the output folder
+        during the transformation process. At least one CSS file must be included, while the other
+        types of resources are optional.</p>
+      <note class="- topic/note " id="note_ygn_szs_frb" type="important">All paths set in the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">file</xmlatt>
+        attribute must be relative.</note>
+      <p class="- topic/p " id="p_o3n_cgk_54b">This section is defined using the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">resources</xmlelement>
+        element and the types of resources that can be specified include:<ul class="- topic/ul " id="ul_p3n_cgk_54b">
+          <li class="- topic/li " id="li_q3n_cgk_54b"><b class="+ topic/ph hi-d/b ">CSS files</b> - One or more CSS files that will define the
+            styles of all generated HTML pages. They are referenced using the
+              <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">css</xmlelement> element.</li>
+          <li class="- topic/li " id="li_r3n_cgk_54b"><b class="+ topic/ph hi-d/b ">Favicon</b> - You can specify the path to an image for the
+              <term class="- topic/term ">favicon</term> associated with your website. It is referenced using the
+              <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">favicon</xmlelement> element.</li>
+          <li class="- topic/li " id="li_s3n_cgk_54b"><b class="+ topic/ph hi-d/b ">Logo</b> - You can specify the path to a logo image that will
+            be displayed in the left side of the output header. It is referenced using the
+              <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">logo</xmlelement> element. Optionally, you can also specify:<ul class="- topic/ul " id="ul_t3n_cgk_54b">
+              <li class="- topic/li " id="li_u3n_cgk_54b"><xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">target-url</xmlatt> - Redirects the user to the
+                specified URL if they click the logo in the output.</li>
+              <li class="- topic/li "><xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">new-tab</xmlatt> - Opens the target URL in a new browser tab.</li>
+              <li class="- topic/li " id="li_v3n_cgk_54b"><xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">alt</xmlatt> - Provides an alternate text for the logo
+                image. </li>
+            </ul></li>
+          <li class="- topic/li " id="li_x3n_cgk_54b"><b class="+ topic/ph hi-d/b ">Additional Resources (graphics, JS, fonts, folders)</b> - For
+            other resources (such as images referenced in CSS, JavaScript, fonts, entire folders,
+            etc.) that need to be included in the output, you need to instruct the transformation to
+            include them in the output folder. You can specify one or more sets of additional
+            resources to be copied to the output folder by using the
+              <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">fileset</xmlelement> element and you can use one or more
+              <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">include</xmlelement> and <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">exclude</xmlelement> elements. This
+            semantic is similar to the <xref class="- topic/xref " format="html" href="https://ant.apache.org/manual/Types/fileset.html" scope="external"><?ditaot usertext?>ANT FileSet</xref>.</li>
+        </ul><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_y3n_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+    ...
+    &lt;webhelp&gt;
+      ...                
+      &lt;resources&gt;            
+          &lt;css file="css/custom_styles.css"/&gt;
+          &lt;css file="css/custom_fonts.css"/&gt;
+
+          &lt;favicon file="images/favicon.png"/&gt;
+
+          &lt;logo 
+           file="images/logo.png" 
+           target-url="http://www.example.com"
+           alt="Alternate text for the logo image"
+           new-tab="true"/&gt;
+
+          &lt;js-amd-module file="js/template-main.js"/&gt;
+
+          &lt;fileset&gt;
+              &lt;include name="common/**/*"/&gt;
+              &lt;include name="JS/**/*"/&gt;              
+              &lt;exclude name="**/*.svn"/&gt;
+              &lt;exclude name="**/*.git"/&gt;
+          &lt;/fileset&gt;
+      &lt;/resources&gt;</codeblock></p>
+      <note class="- topic/note " id="note_z3n_cgk_54b" type="remember">All relative paths specified in the descriptor
+        file are relative to the template root folder.</note>
+      <p class="- topic/p " id="p_ajn_cgk_54b">The resources specified in the template descriptor are copied to the following output
+        folder: <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/glossentry-wh-out-dir.dita" keyref="glossentry-wh-out-dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webhelp-responsive ope" type="glossentry"><?ditaot usertext?>[WebHelp_OUTPUT_DIR]</term>/oxygen-webhelp/template</filepath>. The following graphic
+        illustrates the mapping between the template resources and the location where they will be
+        copied to the output folder:</p>
+      <p class="- topic/p " id="p_bjn_cgk_54b">
+        <fig class="- topic/fig " id="fig_cjn_cgk_54b">
+          <title class="- topic/title ">Template Resources Mapping</title>
+          <image class="- topic/image " href="../img/whr-publishing-Template-resources.png" placement="inline"/>
+        </fig>
+      </p>
+    </body>
+    <related-links class="- topic/related-links ">
+      <linklist class="- topic/linklist ">
+        <title class="- topic/title ">Related Information:</title>
+        <link class="- topic/link " href="add-favicon-webhelp.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">How to Add a Favicon in WebHelp Systems</linktext></link>
+      </linklist>
+    </related-links>
+  </topic>
+  <topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="transformation_parameters" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Transformation Parameters</title>
+    <prolog class="- topic/prolog ">
+      <metadata class="- topic/metadata ">
+        <keywords class="- topic/keywords ">
+          <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">Publishing template transformation
+            parameters</indexterm></indexterm>
+          
+        </keywords>
+      </metadata>
+    </prolog>
+    <body class="- topic/body ">
+      <p class="- topic/p " id="p_djn_cgk_54b">You can also set one or more WebHelp transformation parameters in the descriptor
+        file.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ejn_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+    ...    
+    &lt;webhelp&gt;
+      ...
+      &lt;parameters&gt;
+        &lt;parameter 
+          name="webhelp.show.main.page.toc" 
+          value="yes"/&gt;
+        &lt;parameter 
+          name="webhelp.top.menu.depth" 
+          value="3"/&gt;        
+        &lt;parameter 
+          name="webhelp.fragment.welcome" 
+          value="html-fragment/webhelp.fragment.welcome.html" 
+          type="filePath"/&gt;        
+      &lt;/parameters&gt;
+    &lt;/webhelp&gt;</codeblock></p>
+      <p class="- topic/p " id="p_fjn_cgk_54b">The following information can be specified in the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">parameter</xmlelement>
+        element:</p>
+      <p class="- topic/p " id="p_gjn_cgk_54b">
+        <dl class="- topic/dl " id="dl_hjn_cgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_ijn_cgk_54b">
+            <dt class="- topic/dt ">Parameter name</dt>
+            <dd class="- topic/dd ">The name of the parameter. It may be one of the <xref class="- topic/xref " href="webhelp-responsive-plugin-additional-parameters.dita#webhelp-responsive-plugin-additional-parameters" type="topic"><?ditaot usertext?>WebHelp Responsive transformation parameters</xref> or a <xref class="- topic/xref " format="html" href="http://www.dita-ot.org/dev/parameters/parameters-base-html.html" keyref="dot-parameters-base-html" product="author developer editor authorEclipse developerEclipse editorEclipse webhelp-responsive ope" scope="external"><?ditaot usertext?>DITA-OT HTML-based output parameter</xref>.<note class="- topic/note " id="note_jjn_cgk_54b" type="note">It is not recommended to specify an input/output parameter in the
+                descriptor file (such as the input Map, DITAVAL file, or temporary
+                directory).</note><note class="- topic/note " id="note_kjn_cgk_54b" type="attention">JVM arguments like <term class="- topic/term ">-Xmx</term> cannot
+                be specified as a transformation parameter.</note></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_ljn_cgk_54b">
+            <dt class="- topic/dt ">Parameter Value</dt>
+            <dd class="- topic/dd ">The value of the parameter. It should be a relative path to the template root folder
+              for file paths parameters.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_mjn_cgk_54b">
+            <dt class="- topic/dt ">Parameter Type</dt>
+            <dd class="- topic/dd ">The type of the parameter: <codeph class="+ topic/ph pr-d/codeph ">string</codeph> or <codeph class="+ topic/ph pr-d/codeph ">filepath</codeph>. The
+                <codeph class="+ topic/ph pr-d/codeph ">string</codeph> value is default.</dd>
+          </dlentry>
+        </dl>
+      </p>
+      <p class="- topic/p " id="p_njn_cgk_54b">After <xref class="- topic/xref " href="ope-create-publishing-template.dita#ope-create-publishing-template" type="topic"><?ditaot usertext?>creating a publishing template</xref> and <xref class="- topic/xref " href="whr-publishing-template-apply-transformation.dita#whr-publishing-template-apply-transformation" type="task"><?ditaot usertext?>adding it to the templates gallery</xref>, when you select the template in the
+        transformation scenario dialog box, the <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab will automatically be
+        updated to include the parameters defined in the descriptor file. These parameters are
+        displayed in italics.</p>
+    </body>
+  </topic>
+  <topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="xslt_extension_points" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">XSLT Extension Points</title>
+    <prolog class="- topic/prolog ">
+      <metadata class="- topic/metadata ">
+        <keywords class="- topic/keywords ">
+          <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">Publishing template XSLT
+            extensions</indexterm></indexterm>
+          
+        </keywords>
+      </metadata>
+    </prolog>
+    <body class="- topic/body ">
+      <p class="- topic/p " id="p_ojn_cgk_54b">The publishing templates can include one or more <xref class="- topic/xref " href="whr-responsive-override-xslt-dita-xslt-import.dita" type="topic"><?ditaot usertext?>supported XSLT extension
+          points</xref>. They are helpful when you want to change the structure of the HTML pages
+        that are primarily generated from XSLT processing. They can be specified using the
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xslt</xmlelement> element in the descriptor file using the following
+        structure:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_pjn_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+    ...
+    &lt;webhelp&gt;
+        ...        
+        &lt;xslt&gt;
+            &lt;extension 
+              id="com.oxygenxml.webhelp.xsl.dita2webhelp"
+              file="xsl/customDita2webhelp.xsl"/&gt;
+            &lt;extension
+              id="com.oxygenxml.webhelp.xsl.createMainPage"
+              file="xsl/customMainPage.xsl"/&gt;
+        &lt;/xslt&gt;</codeblock></p>
+      <p class="- topic/p " id="p_qjn_cgk_54b">For a full list of the supported extension points, see: <xref class="- topic/xref " href="whr-responsive-override-xslt-dita-xslt-import.dita" keyref="whr-xslt-extension-points" type="topic"><?ditaot usertext?>XSLT-Import and XSLT-Parameter Extension
+          Points</xref>.<note class="- topic/note " id="note_rjn_cgk_54b">You can read the value of a WebHelp transformation parameter from your
+          XSLT extension stylesheets by using the <codeph class="+ topic/ph pr-d/codeph ">getParameter(param.name)</codeph> function
+          from the <codeph class="+ topic/ph pr-d/codeph ">http://www.oxygenxml.com/functions</codeph> namespace.</note></p>
+    </body>
+  </topic>
+  <topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="html_fragment_extension_points" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">HTML Fragment Placeholders</title>
+    <prolog class="- topic/prolog ">
+      <metadata class="- topic/metadata ">
+        <keywords class="- topic/keywords ">
+          <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">Publishing template HTML
+            fragments</indexterm></indexterm>
+          
+        </keywords>
+      </metadata>
+    </prolog>
+    <body class="- topic/body ">
+      <p class="- topic/p " id="p_c4r_v3t_s4b">The HTML pages contain component placeholders that can be used to insert
+        custom HTML fragments either by specifying a <b class="+ topic/ph hi-d/b ">well-formed</b> XHTML fragment or
+        referencing a path to a file that contains a <b class="+ topic/ph hi-d/b ">well-formed</b> XHTML fragment (for details
+        on how the file or fragment needs to be constructed, see <xref class="- topic/xref " href="wh-add-custom-html.dita" type="topic"><?ditaot gentext?>How to Insert Custom HTML Content</xref>).</p>
+      <p class="- topic/p " id="p_d4r_v3t_s4b">These fragments and their placeholder location are defined in the
+        descriptor file using a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">fragment</xmlelement> element inside the
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">html-fragments</xmlelement> section. You can specify one or more HTML fragment
+        extension points in the descriptor file using the following
+        structure:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_sjn_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+    ...    
+    &lt;webhelp&gt;
+      ...
+      &lt;html-fragments&gt;
+        &lt;fragment 
+          file="html-fragments/webhelp_fragment_welcome.html" 
+          placeholder="webhelp.fragment.welcome"/&gt;
+        &lt;fragment 
+          file="html-fragments/webhelp_fragment_footer.html" 
+          placeholder="webhelp.fragment.footer"/&gt;
+      &lt;/html-fragments&gt;</codeblock></p>
+      <p class="- topic/p " id="p_tjn_cgk_54b">Some of these placeholders are left empty in the default output configurations, but you can
+        use them to insert custom content. </p>
+      <p class="- topic/p " id="p_ujn_cgk_54b">Each placeholder has an associated parameter value in the
+        transformation. Some of the placeholder parameters are global and can be used in all type of
+        pages (<i class="+ topic/ph hi-d/i ">main page</i>, <i class="+ topic/ph hi-d/i ">topic page</i>, <i class="+ topic/ph hi-d/i ">search results page</i>, <i class="+ topic/ph hi-d/i ">index terms
+          page</i>), while others are applicable for certain type of pages. The following diagram
+        illustrates the predefined placeholders that are global (can be used in any of the types of
+        pages.</p>
+      <p class="- topic/p " id="p_vjn_cgk_54b">
+        <fig class="- topic/fig " id="fig_fgc_cks_rcb">
+          <title class="- topic/title ">Global Predefined Placeholders Diagram</title>
+          <p class="- topic/p " id="p_wjn_cgk_54b">
+            <imagemap class="+ topic/fig ut-d/imagemap " id="imagemap_ls5_wcl_n4b">
+              <image class="- topic/image " href="../img/webhelp_parameters_list.png" id="image_ggc_cks_rcb" placement="inline"/>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">rect</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">34, 16, 660, 39</coords>
+                <xref class="- topic/xref " format="dita" href="#html_fragment_extension_points/webhelp-fragment-head" type="li"><?ditaot usertext?>Header</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">rect</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">34, 40, 664, 59</coords>
+                <xref class="- topic/xref " format="dita" href="#html_fragment_extension_points/webhelp-fragment-after-header" type="li"><?ditaot usertext?>After Header</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">rect</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">36, 72, 662, 93</coords>
+                <xref class="- topic/xref " format="dita" href="#html_fragment_extension_points/webhelp-fragment-before-body" type="li"><?ditaot usertext?>Before Body</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">rect</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">33, 94, 72, 115</coords>
+                <xref class="- topic/xref " format="dita" href="#html_fragment_extension_points/webhelp-fragment-before-logo-title" type="li"><?ditaot usertext?>Before Logo and Title</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">rect</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">160, 92, 195, 115</coords>
+                <xref class="- topic/xref " format="dita" href="#html_fragment_extension_points/webhelp-fragment-after-logo-title" type="li"><?ditaot usertext?>After Logo and Title</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">rect</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">279, 91, 312, 113</coords>
+                <xref class="- topic/xref " format="dita" href="#html_fragment_extension_points/webhelp-fragment-before-top-menu" type="li"><?ditaot usertext?>Beforer Top Menu</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">rect</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">614, 94, 641, 112</coords>
+                <xref class="- topic/xref " format="dita" href="#html_fragment_extension_points/webhelp-fragment-after-top-menu" type="li"><?ditaot usertext?>After Top Menu</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">rect</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">32, 116, 659, 141</coords>
+                <xref class="- topic/xref " format="dita" href="#html_fragment_extension_points/webhelp-fragment-before-search-input" type="li"><?ditaot usertext?>Before Search Input</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">rect</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">29, 160, 662, 184</coords>
+                <xref class="- topic/xref " format="dita" href="#html_fragment_extension_points/webhelp-fragment-after-search-input" type="li"><?ditaot usertext?>After Search Input</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">rect</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">30, 186, 660, 210</coords>
+                <xref class="- topic/xref " format="dita" href="#html_fragment_extension_points/webhelp-fragment-before-main-content-area" type="li"><?ditaot usertext?>Before Main Content</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">rect</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">29, 285, 662, 307</coords>
+                <xref class="- topic/xref " format="dita" href="#html_fragment_extension_points/webhelp-fragment-after-main-content-area" type="li"><?ditaot usertext?>After Main Content</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">rect</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">30, 314, 662, 335</coords>
+                <xref class="- topic/xref " format="dita" href="#html_fragment_extension_points/webhelp-fragment-footer" type="li"><?ditaot usertext?>Footer</xref>
+              </area>
+              <area class="+ topic/figgroup ut-d/area ">
+                <shape class="+ topic/keyword ut-d/shape " translate="no">rect</shape>
+                <coords class="+ topic/ph ut-d/coords " translate="no">29, 340, 663, 359</coords>
+                <xref class="- topic/xref " format="dita" href="#html_fragment_extension_points/webhelp-fragment-after-body" type="li"><?ditaot usertext?>After Body</xref>
+              </area>
+            </imagemap>
+          </p>
+        </fig>
+      </p>
+      <section class="- topic/section " id="section_bj5_dxs_54b">
+        <title class="- topic/title ">Global Placeholder Parameters</title>
+        <p class="- topic/p " id="p_cj5_dxs_54b">The following placeholder parameters can be used in any of the type of
+          pages (<i class="+ topic/ph hi-d/i ">main page</i>, <i class="+ topic/ph hi-d/i ">topic page</i>, <i class="+ topic/ph hi-d/i ">search results page</i>, <i class="+ topic/ph hi-d/i ">index terms
+            page</i>). The parameter values can be either a <b class="+ topic/ph hi-d/b ">well-formed</b> XHTML fragment or a
+          path to a file that contains a <b class="+ topic/ph hi-d/b ">well-formed</b> XHTML fragment:<ul class="- topic/ul " id="ul_u32_jxs_54b">
+            <li class="- topic/li " id="webhelp-fragment-head"><b class="+ topic/ph hi-d/b ">1 = webhelp.fragment.header</b> - Displays the
+              specified XHTML fragment in the header section.</li>
+            <li class="- topic/li " id="webhelp-fragment-after-header"><b class="+ topic/ph hi-d/b ">2 = webhelp.fragment.after.header</b> - Displays the
+              specified XHTML fragment after the header section.</li>
+            <li class="- topic/li " id="webhelp-fragment-before-body"><b class="+ topic/ph hi-d/b ">3 = webhelp.fragment.before.body</b> - Displays the specified
+              XHTML fragment before the body.</li>
+            <li class="- topic/li " id="webhelp-fragment-before-logo-title"><b class="+ topic/ph hi-d/b ">4 = webhelp.fragment.before.logo_and_title</b> - Displays the
+              specified XHTML fragment before the logo and title.</li>
+            <li class="- topic/li " id="webhelp-fragment-after-logo-title"><b class="+ topic/ph hi-d/b ">5 = webhelp.fragment.after.logo_and_title</b> - Displays the
+              specified XHTML fragment after the logo and title.</li>
+            <li class="- topic/li " id="webhelp-fragment-before-top-menu"><b class="+ topic/ph hi-d/b ">6 = webhelp.fragment.before.top_menu</b> - Displays the
+              specified XHTML fragment before the top menu.</li>
+            <li class="- topic/li " id="webhelp-fragment-after-top-menu"><b class="+ topic/ph hi-d/b ">7 = webhelp.fragment.after.top_menu</b> - Displays the
+              specified XHTML fragment after the top menu.</li>
+            <li class="- topic/li " id="webhelp-fragment-before-search-input"><b class="+ topic/ph hi-d/b ">8 = webhelp.fragment.before.search.input</b> - Displays the
+              specified XHTML fragment before the search input component.</li>
+            <li class="- topic/li " id="webhelp-fragment-after-search-input"><b class="+ topic/ph hi-d/b ">9 = webhelp.fragment.after.search.input</b> - Displays the
+              specified XHTML fragment after the search input component.</li>
+            <li class="- topic/li " id="webhelp-fragment-before-main-content-area"><b class="+ topic/ph hi-d/b ">10 = webhelp.fragment.before.main.content.area</b> - Displays
+              the specified XHTML fragment before the main content area</li>
+            <li class="- topic/li " id="webhelp-fragment-after-main-content-area"><b class="+ topic/ph hi-d/b ">11 = webhelp.fragment.after.main.content.area</b> - Displays
+              the specified XHTML fragment after the main content area.</li>
+            <li class="- topic/li " id="webhelp-fragment-footer"><b class="+ topic/ph hi-d/b ">12 = webhelp.fragment.footer</b> - Displays the specified
+              XHTML fragment in the footer section.</li>
+            <li class="- topic/li " id="webhelp-fragment-after-body"><b class="+ topic/ph hi-d/b ">13 = webhelp.fragment.after.body</b> - Displays the specified
+              XHTML fragment after the body.</li>
+          </ul></p>
+      </section>
+      <section class="- topic/section " id="section_ayh_tys_54b">
+        <title class="- topic/title ">Main Page Placeholder Parameters</title>
+        <p class="- topic/p " id="p_byh_tys_54b">The following placeholder parameters can be used in the <i class="+ topic/ph hi-d/i ">main
+            page</i>. The parameter values can be either a <b class="+ topic/ph hi-d/b ">well-formed</b> XHTML fragment or a
+          path to a file that contains a <b class="+ topic/ph hi-d/b ">well-formed</b> XHTML fragment:<ul class="- topic/ul " id="ul_cyh_tys_54b">
+            <li class="- topic/li " id="li_dyh_tys_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.header.main.page</b> - Displays the
+              specified XHTML fragment in the header section.</li>
+            <li class="- topic/li " id="li_eyh_tys_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.after.header.main.page</b> - Displays the
+              specified XHTML fragment after the header section.</li>
+            <li class="- topic/li " id="li_fyh_tys_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.before.body.main.page</b> - Displays the
+              specified XHTML fragment before the body.</li>
+            <li class="- topic/li " id="li_kyh_tys_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.before.search.input.main.page</b> - Displays
+              the specified XHTML fragment before the search input component.</li>
+            <li class="- topic/li " id="li_lyh_tys_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.after.search.input.main.page</b> - Displays
+              the specified XHTML fragment after the search input component.</li>
+            <li class="- topic/li " id="li_myh_tys_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.before.main.content.area.main.page</b> -
+              Displays the specified XHTML fragment before the main content area</li>
+            <li class="- topic/li " id="li_nyh_tys_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.after.main.content.area.main.page</b> -
+              Displays the specified XHTML fragment after the main content area.</li>
+            <li class="- topic/li " id="li_pyh_tys_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.after.body.main.page</b> - Displays the
+              specified XHTML fragment after the body.</li>
+            <li class="- topic/li " id="li_vnb_czs_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.before.toc_or_tiles</b> - Displays the
+              specified XHTML fragment before the main table of contents or tiles component on the
+              main page.</li>
+            <li class="- topic/li " id="li_evc_czs_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.after.toc_or_tiles</b> - Displays the
+              specified XHTML fragment after the main table of contents or tiles component on the
+              main page.</li>
+          </ul></p>
+      </section>
+      <section class="- topic/section " id="section_i5j_lzs_54b">
+        <title class="- topic/title ">Topic Page Placeholder Parameters</title>
+        <p class="- topic/p " id="p_j5j_lzs_54b">The following placeholder parameters can be used in the <i class="+ topic/ph hi-d/i ">topic
+            page</i>. The parameter values can be either a <b class="+ topic/ph hi-d/b ">well-formed</b> XHTML fragment or a
+          path to a file that contains a <b class="+ topic/ph hi-d/b ">well-formed</b> XHTML fragment:<ul class="- topic/ul " id="ul_k5j_lzs_54b">
+            <li class="- topic/li " id="li_l5j_lzs_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.header.topic.page</b> - Displays the
+              specified XHTML fragment in the header section.</li>
+            <li class="- topic/li " id="li_m5j_lzs_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.after.header.topic.page</b> - Displays the
+              specified XHTML fragment after the header section.</li>
+            <li class="- topic/li " id="li_n5j_lzs_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.before.body.topic.page</b> - Displays the
+              specified XHTML fragment before the body.</li>
+            <li class="- topic/li " id="li_o5j_lzs_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.before.search.input.topic.page</b> -
+              Displays the specified XHTML fragment before the search input component.</li>
+            <li class="- topic/li " id="li_p5j_lzs_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.after.search.input.topic.page</b> - Displays
+              the specified XHTML fragment after the search input component.</li>
+            <li class="- topic/li " id="li_q5j_lzs_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.before.main.content.area.topic.page</b> -
+              Displays the specified XHTML fragment before the main content area</li>
+            <li class="- topic/li " id="li_r5j_lzs_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.after.main.content.area.topic.page</b> -
+              Displays the specified XHTML fragment after the main content area.</li>
+            <li class="- topic/li " id="li_s5j_lzs_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.after.body.topic.page</b> - Displays the
+              specified XHTML fragment after the body.</li>
+            <li class="- topic/li " id="li_t5j_lzs_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.before.topic.toolbar</b> - Displays the
+              specified XHTML fragment before the toolbar buttons above the topic content in the
+              topic page.</li>
+            <li class="- topic/li " id="li_jxp_tzs_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.after.topic.toolbar</b> - Displays the
+              specified XHTML fragment after the toolbar buttons above the topic content in the
+              topic page.</li>
+            <li class="- topic/li " id="li_up2_5zs_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.before.topic.breadcrumb</b> - Displays the
+              specified XHTML fragment before the breadcrumb component in the topic page.</li>
+            <li class="- topic/li " id="li_ic4_xzs_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.after.topic.breadcrumb</b> - Displays the
+              specified XHTML fragment after the breadcrumb component in the topic page.</li>
+            <li class="- topic/li " id="li_t1l_yzs_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.before.publication.toc</b> - Displays the
+              specified XHTML fragment before the publication's table of contents component in the
+              topic page.</li>
+            <li class="- topic/li " id="li_uvb_b1t_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.after.publication.toc</b> - Displays the
+              specified XHTML fragment after the publication's table of contents component in the
+              topic page.</li>
+            <li class="- topic/li " id="li_g5x_b1t_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.before.topic.content</b> - Displays the
+              specified XHTML fragment before the topic's main content in the topic page.</li>
+            <li class="- topic/li " id="li_i2k_d1t_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.after.topic.content</b> - Displays the
+              specified XHTML fragment after the topic's main content in the topic page.</li>
+            <li class="- topic/li " id="li_lff_21t_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.before.feedback</b> - Displays the specified
+              XHTML fragment before the <b class="+ topic/ph hi-d/b ">Oxygen Feedback</b> commenting component in the topic
+              page.</li>
+            <li class="- topic/li " id="li_zhg_g1t_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.after.feedback</b> - Displays the specified
+              XHTML fragment after the <b class="+ topic/ph hi-d/b ">Oxygen Feedback</b> commenting component in the topic
+              page.</li>
+            <li class="- topic/li " id="li_vmb_h1t_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.before.topic.toc</b> - Displays the
+              specified XHTML fragment before the topic's table of contents component in the topic
+              page.</li>
+            <li class="- topic/li " id="li_j2t_h1t_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.after.topic.toc</b> - Displays the specified
+              XHTML fragment after the topic's table of contents component in the topic page.</li>
+          </ul></p>
+      </section>
+      <section class="- topic/section " id="section_p1d_j1t_54b">
+        <title class="- topic/title ">Search Results Page Placeholder Parameters</title>
+        <p class="- topic/p " id="p_q1d_j1t_54b">The following placeholder parameters can be used in the <i class="+ topic/ph hi-d/i ">search
+            results page</i>. The parameter values can be either a <b class="+ topic/ph hi-d/b ">well-formed</b> XHTML fragment
+          or a path to a file that contains a <b class="+ topic/ph hi-d/b ">well-formed</b> XHTML fragment:<ul class="- topic/ul " id="ul_r1d_j1t_54b">
+            <li class="- topic/li " id="li_s1d_j1t_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.header.search.page</b> - Displays the
+              specified XHTML fragment in the header section.</li>
+            <li class="- topic/li " id="li_t1d_j1t_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.after.header.search.page</b> - Displays the
+              specified XHTML fragment after the header section.</li>
+            <li class="- topic/li " id="li_u1d_j1t_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.before.body.search.page</b> - Displays the
+              specified XHTML fragment before the body.</li>
+            <li class="- topic/li " id="li_v1d_j1t_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.before.search.input.search.page</b> -
+              Displays the specified XHTML fragment before the search input component.</li>
+            <li class="- topic/li " id="li_w1d_j1t_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.after.search.input.search.page</b> -
+              Displays the specified XHTML fragment after the search input component.</li>
+            <li class="- topic/li " id="li_x1d_j1t_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.before.main.content.area.search.page</b> -
+              Displays the specified XHTML fragment before the main content area</li>
+            <li class="- topic/li " id="li_y1d_j1t_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.after.main.content.area.search.page</b> -
+              Displays the specified XHTML fragment after the main content area.</li>
+            <li class="- topic/li " id="li_z1d_j1t_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.after.body.search.page</b> - Displays the
+              specified XHTML fragment after the body.</li>
+            <li class="- topic/li " id="li_abd_j1t_54b"><b class="+ topic/ph hi-d/b ">webhelp.google.search.script</b> - Replaces the search input
+              component with a Google search component.</li>
+          </ul></p>
+      </section>
+      <section class="- topic/section " id="section_kmm_q1t_54b">
+        <title class="- topic/title ">Index Terms Page Placeholder Parameters</title>
+        <p class="- topic/p " id="p_lmm_q1t_54b">The following placeholder parameters can be used in the <i class="+ topic/ph hi-d/i ">search
+            results page</i>. The parameter values can be either a <b class="+ topic/ph hi-d/b ">well-formed</b> XHTML fragment
+          or a path to a file that contains a <b class="+ topic/ph hi-d/b ">well-formed</b> XHTML fragment:<ul class="- topic/ul " id="ul_mmm_q1t_54b">
+            <li class="- topic/li " id="li_nmm_q1t_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.header.terms.page</b> - Displays the
+              specified XHTML fragment in the header section.</li>
+            <li class="- topic/li " id="li_omm_q1t_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.after.header.terms.page</b> - Displays the
+              specified XHTML fragment after the header section.</li>
+            <li class="- topic/li " id="li_pmm_q1t_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.before.body.terms.page</b> - Displays the
+              specified XHTML fragment before the body.</li>
+            <li class="- topic/li " id="li_qmm_q1t_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.before.search.input.terms.page</b> -
+              Displays the specified XHTML fragment before the search input component.</li>
+            <li class="- topic/li " id="li_rmm_q1t_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.after.search.input.terms.page</b> - Displays
+              the specified XHTML fragment after the search input component.</li>
+            <li class="- topic/li " id="li_smm_q1t_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.before.main.content.area.terms.page</b> -
+              Displays the specified XHTML fragment before the main content area</li>
+            <li class="- topic/li " id="li_tmm_q1t_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.after.main.content.area.terms.page</b> -
+              Displays the specified XHTML fragment after the main content area.</li>
+            <li class="- topic/li " id="li_umm_q1t_54b"><b class="+ topic/ph hi-d/b ">webhelp.fragment.after.body.terms.page</b> - Displays the
+              specified XHTML fragment after the body.</li>
+          </ul></p>
+      </section>
+      <section class="- topic/section " id="section_dg5_kdt_54b">
+        <title class="- topic/title ">Using String Values in Placeholder Parameter Values</title>
+        <p class="- topic/p " id="p_eg5_kdt_54b">If you use strings for values of HTML fragment placeholder parameter
+          values, the string values are written to files in the transformation's temporary
+          directory. The values of the associated parameters reference the paths of the temporary
+          files. This means that the HTML fragments will have a uniform processing in the
+            <i class="+ topic/ph hi-d/i ">WebHelp's XSLT Module</i>.</p>
+        <p class="- topic/p " id="p_ftq_c2t_54b"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Example:</b></u></p>
+        <p class="- topic/p " id="p_rns_d2t_54b">Suppose the placeholder parameter has the following string
+          value:<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve"># String value
+webhelp.fragment.welcome = &lt;p&gt;This is an HTML paragraph.&lt;/p&gt;</codeblock></p>
+        <p class="- topic/p " id="p_udw_h2t_54b">A new file that contains the parameter's value is created:</p>
+        <p class="- topic/p " id="p_cbg_k2t_54b"><filepath class="+ topic/ph sw-d/filepath ">[temp-dir]/whr-html-fragments/webhelp_fragment_welcome.xml</filepath><codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;p&gt;This is an HTML paragraph.&lt;/p&gt;</codeblock></p>
+        <p class="- topic/p " id="p_x5r_m2t_54b">The parameter's value then
+          becomes:<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve"># Absolute file path as value
+webhelp.fragment.welcome= [temp-dir]/whr-html-fragments/webhelp_fragment_welcome.xml</codeblock></p>
+      </section>
+    </body>
+    <related-links class="- topic/related-links ">
+      <linklist class="- topic/linklist ">
+        <title class="- topic/title ">Related Information:</title>
+        <link class="- topic/link " href="wh-add-custom-html.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">How to Insert Custom HTML Content</linktext></link>
+      </linklist>
+    </related-links>
+  </topic>
+  <topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="id_svt_4c1_c2b" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">WebHelp Responsive Macros</title>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_jhl_bgk_54b">You can use the <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">whc:macro</codeph> layout component to specify a macro value (a
+      variable that will be expanded when the output files are generated).</p>
+    <p class="- topic/p " id="p_khl_bgk_54b">A macro has the following
+      syntax:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_lhl_bgk_54b" outputclass="language-ini" xml:space="preserve">${macro-name}</codeblock>or<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_mhl_bgk_54b" outputclass="language-ini" xml:space="preserve">${macro-name(macro-parameter)}</codeblock></p>
+    <p class="- topic/p " id="p_nhl_bgk_54b">A macro name can accept any alphanumeric characters, as well as the following characters:
+        <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">-</codeph> (minus), <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">_</codeph> (underscore), <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">.</codeph> (dot),
+        <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">:</codeph> (colon). The value of a parameter may contain any character except the
+        <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">}</codeph> (close curly bracket) character.</p>
+    <section class="- topic/section " id="implementations">
+      <title xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/title "><b class="+ topic/ph hi-d/b ">Implementations</b></title>
+      <p class="- topic/p " id="list_macro_implementations">The following <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">macros</i> are supported: <dl class="- topic/dl " id="dl_ohl_bgk_54b">
+          <dlentry class="- topic/dlentry " id="macro_i18n">
+            <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">i18n</dt>
+            <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">For localizing a
+              string.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_phl_bgk_54b" outputclass="language-ini" xml:space="preserve">${i18n(string.id)}</codeblock></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="macro_param">
+            <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">param</dt>
+            <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Returns the value of a transformation
+              parameter.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qhl_bgk_54b" outputclass="language-ini" xml:space="preserve">${param(webhelp.show.main.page.tiles)}</codeblock></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="macro_env">
+            <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">env</dt>
+            <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Returns the value of an environment
+              variable.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rhl_bgk_54b" outputclass="language-ini" xml:space="preserve">${env(JAVA_HOME)}</codeblock></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="macro_system-property">
+            <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">system-property</dt>
+            <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Returns the value of a system
+              property.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_shl_bgk_54b" outputclass="language-ini" xml:space="preserve">${system-property(os.name)}</codeblock></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="macro_timestamp">
+            <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">timestamp</dt>
+            <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Can be used to format the current date and time. Accepts a string (as a parameter)
+              that determines how the date and time will be formatted (format string or
+                <term class="- topic/term ">picture string</term> as it is known in the XSLT specification). The format
+              string must comply with the <xref class="- topic/xref " format="html" href="https://www.w3.org/TR/xslt20/#date-picture-string" scope="external"><?ditaot usertext?>rules of the XSLT <codeph class="+ topic/ph pr-d/codeph ">format-dateTime</codeph> function
+                specification</xref>.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_thl_bgk_54b" outputclass="language-ini" xml:space="preserve">${timestamp([h1]:[m01] [P] [M01]/[D01]/[Y0001])}</codeblock></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="macro_path">
+            <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">path</dt>
+            <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd "> Returns the path associated with the specified path ID. The following paths IDs are
+              supported: <ul class="- topic/ul " id="ul_uhl_bgk_54b">
+                <li class="- topic/li " id="li_vhl_bgk_54b"><b class="+ topic/ph hi-d/b ">oxygen-webhelp-output-dir</b> - The path to the output directory. The path is
+                  relative to the current HTML file.</li>
+                <li class="- topic/li " id="li_whl_bgk_54b"><b class="+ topic/ph hi-d/b ">oxygen-webhelp-assets-dir</b> - The path to the
+                    <filepath class="+ topic/ph sw-d/filepath ">oxygen-webhelp</filepath> subdirectory from the output directory. The
+                  path is relative to the current HTML file.</li>
+                <li class="- topic/li " id="li_xhl_bgk_54b"><b class="+ topic/ph hi-d/b ">oxygen-webhelp-template-dir</b> - The path to the template directory. The
+                  path is relative to the current HTML
+                  file.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_yhl_bgk_54b" outputclass="language-ini" xml:space="preserve">${path(oxygen-webhelp-template-dir)}  </codeblock></li>
+              </ul><note class="- topic/note " id="note_zhl_bgk_54b">New paths IDs can be added by overriding the
+                  <codeph class="+ topic/ph pr-d/codeph ">wh-macro-custom-path</codeph> template from
+                  <filepath class="+ topic/ph sw-d/filepath ">com.oxygenxml.webhelp.responsive\xsl\template\macroExpander.xsl</filepath>:
+                <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_a3l_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;!-- Extension template for expanding a custom path macro. --&gt;
+&lt;xsl:template name="wh-macro-custom-path"&gt;
+    &lt;xsl:param name="pathId"/&gt;
+    &lt;xsl:value-of select="$pathId"/&gt;
+&lt;/xsl:template&gt;     </codeblock></note></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="macro_map-xpath">
+            <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">map-xpath</dt>
+            <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Can be used to execute an XPath expression over the DITA map file from the temporary
+              directory. <note class="- topic/note " id="note_b3l_bgk_54b" type="tip">Available in all template layout HTML pages.
+              </note><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_c3l_bgk_54b" outputclass="language-ini" xml:space="preserve">${map-xpath(/map/title)}</codeblock></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="macro_topic-xpath">
+            <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">topic-xpath</dt>
+            <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Can be used to execute an XPath expression over the current topic. <note class="- topic/note " id="note_d3l_bgk_54b" type="tip">
+                Available only in the topic HTML page template
+                (<filepath class="+ topic/ph sw-d/filepath ">wt_topic.html</filepath>).</note><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_e3l_bgk_54b" outputclass="language-ini" xml:space="preserve">${topic-xpath(string-join(//shortdesc//text(), ' '))}</codeblock></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="macro_oxygen-webhelp-build-number">
+            <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">oxygen-webhelp-build-number</dt>
+            <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd "> Returns the current WebHelp distribution ID (build
+              number).<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_f3l_bgk_54b" outputclass="language-ini" xml:space="preserve">${oxygen-webhelp-build-number} </codeblock></dd>
+          </dlentry>
+        </dl></p>
+    </section>
+    <section class="- topic/section " id="extensibility">
+      <title xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/title ">Extensibility</title>
+      <p class="- topic/p " id="p_g3l_bgk_54b">To add new <term xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/term ">macros</term>, you can add an XSLT extension to overwrite the
+          <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh-macro-extension</codeph> template from the
+          <filepath xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph sw-d/filepath ">com.oxygenxml.webhelp.responsive\xsl\template\macroExpander.xsl</filepath>
+        file.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_h3l_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;!-- Extension template for expanding custom macro constructs --&gt;
+&lt;xsl:template name="wh-macro-extension"&gt;
+    &lt;xsl:param name="name"/&gt;
+    &lt;xsl:param name="params"/&gt;
+    &lt;xsl:param name="contextNode"/&gt;
+    &lt;xsl:param name="matchedString"/&gt;
+    
+    &lt;xsl:choose&gt;
+        &lt;xsl:when test="$contextNode instance of attribute()"&gt;
+            &lt;xsl:value-of select="$matchedString"/&gt;
+        &lt;/xsl:when&gt;
+        &lt;xsl:otherwise&gt;
+            &lt;xsl:message&gt;Cannot expand macro: 
+                [&lt;xsl:value-of select="$matchedString"/&gt;]&lt;/xsl:message&gt;
+            &lt;xsl:copy-of select="$contextNode"/&gt;
+        &lt;/xsl:otherwise&gt;
+    &lt;/xsl:choose&gt;
+&lt;/xsl:template&gt;</codeblock></p>
+      <p class="- topic/p " id="p_i3l_bgk_54b">The <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">wh-macro-extension</codeph> template has the following parameters:<ul class="- topic/ul " id="ul_j3l_bgk_54b">
+          <li class="- topic/li " id="li_k3l_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">name</b> - The name of the current <term xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/term ">macro</term>.</li>
+          <li class="- topic/li " id="li_l3l_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">params</b> - List of parameters of the current <term xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/term ">macro</term> as a
+              <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">string</codeph> sequence. The current <term xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/term ">macros</term> parsing mechanism
+            only allows <term xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/term ">macros</term> with a maximum of one parameter. Consequently, this list
+            will contain at most one element.</li>
+          <li class="- topic/li " id="li_m3l_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">contextNode</b> - The current element or attribute where the <term xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/term ">macro</term> was
+            declared.</li>
+          <li class="- topic/li " id="li_n3l_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">matchedString</b> - The entire value of the matched <term xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/term ">macro</term> as specified
+            in the HTML template page.</li>
+        </ul></p>
+    </section>
+  </body>
+</topic>
+  <topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="combining-pdf-webhelp" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Combining WebHelp Responsive and PDF Customizations in a Template Package</title>
+    <body class="- topic/body ">
+      <p class="- topic/p " id="p_vln_cgk_54b">An <term class="- topic/term ">Oxygen Publishing Template</term> package can contain both a
+        WebHelp Responsive and PDF customization in the same template package and you can use that
+        same template in both types of transformations. The template descriptor file can define the
+        customization for both types by including both a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">webhelp</xmlelement> and
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">pdf</xmlelement> element and some of the resources can be reused. Resources
+        referenced in elements in the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">webhelp</xmlelement> element will only be used for
+        WebHelp transformations, and resources referenced in the elements in the
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">pdf</xmlelement> element will only be used in PDF
+        transformations.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_wln_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+    &lt;name&gt;Flowers&lt;/name&gt;
+    &lt;description&gt;Flowers themed light-colored template&lt;/description&gt;
+
+    &lt;webhelp&gt;
+        &lt;tags&gt;
+            &lt;tag&gt;purple&lt;/tag&gt;
+            &lt;tag&gt;light&lt;/tag&gt;
+        &lt;/tags&gt;
+        &lt;preview-image file="flowers-preview.png"/&gt;
+        &lt;resources&gt;
+            &lt;css file="flowers-wh.css"/&gt;
+            &lt;css file="flowers-page-styling.css"/&gt;
+        &lt;/resources&gt;
+        &lt;parameters&gt;
+            &lt;parameter name="webhelp.show.main.page.tiles" value="no"/&gt;
+            &lt;parameter name="webhelp.show.main.page.toc" value="yes"/&gt;
+        &lt;/parameters&gt;
+    &lt;/webhelp&gt;
+    &lt;pdf&gt;
+        &lt;tags&gt;
+            &lt;tag&gt;purple&lt;/tag&gt;
+            &lt;tag&gt;light&lt;/tag&gt;
+        &lt;/tags&gt;
+        &lt;preview-image file="flowers-preview.png"/&gt;
+        &lt;resources&gt;
+            &lt;css file="flowers-pdf.css"/&gt;
+            &lt;css file="flowers-page-styling.css"/&gt;
+        &lt;/resources&gt;
+        &lt;parameters&gt;
+            &lt;parameter name="show.changes.and.comments" value="yes"/&gt;"/&gt;
+        &lt;/parameters&gt;
+    &lt;pdf&gt;
+&lt;/publishing-template&gt;</codeblock></p>
+    </body>
+    <related-links class="- topic/related-links " product="author authorEclipse developer developerEclipse editor editorEclipse">
+      <linklist class="- topic/linklist ">
+        <title class="- topic/title ">Related Information:</title>
+        <link class="- topic/link " href="pdf_publishing_template_contents.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Publishing Template Package Contents for PDF Customizations</linktext></link>
+      </linklist>
+    </related-links>
+  </topic>
+</topic>

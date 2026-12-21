@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="scripting_oxygen_validate" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Validate</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <note class="- topic/note " id="note_mkx_dgk_54b" type="attention"><ph class="- topic/ph ">This script is
+          bundled with the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/xml_scripting/download.html" scope="external"><?ditaot usertext?>all platforms distribution</xref> of <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>. To run the script, you are required to purchase a special <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_scripting.html" scope="external"><?ditaot usertext?>scripting commercial license</xref>.</ph></note>
+    <p class="- topic/p ">All the validations possible in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> can also be performed from scripting.
+      This includes validating various types of XML schemas, such as XSD, RNG, RNC, DTD, and NVDL,
+      as well as JSON Schema, XProc, ANT, XSLT, XQuery, CSS, LESS, HTML, WSDL, OpenAPI, and of
+      course, XML with XML schema, and JSON/YAML with JSON Schema.</p>
+    <p class="- topic/p " id="p_qkx_dgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Validate</uicontrol> script (<codeph class="+ topic/ph pr-d/codeph ">validate.sh</codeph>,
+      found in the <filepath class="+ topic/ph sw-d/filepath ">scripts</filepath> subfolder inside <b class="+ topic/ph hi-d/b ">Oxygen's</b> installation
+      directory) can be used to validate a file or a directory and get the validation results in
+      various formats.</p>
+    <section class="- topic/section " id="section_gbd_tzb_vmb">
+      <title class="- topic/title ">Arguments for the Transform Script</title>
+      <p class="- topic/p " id="p_skx_dgk_54b">
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_tkx_dgk_54b" outputclass="language-bourne" xml:space="preserve">sh scripts/validate.sh fileOrDirPath [-s schemaFilePath | -sn scenarioName] [-sf scenariosFilePath] [-if includeFilesFilter] [-ef excludeFilesFilter] [-ed excludeSubdirsFilter] [-rf reportFile] [-rft reportFormat] [-v] [-help | --help | -h | --h]</codeblock>
+      </p>
+      <p class="- topic/p " id="p_ukx_dgk_54b">
+        <dl class="- topic/dl " id="dl_vkx_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_wkx_dgk_54b">
+            <dt class="- topic/dt ">fileOrDirPath</dt>
+            <dd class="- topic/dd ">Mandatory argument that specifies the path of the file or directory to validate (it
+              can also be provided as a URL, but if you are validating directories, the only
+              protocol considered is <filepath class="+ topic/ph sw-d/filepath ">'file://'</filepath>).</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_xp1_1nx_15b">
+            <dt class="- topic/dt ">-s schemaFilePath</dt>
+            <dd class="- topic/dd ">Optional argument that specifies the file path of the schema to validate against (it
+              can also be provided as a URL).</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_xkx_dgk_54b">
+            <dt class="- topic/dt ">-sn scenarioName</dt>
+            <dd class="- topic/dd ">Optional argument that specifies the name of the validation scenario to be
+              applied.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_ykx_dgk_54b">
+            <dt class="- topic/dt ">-sf scenariosFilePath</dt>
+            <dd class="- topic/dd ">Optional argument that specifies the path of the file that stores the validation
+              scenarios (either an <b class="+ topic/ph hi-d/b ">Oxygen</b> scenarios file or an <b class="+ topic/ph hi-d/b ">Oxygen</b> project file).
+              It can also be provided as a URL.<note class="- topic/note " id="note_ksc_hnx_15b" othertype="Notes" type="other">
+                <ul class="- topic/ul " id="ul_rlg_knx_15b">
+                  <li class="- topic/li " id="li_slg_knx_15b">The file that stores the validation scenarios must have a
+                    similar format to that generated from <b class="+ topic/ph hi-d/b ">Oxygen</b> by invoking
+                      <uicontrol class="+ topic/ph ui-d/uicontrol ">Export Global Validation Scenarios</uicontrol> from the
+                      <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol> menu. This type of <b class="+ topic/ph hi-d/b ">Oxygen</b>-generated
+                    scenarios files has a <filepath class="+ topic/ph sw-d/filepath ">.scenarios</filepath> file extension by default
+                    and contains all the necessary information about custom validation scenarios
+                    created in <b class="+ topic/ph hi-d/b ">Oxygen</b>.</li>
+                  <li class="- topic/li " id="li_awm_snx_15b"><b class="+ topic/ph hi-d/b ">Oxygen</b> also saves the custom validation scenarios
+                    (as well as the scenario associations made explicitly for the files you work
+                    with) in special formatted <b class="+ topic/ph hi-d/b ">Oxygen</b> project files (usually with the
+                      <filepath class="+ topic/ph sw-d/filepath ">.xpr</filepath> file extension). Therefore, by using the arguments
+                    provided through <b class="+ topic/ph hi-d/b ">-sn</b> and <b class="+ topic/ph hi-d/b ">-sf</b> options, you can apply any scenario
+                    that was previously stored in either a scenarios file or an <b class="+ topic/ph hi-d/b ">Oxygen</b>
+                    project file.</li>
+                  <li class="- topic/li " id="li_csv_xnx_15b">The <b class="+ topic/ph hi-d/b ">-s</b> and <b class="+ topic/ph hi-d/b ">-sn</b> options are mutually
+                    exclusive. Specifying both in the same command line is not allowed.</li>
+                </ul>
+              </note></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_bd3_14x_15b">
+            <dt class="- topic/dt ">-if includeFilesFilter</dt>
+            <dd class="- topic/dd ">Use this argument to only validate the files that match the specified pattern (e.g.
+                <codeph class="+ topic/ph pr-d/codeph ">.xml,.json</codeph>). The default value is <codeph class="+ topic/ph pr-d/codeph ">*</codeph>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_y3x_f4x_15b">
+            <dt class="- topic/dt ">-ef excludeFilesFilter</dt>
+            <dd class="- topic/dd ">Excludes the files that match the specified pattern (e.g.
+                <codeph class="+ topic/ph pr-d/codeph ">test.wsdl,draft.xsl</codeph>) from the validation.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_nlz_j4x_15b">
+            <dt class="- topic/dt ">-ed excludeSubdirsFilter</dt>
+            <dd class="- topic/dd ">Excludes the sub-directories that match the specified pattern (e.g.
+                <codeph class="+ topic/ph pr-d/codeph ">.svn,_svn,.git</codeph>).</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_uvn_44x_15b">
+            <dt class="- topic/dt ">-rf reportFile</dt>
+            <dd class="- topic/dd ">Specifies the path for the report file to save the validation results, instead of
+              presenting them in the console. The content of the report file is formatted according
+              to the <uicontrol class="+ topic/ph ui-d/uicontrol ">-rft</uicontrol> argument. The report file path can also be provided
+              as a URL.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_vpj_r4x_15b">
+            <dt class="- topic/dt ">-rft reportFormat</dt>
+            <dd class="- topic/dd ">Specifies the format of the validation report. Possible values:
+              <codeph class="+ topic/ph pr-d/codeph ">txt</codeph>, <codeph class="+ topic/ph pr-d/codeph ">text</codeph>, <codeph class="+ topic/ph pr-d/codeph ">xml</codeph>,
+                <codeph class="+ topic/ph pr-d/codeph ">json</codeph>, <codeph class="+ topic/ph pr-d/codeph ">html</codeph>, <codeph class="+ topic/ph pr-d/codeph ">htm</codeph>. Default values:
+                <codeph class="+ topic/ph pr-d/codeph ">txt</codeph>, <codeph class="+ topic/ph pr-d/codeph ">text</codeph>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_blx_dgk_54b">
+            <dt class="- topic/dt ">-v</dt>
+            <dd class="- topic/dd ">Prints additional information to the console (Verbose mode).</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_vd4_bpx_15b">
+            <dt class="- topic/dt ">-help | --help | -h | --h </dt>
+            <dd class="- topic/dd ">Displays help text.</dd>
+          </dlentry>
+        </dl>
+        <note class="- topic/note " id="note_pff_fpx_15b" othertype="Additional Notes" type="other">
+          <ul class="- topic/ul " id="ul_bjy_gpx_15b">
+            <li class="- topic/li " id="li_cjy_gpx_15b">Avoid activating the Verbose mode (<uicontrol class="+ topic/ph ui-d/uicontrol ">-v</uicontrol>
+              option) when opting to redirect the console (and the validation report implicitly) to
+              a specific file. That is done using the <uicontrol class="+ topic/ph ui-d/uicontrol ">&gt;</uicontrol> operator instead of
+              the <uicontrol class="+ topic/ph ui-d/uicontrol ">-rf</uicontrol> option. The additional information provided through
+              verbose mode is also saved to the report file, making it to be reported as invalid
+              when inspected in specialized editors. However, that information is placed at the
+              beginning of the report, as plain text. If removed, the report should become
+              valid.</li>
+            <li class="- topic/li " id="li_dxx_npx_15b">If the validation uses the <b class="+ topic/ph hi-d/b ">Saxon</b> engine and you do not
+              have a commercial license, then the script automatically uses the <b class="+ topic/ph hi-d/b ">Saxon Home
+                Edtion</b> distribution that does not require a license. However, if the validation
+              involves specific <b class="+ topic/ph hi-d/b ">Saxon Personal / Enterprise Edition</b> advanced features, then
+              the validation report clearly signals that an appropriate <b class="+ topic/ph hi-d/b ">Saxon</b> license was not
+              found. Placing a valid <b class="+ topic/ph hi-d/b ">Saxon</b> license file in the <filepath class="+ topic/ph sw-d/filepath ">lib</filepath>
+              directory from the <b class="+ topic/ph hi-d/b ">Oxygen</b> installation folder solves the problem and the
+              validation operation works as expected.</li>
+          </ul>
+        </note>
+      </p>
+    </section>
+    <section class="- topic/section " id="section_pnz_pnl_54b">
+      <title class="- topic/title ">Examples of the Validate Script</title>
+      <p class="- topic/p " id="p_idr_zxn_wqb">
+        <dl class="- topic/dl " id="dl_whv_zxn_wqb">
+          <dlentry class="- topic/dlentry " id="dlentry_xhv_zxn_wqb">
+            <dt class="- topic/dt ">Example 1: Validate a File by Applying a Custom Validation Scenario</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_fwp_dyn_wqb"><codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-bourne" xml:space="preserve">sh scripts/validate.sh "workspace/xmlFolder/xmlFile.xml" -sn "xmlValScn" -sf "workspace/scn/valScn.scenarios"</codeblock>This
+                command implies validating <filepath class="+ topic/ph sw-d/filepath ">xmlFile.xml</filepath> by applying the
+                validation scenario named <uicontrol class="+ topic/ph ui-d/uicontrol ">xmlValScn</uicontrol>, described in the
+                  <filepath class="+ topic/ph sw-d/filepath ">valScn.scenarios</filepath> file. If you want to apply more than one
+                validation scenario, you can use the <codeph class="+ topic/ph pr-d/codeph ">-sn scenarioName</codeph> construct
+                multiple times.</p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_vtg_3yn_wqb">
+            <dt class="- topic/dt ">Example 2: Validate a Directory by Applying an Oxygen Default Validation
+              Scenario</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_h42_lyn_wqb"><codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-bourne" xml:space="preserve">sh scripts/validate.sh "workspace/DITAFolder" -sn "DITA"</codeblock>A
+                scenario name is provided, but without specifying a scenarios file. This command
+                implies validating all files from <filepath class="+ topic/ph sw-d/filepath ">DITAFolder</filepath> by applying the
+                  <b class="+ topic/ph hi-d/b ">Oxygen</b> default validation scenario named <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol> (in
+                accordance with the association made in the <xref class="- topic/xref " href="the-document-type-dialog.dita#the-document-type-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document
+                    Type Configuration Dialog Box</uicontrol></xref>).</p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_rfg_nyn_wqb">
+            <dt class="- topic/dt ">Example 3: Validate a File by Applying Associated Scenarios Stored in an Oxygen
+              Project File</dt>
+            <dd class="- topic/dd ">
+              <codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-bourne" xml:space="preserve">sh scripts/validate.sh "workspace/mainFolder/main.xml" -sf "worksapce/proj/proj-1.xpr"</codeblock>
+              <p class="- topic/p " id="p_hmz_bzn_wqb">A scenarios file is provided, but without specifying a scenario
+                name. In this case, the argument provided through the <uicontrol class="+ topic/ph ui-d/uicontrol ">-sf</uicontrol>
+                option is assumed to be an <b class="+ topic/ph hi-d/b ">Oxygen</b> project file and it is used to search for
+                validation scenario associations made for the <filepath class="+ topic/ph sw-d/filepath ">main.xml</filepath> file.
+                This command line implies that if validation scenario associations for
+                  <filepath class="+ topic/ph sw-d/filepath ">main.xml</filepath> are found in <filepath class="+ topic/ph sw-d/filepath ">proj-1.xpr</filepath>, then
+                those scenarios are identified and applied. Otherwise, the validation first
+                considers the schema associations declared in <filepath class="+ topic/ph sw-d/filepath ">main.xml</filepath> (if
+                any), or default <b class="+ topic/ph hi-d/b ">Oxygen</b> validation scenarios are applied in accordance with
+                the type of the file to validate (e.g. XML in this example).</p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_cz4_pqx_15b">
+            <dt class="- topic/dt ">Example 4: <b class="+ topic/ph hi-d/b ">Directory Default Validation and Custom Formatted Report Saved to a
+                Specific Location</b></dt>
+            <dd class="- topic/dd ">
+              <codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-bourne" xml:space="preserve">sh scripts/validate.sh ../important/xmlFolder -rft html -rf "../important/reports/validation rep.html"</codeblock>
+              <p class="- topic/p " id="p_j5c_vqx_15b">No validation scenario name, no scenario file, and no schema
+                provided. This command line involves validating all files from the
+                  <filepath class="+ topic/ph sw-d/filepath ">xmlFolder</filepath>. Each file is validated against the schema(s)
+                internally associated (if any). Otherwise, the default <b class="+ topic/ph hi-d/b ">Oxygen</b> validation
+                scenarios for the respective file type are applied. Also, the validation report is
+                formatted in HTML and is saved to the <filepath class="+ topic/ph sw-d/filepath ">validation rep.html</filepath> file
+                at the specified location.</p>
+            </dd>
+          </dlentry>
+        </dl>
+      </p>
+      <p class="- topic/p " id="p_kzh_l3g_kqb">
+        <fig class="- topic/fig " id="fig_sw1_jfg_kqb">
+          <title class="- topic/title ">Example of an HTML Validation Report</title>
+          <image class="- topic/image " href="../img/html-validation-report.png" placement="inline"/>
+        </fig>
+      </p>
+    </section>
+    <section class="- topic/section " id="section_v54_rr5_ypb">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_w54_rr5_ypb">For more information about the validation script, see the following
+          resources:<ul class="- topic/ul " id="ul_rtt_wx4_dwb">
+          <li class="- topic/li " id="li_cxv_34p_dvb">Video: <xref class="- topic/xref " format="html" href="https://www.youtube.com/watch?v=-StaBf-JQa8" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Validating XML and JSON Using Oxygen Command Line
+                Scripts</b></xref></li>
+          <li class="- topic/li " id="li_nfg_14p_dvb">Webinar: <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/events/2023/webinar_validating_xml_and_json_documents_using_oxygen_scripting.html" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Validating XML and JSON Documents Using Oxygen
+                Scripting</b></xref></li>
+        </ul></p>
+      <p class="- topic/p ">
+        <note class="- topic/note " id="note_s3r_plk_nwb" type="tip">For some GitHub use case samples of this script, see
+            <xref class="- topic/xref " format="html" href="https://github.com/oxygenxml/oxygen-script-validation-template" scope="external"><?ditaot usertext?>Oxygen Validation Template</xref> and <xref class="- topic/xref " format="html" href="https://github.com/marketplace/actions/oxygen-xml-json-validate-files" scope="external"><?ditaot usertext?>Oxygen Validation Action</xref>.</note>
+      </p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="scripting_oxygen.dita" mapclass="- map/topicref bookmap/chapter " product="author developer editor authorEclipse developerEclipse editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Scripting Oxygen</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Details about the scripting possibilities that are available with <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></desc></link><link class="- topic/link " format="dita" href="scripting_oxygen_transform.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Transform</linktext></link><link class="- topic/link " format="dita" href="scripting_oxygen_xml_refactoring.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XML Refactoring</linktext></link></linkpool></related-links></topic>

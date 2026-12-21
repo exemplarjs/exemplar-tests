@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr-create-edit-pt-script" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Use a Publishing Template from a Command Line</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">Using publishing templates from a command
+          line</indexterm></indexterm>
+        
+      </keywords>
+      <keywords class="- topic/keywords ">
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_w4n_cgk_54b">Before you run the transformation, you need to know if the publishing template has a <xref class="- topic/xref " href="whr_publishing_template_contents.dita#template_descritpor_file" type="topic"><?ditaot usertext?>single template
+        descriptor file or multiple descriptor files</xref>. If you don't know, open the ZIP archive
+      or folder and check for files with the <filepath class="+ topic/ph sw-d/filepath ">.opt</filepath> extension.</p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr_publishing_templates.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working with Publishing Templates</linktext></link><link class="- topic/link " format="dita" href="whr-publishing-template-apply-transformation.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Add a Publishing Template to the Publishing Templates Gallery</linktext></link><link class="- topic/link " format="dita" href="whr-share-tempates-s.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Share a Publishing Template</linktext></link></linkpool></related-links><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="task_xsp_qml_wcb" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Using a Publishing Template with a Single Descriptor</title>
+    <body class="- topic/body ">
+      <p class="- topic/p " id="p_x4n_cgk_54b">A template with a single descriptor is used for a single customization.</p>
+      <p class="- topic/p " id="p_y4n_cgk_54b">To run from a command line, you need to use the <xref class="- topic/xref " href="webhelp-responsive-plugin-additional-parameters.dita#webhelp-responsive-plugin-additional-parameters/webhelp_publishing_template_root_path" type="dlentry"><?ditaot usertext?><ph class="- topic/ph ">webhelp.publishing.template</ph> parameter</xref>. This parameter specifies the path to the ZIP archive (or root folder)
+        that contains your custom WebHelp Responsive template.</p>
+      <p class="- topic/p " id="p_z4n_cgk_54b"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Command-Line Example:</b></u><ul class="- topic/ul " id="ul_a1c_lzq_zv" outputclass="wh-tabbed">
+          <li class="- topic/li " id="li_apn_cgk_54b"><ph class="- topic/ph ">Windows</ph><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_bpn_cgk_54b" outputclass="language-text" xml:space="preserve"> dita.bat 
+    --format=webhelp-responsive
+    --input=c:\path\to\mySample.ditamap  
+    --output=c:\path\to\output 
+    -Dwebhelp.publishing.template=custom-template</codeblock></li>
+          <li class="- topic/li " id="li_cpn_cgk_54b"><ph class="- topic/ph ">Linux/macOS</ph><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_dpn_cgk_54b" outputclass="language-text" xml:space="preserve"> dita
+    --format=webhelp-responsive
+    --input=/path/to/mySample.ditamap  
+    --output=/path/to/output 
+    -Dwebhelp.publishing.template=custom-template</codeblock></li>
+        </ul></p>
+      <note class="- topic/note " id="note_epn_cgk_54b" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor pdf-css webhelp-responsive ope" type="tip">You can also start the <codeph class="+ topic/ph pr-d/codeph ">dita</codeph> process by passing it a <xref class="- topic/xref " format="html" href="https://www.dita-ot.org/dev/topics/using-project-files.html" scope="external"><?ditaot usertext?>DITA OT Project File</xref>. Inside the project file you can specify as
+      parameters for the <codeph class="+ topic/ph pr-d/codeph ">webhelp-responsive</codeph> transformation type the WebHelp-related
+      parameters.</note>
+    </body>
+  </topic>
+  <topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="task_ok5_ppl_wcb" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Using a Publishing Template with Multiple Descriptors</title>
+    <body class="- topic/body ">
+      <p class="- topic/p " id="p_fpn_cgk_54b">A template with multiple descriptors contains multiple customizations.</p>
+      <p class="- topic/p " id="p_gpn_cgk_54b">Because the publishing template is self-contained, it is used to reuse resources that are
+        common to multiple publications.</p>
+      <p class="- topic/p " id="p_hpn_cgk_54b">To run from a command line, you need to use the <xref class="- topic/xref " href="webhelp-responsive-plugin-additional-parameters.dita#webhelp-responsive-plugin-additional-parameters/webhelp_publishing_template_root_path" type="dlentry"><?ditaot usertext?><ph class="- topic/ph ">webhelp.publishing.template</ph></xref> and <xref class="- topic/xref " href="webhelp-responsive-plugin-additional-parameters.dita#webhelp-responsive-plugin-additional-parameters/webhelp_publishing_template_descriptor" type="dlentry"><?ditaot usertext?><ph class="- topic/ph ">webhelp.publishing.template.descriptor</ph></xref> parameters. </p>
+      <p class="- topic/p " id="p_ipn_cgk_54b">The <xref class="- topic/xref " href="webhelp-responsive-plugin-additional-parameters.dita#webhelp-responsive-plugin-additional-parameters/webhelp_publishing_template_root_path" type="dlentry"><?ditaot usertext?><ph class="- topic/ph ">webhelp.publishing.template</ph></xref> parameter specifies the path to the ZIP archive (or root folder) while the <xref class="- topic/xref " href="webhelp-responsive-plugin-additional-parameters.dita#webhelp-responsive-plugin-additional-parameters/webhelp_publishing_template_descriptor" type="dlentry"><?ditaot usertext?><ph class="- topic/ph ">webhelp.publishing.template.descriptor</ph></xref> parameter specifies the name of the descriptor you want to use.</p>
+      <p class="- topic/p " id="p_jpn_cgk_54b"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Command-Line Example:</b></u><ul class="- topic/ul " id="ul_a1c_lzq_zv" outputclass="wh-tabbed">
+          <li class="- topic/li " id="li_kpn_cgk_54b"><ph class="- topic/ph ">Windows</ph><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_lpn_cgk_54b" outputclass="language-text" xml:space="preserve"> dita.bat 
+    --format=webhelp-responsive
+    --input=c:\path\to\mySample.ditamap  
+    --output=c:\path\to\output 
+    -Dwebhelp.publishing.template=custom-template
+    -Dwebhelp.publishing.template.descriptor=flowers.opt </codeblock></li>
+          <li class="- topic/li " id="li_mpn_cgk_54b"><ph class="- topic/ph ">Linux/macOS</ph><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_npn_cgk_54b" outputclass="language-text" xml:space="preserve"> dita
+    --format=webhelp-responsive
+    --input=/path/to/mySample.ditamap  
+    --output=/path/to/output 
+    -Dwebhelp.publishing.template=custom-template
+    -Dwebhelp.publishing.template.descriptor=flowers.opt </codeblock></li>
+        </ul></p>
+      <note class="- topic/note " id="note_opn_cgk_54b" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor pdf-css webhelp-responsive ope" type="tip">You can also start the <codeph class="+ topic/ph pr-d/codeph ">dita</codeph> process by passing it a <xref class="- topic/xref " format="html" href="https://www.dita-ot.org/dev/topics/using-project-files.html" scope="external"><?ditaot usertext?>DITA OT Project File</xref>. Inside the project file you can specify as
+      parameters for the <codeph class="+ topic/ph pr-d/codeph ">webhelp-responsive</codeph> transformation type the WebHelp-related
+      parameters.</note>
+    </body>
+  </topic>
+</topic>

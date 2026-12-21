@@ -3,9 +3,17 @@
   // Oxlint's correctness rules, and the rules below.
   "categories": { "correctness": "error" },
   "jsPlugins": ["eslint-plugin-sonarjs", "eslint-plugin-turbo"],
-  // Type-aware rules read upstream declarations, so lint runs after `^build`.
+  // Type-aware rules read upstream declarations, so lint runs after `^compile`.
   "options": { "typeAware": true },
-  "ignorePatterns": ["**/node_modules/", "**/dist/", "**/coverage/", "**/reports/", "**/.turbo/", "data/"],
+  "ignorePatterns": [
+    "**/node_modules/",
+    "**/dist/",
+    "**/coverage/",
+    "**/reports/",
+    "**/target/",
+    "**/.turbo/",
+    "data/"
+  ],
   "rules": {
     // eslint:recommended and typescript-eslint's recommended and recommended-type-checked, beyond correctness.
     "no-array-constructor": "error",
@@ -47,6 +55,9 @@
     "typescript/restrict-template-expressions": "off",
     // Environment variables a build reads must be Turborepo inputs.
     "turbo/no-undeclared-env-vars": "error",
+    // Rules SonarQube for IDE takes from ESLint and typescript-eslint rather than from eslint-plugin-sonarjs.
+    "no-await-in-loop": "error",
+    "typescript/prefer-nullish-coalescing": "error",
     // A library never writes to the console: it reports through the error handler.
     "no-console": "error",
     // Native rules in place of sonarjs's, listed at the end of the sonarjs rules.
@@ -54,8 +65,23 @@
     "default-case-last": "error",
     "no-new": "error",
     "no-warning-comments": ["error", { "terms": ["fixme"], "location": "anywhere" }],
-    // The other unicorn rules, except no-null (DOM Level 3 spells "absent" as null) and three that misfire: worker
-    // postMessage origins, the empty export a module needs, and CommonJS config files.
+    // Named constants in place of numbers; 0, 1 and -1 read plainly, and types, enums and indexes name themselves.
+    "no-magic-numbers": [
+      "error",
+      {
+        "ignore": [-1, 0, 1, "0n", "1n"],
+        "ignoreArrayIndexes": true,
+        "ignoreDefaultValues": true,
+        "ignoreEnums": true,
+        "ignoreNumericLiteralTypes": true,
+        "ignoreReadonlyClassProperties": true,
+        "ignoreTypeIndexes": true,
+        "enforceConst": true
+      }
+    ],
+    // The other unicorn rules, except no-null (DOM Level 3 spells "absent" as null), prefer-ternary (an if/else often
+    // reads better), and three that misfire: worker postMessage origins, the empty export a module needs, and CommonJS
+    // config files.
     "unicorn/catch-error-name": "error",
     "unicorn/consistent-assert": "error",
     "unicorn/consistent-date-clone": "error",
@@ -131,9 +157,7 @@
     "unicorn/prefer-blob-reading-methods": "error",
     "unicorn/prefer-class-fields": "error",
     "unicorn/prefer-classlist-toggle": "error",
-    // The parser works in UTF-16 code units on purpose: codePointAt changes what an index means, and past the end
-    // gives undefined where the end checks expect NaN. Each call says why in an eslint-disable-next-line comment.
-    "unicorn/prefer-code-point": "off",
+    "unicorn/prefer-code-point": "error",
     "unicorn/prefer-date-now": "error",
     "unicorn/prefer-default-parameters": "error",
     // exemplar implements DOM Level 3 Core, whose methods these rules would swap for WHATWG-only ones.
@@ -178,7 +202,6 @@
     "unicorn/prefer-string-slice": "error",
     "unicorn/prefer-string-trim-start-end": "error",
     "unicorn/prefer-structured-clone": "error",
-    "unicorn/prefer-ternary": "error",
     "unicorn/prefer-top-level-await": "error",
     "unicorn/prefer-type-error": "error",
     "unicorn/relative-url-style": "error",
@@ -385,13 +408,17 @@
     "sonarjs/no-empty-test-file": "off" // on for test files alone, in an override below
   },
   "overrides": [
+    // sonarjs reports every file it is given, so it is given test files only.
+    {
+      "files": ["**/*.test.{js,ts}", "**/*.spec.{js,ts}"],
+      "jsPlugins": ["eslint-plugin-sonarjs"],
+      "rules": { "sonarjs/no-empty-test-file": "error" }
+    },
     // Runtime environment variables are not turbo inputs.
     {
       "files": ["**/src/**", "**/test/**"],
       "jsPlugins": ["eslint-plugin-turbo"],
-      "rules": {
-        "turbo/no-undeclared-env-vars": "off"
-      }
+      "rules": { "turbo/no-undeclared-env-vars": "off" }
     },
     // Tests: vitest's rules, and relaxed rules for spies passed detached, deliberate assertions and fixtures
     // beside their cases.
@@ -414,6 +441,8 @@
         "vitest/valid-expect": ["error", { "maxArgs": 2 }],
         // It cannot see that a title computed per case is a string.
         "vitest/valid-title": "off",
+        // Expected values are the point of a test.
+        "no-magic-numbers": "off",
         "no-console": "off",
         "no-new": "off",
         "no-unused-vars": "off",
@@ -438,28 +467,14 @@
         "sonarjs/unused-import": "error"
       }
     },
-    // The test files themselves, not the helpers and fixtures beside them.
-    {
-      "files": ["**/*.test.{js,ts}", "**/*.spec.{js,ts}"],
-      "jsPlugins": ["eslint-plugin-sonarjs"],
-      "rules": { "sonarjs/no-empty-test-file": "error" }
-    },
     // Nothing type-checks JavaScript, so these catch undefined and redeclared names. TypeScript allows a value and
     // a type to share a name.
     {
       "files": ["**/*.{js,mjs,cjs}"],
       "env": { "node": true },
-      "rules": {
-        "no-redeclare": "error",
-        "no-undef": "error"
-      }
+      "rules": { "no-redeclare": "error", "no-undef": "error" }
     },
     // Tool configs, the conformance runner and the benchmarks report to the terminal running them.
-    {
-      "files": ["**/*.config.{ts,mts,js,mjs,cjs}", "tools/conformance/src/**", "tools/bench/src/**"],
-      "rules": {
-        "no-console": "off"
-      }
-    }
+    { "files": ["**/*.config.{ts,mts,js,mjs,cjs}", "tools/*/src/**"], "rules": { "no-console": "off" } }
   ]
 }

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="large-documents-DTD-entities" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Combining XML Document Content Using DTD Entities</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">XML documents<indexterm class="- topic/indexterm ">DTD Entities</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">DTD Entities</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_kvz_bgk_54b">There are two conditions for including a document fragment using DTD entities:</p>
+    <ul class="- topic/ul " id="ul_lvz_bgk_54b">
+      <li class="- topic/li " id="li_mvz_bgk_54b">The main document should declare the DTD to be used, while the external entities should
+        declare the XML fragments to be referenced.</li>
+      <li class="- topic/li " id="li_nvz_bgk_54b">The referenced documents that contain the fragments cannot also define the DTD because the
+        main document will not be valid. If you want to validate the parts separately you have to
+          <xref class="- topic/xref " href="including-document-parts-with-XInclude.dita" type="topic"><?ditaot usertext?>use XInclude</xref> for
+        assembling the parts together with the <term class="- topic/term ">main file</term>.</li>
+    </ul>
+    <p class="- topic/p " id="p_ovz_bgk_54b">The main document looks like
+      this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_pvz_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt; 
+&lt;!DOCTYPE book SYSTEM "../xml/docbookx.dtd" [ 
+&lt;!ENTITY testing SYSTEM "testing.xml" &gt; ]
+&gt; 
+&lt;book&gt; 
+&lt;chapter&gt; ...</codeblock></p>
+    <p class="- topic/p " id="p_qvz_bgk_54b">The referenced document (<i class="+ topic/ph hi-d/i ">testing.xml</i>) looks like this:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rvz_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;section&gt; ... here is the section content ... &lt;/section&gt;</codeblock>
+    <note class="- topic/note " id="note_svz_bgk_54b">
+      <p class="- topic/p " id="p_tvz_bgk_54b">The indicated DTD and the element names (<i class="+ topic/ph hi-d/i ">section</i>, <i class="+ topic/ph hi-d/i ">chapter</i>) are used here only
+        for illustrating the inclusion mechanism. You can use any DTD and element names you
+        need.</p>
+    </note>
+    <p class="- topic/p " id="p_uvz_bgk_54b">The content from the referenced file (in the example above, it is a
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">section</xmlelement> in the <i class="+ topic/ph hi-d/i ">test.xml</i> file) can be inserted somewhere in
+      the main
+      document:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_vvz_bgk_54b" outputclass="language-ini" xml:space="preserve">... &amp;testing; ...</codeblock></p>
+    <p class="- topic/p " id="p_wvz_bgk_54b">To obtain output in various formats (for example, PDF or HTML), you simply need to apply an
+      XSLT stylesheet over the main document using a transformation scenario.</p>
+    <section class="- topic/section " id="d1187e84">
+      <title class="- topic/title ">Viewing the Expanded Content in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></title>
+      <p class="- topic/p " id="p_mxj_bgk_54b">When a transformation scenario is applied on the <term xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/term ">main file</term>, an intermediary
+        file combines all the referenced content and it will be expanded in the final output. If you
+        want to see how the referenced content will be expanded before applying the
+          transformation<ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " product="author editor authorEclipse editorEclipse">, you can do one of
+          the following:</ph><ul class="- topic/ul " id="ul_oxj_bgk_54b" product="author editor authorEclipse editorEclipse">
+          <li class="- topic/li " id="li_pxj_bgk_54b">Simply switch to <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode.</li>
+          <li class="- topic/li " id="li_qxj_bgk_54b">Create a minimal XSLT stylesheet that simply copies the XML content, then create a new
+            XSLT transformation scenario that applies the stylesheet over the XML. The XSLT
+            stylesheet would look like
+            this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rxj_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:math="http://www.w3.org/2005/xpath-functions/math"
+    exclude-result-prefixes="xs math"
+    version="3.0"&gt;
+    &lt;xsl:template match="node() | @*"&gt;
+        &lt;xsl:copy&gt;
+            &lt;xsl:apply-templates select="node() | @*"/&gt;
+        &lt;/xsl:copy&gt;
+    &lt;/xsl:template&gt;
+    
+&lt;/xsl:stylesheet&gt;</codeblock></li>
+        </ul></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="large-documents.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Combining XML Content Using DTD Entities and XInclude</linktext></link><link class="- topic/link " format="dita" href="including-document-parts-with-XInclude.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Combining XML Documents and Fragments Using XInclude</linktext></link></linkpool></related-links></topic>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="pdf-xslt-extensions-pub-template_usecase_11_how_to_include_sections_in_minitoc" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Include Sections in the Mini TOC</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p ">By default, the <i class="+ topic/ph hi-d/i ">Mini TOC</i> only displays the child topics of a given chapter topic. To
+      add the possibility of also displaying the child sections, use an <i class="+ topic/ph hi-d/i ">Oxygen Publishing
+        Template</i> and follow these steps:<ol class="- topic/ol " id="ol_o1m_xrs_qsb">
+        <li class="- topic/li ">If you have not already created a Publishing Template, you need to create one. For
+          details, see <xref class="- topic/xref " href="ope-create-publishing-template.dita" product="author developer editor authorEclipse developerEclipse editorEclipse" type="topic"><?ditaot gentext?>How to Create a Publishing Template</xref>.
+      </li>
+        <li class="- topic/li ">Link the folder associated with the publishing template to your current
+        project in the <uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor pdf-css ope">Project</uicontrol> view.</li>
+        <li class="- topic/li ">Using the <uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor pdf-css">Project</uicontrol> view, create an <filepath class="+ topic/ph sw-d/filepath ">xslt</filepath> folder inside the project
+        root folder.</li>
+        <li class="- topic/li ">In the newly created folder, create an XSL file (for example, named
+            <filepath class="+ topic/ph sw-d/filepath ">merged2mergedExtension.xsl</filepath>) with the following
+          content:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_p1m_xrs_qsb" outputclass="language-xml" xml:space="preserve">&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="3.0"
+  xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/"
+  xmlns:opentopic-index="http://www.idiominc.com/opentopic/index"
+  xmlns:opentopic="http://www.idiominc.com/opentopic"
+  xmlns:oxy="http://www.oxygenxml.com/extensions/author" xmlns:saxon="http://saxon.sf.net/"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema" exclude-result-prefixes="#all"&gt;
+  &lt;xsl:template match="*[contains(@class, ' topic/topic ')]"&gt;
+    &lt;xsl:choose&gt;
+      &lt;xsl:when test="
+          ($args.chapter.layout = 'MINITOC' or
+          $args.chapter.layout = 'MINITOC-BOTTOM-LINKS') and
+          oxy:is-chapter(/, oxy:get-topicref-for-topic(/, @id)) and
+          *[contains(@class, ' topic/topic ')]"&gt;
+        &lt;!-- Minitoc. --&gt;
+        &lt;xsl:copy&gt;
+          &lt;xsl:apply-templates select="@*"/&gt;
+          &lt;xsl:apply-templates select="*[contains(@class, ' topic/title ')]"/&gt;
+          &lt;xsl:apply-templates select="*[contains(@class, ' topic/prolog ')]"/&gt;
+          &lt;xsl:apply-templates select="*[contains(@class, ' topic/titlealts ')]"/&gt;
+          &lt;div&gt;
+            &lt;xsl:choose&gt;
+              &lt;xsl:when test="$args.chapter.layout = 'MINITOC'"&gt;
+                &lt;xsl:attribute name="class"&gt;- topic/div chapter/minitoc &lt;/xsl:attribute&gt;
+                &lt;xsl:call-template name="generate-minitoc-links"/&gt;
+                &lt;xsl:call-template name="generate-minitoc-desc"/&gt;
+              &lt;/xsl:when&gt;
+              &lt;xsl:when test="$args.chapter.layout = 'MINITOC-BOTTOM-LINKS'"&gt;
+&lt;xsl:attribute name="class"&gt;- topic/div chapter/minitoc chapter/minitoc-bottom &lt;/xsl:attribute&gt;
+                &lt;xsl:call-template name="generate-minitoc-desc"/&gt;
+                &lt;xsl:call-template name="generate-minitoc-links"/&gt;
+              &lt;/xsl:when&gt;
+            &lt;/xsl:choose&gt;
+          &lt;/div&gt;
+          &lt;xsl:apply-templates select="*[contains(@class, ' topic/topic ')]"/&gt;
+        &lt;/xsl:copy&gt;
+      &lt;/xsl:when&gt;
+      &lt;xsl:otherwise&gt;
+        &lt;!-- No minitoc. --&gt;
+        &lt;xsl:next-match/&gt;
+      &lt;/xsl:otherwise&gt;
+    &lt;/xsl:choose&gt;
+  &lt;/xsl:template&gt;
+  &lt;!-- 
+    The chapter topic content. This has the role of describing the chapter.
+  --&gt;
+  &lt;xsl:template name="generate-minitoc-desc"&gt;
+    &lt;div class="- topic/div chapter/minitoc-desc "&gt;
+      &lt;xsl:apply-templates select="
+          *[not(contains(@class, ' topic/title ')) and
+          not(contains(@class, ' topic/prolog ')) and
+          not(contains(@class, ' topic/titlealts ')) and
+          not(contains(@class, ' topic/topic ')) and
+          not(contains(@class, ' topic/section '))
+          ]"/&gt;
+    &lt;/div&gt;
+  &lt;/xsl:template&gt;
+  &lt;!-- 
+    Child links.
+  --&gt;
+  &lt;xsl:template name="generate-minitoc-links"&gt;
+    &lt;div class="- topic/div chapter/minitoc-links "&gt;
+      &lt;related-links class="- topic/related-links "&gt;
+        &lt;linklist class="- topic/linklist "&gt;
+          &lt;desc class="- topic/desc "&gt;
+            &lt;ph class="- topic/ph chapter/minitoc-label "&gt;
+              &lt;xsl:call-template name="getVariable"&gt;
+                &lt;xsl:with-param name="id" select="'Mini Toc'"/&gt;
+              &lt;/xsl:call-template&gt;
+            &lt;/ph&gt;
+          &lt;/desc&gt;
+          &lt;xsl:apply-templates select="
+              *[contains(@class, ' topic/topic ')] |
+              descendant-or-self::*[contains(@class, ' topic/section ')]"
+            mode="in-this-chapter-list"/&gt;
+        &lt;/linklist&gt;
+      &lt;/related-links&gt;
+    &lt;/div&gt;
+  &lt;/xsl:template&gt;
+  &lt;xsl:template match="
+      *[contains(@class, ' topic/topic ')
+      or contains(@class, ' topic/section ')]" mode="in-this-chapter-list"&gt;
+    &lt;xsl:variable name="link-type" select="
+        if (contains(@class, ' topic/section ')) then
+          'section'
+        else
+          'topic'"/&gt;
+    &lt;link class="- topic/link " href="#{@id}" type="{$link-type}" role="child"&gt;
+      &lt;linktext class="- topic/linktext "&gt;
+        &lt;xsl:value-of select="*[contains(@class, ' topic/title ')]"/&gt;
+      &lt;/linktext&gt;
+    &lt;/link&gt;
+  &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;</codeblock></li>
+        <li class="- topic/li ">Open the <xref class="- topic/xref " href="pdf_publishing_template_contents.dita#template_descritpor_file_pdf" type="topic"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">template descriptor file</i></xref> associated with your <i class="+ topic/ph hi-d/i ">publishing
+            template</i> (the <i class="+ topic/ph hi-d/i ">.opt</i> file) and set the XSLT stylesheet created in the previous
+          step with the <codeph class="+ topic/ph pr-d/codeph ">com.oxygenxml.pdf.css.xsl.merged2merged</codeph> XSLT extension
+            point:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_q1m_xrs_qsb" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+  ...
+  &lt;pdf&gt;
+    ...        
+    &lt;xslt&gt;
+      &lt;extension
+        id="com.oxygenxml.pdf.css.xsl.mergedmerged"
+        file="xslt/merged2mergedExtension.xsl"/&gt;
+    &lt;/xslt&gt;
+    &lt;parameters&gt;
+      &lt;parameter name="args.chapter.layout" value="MINITOC"/&gt;
+    &lt;/parameters&gt;</codeblock><note class="- topic/note " id="note_phf_zbz_qtb">This solution works also
+            with <codeph class="+ topic/ph pr-d/codeph ">args.chapter.layout</codeph> set to
+            <codeph class="+ topic/ph pr-d/codeph ">MINITOC-BOTTOM-LINKS</codeph>.</note></li>
+        <li class="- topic/li ">Edit the <b class="+ topic/ph hi-d/b "><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph></b> transformation
+        scenario. </li>
+        <li class="- topic/li ">In the <uicontrol class="+ topic/ph ui-d/uicontrol ">Templates</uicontrol> tab, click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Choose
+          Custom Publishing Template</uicontrol> link and select your template. </li>
+        <li class="- topic/li ">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to save the changes and run the transformation
+        scenario. </li>
+      </ol></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="pdf-xslt-extensions-pub-template.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Use XSLT Extension Points for PDF Output from a Publishing Template</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This section contains some common examples of customizations using both XSLT and CSS     stylesheets. These stylesheets must be used as CSS resources and XSLT extension points inside an       <term class="- topic/term ">Oxygen Publishing Template</term>.</desc></link></linkpool></related-links></topic>

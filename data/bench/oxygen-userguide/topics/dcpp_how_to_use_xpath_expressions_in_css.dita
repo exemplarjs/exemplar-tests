@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_use_xpath_expressions_in_css" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Use XPath Expressions in CSS</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Debugging<indexterm class="- topic/indexterm ">XPath
+                Expressions<indexterm class="- topic/indexterm ">Write</indexterm><indexterm class="- topic/indexterm ">Debug</indexterm></indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <section class="- topic/section " id="section_j55_nkk_2yb">
+      <title class="- topic/title ">How to Write XPath Expressions</title>
+      <p class="- topic/p ">To use XPath expressions in CSS, you need to use the <codeph class="+ topic/ph pr-d/codeph ">oxy_xpath()</codeph> function.
+        These XPath expressions are used to extract the content from the HTML merged DITA map
+        document.</p>
+      <p class="- topic/p " id="p_flq_cgk_54b">The following example shows how to display the product name
+        meta-information before the front page
+        title:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_glq_cgk_54b" outputclass="language-css" xml:space="preserve">*[class~="front-page/front-page-title"]:before {
+    text-align: left;
+    content: oxy_xpath("(//*[contains(@class, 'topic/prodname')]/text())[1]");
+    display:block;
+}</codeblock></p>
+      <note class="- topic/note " id="note_r5c_4pk_2yb" type="important">Do not use the DITA element names directly. You
+        must use the DITA <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">class</xmlatt> attribute instead, as these attributes are
+        propagated to the HTML elements while the element names can be lost. By using the class
+        selectors, you also cover DITA specializations.</note>
+      <note class="- topic/note " id="note_kcn_gqk_2yb" type="tip">Use the "[1]" XPath predicate to select the first value
+        from the document. Do not forget the parenthesis between the node to be selected.<p class="- topic/p ">For
+          example: <codeph class="+ topic/ph pr-d/codeph ">oxy_xpath("(//*[contains(@class,
+          'topic/prodname')]/text())[1]")</codeph>.</p><p class="- topic/p ">Note that the meta-information might be
+          copied multiple times in the output, inherited by the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement>
+          elements, so you might get more values than expected.</p></note>
+      <note class="- topic/note " id="note_sgh_3qk_2yb" othertype="Other Notes" type="other">
+        <ul class="- topic/ul " id="ul_pcm_srk_2yb">
+          <li class="- topic/li ">You can call the <codeph class="+ topic/ph pr-d/codeph ">oxy_xpath()</codeph> function in <codeph class="+ topic/ph pr-d/codeph ">string-set</codeph>
+            property.</li>
+          <li class="- topic/li ">You can use content extracted using the <codeph class="+ topic/ph pr-d/codeph ">oxy_xpath()</codeph> function in both
+            pseudo-elements and @page at-rules.</li>
+          <li class="- topic/li ">Do not use strings as values for pseudo-elements content because they are not
+            supported in them. </li>
+        </ul>
+      </note>
+    </section>
+    <section class="- topic/section " id="section_pxn_3kk_2yb">
+      <title class="- topic/title ">How to Debug XPath Expressions</title>
+      <p class="- topic/p " id="p_ylq_cgk_54b">Suppose that you need to display the publication author in the
+        bottom-left part of the cover page.</p>
+      <p class="- topic/p ">The ditamap content is the
+        following:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_zlq_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;map&gt;
+  &lt;title&gt;The Art of Bike Repair&lt;/title&gt;
+  &lt;topicmeta&gt;
+    &lt;author&gt;John Doe&lt;/author&gt;
+  &lt;/topicmeta&gt;
+  ...
+&lt;/map&gt;</codeblock></p>
+      <p class="- topic/p " id="p_bmq_cgk_54b">To debug an XPath expression:<ol class="- topic/ol " id="ol_jhx_fdz_g2b">
+          <li class="- topic/li " id="li_cmq_cgk_54b">Read the <xref class="- topic/xref " href="dcpp_how_to_use_xpath_expressions_in_css.dita" type="topic"><?ditaot usertext?>XPath Expressions
+              Guidelines</xref>.</li>
+          <li class="- topic/li " id="li_dmq_cgk_54b">Launch the transformation of the DITA map using your customization
+            CSS.</li>
+          <li class="- topic/li " id="li_fmq_cgk_54b">Open the <filepath class="+ topic/ph sw-d/filepath ">[MAP_NAME].merged.html</filepath> file (from
+            the output folder) in <b class="+ topic/ph hi-d/b ">Oxygen XML Editor/Author</b>. You will find this inside the
+            HTML:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ccy_54t_m5b" outputclass="language-xml" xml:space="preserve">&lt;div class="- front-page/front-page front-page"&gt;
+  &lt;div class="- map/topicmeta topicmeta"&gt;
+    &lt;div class="- topic/author author"&gt;John Doe&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="- front-page/front-page-title front-page-title"&gt;
+    &lt;div class="- topic/title title"&gt;The Art of Bike Repair&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</codeblock></li>
+          <li class="- topic/li " id="li_gmq_cgk_54b">Activate the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/doc/ug-editor/topics/xpath-builder-view.html" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">XPath Builder</b> view</xref> (<menucascade class="+ topic/ph ui-d/menucascade ">
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Window</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Show View</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">XPath/XQuery Builder</uicontrol>
+            </menucascade>).</li>
+          <li class="- topic/li " id="li_hmq_cgk_54b">Paste your XPath expression (for example:
+              <codeph class="+ topic/ph pr-d/codeph ">//*[contains(@class, "front-page/front-page")]/*[contains(@class,
+              "map/topicmeta")]/*[contains(@class, "topic/author")]/text()</codeph>) and click the
+                <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ApplyStyleSheet16.png" id="image_hwb_mkk_2yb" placement="inline"/>Execute XPath</uicontrol> button. Check if it returns the expected results.</li>
+          <li class="- topic/li ">Copy the expression in your customization CSS and define the rules that will use it.
+            For example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_sg2_psk_2yb" outputclass="language-css" xml:space="preserve">:root {
+  string-set: author oxy_xpath('//*[contains(@class, "front-page/front-page")]\
+  /*[contains(@class, "map/topicmeta")]/*[contains(@class, "topic/author")]/text()');
+}
+
+@page front-page {
+  @bottom-left {
+    content: "Created by " string(author);
+  }
+}</codeblock><note class="- topic/note " id="note_kf4_15k_2yb">The "\" character used in the expression allows
+              the multi-line display without breaking the query.</note></li>
+          <li class="- topic/li ">Run the transformation again to obtain the desired output.</li>
+        </ol><note class="- topic/note " id="note_dyt_g5k_2yb">The XPath builder has a function that allows it to display
+          the document path of the current element from the editor (<menucascade class="+ topic/ph ui-d/menucascade ">
+            <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Settings16.png" id="image_b1q_mkk_2yb" placement="inline"/>Settings
+              drop-down menu</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/CaretUpdateOff16.png" id="image_c1q_mkk_2yb" placement="inline"/>Update on
+              cursor move</uicontrol>
+          </menucascade>). Alternatively, you can right-click the element in the merged document and
+          select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Copy XPath</uicontrol> action, then paste it in the XPath
+          builder.</note></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_debugging_the_css.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Debugging the CSS</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " format="html" href="https://www.oxygenxml.com/doc/ug-editor/topics/xpath-builder-view.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">XPath Builder Documentation</linktext></link>
+      <link class="- topic/link " format="html" href="https://www.w3schools.com/xml/xpath_examples.asp" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">XPath Examples (w3schools.com)</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

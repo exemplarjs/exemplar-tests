@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="custom_operation_sample" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">XSLT Stylesheet for Creating a Custom Operation</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_cj1_cgk_54b">To demonstrate creating a custom operation, suppose that you have a task where you need to
+      convert an attribute into an element and insert it inside another element. A specific example
+      would be if you have a project with a variety of <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">image</xmlelement> elements where a
+      deprecated <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">alt</xmlatt> attribute was used for the description and you want to convert
+      all instances of that attribute into an element with the same name and insert it as the first
+      child of the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">image</xmlelement> element. </p>
+    <p class="- topic/p " id="p_dj1_cgk_54b">Thus, the task is to convert this attribute into an element with the same name and insert it
+      as the first child of the image element. </p>
+    <p class="- topic/p " id="p_ej1_cgk_54b">
+      <fig class="- topic/fig " id="fig_fj1_cgk_54b">
+        <title class="- topic/title ">Example: Custom XML Refactoring Operation</title>
+        <image class="- topic/image " href="../img/xml_refactor3.png" id="image_xwx_yww_gr" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_gj1_cgk_54b">An XSLT stylesheet can be used to implement the new custom XML refactoring operation. The
+      second requirement is an <xref class="- topic/xref " format="dita" href="#custom_operation_sample/descriptor-example-section" type="section"><?ditaot usertext?>XML Refactoring operation descriptor file</xref> that contains the path to the
+      XSLT stylesheet.</p>
+    <section class="- topic/section " id="xslt-example-section">
+      <title class="- topic/title ">Example of an XSLT Script for Creating a Custom Operation to <i class="+ topic/ph hi-d/i ">Convert an Attribute to
+          an Element</i></title>
+      <p class="- topic/p " id="p_hj1_cgk_54b">The XSLT stylesheet does the following:<ul class="- topic/ul " id="ul_yp5_tw3_ns">
+          <li class="- topic/li " id="li_ij1_cgk_54b">Iterates over all elements from the document that have the specified local name and
+            namespace.</li>
+          <li class="- topic/li " id="li_jj1_cgk_54b">Finds the attribute that will be converted to an element. </li>
+          <li class="- topic/li " id="li_kj1_cgk_54b">Adds the new element as the first child of the parent
+            element.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_lj1_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  exclude-result-prefixes="xs"
+  xmlns:xr="http://www.oxygenxml.com/ns/xmlRefactoring"
+  version="2.0"&gt;
+    
+  &lt;xsl:import 
+href="http://www.oxygenxml.com/ns/xmlRefactoring/resources/commons.xsl"/&gt;
+    
+  &lt;xsl:param name="element_localName" as="xs:string" required="yes"/&gt;
+  &lt;xsl:param name="element_namespace" as="xs:string" required="yes"/&gt;
+  &lt;xsl:param name="attribute_localName" as="xs:string" required="yes"/&gt;
+  &lt;xsl:param name="attribute_namespace" as="xs:string" required="yes"/&gt;
+  &lt;xsl:param name="new_element_localName" as="xs:string" required="yes"/&gt;
+  &lt;xsl:param name="new_element_namespace" as="xs:string" required="yes"/&gt;
+    
+  &lt;xsl:template match="node() | @*"&gt;
+      &lt;xsl:copy&gt;
+          &lt;xsl:apply-templates select="node() | @*"/&gt;
+      &lt;/xsl:copy&gt;
+  &lt;/xsl:template&gt;
+  &lt;xsl:template match="//*[xr:check-local-name($element_localName, ., true())
+     and
+        xr:check-namespace-uri($element_namespace, .)]"&gt;
+        
+      &lt;xsl:variable name="attributeToConvert" 
+         select="@*[xr:check-local-name($attribute_localName, ., true())
+     and
+        xr:check-namespace-uri($attribute_namespace, .)]"/&gt;
+        
+      &lt;xsl:choose&gt;
+          &lt;xsl:when test="empty($attributeToConvert)"&gt;
+              &lt;xsl:copy&gt;
+                  &lt;xsl:apply-templates select="node() | @*"/&gt;
+              &lt;/xsl:copy&gt;
+          &lt;/xsl:when&gt;
+      &lt;xsl:otherwise&gt;
+          &lt;xsl:copy&gt;
+              &lt;xsl:for-each select="@*[empty(. intersect $attributeToConvert)]"&gt;
+                   &lt;xsl:copy-of select="."/&gt;                        
+              &lt;/xsl:for-each&gt;
+                &lt;!-- The new element namespace --&gt;
+                &lt;xsl:variable name="nsURI" as="xs:string"&gt;
+                    &lt;xsl:choose&gt;
+           &lt;xsl:when test="$new_element_namespace eq $xr:NO-NAMESPACE"&gt;
+                           &lt;xsl:value-of select="''"/&gt;
+                        &lt;/xsl:when&gt;
+                        &lt;xsl:otherwise&gt;
+                            &lt;xsl:value-of select="$new_element_namespace"/&gt;
+                        &lt;/xsl:otherwise&gt;
+                    &lt;/xsl:choose&gt;
+                 &lt;/xsl:variable&gt;
+          &lt;xsl:element name="{$new_element_localName}" namespace="{$nsURI}"&gt;
+                    &lt;xsl:value-of select="$attributeToConvert"/&gt;
+                 &lt;/xsl:element&gt;
+              &lt;xsl:apply-templates select="node()"/&gt;
+         &lt;/xsl:copy&gt;
+       &lt;/xsl:otherwise&gt;
+     &lt;/xsl:choose&gt;
+  &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;</codeblock></li>
+        </ul><note class="- topic/note " id="note_mj1_cgk_54b">The XSLT stylesheet imports a module library that contains utility functions and
+          variables. The location of this module is resolved via an <xref class="- topic/xref " href="../glossary/xml-catalog.dita" keyref="glossentry_xml-catalog" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">XML Catalog</term></xref> set in the XML
+          Refactoring <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref>.</note></p>
+    </section>
+    <section class="- topic/section " id="descriptor-example-section">
+      <title class="- topic/title ">Example of an Operation Descriptor File That References the XSLT Stylesheet for
+        Creating a Custom Operation to <i class="+ topic/ph hi-d/i ">Convert an Attribute to an Element</i></title>
+      <p class="- topic/p " id="p_nj1_cgk_54b">After you have developed the XSLT stylesheet (for example, named
+          <filepath class="+ topic/ph sw-d/filepath ">convert-attribute-to-element.xsl</filepath>), you have to create an XML
+        Refactoring operation descriptor (for example, named
+          <filepath class="+ topic/ph sw-d/filepath ">convert-attribute-to-element.xml</filepath>) that references the stylesheet and
+        provides descriptions and possible values for its parameters. This descriptor is used by the
+        application to load the operation details such as name, description, or parameters.</p>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_oj1_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+
+&lt;refactoringOperationDescriptor 
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xmlns="http://www.oxygenxml.com/ns/xmlRefactoring" 
+ id="convert-attribute-to-element" 
+ name="Convert attribute to element"&gt;
+ &lt;description&gt;Converts the specified attribute to an element. 
+           The new element will be inserted as first child of the attribute's
+           parent element.&lt;/description&gt;    
+ &lt;script type="XSLT" href="convert-attribute-to-element.xsl"/&gt;
+  &lt;parameters&gt;
+   &lt;description&gt;Specify the attribute to be converted to element.&lt;/description&gt;
+    &lt;section label="Parent element"&gt;
+     &lt;elementParameter id="elemID"&gt;
+      &lt;localName label="Name" name="element_localName" allowsAny="true"&gt;
+       &lt;description&gt;Local name of the parent element.&lt;/description&gt;            
+        &lt;/localName&gt;
+       &lt;namespace label="Namespace" name="element_namespace" allowsAny="true"&gt;
+         &lt;description&gt;Local name of the parent element&lt;/description&gt;            
+       &lt;/namespace&gt;        
+     &lt;/elementParameter&gt;
+    &lt;/section&gt;
+    &lt;section label="Attribute"&gt;
+     &lt;attributeParameter dependsOn="elemID"&gt;
+      &lt;localName label="Name" name="attribute_localName"&gt;
+       &lt;description&gt;Name of the attribute to be converted.&lt;/description&gt;
+      &lt;/localName&gt;
+     &lt;namespace label="Namespace" name="attribute_namespace" allowsAny="true"&gt;
+       &lt;description&gt;Namespace of the attribute to be converted.&lt;/description&gt;
+     &lt;/namespace&gt;        
+     &lt;/attributeParameter&gt;
+    &lt;/section&gt;
+    &lt;section label="New element"&gt;
+        &lt;elementParameter&gt;
+           &lt;localName label="Name" name="new_element_localName"&gt;
+               &lt;description&gt;The name of the new element.&lt;/description&gt;
+           &lt;/localName&gt;
+           &lt;namespace label="Namespace" name="new_element_namespace"&gt;
+               &lt;description&gt;The namespace of the new element.&lt;/description&gt;
+           &lt;/namespace&gt;        
+        &lt;/elementParameter&gt;
+    &lt;/section&gt;
+  &lt;/parameters&gt;
+&lt;/refactoringOperationDescriptor&gt;</codeblock>
+      <note class="- topic/note " id="note_pj1_cgk_54b">If you are using an XSLT file, the line with the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">script</xmlelement> element
+        would look like
+        this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qj1_cgk_54b" outputclass="language-xml" xml:space="preserve"> &lt;script type="XSLT" href="convert-attribute-to-element.xsl"/&gt;</codeblock>The
+        code exemplified above and other refactoring examples can be found on the <xref class="- topic/xref " format="html" href="https://github.com/oxygenxml/dita-refactoring-examples/" scope="external"><?ditaot usertext?>DITA Refactoring GitHub sample project</xref>.</note>
+    </section>
+    <section class="- topic/section " id="results">
+      <title class="- topic/title ">Results</title>
+      <p class="- topic/p " id="p_rj1_cgk_54b">After you have created these files, copy them into a folder <xref class="- topic/xref " href="sharing-custom-refactoring-operations.dita" type="topic"><?ditaot usertext?>scanned by <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> when
+          it loads the custom operation</xref>. When the XML Refactoring tool is started again, you
+        will see the created operation.</p>
+      <p class="- topic/p " id="p_sj1_cgk_54b">Since various parameters can be specified, this custom operation can also be used for other
+        similar tasks. The following image shows the parameters that can be specified in the example
+        of the custom operation to convert an attribute to an element:</p>
+      <p class="- topic/p " id="p_tj1_cgk_54b">
+        <fig class="- topic/fig " id="fig_vsr_3fd_jr">
+          <title class="- topic/title ">Example: XML Refactoring Wizard for a Custom Operation</title>
+          <image class="- topic/image " href="../img/custom_refactoring_operation.png" id="image_tsb_lfd_jr" placement="inline"/>
+        </fig>
+      </p>
+    </section>
+    <section class="- topic/section " id="using_saxon_extension_functions_to_allow_custom_r">
+      <title class="- topic/title ">Using Saxon Extension Functions to Allow Custom Refactoring Operations to Read and
+        Modify Content Outside the Root Node</title>
+      <p class="- topic/p " id="p_uj1_cgk_54b">One advantage to using an XSLT stylesheet is that there is limitation when using an <xref class="- topic/xref " href="custom_operation_sample_xquery.dita#custom_operation_sample_xquery" type="topic"><?ditaot usertext?>XQuery Update
+          script</xref> in that refactoring operations can only be performed on <i class="+ topic/ph hi-d/i ">comments</i> or
+          <i class="+ topic/ph hi-d/i ">processing instructions</i> that are inside the root element. Thus, using the XQuery
+        method, <i class="+ topic/ph hi-d/i ">comments</i> or <i class="+ topic/ph hi-d/i ">processing instructions</i> that are in any node before or
+        after the root element cannot be modified by an XML Refactoring operation.</p>
+      <p class="- topic/p " id="p_vj1_cgk_54b">The XSLT stylesheet method offers a work-around to this limitation through the use of some
+        Saxon extension functions.</p>
+      <p class="- topic/p " id="p_wj1_cgk_54b">To illustrate the use of these functions, consider the following sample XML
+        file:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xj1_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!-- comment before root --&gt;
+&lt;?pi before root ?&gt;
+&lt;root&gt;
+    &lt;child&gt;&lt;/child&gt;
+&lt;/root&gt;
+&lt;!-- comment after root --&gt;
+&lt;?pi after root ?&gt;</codeblock></p>
+    </section>
+    <p class="- topic/p " id="p_yj1_cgk_54b">The following Saxon extension functions can be used to read and modify content outside the
+      root node:<note class="- topic/note " id="note_zj1_cgk_54b">They belong to the
+          <codeph class="+ topic/ph pr-d/codeph ">http://www.oxygenxml.com/ns/xmlRefactoring/functions</codeph> namespace.</note><ul class="- topic/ul " id="ul_ndh_cm4_kz">
+        <li class="- topic/li " id="li_ak1_cgk_54b">
+          <p class="- topic/p " id="p_bk1_cgk_54b"><b class="+ topic/ph hi-d/b ">get-content-after-root()</b> - Returns the content after root as
+              <codeph class="+ topic/ph pr-d/codeph ">xs:string</codeph>.</p>
+          <p class="- topic/p " id="p_ck1_cgk_54b">For the XML above, the call of this function will return the following string
+            value:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_dk1_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;!-- comment after root --&gt;
+&lt;?pi after root ?&gt;</codeblock></p>
+        </li>
+        <li class="- topic/li " id="li_ek1_cgk_54b">
+          <p class="- topic/p " id="p_fk1_cgk_54b"><b class="+ topic/ph hi-d/b ">set-content-after-root(xs:string)</b> - Updates the content that will be serialized
+            in the refactored document after the root node.</p>
+          <p class="- topic/p " id="p_gk1_cgk_54b">The function call <codeph class="+ topic/ph pr-d/codeph ">set-content-after-root('&lt;!-- Inserted comment
+              --&gt;')</codeph> will result in replacing the nodes after the root element with the
+            comment passed as string argument. The XML document will be modified as
+            follows:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_hk1_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!-- comment before root --&gt;
+&lt;?pi before root ?&gt;
+&lt;root&gt;
+    &lt;child&gt;&lt;/child&gt;
+&lt;/root&gt;&lt;!-- Inserted comment --&gt;</codeblock></p>
+        </li>
+        <li class="- topic/li " id="li_ik1_cgk_54b">
+          <p class="- topic/p " id="p_jk1_cgk_54b"><b class="+ topic/ph hi-d/b ">get-content-before-root()</b> - Returns the content before root as
+              <codeph class="+ topic/ph pr-d/codeph ">xs:string</codeph>.</p>
+          <p class="- topic/p " id="p_kk1_cgk_54b">For the XML above, the call of this function will return the following string
+            value:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_lk1_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!-- comment before root --&gt;
+&lt;?pi before root ?&gt;</codeblock></p>
+        </li>
+        <li class="- topic/li " id="li_mk1_cgk_54b">
+          <p class="- topic/p " id="p_nk1_cgk_54b"><b class="+ topic/ph hi-d/b ">set-content-before-root(xs:string)</b> - Updates the content that will be serialized
+            in the refactored document after the root node.</p>
+          <p class="- topic/p " id="p_ok1_cgk_54b">The function call <codeph class="+ topic/ph pr-d/codeph ">set-content-before-root('&lt;!-- Inserted comment
+              --&gt;')</codeph> will result in replacing the nodes before the root element with the
+            comment passed as string argument. The XML document will be modified as
+            follows:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_pk1_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;!-- Inserted comment --&gt;&lt;root&gt;
+    &lt;child&gt;&lt;/child&gt;
+&lt;/root&gt;
+&lt;!-- comment after root --&gt;
+&lt;?pi after root ?&gt;</codeblock></p>
+        </li>
+      </ul></p>
+    <p class="- topic/p " id="p_qk1_cgk_54b"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">XSLT Example:</b></u></p>
+    <p class="- topic/p " id="p_rk1_cgk_54b">To process content after the root node, the XSLT would look like
+        this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_sk1_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema" exclude-result-prefixes="xs"
+    xmlns:xrf="http://www.oxygenxml.com/ns/xmlRefactoring/functions" version="3.0"&gt;
+    &lt;xsl:template match="/"&gt;
+        &lt;!-- The comment content that will be inserted after the root element --&gt;
+        &lt;xsl:variable name="commentAsText"&gt;&lt;!-- COMMENT ADDED FROM XR OPERATION--&gt;
+        &lt;/xsl:variable&gt;
+        &lt;!-- Retrieve the content after the root element as is --&gt;
+        &lt;xsl:variable name="after-root-content" as="xs:string" 
+                            select="xrf:get-content-after-root()"/&gt;
+
+        &lt;xsl:variable name="processedContent" 
+                            select="concat($after-root-content, $commentAsText)"/&gt;
+        
+        &lt;!-- Update the content after the root element --&gt;
+        &lt;xsl:value-of select="xrf:set-content-after-root($processedContent)"/&gt;
+
+        &lt;xsl:apply-templates/&gt;
+    &lt;/xsl:template&gt;
+
+    &lt;xsl:template match="node() | @*"&gt;
+        &lt;xsl:copy&gt;
+            &lt;xsl:apply-templates select="node() | @*"/&gt;
+        &lt;/xsl:copy&gt;
+    &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;</codeblock><note class="- topic/note " id="note_tk1_cgk_54b" type="note">The above XSLT retrieves the nodes after the root element as string, appends a
+        new comment, and then sets back the updated content into the XML document.</note></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="custom-refactoring-operations.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Custom Refactoring Operations</linktext></link><link class="- topic/link " format="dita" href="custom_operation_sample_xquery.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XQuery Update Script for Creating a Custom Operation</linktext></link></linkpool></related-links></topic>

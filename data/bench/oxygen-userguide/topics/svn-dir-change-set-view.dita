@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="svn-dir-change-set-view" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Directory Change Set View</title><prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords "><indexterm class="- topic/indexterm ">SVN Client<indexterm class="- topic/indexterm ">Resource History view<indexterm class="- topic/indexterm ">Directory Change Set view</indexterm></indexterm></indexterm></keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_e4j_dgk_54b">The result of comparing two reference revisions from the history of a folder resource is a
+      set with all the resources changed between the two revision numbers. The changed resources can
+      be contained in the folder or in a subfolder of that folder. These resources are presented in
+      a tree format. For each changed resource all the revisions committed between the two reference
+      revision numbers are presented.</p>
+    <p class="- topic/p " id="p_f4j_dgk_54b">
+      <fig class="- topic/fig " id="figure-dir-change-set-view">
+        <title class="- topic/title ">Directory Change Set View</title>
+        <image class="- topic/image " href="../img/sa_svn_dir_change_set_view.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_g4j_dgk_54b">The set of changed resources displayed in the tree is obtained by running the action
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Compare revisions</uicontrol> available on the contextual menu of the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">History</uicontrol> view when two revisions of a folder resource are selected in
+      the <uicontrol class="+ topic/ph ui-d/uicontrol ">History</uicontrol> view.</p>
+    <p class="- topic/p " id="p_h4j_dgk_54b">The left side panel of the view contains the tree hierarchy with the names of all the changed
+      resources between the two reference revision numbers. The right side panel presents the list
+      with all the revisions of the resource selected in the left side tree. These revisions were
+      committed between the two reference revision numbers. Selecting one revision in the list
+      displays the commit message of that revision in the bottom area of the right side panel.</p>
+    <p class="- topic/p " id="p_i4j_dgk_54b">Double-clicking a file listed in the left-side tree performs a diff operation between the two
+      revisions of the file corresponding to the two reference revisions. Double-clicking one of the
+      revisions displayed in the right-side list of the view performs a diff operation between that
+      revision and the previous one for the same file.</p>
+    <p class="- topic/p " id="p_j4j_dgk_54b">The contextual menu of the right side list contains the following actions:</p>
+    <p class="- topic/p " id="p_k4j_dgk_54b">
+      <dl class="- topic/dl " id="dl_l4j_dgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_m4j_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Compare with previous version</uicontrol></dt>
+          <dd class="- topic/dd ">Performs a diff operation between the selected revision in the list and the previous
+            one.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_n4j_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Open</uicontrol></dt>
+          <dd class="- topic/dd ">Opens the selected revision in the associated editor type.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_o4j_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Open with</uicontrol></dt>
+          <dd class="- topic/dd ">Displays a dialog box with the available editor types and allows you to select the
+            editor type for opening the selected revision.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_p4j_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Save as</uicontrol></dt>
+          <dd class="- topic/dd ">Saves the selected file as it was in the selected revision.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_q4j_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Copy to</uicontrol></dt>
+          <dd class="- topic/dd ">Copies to the repository the item whose history is displayed, using the selected
+            revision. <note class="- topic/note " id="note_r4j_dgk_54b">This action can be used to resurrect deleted items also.</note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_s4j_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/SVNCheckOut16.gif" id="image_ik3_xcp_5r" placement="inline"/>Check
+              out</uicontrol></dt>
+          <dd class="- topic/dd ">Checks out a new working copy of the selected directory, from the selected
+            revision.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="export-dlentry">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Export</uicontrol></dt>
+          <dd class="- topic/dd ">Opens <xref class="- topic/xref " href="export-repos.dita#export-repos" type="topic"><?ditaot usertext?>the <uicontrol class="+ topic/ph ui-d/uicontrol ">Export</uicontrol>
+              dialog box</xref> that allows you to configure options for exporting a folder from the
+            repository to the local file system.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="show-annotation-action-dlentry">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/SVNAnnotationsView16.gif" id="image_ufv_db3_5r" placement="inline"/>Show
+              Annotation</uicontrol> (<uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut " id="ctrl_shift_a_shortcut">Ctrl + Shift
+                    + A (Command + Shift + A on macOS)</shortcut></uicontrol>)</dt>
+          <dd class="- topic/dd ">Opens the <uicontrol class="+ topic/ph ui-d/uicontrol ">Show Annotation</uicontrol> dialog box that computes <xref class="- topic/xref " href="annotations-view.dita#annotations-view" type="topic"><?ditaot usertext?>the annotations for a file and displays
+              them in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Annotations</uicontrol> view</xref>, along with the history of
+            the file in the <uicontrol class="+ topic/ph ui-d/uicontrol ">History</uicontrol> view. </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_t4j_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/SVNInfo16.png" id="image_jsl_5cp_5r" placement="inline"/>Show SVN
+              Information <shortcut class="+ topic/keyword ui-d/shortcut ">(Ctrl + I (Command + I on macOS))</shortcut></uicontrol></dt>
+          <dd class="- topic/dd ">Provides additional information for a selected resource. For more details, go to <xref class="- topic/xref " href="show-info.dita" type="topic"><?ditaot usertext?>Obtain information for a resource</xref>.</dd>
+        </dlentry>
+      </dl>
+    </p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="svn-views.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Syncro SVN Client Views</linktext></link><link class="- topic/link " format="dita" href="history-view.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>History View</linktext></link><link class="- topic/link " format="dita" href="editor-description.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editor Panel of SVN Client</linktext></link></linkpool></related-links></topic>

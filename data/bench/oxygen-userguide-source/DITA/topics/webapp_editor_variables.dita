@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="webapp_editor_variables">
+  <title><ph keyref="webappProduct"/> Editor Variables</title>
+  <prolog>
+    <metadata>
+      <keywords>
+        <indexterm>Editor variable limitations</indexterm>
+      </keywords>
+    </metadata>
+  </prolog>
+  <body>
+    <p id="p_u4s_dgk_54b">The <ph keyref="webappProduct"/> processes most <term>Oxygen XML Editor/Author</term> editor
+      variables.</p>
+    <note type="important" id="note_template_seed_editor_variables">The editor variables support is
+      context-specific. When an author creates a file from the <uicontrol>New File</uicontrol>
+      wizard, Web Author expands editor variables from the template into the newly created file. A
+      variable that works in <term>Oxygen XML Editor/Author</term> desktop or in an Author action
+      might not work in a Web Author template.<p>The <codeph>${ask(...)}</codeph> variable does not
+        prompt during New File creation and stays unexpanded in the newly created file. Use defaults
+        in the template or move the prompt to an Author action after the file opens. The
+          <codeph>${ask(...)}</codeph> variable is still valid in Web Author actions and operation
+        arguments, such as <codeph>InsertFragmentOperation</codeph>.</p></note>
+    <p id="p_wkh_4dv_zcc">The supported editor variables are:<ul id="ul_yzr_ynz_kjb">
+        <li id="edVar-ask"><b>${ask('message', type, ('real_value1':'rendered_value1';
+            'real_value2':'rendered_value2'; ...), 'default_value')}</b> - To prompt for values at
+          runtime, use the <i>ask('message', type, ('real_value1':'rendered_value1';
+            'real_value2':'rendered_value2'; ...), 'default-value'')</i> editor variable. You can
+          set the following parameters:<ul id="ul_fsx_cpp_mjb">
+            <li id="li_v4s_dgk_54b"><b>'message'</b> - The displayed message. Note the quotes that
+              enclose the message.</li>
+            <li id="li_w4s_dgk_54b"><b>'default-value'</b> - Optional parameter. Provides a default
+              value.</li>
+            <li id="li_x4s_dgk_54b"><b>type</b> - Optional parameter, with one of the following
+                values:<note id="note_y4s_dgk_54b">The dialog box title is based on the parameter
+                  type:<ul id="ul_gsx_cpp_mjb">
+                  <li id="li_z4s_dgk_54b">For <i>url</i> and <i>relative_url</i> parameters, the
+                    title is the parameter name followed by the <i>'message'</i> value.</li>
+                  <li id="li_aps_dgk_54b">For the other parameters listed below, the title is the
+                    parameter name.</li>
+                  <li id="li_bps_dgk_54b">If no parameter is used, the title will be "Input".</li>
+                </ul></note><table frame="all" rowsep="1" colsep="1" id="table_hsx_cpp_mjb">
+                <tgroup cols="2">
+                  <colspec colname="c1" colnum="1" colwidth="1*"/>
+                  <colspec colname="c2" colnum="2" colwidth="3.71*"/>
+                  <thead>
+                    <row>
+                      <entry>Parameter</entry>
+                      <entry/>
+                    </row>
+                  </thead>
+                  <tbody>
+                    <row>
+                      <entry morerows="2"><b>url</b></entry>
+                      <entry><b>Format:</b>
+                        <i>${ask('message', url, 'default_value')}</i></entry>
+                    </row>
+                    <row>
+                      <entry><b>Description:</b> The input is treated as a URL. <ph keyref="product"
+                        /> checks that the provided URL is valid.</entry>
+                    </row>
+                    <row>
+                      <entry><b>Example:</b><ul id="ul_isx_cpp_mjb">
+                          <li id="li_cps_dgk_54b"><i>${ask('Input URL', url)}</i> - The displayed
+                            dialog box has the name <i>Input URL</i>. The expected input type is
+                            URL.</li>
+                          <li id="li_dps_dgk_54b"><i>${ask('Input URL', url,
+                              'http://www.example.com')}</i> - The displayed dialog box has the name
+                              <i>Input URL</i>. The expected input type is URL. The input field
+                            displays the default value <i>http://www.example.com</i>.</li>
+                        </ul></entry>
+                    </row>
+                    <row>
+                      <entry morerows="2"><b>password</b></entry>
+                      <entry><b>Format</b>: <i>${ask('message', password, 'default')}</i></entry>
+                    </row>
+                    <row>
+                      <entry><b>Description:</b> The input is hidden with bullet characters.</entry>
+                    </row>
+                    <row>
+                      <entry><b>Example:</b>
+                        <ul id="ul_jsx_cpp_mjb">
+                          <li id="li_eps_dgk_54b"><i>${ask('Input password', password)}</i> - The
+                            displayed dialog box has the name <i>'Input password'</i> and the input
+                            is hidden with bullet symbols.</li>
+                          <li id="li_fps_dgk_54b"><i>${ask('Input password', password, 'abcd')}</i>
+                            - The displayed dialog box has the name <i>'Input password'</i> and the
+                            input hidden with bullet symbols. The input field already contains the
+                            default <b>abcd</b> value. </li>
+                        </ul></entry>
+                    </row>
+                    <row>
+                      <entry morerows="2"><b>generic</b></entry>
+                      <entry><b>Format</b>: <i>${ask('message', generic, 'default')}</i></entry>
+                    </row>
+                    <row>
+                      <entry><b>Description:</b> The input is treated as generic text and requires
+                        no special handling.</entry>
+                    </row>
+                    <row>
+                      <entry><b>Example:</b><ul id="ul_ksx_cpp_mjb">
+                          <li id="li_gps_dgk_54b"><i>${ask('Hello world!')}</i> - The dialog box has
+                            a <i>Hello world!</i> message displayed.</li>
+                          <li id="li_hps_dgk_54b"><i>${ask('Hello world!', generic, 'Hello
+                              again!')}</i> - The dialog box has a <i>Hello world!</i> message
+                            displayed and the value displayed in the input box is <i>'Hello
+                              again!'</i>.</li>
+                        </ul></entry>
+                    </row>
+                    <row>
+                      <entry morerows="2"><b>relative_url</b></entry>
+                      <entry><b>Format:</b>
+                        <i>${ask('message', relative_url, 'default')}</i></entry>
+                    </row>
+                    <row>
+                      <entry><b>Description:</b> Input is considered a URL. <ph keyref="product"/>
+                        tries to make the URL relative to that of the document you are editing.<note
+                          id="note_ips_dgk_54b">If the <i>$ask</i> editor variable is expanded in
+                          content that is not yet saved (such as an <i>untitled</i> file, whose path
+                          cannot be determined), then <ph keyref="product"/> will transform it into
+                          an absolute URL.</note></entry>
+                    </row>
+                    <row>
+                      <entry>
+                        <p id="p_jps_dgk_54b"><b>Example:</b></p>
+                        <p id="p_kps_dgk_54b"><i>${ask('File location', relative_url,
+                            'C:/example.txt')}</i> - The dialog box has the name <i>'File
+                            location'</i>. The URL inserted in the input box is made relative to the
+                          currently edited document location. </p>
+                      </entry>
+                    </row>
+                    <row>
+                      <entry morerows="2"><b>combobox</b></entry>
+                      <entry><b>Format:</b>
+                        <i>${ask('message', combobox,
+                          ('real_value1':'rendered_value1';...;'real_valueN':'rendered_valueN'),
+                          'default')}</i></entry>
+                    </row>
+                    <row>
+                      <entry><b>Description:</b> Displays a dialog box that offers a drop-down menu.
+                        The drop-down list contains the specified <i>rendered_value</i> values.
+                        Selecting a value returns its associated <i>real_value</i>.<note
+                          id="note_lps_dgk_54b">The <i>'default'</i> parameter specifies the
+                          default-selected value and can match either a key or a
+                        value.</note></entry>
+                    </row>
+                    <row>
+                      <entry><b>Example:</b><p id="p_mps_dgk_54b">
+                          <ul id="ul_lsx_cpp_mjb">
+                            <li id="li_nps_dgk_54b"><i>${ask('Operating System', combobox,
+                                ('win':'Microsoft Windows';'macos':'macOS';'lnx':'Linux/UNIX'),
+                                'macos')}</i> - The dialog box has the name <i>'Operating
+                                System'</i>. The drop-down menu displays the three given operating
+                              systems. Based on your selection, the associated value is returned.
+                                <note id="note_ops_dgk_54b">In this example, the default value is
+                                indicated by the <i>osx</i> key. However, the same result could be
+                                obtained if the default value is indicated by <i>Mac OS</i>, as in
+                                the following example: <i>${ask('Operating System', combobox,
+                                  ('win':'Microsoft Windows';'macos':'Mac OS';'lnx':'Linux/UNIX'),
+                                  'macOS')}</i></note></li>
+                            <li id="li_pps_dgk_54b"><i>${ask('Mobile OS', combobox, ('win':'Windows
+                                Mobile';'ios':'iOS';'and':'Android'), 'Android')}</i></li>
+                          </ul>
+                        </p></entry>
+                    </row>
+                    <row>
+                      <entry morerows="2"><b>editable_combobox</b></entry>
+                      <entry><b>Format:</b>
+                        <i>${ask('message', editable_combobox,
+                          ('real_value1':'rendered_value1';...;'real_valueN':'rendered_valueN'),
+                          'default')}</i></entry>
+                    </row>
+                    <row>
+                      <entry><b>Description:</b> Displays a dialog box that offers a drop-down menu
+                        with editable elements. The drop-down list contains the specified
+                          <i>real_value</i> values. You can select an option or enter a custom value
+                        in the text field.<note id="note_qps_dgk_54b">The <i>'default'</i> parameter
+                          specifies the default-selected value and can match either a key or a
+                          value.</note><note id="note_oq1_qzq_bvb"><i>rendered_value</i> type of
+                          values are ignored.</note></entry>
+                    </row>
+                    <row>
+                      <entry><b>Example:</b><p id="p_rps_dgk_54b"><i>${ask('Operating System',
+                            editable_combobox, ('win':'Microsoft
+                            Windows';'macos':'macOS';'lnx':'Linux/UNIX'), 'macos')}</i> - The dialog
+                          box has the name <i>'Operating System'</i>. The drop-down menu displays
+                          the three given operating systems and also allows you to edit the entry.
+                          The associated value will be returned based based on your selection or the
+                          text you enter.</p></entry>
+                    </row>
+                    <row>
+                      <entry morerows="2"><b>radio</b></entry>
+                      <entry><b>Format:</b>
+                        <i>${ask('message', radio,
+                          ('real_value1':'rendered_value1';...;'real_valueN':'rendered_valueN'),
+                          'default')}</i></entry>
+                    </row>
+                    <row>
+                      <entry><b>Description:</b> Displays a dialog box that offers a series of radio
+                        buttons. Each radio button displays a <i>'rendered_value</i> and will return
+                        an associated <i>real_value</i>.<note id="note_sps_dgk_54b">The
+                            <i>'default'</i> parameter specifies the default-selected value and can
+                          match either a key or a value.</note></entry>
+                    </row>
+                    <row>
+                      <entry><b>Example:</b><p id="p_tps_dgk_54b"><i>${ask('Operating System',
+                            radio, ('win':'Microsoft Windows';macos:'macOS';'lnx':'Linux/UNIX'),
+                            'macos')}</i> - The dialog box has the name <i>'Operating System'</i>.
+                          The radio button group allows you to choose between the three operating
+                            systems.<note id="note_ups_dgk_54b">In this example,
+                              <codeph>macOS</codeph> is the default-selected value and if selected,
+                            it would return <i>macos</i> for the output.</note></p></entry>
+                    </row>
+                  </tbody>
+                </tgroup>
+              </table></li>
+          </ul></li>
+        <li conkeyref="reusables-editor-variables/edVar-caret" id="edvar-caret"/>
+        <li id="edvar-cf" conkeyref="reusables-editor-variables/edvar-cf"/>
+        <li id="edVar-cfd" conkeyref="reusables-editor-variables/edVar-cfd"/>
+        <li id="edVar-cfdu" conkeyref="reusables-editor-variables/edVar-cfdu"/>
+        <li id="edVar-cfn" conkeyref="reusables-editor-variables/edVar-cfn"/>
+        <li id="edVar-cfne" conkeyref="reusables-editor-variables/edVar-cfne"/>
+        <li conkeyref="reusables-editor-variables/edVar-comma" id="edVar-comma"/>
+        <li id="li_vps_dgk_54b"><b>${configured.ditaot.dir}</b> - The default directory of the DITA
+          Open Toolkit distribution.</li>
+        <li id="edVar-currentFileURL" conkeyref="reusables-editor-variables/edVar-currentFileURL"/>
+        <li id="edVar-date" conkeyref="reusables-editor-variables/edVar-date"/>
+        <li conkeyref="reusables-editor-variables/dita_dir" id="li_wps_dgk_54b"/>
+        <li conkeyref="reusables-editor-variables/edVar-ds" id="li_xps_dgk_54b"/>
+        <li conkeyref="reusables-editor-variables/edVar-dsu" id="li_yps_dgk_54b"/>
+        <li id="edvar-env" conkeyref="reusables-editor-variables/edvar-env"/>
+        <li conkeyref="reusables-editor-variables/edVar-framework-fr-name" id="li_zps_dgk_54b"/>
+        <li conkeyref="reusables-editor-variables/edVar-framework" id="edvar-framework"/>
+        <li id="li_aqs_dgk_54b"><b>${frameworkDir(fr_name)}</b> - The path (as file path) of the
+            <i>fr_name</i>
+          <term>framework</term>.</li>
+        <li id="edVar-frameworkDir" conkeyref="reusables-editor-variables/edVar-frameworkDir"/>
+        <li id="edVar-frameworks" conkeyref="reusables-editor-variables/edVar-frameworks"/>
+        <li id="edVar-frameworksDir" conkeyref="reusables-editor-variables/edVar-frameworksDir"/>
+        <li id="edVar-home" conkeyref="reusables-editor-variables/edVar-home"/>
+        <li id="edVar-homeDir" conkeyref="reusables-editor-variables/edVar-homeDir"/>
+        <li id="localization"><b>${i18n(key)}</b> - Editor variable used only at
+            <term>framework</term>-level to allow translating names and descriptions of
+            <uicontrol>Author</uicontrol> mode actions in multiple actions.</li>
+        <li id="edVar-id" conkeyref="reusables-editor-variables/edVar-id"/>
+        <li conkeyref="reusables-editor-variables/make-relative" id="li_bqs_dgk_54b"/>
+        <li conkeyref="reusables-editor-variables/edVar-pluginDir" id="edVar-pluginDir"/>
+        <li conkeyref="reusables-editor-variables/edVar-pluginDirURL" id="edVar-pluginDirURL"/>
+        <li id="edVar-ps" conkeyref="reusables-editor-variables/edVar-ps"/>
+        <li conkeyref="reusables-editor-variables/edvar-selection" id="li_cqs_dgk_54b"/>
+        <li id="edVar-system" conkeyref="reusables-editor-variables/edVar-system"/>
+        <li id="edVar-timestamp" conkeyref="reusables-editor-variables/edvar-timestamp"/>
+        <li id="edvar-uuid" conkeyref="reusables-editor-variables/edvar-uuid"/>
+        <li conkeyref="reusables-editor-variables/edVar-xmlCatalogList" id="li_dqs_dgk_54b"/>
+        <li id="edVar-xpath" conkeyref="reusables-editor-variables/edVar-xpath"/>
+        <li><b>${user.name}</b> - Evaluates to the name of the current user. Can be used only as an
+          argument to <codeph>com.oxygenxml.username.InsertFragmentOperation</codeph>, which is
+          contributed by this plugin: <xref
+            href="https://github.com/oxygenxml/web-author-sample-plugins/tree/master/user-name-insert-operation-plugin"
+            format="html" scope="external"/>. <note id="note_jh4_2ny_4pb">The <b>${author.name}</b>
+            editor variable is not supported in <ph keyref="product"/>.</note></li>
+      </ul></p>
+    <section id="section_framework_url_file_path_variables">
+      <title>Comparing the Differences Between <codeph>${framework}</codeph> vs
+          <codeph>${frameworkDir}</codeph> and <codeph>${frameworks}</codeph> vs
+          <codeph>${frameworksDir}</codeph></title>
+      <p>These variables look similar, but the suffix determines whether the value is expanded as a
+        URL or as a local file path:</p>
+      <table frame="all" rowsep="1" colsep="1" id="table_framework_url_file_path_variables">
+        <tgroup cols="3">
+          <colspec colname="c1" colnum="1" colwidth="1*"/>
+          <colspec colname="c2" colnum="2" colwidth="2*"/>
+          <colspec colname="c3" colnum="3" colwidth="2.5*"/>
+          <thead>
+            <row>
+              <entry>Variable</entry>
+              <entry>Meaning</entry>
+              <entry>Example</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><codeph>${framework}</codeph></entry>
+              <entry>Current <term>framework</term> directory, as a URL.</entry>
+              <entry><filepath>file:/D:/.../user-frameworks/MyExtension/</filepath></entry>
+            </row>
+            <row>
+              <entry><codeph>${frameworkDir}</codeph></entry>
+              <entry>Current <term>framework</term> directory, as a file path.</entry>
+              <entry><filepath>D:/.../user-frameworks/MyExtension</filepath></entry>
+            </row>
+            <row>
+              <entry><codeph>${frameworks}</codeph></entry>
+              <entry>Parent directory of the current <term>framework</term>, as a URL.</entry>
+              <entry><filepath>file:/D:/.../user-frameworks/</filepath></entry>
+            </row>
+            <row>
+              <entry><codeph>${frameworksDir}</codeph></entry>
+              <entry>Parent directory of the current <term>framework</term>, as a file path.</entry>
+              <entry><filepath>D:/.../user-frameworks</filepath></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <p>In this section, <i>framework</i> covers both the built-in frameworks and user-uploaded
+        framework extensions. The example column shows values for a user-uploaded extension. For a
+        built-in framework, the variables point to the matching folder under
+          <filepath>frameworks</filepath>.</p>
+      <p>Use the URL form when the target expects a URL (for example, when registering framework CSS
+        files):</p>
+      <codeblock outputclass="language-xml" id="codeblock_framework_css_url_variable">&lt;addCss path="${framework}/css/hints.css" position="after"/></codeblock>
+      <p>Use the file path form when the target expects a local directory path (for example, when
+        registering document templates):</p>
+      <codeblock outputclass="language-xml" id="codeblock_framework_template_file_path_variable">&lt;documentTemplates>
+  &lt;addEntry path="${frameworkDir}/templates/Topic"/>
+&lt;/documentTemplates></codeblock>
+      <note id="note_framework_url_file_path_not_interchangeable">Do not treat the URL and file path
+        forms as interchangeable. A common failure is using <codeph>${framework}</codeph> where Web
+        Author expects a file system path. On Windows, this expands to a value such as
+          <filepath>file:/D:/.../templates/Topic</filepath>. Some loaders pass that string to file
+        access code without removing the <codeph>file:</codeph> prefix, and Web Author logs a
+        security error, such as:
+        <codeblock id="codeblock_framework_url_file_path_security_error" outputclass="language-bourne">Templates directory cannot be accessed: file:/D:/.../templates/Topic java.security.AccessControlException: access denied ("java.io.FilePermission" "file:\D:\...\templates\Topic" "read")</codeblock></note>
+    </section>
+  </body>
+</topic>

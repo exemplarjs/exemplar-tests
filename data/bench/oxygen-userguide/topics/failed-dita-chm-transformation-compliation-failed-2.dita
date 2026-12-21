@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Troubleshooting//EN?><?doctype-system troubleshooting.dtd?><troubleshooting xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic troubleshooting/troubleshooting " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic troubleshooting++task) (topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="failed-dita-chm-transformation-compliation-failed" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">DITA to CHM Transformation Fails - Compilation Failed</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">CHM Error HHC5010: Cannot open file</indexterm>
+        <indexterm class="- topic/indexterm ">CHM Error HHC5003: Compilation failed while compiling file</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <troublebody class="- topic/body troubleshooting/troublebody ">
+    <condition class="- topic/section troubleshooting/condition " id="problem_cannot_open_file">
+      <title class="- topic/title ">Problem</title>
+      <p class="- topic/p " id="p_dlk_dgk_54b">The DITA to CHM transformation fails with the following error: <codeph class="+ topic/ph pr-d/codeph ">[exec] HHC5003:
+          Error: Compilation failed while compiling fileName</codeph>.</p>
+    </condition>
+    <troubleSolution class="- topic/bodydiv troubleshooting/troubleSolution ">
+      <cause class="- topic/section troubleshooting/cause " id="cause">
+        <title class="- topic/title ">Cause 1</title>
+        <p class="- topic/p " id="p_elk_dgk_54b">One possible cause for this error is that the processed file does not exist.</p>
+      </cause>
+      <remedy class="- topic/section troubleshooting/remedy " id="solution">
+        <title class="- topic/title ">Solution 1</title>
+        <steps-informal class="- topic/section task/steps-informal ">
+          <p class="- topic/p " id="p_flk_dgk_54b">To solve this issue, fix the file reference before executing the transformation
+            scenario again.</p>
+        </steps-informal>
+      </remedy>
+    </troubleSolution>
+    <troubleSolution class="- topic/bodydiv troubleshooting/troubleSolution ">
+      <cause class="- topic/section troubleshooting/cause " id="cause2">
+        <title class="- topic/title ">Cause 2</title>
+        <p class="- topic/p " id="p_glk_dgk_54b">Another possible cause for this error is that the processed file has a name that contains
+          space characters.</p>
+      </cause>
+      <remedy class="- topic/section troubleshooting/remedy " id="solution2">
+        <title class="- topic/title ">Solution 2</title>
+        <steps-informal class="- topic/section task/steps-informal ">
+          <p class="- topic/p " id="p_hlk_dgk_54b">To solve the issue, remove any spacing from the file name and run the transformation
+            scenario again.</p>
+          <p class="- topic/p " id="p_ilk_dgk_54b" product="author editor authorEclipse editorEclipse">
+            <note class="- topic/note " id="note_jlk_dgk_54b" type="tip">It is a good practice to validate the <xref class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA map</term></xref> before executing the transformation scenario. To do
+              so, run <xref class="- topic/xref " collection-type="sequence" href="dita-map-validate.dita" keyref="dita_validate-and-check-for-completeness" type="topic"><?ditaot usertext?>the
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Validate and Check for Completeness</uicontrol> action</xref>.
+              Depending on the selected options, it will report detected errors, such as topics
+              referenced in other topics (but not in the <term class="- topic/term ">DITA map</term>), broken links, and
+              missing external resources.</note>
+          </p>
+        </steps-informal>
+      </remedy>
+    </troubleSolution>
+  </troublebody>
+  <related-links class="- topic/related-links " product="author editor authorEclipse editorEclipse"><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="common-problems.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Misc Problems and Solutions</linktext></link><link class="- topic/link " format="dita" href="failed-dita-chm-transformation-2.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA to CHM Transformation Fails - Cannot Open File</linktext></link><link class="- topic/link " format="dita" href="installed-fonts-do-not-appear.dita" mapclass="- map/topicref " product="author developer editor json author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Fonts Installed in Windows Do Not Appear in Fonts Preferences Page</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="chm-output-format.dita#chm-output-format" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">DITA Map CHM (Compiled HTML Help) Transformation</linktext></link>
+    </linklist>
+  </related-links>
+</troubleshooting>

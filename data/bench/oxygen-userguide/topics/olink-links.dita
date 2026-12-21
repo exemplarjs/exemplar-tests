@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Task//EN?><?doctype-system task.dtd?><task xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic task/task " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="olink-links" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Inserting an Olink in DocBook Documents</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">DocBook olink</indexterm>
+        <indexterm class="- topic/indexterm ">Olink element</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <taskbody class="- topic/body task/taskbody ">
+    <context class="- topic/section task/context ">
+      <p class="- topic/p " id="p_vx3_cgk_54b">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">olink</xmlelement> element is used for linking to resources outside the current
+        DocBook document. The <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">targetdoc</xmlatt> attribute is used for the document ID that
+        contains the target element and the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">targetptr</xmlatt> attribute for the ID of the
+        target element (the value of an <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">id</xmlatt> or <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">xml:id</xmlatt> attribute).
+        The combination of those two attributes provides a unique identifier to locate cross
+        references.</p>
+      <p class="- topic/p " id="p_wx3_cgk_54b">For example, a <i class="+ topic/ph hi-d/i ">Mail Administrator Guide</i> with the document ID
+          <codeph class="+ topic/ph pr-d/codeph ">MailAdminGuide</codeph> might contain a chapter about user accounts, like
+        this:</p>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xx3_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;chapter id="user_accounts"&gt;
+&lt;title&gt;Administering User Accounts&lt;/title&gt;
+&lt;para&gt;blah blah&lt;/para&gt;</codeblock>
+      <p class="- topic/p " id="p_yx3_cgk_54b">You can form a cross reference to that chapter by adding an <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">olink</xmlelement>, as in
+        the following example:</p>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_zx3_cgk_54b" outputclass="language-xml" xml:space="preserve">You may need to update your
+&lt;olink targetdoc="MailAdminGuide" targetptr="user_accounts"&gt;user accounts
+&lt;/olink&gt;
+when you get a new machine.</codeblock>
+      <p class="- topic/p " id="p_ay3_cgk_54b">To use an <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">olink</xmlelement> to create links between documents, follow these steps:</p>
+    </context>
+    <steps class="- topic/ol task/steps ">
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Decide which documents are to be included in the domain for cross referencing.</cmd>
+        <info class="- topic/itemgroup task/info ">A unique ID must be assigned to each document that will be referenced with an
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">olink</xmlelement>. It is usually added as an <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">id</xmlatt> (or
+            <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">xml:id</xmlatt> for DocBook5) attribute to the root element of the document.
+        </info>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Decide on your output hierarchy.</cmd>
+        <info class="- topic/itemgroup task/info ">For creating links between documents, the relative locations of the output documents
+          must be known. Before going further you must decide the names and locations of the output
+          directories for all the documents from the domain. Each directory will be represented by
+          an element: <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">dir name="directory_name"</xmlelement>, in the target database
+          document. </info>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Create the target database document.</cmd>
+        <info class="- topic/itemgroup task/info ">Each collection of documents has a main target database document that is used to
+          resolve all <i class="+ topic/ph hi-d/i ">olinks</i> from that collection. The target database document is
+          an XML file that is created once. It provides a means for pulling in the target data for
+          each document. The database document is static and all the document data is pulled in
+            dynamically.<note class="- topic/note " id="note_by3_cgk_54b" type="tip"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes a built-in new document
+            template called <b class="+ topic/ph hi-d/b ">DocBook Targetset Map</b> available in the <xref class="- topic/xref " href="new-dialog-sa.dita#new-dialog-sa" product="author developer editor" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> document wizard</xref> that will help you get
+                started.</note><p class="- topic/p " id="p_cy3_cgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example:</u></b> The following is an example of a target
+                  database document. It structures a collection of documents in a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">sitemap</xmlelement>
+            element that provides the relative locations of the outputs (HTML in this example). Then
+            it pulls in the individual target data using system entity references to target data
+            files that will be created in the next
+            step.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_dy3_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="utf-8"?&gt;
+&lt;!DOCTYPE targetset [
+&lt;!ENTITY ugtargets SYSTEM "file:///doc/userguide/target.db"&gt; 
+&lt;!ENTITY agtargets SYSTEM "file:///doc/adminguide/target.db"&gt;
+&lt;!ENTITY reftargets SYSTEM "file:///doc/man/target.db"&gt;
+]&gt;
+&lt;targetset&gt; 
+  &lt;targetsetinfo&gt; 
+    Description of this target database document,
+    which is for the examples in olink doc.
+  &lt;/targetsetinfo&gt;
+
+  &lt;!-- Site map for generating relative paths between documents --&gt;
+  &lt;sitemap&gt; 
+    &lt;dir name="documentation"&gt; 
+      &lt;dir name="guides"&gt; 
+        &lt;dir name="mailuser"&gt; 
+          &lt;document targetdoc="MailUserGuide" 
+                    baseuri="userguide.html"&gt; 
+            &amp;ugtargets;
+          &lt;/document&gt;
+        &lt;/dir&gt;
+        &lt;dir name="mailadmin"&gt;
+          &lt;document targetdoc="MailAdminGuide"&gt;
+            &amp;agtargets;
+          &lt;/document&gt;
+        &lt;/dir&gt;
+      &lt;/dir&gt;
+      &lt;dir name="reference"&gt;
+        &lt;dir name="mailref"&gt;
+          &lt;document targetdoc="MailReference"&gt;
+            &amp;reftargets;
+          &lt;/document&gt;
+        &lt;/dir&gt;
+      &lt;/dir&gt;
+    &lt;/dir&gt;
+  &lt;/sitemap&gt;
+&lt;/targetset&gt;</codeblock></p></info>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Generate the target data files by executing a DocBook transformation scenario.</cmd>
+        <info class="- topic/itemgroup task/info ">Before applying the transformation, you need to edit the transformation scenario, go
+          to the <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab, and make sure the value of the
+            <codeph class="+ topic/ph pr-d/codeph ">collect.xref.targets</codeph> parameter is set to <codeph class="+ topic/ph pr-d/codeph ">yes</codeph>. The
+          default name of a target data file is <filepath class="+ topic/ph sw-d/filepath ">target.db</filepath>, but it can be
+          changed by setting an absolute file path in the <codeph class="+ topic/ph pr-d/codeph ">targets.filename</codeph>
+                parameter.<p class="- topic/p " id="p_ey3_cgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example:</u></b> An example of a <filepath class="+ topic/ph sw-d/filepath ">target.db</filepath>
+            file:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_fy3_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;div element="book" href="#MailAdminGuide" number="1" targetptr="user_accounts"&gt;
+ &lt;ttl&gt;Administering User Accounts&lt;/ttl&gt;
+ &lt;xreftext&gt;How to administer user accounts&lt;/xreftext&gt;
+ &lt;div element="part" href="#d5e4" number="I"&gt;
+  &lt;ttl&gt;First Part&lt;/ttl&gt;
+  &lt;xreftext&gt;Part I, “First Part”&lt;/xreftext&gt;
+  &lt;div element="chapter" href="#d5e6" number="1"&gt;
+    &lt;ttl&gt;Chapter Title&lt;/ttl&gt;
+    &lt;xreftext&gt;Chapter 1, Chapter Title&lt;/xreftext&gt;
+    &lt;div element="sect1" href="#src_chapter" number="1" targetptr="src_chapter"&gt;
+      &lt;ttl&gt;Section1 Title&lt;/ttl&gt;
+      &lt;xreftext&gt;xreflabel_here&lt;/xreftext&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+ &lt;/div&gt;
+&lt;/div&gt;</codeblock></p></info>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Insert <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">olink</xmlelement> elements in the DocBook documents.</cmd>
+        <info class="- topic/itemgroup task/info ">When editing a DocBook XML document in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert OLink</uicontrol> action is available in the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/LinkDrop.png" id="image_uq1_hkx_sr" placement="inline"/>Link</uicontrol> drop-down menu from
+          the toolbar. This action opens the <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert OLink</uicontrol> dialog box that
+          allows you to select the target of an <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">olink</xmlelement> from the list of all possible
+          targets from a specified target database document (specified in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Targetset
+            URL</uicontrol> field). Once a <uicontrol class="+ topic/ph ui-d/uicontrol ">Targetset URL</uicontrol> is selected, the
+          structure of the target documents is presented. For each target document
+            (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">targetdoc</xmlatt>), its content is displayed, allowing you to easily identify
+          the appropriate <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">targetptr</xmlatt>. You can also use the search fields to quickly
+          identify a target. If you already know the values for the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">targetdoc</xmlatt> and
+            <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">targetptr</xmlatt> attributes, you can insert them directly in the corresponding
+                fields.<p class="- topic/p " id="p_gy3_cgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example:</u></b> In the following image, the target database
+            document is called <filepath class="+ topic/ph sw-d/filepath ">target.xml</filepath>, <i class="+ topic/ph hi-d/i ">dbadmin</i> is selected for the
+            target document (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">targetdoc</xmlatt>), and <i class="+ topic/ph hi-d/i ">bldinit</i> is selected as the
+            value for the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">targetptr</xmlatt> attribute. Notice that you can also add XREF
+                  text into the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">olink</xmlelement> by using the <uicontrol class="+ topic/ph ui-d/uicontrol ">xreftext</uicontrol> field.</p><p class="- topic/p " id="p_hy3_cgk_54b">
+            <fig class="- topic/fig " id="fig_vvd_kfr_2s" product="editor author developer">
+              <title class="- topic/title ">Insert OLink Dialog Box</title>
+              <image class="- topic/image " href="../img/sa_insert_olink.png" id="image_wvd_kfr_2s" placement="inline"/>
+            </fig>
+          </p><p class="- topic/p " id="p_iy3_cgk_54b">
+            
+          </p></info>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Process a DocBook transformation for each document to generate the output.</cmd>
+        <substeps class="- topic/ol task/substeps " id="substeps_c21_yhr_2s">
+          <substep class="- topic/li task/substep ">
+            <cmd class="- topic/ph task/cmd ">Edit the transformation scenario and set the value of the
+                <codeph class="+ topic/ph pr-d/codeph ">target.database.document</codeph> parameter to be the URL of the target
+              database document.</cmd>
+          </substep>
+          <substep class="- topic/li task/substep ">
+            <cmd class="- topic/ph task/cmd ">Apply the transformation scenario.</cmd>
+          </substep>
+        </substeps>
+      </step>
+    </steps>
+  </taskbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="author-docbook5-doc-type.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DocBook 5 Document Type (Framework)</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">An enhanced (version 5) document type standard designed for a variety of
+          documents (particularly technical documentation)</desc></link><link class="- topic/link " format="dita" href="author-docbook5-extensions.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse author developer editor authorEclipse developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DocBook 5 Author Mode Actions</linktext></link></linkpool></related-links></task>

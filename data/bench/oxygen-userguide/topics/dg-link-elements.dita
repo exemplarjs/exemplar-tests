@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-link-elements" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Links: -oxy-link Property</title>
+  <shortdesc class="- topic/shortdesc ">Used to specify that a particular element should be considered a link.</shortdesc>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">CSS extensions<indexterm class="- topic/indexterm ">Additional CSS properties<indexterm class="- topic/indexterm ">-oxy-link
+              property</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_smc_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> allows you to declare some elements to be <i class="+ topic/ph hi-d/i ">links</i>. This is
+      especially useful when working with many documents that reference each other. The links allow
+      for an easy way to get from one document to another. Clicking the link marker will open the
+      referenced resource in an editor.</p>
+    <p class="- topic/p " id="p_tmc_dgk_54b">To define the element that should be considered a link, you must use the
+        <codeph class="+ topic/ph pr-d/codeph ">-oxy-link</codeph> property on the <codeph class="+ topic/ph pr-d/codeph ">:before</codeph> or
+        <codeph class="+ topic/ph pr-d/codeph ">:after</codeph> pseudo-element. The value of the property indicates the location of
+      the linked resource. Since links are usually indicated by the value of an attribute in most
+      cases it will have a value similar to <codeph class="+ topic/ph pr-d/codeph ">attr(href)</codeph>
+    </p>
+    <p class="- topic/p " id="p_umc_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: DocBook Link Elements</u></b></p>
+    <p class="- topic/p " id="p_vmc_dgk_54b">The following elements are defined to be links on the <codeph class="+ topic/ph pr-d/codeph ">:before</codeph> pseudo-element
+      and their values are defined by the value of an
+      attribute.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_wmc_dgk_54b" outputclass="language-css" xml:space="preserve">*[href]:before{
+    -oxy-link:attr(href);
+    content: "Click " attr(href) " for opening" ;
+}
+
+ulink[url]:before{
+    -oxy-link:attr(url);
+    content: "Click to open: " attr(url);
+}
+
+olink[targetdoc]:before{
+    -oxy-link: attr(targetdoc);
+    content: "Click to open: " attr(targetdoc);
+} </codeblock></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-css-additional-properties.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Additional CSS Properties</linktext></link><link class="- topic/link " format="dita" href="dg-folding-elements.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Folding Elements: -oxy-foldable / -oxy-folded / -oxy-not-foldable-child</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">Used to configure whether or not the content of an element can be expanded or     collapsed.</desc></link><link class="- topic/link " format="dita" href="oxy-link-activation-trigger.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Link Navigation: -oxy-link-activation-trigger Property</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">Used to specify how hyperlinks are handled in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol>     mode.</desc></link></linkpool></related-links></topic>

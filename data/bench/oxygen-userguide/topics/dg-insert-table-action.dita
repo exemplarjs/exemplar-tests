@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Task//EN?><?doctype-system task.dtd?><task xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic task/task " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="dg-insert-table-action" specializations="@props/deliveryTarget">
+  <title class="- topic/title "><?oxy_comment_start author="Steven" timestamp="20200415T000123-0400" comment="Needs work."?>Example:
+    Configuring the Insert Table Action for a Framework<?oxy_comment_end?></title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <taskbody class="- topic/body task/taskbody ">
+    <context class="- topic/section task/context ">
+      <p class="- topic/p " id="p_up1_dgk_54b">This topic describes the procedure for defining the <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Table</uicontrol>
+        action for a custom <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref>.
+        Suppose that you want to create an action that inserts a table with three rows and three
+        columns into a document and the first row is the table header. As with <xref class="- topic/xref " href="dg-insert-section-action.dita" type="task"><?ditaot usertext?>the insert section action</xref>, you will use the
+          <i class="+ topic/ph hi-d/i ">InsertFragmentOperation</i> built-in operation.</p>
+      <p class="- topic/p " id="p_vp1_dgk_54b">Place the icon files for the menu item, and for the toolbar, in your custom
+          <term class="- topic/term ">framework</term> directory (<filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>\frameworks\[CUSTOM_FRAMEWORK_DIR]</filepath>).</p>
+    </context>
+    <steps class="- topic/ol task/steps ">
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Set <b class="+ topic/ph hi-d/b ">ID</b> field to <b class="+ topic/ph hi-d/b ">insert_table</b>.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Set <b class="+ topic/ph hi-d/b ">Name</b> field to <b class="+ topic/ph hi-d/b ">Insert table</b>.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Set <b class="+ topic/ph hi-d/b ">Menu access key</b> field to <b class="+ topic/ph hi-d/b ">t</b>.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Set <b class="+ topic/ph hi-d/b ">Description</b> field to <b class="+ topic/ph hi-d/b ">Adds a table element</b>.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Set <b class="+ topic/ph hi-d/b ">Toolbar icon</b> to <b class="+ topic/ph hi-d/b ">${framework} / toolbarIcon.png</b>.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Set <b class="+ topic/ph hi-d/b ">Menu icon</b> to <b class="+ topic/ph hi-d/b ">${framework} / menuIcon.png</b>.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Set <b class="+ topic/ph hi-d/b ">Shortcut key</b> to <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut " id="ctrl_shift_t_shortcut">Ctrl + Shift
+                    + T (Command + Shift + T on macOS)</shortcut></uicontrol>.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Set up the action's functionality:</cmd>
+        <substeps class="- topic/ol task/substeps " id="substeps_ab0a8a57-a4c5-4535-9ad1-47b84c9df44e">
+          <substep class="- topic/li task/substep ">
+            <cmd class="- topic/ph task/cmd ">Set <b class="+ topic/ph hi-d/b ">XPath expression</b> field to <codeph class="+ topic/ph pr-d/codeph ">true()</codeph>.</cmd>
+            <info class="- topic/itemgroup task/info "><codeph class="+ topic/ph pr-d/codeph ">true()</codeph> is equivalent with leaving this field empty.</info>
+          </substep>
+          <substep class="- topic/li task/substep ">
+            <cmd class="- topic/ph task/cmd ">Set <b class="+ topic/ph hi-d/b ">Invoke operation</b> to use <b class="+ topic/ph hi-d/b ">InsertFragmentOperation</b> built-in
+              operation that inserts an XML fragment to the cursor position.</cmd>
+          </substep>
+          <substep class="- topic/li task/substep ">
+            <cmd class="- topic/ph task/cmd ">Configure operation's arguments as follows:</cmd>
+            <info class="- topic/itemgroup task/info ">
+              <p class="- topic/p " id="p_wp1_dgk_54b"><b class="+ topic/ph hi-d/b ">fragment</b> - set it to:</p>
+              <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xp1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;table xmlns=
+"http://www.oxygenxml.com/sample/documentation"&gt;
+  &lt;header&gt;&lt;td/&gt;&lt;td/&gt;&lt;td/&gt;&lt;/header&gt;
+  &lt;tr&gt;&lt;td/&gt;&lt;td/&gt;&lt;td/&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td/&gt;&lt;td/&gt;&lt;td/&gt;&lt;/tr&gt;
+&lt;/table&gt;</codeblock>
+              <p class="- topic/p " id="p_yp1_dgk_54b"><codeph class="+ topic/ph pr-d/codeph ">insertLocation</codeph> - to add tables at the end of the section use the
+                following code:</p>
+              <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_zp1_dgk_54b" outputclass="language-xml" xml:space="preserve">ancestor::section/*[last()]</codeblock>
+              <p class="- topic/p " id="p_aq1_dgk_54b"><codeph class="+ topic/ph pr-d/codeph ">insertPosition</codeph> - Select <b class="+ topic/ph hi-d/b ">After</b>.</p>
+            </info>
+          </substep>
+        </substeps>
+      </step>
+    </steps>
+  </taskbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-create-custom-actions.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating and Customizing Author Mode Actions for a Framework</linktext></link><link class="- topic/link " format="dita" href="dg-insert-section-action.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Example: Configuring the Insert Section Action for a Framework</linktext></link><link class="- topic/link " format="dita" href="adding-retina-hidpi-images-framework.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Using Retina/HiDPI Icons for the Actions from a Framework</linktext></link></linkpool></related-links></task>

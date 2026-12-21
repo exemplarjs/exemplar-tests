@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="framework-customization-script-usecases" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Framework Extension Script File</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_qxz_cgk_54b">The framework extension file is used to describe a new framework configuration. Optionally,
+      you can extend an existing built-in framework configuration (such as DITA or DocBook) and then
+      make additions and changes to it.</p>
+    <p class="- topic/p " id="p_rxz_cgk_54b">The easiest way to create such a file is to use the <xref class="- topic/xref " href="new-dialog-sa.dita" product="author editor" type="topic"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">New</b> document wizard</xref> and choose the <b class="+ topic/ph hi-d/b ">Extend Framework Script</b> or <b class="+ topic/ph hi-d/b ">Create Framework
+        Script</b> template.</p>
+    <p class="- topic/p " id="p_sxz_cgk_54b">The following examples assume that the newly created framework extends a built-in one. </p>
+    <section class="- topic/section " id="section_kmt_jry_jnb">
+      <title class="- topic/title ">Basic Information</title>
+      <p class="- topic/p " id="p_txz_cgk_54b">Once you have created a new script file, you need to:</p>
+      <ul class="- topic/ul " id="ul_ovk_r3d_knb">
+        <li class="- topic/li " id="li_uxz_cgk_54b">Specify the name of the framework using the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">name</xmlelement> element.
+          Optionally, you can also add a description using the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">description</xmlelement>
+          element.</li>
+        <li class="- topic/li " id="li_vxz_cgk_54b">If you want to extend an existing framework (such as DITA or DocBook), specify the name
+          of the extended framework using the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">base</xmlatt> attribute on the
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">script</xmlelement> element.</li>
+        <li class="- topic/li " id="li_wxz_cgk_54b">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">priority</xmlelement> element might be needed to
+          instruct <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> to use this new framework instead of the one being
+          extended or another framework that matches the same document.</li>
+      </ul>
+      <p class="- topic/p " id="p_xxz_cgk_54b"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Example: Extending the Built-in DITA
+        Framework</b></u><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_yxz_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;script xmlns="http://www.oxygenxml.com/ns/framework/extend"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://www.oxygenxml.com/ns/framework/extend 
+  http://www.oxygenxml.com/ns/framework/extend/frameworkExtensionScript.xsd"
+  base="DITA"&gt;
+  &lt;name&gt;My custom DITA framework&lt;/name&gt;
+  &lt;description&gt;A custom framework based on the built-in DITA framework&lt;/description&gt;
+  &lt;priority&gt;High&lt;/priority&gt;
+&lt;/script&gt;</codeblock></p>
+    </section>
+    <section class="- topic/section " id="section_classpath">
+      <title class="- topic/title ">Changing the Association Rules</title>
+      <p class="- topic/p " id="p_zxz_cgk_54b">
+        <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> identifies the type of a document when the document matches at least
+        one of the <i class="+ topic/ph hi-d/i ">association rules</i>.</p>
+      <p class="- topic/p " id="p_ayz_cgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Instructing the Built-in Associations to Inherit None to Add Your
+          Own</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_byz_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;associationRules inherit="none"&gt;
+  &lt;addRule rootElementLocalName="concept"/&gt;
+  &lt;addRule fileName="test.xml"/&gt;
+&lt;/associationRules&gt;</codeblock></p>
+    </section>
+    <section class="- topic/section " id="section_bm5_gls_mqb">
+      <title class="- topic/title ">Setting the Initial Editing Mode</title>
+      <p class="- topic/p ">You can set the default editing mode that is loaded when a document is opened for the first
+        time. For example, if the files are usually edited in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol>
+        mode, you can set it as the initial page. For more details on the possible values, see <xref class="- topic/xref " href="the-document-type-dialog.dita#the-document-type-dialog/initial-edit-mode" type="dlentry"><?ditaot usertext?>Document
+          Type Configuration Dialog Box - Initial Edit Mode</xref>.</p>
+      <p class="- topic/p " id="p_mjj_d3t_mqb"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Setting the Initial Editing Mode to
+        Author</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ffh_4ls_mqb" outputclass="language-xml" xml:space="preserve">&lt;initialPage&gt;Author&lt;/initialPage&gt;</codeblock></p>
+    </section>
+    <section class="- topic/section " id="section_snf_rry_jnb">
+      <title class="- topic/title ">Changing the Classpath</title>
+      <p class="- topic/p " id="p_cyz_cgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Classpath</uicontrol> tab displays a list of folders and <xref class="- topic/xref " href="../glossary/jar.dita" keyref="glossentry_jar" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse waCustom fusion fusion-cloud chemistry json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">JAR</term></xref> libraries that hold implementations for
+        API extensions, implementations for custom <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode operations,
+        various resources (such as stylesheets), and <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref> translation files. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> loads the
+        resources looking in the folders in the order they appear in the list.</p>
+      <p class="- topic/p " id="p_dyz_cgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Customizing and Extending the Classpath Inherited From
+            the Base
+          Framework</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_eyz_cgk_54b" outputclass="language-xml" xml:space="preserve">  &lt;classpath inherit="all"&gt;
+    &lt;!-- Contribute this resource before the ones inherited from the base framework
+    because Oxygen loads the resources looking in the folders in the order they 
+    appear in the list.
+    --&gt;
+    &lt;addEntry path="${framework}/resources_2x" position="before"/&gt;
+    
+    &lt;removeEntry path="${baseFramework}/refactoring/"/&gt;
+  &lt;/classpath&gt;</codeblock><note class="- topic/note " id="note_qkc_xzw_dwb" type="notice">Relative paths in the framework extension file are
+      automatically resolved to the location of the script file.</note><note class="- topic/note " id="note_x2v_fxc_v4b">When removing entries with framework editor variables, take
+          into consideration how they were added in the base framework. <ul class="- topic/ul " id="ul_y2v_fxc_v4b">
+            <li class="- topic/li ">An entry present in the base framework with the path
+                <filepath class="+ topic/ph sw-d/filepath ">${framework}/file</filepath> can be removed using an identical path or by
+              using the <term class="- topic/term ">${baseFramework}</term> variable:
+                <filepath class="+ topic/ph sw-d/filepath ">${baseFramework}/file</filepath>.</li>
+            <li class="- topic/li ">An entry present in the base framework with the path
+                <filepath class="+ topic/ph sw-d/filepath ">${frameworkDir}/file</filepath> can be removed using an identical path or
+              by using the <term class="- topic/term ">${baseFrameworkDir}</term> variable:
+                <filepath class="+ topic/ph sw-d/filepath ">${baseFrameworkDir}/file</filepath>.</li>
+          </ul></note></p>
+    </section>
+    <section class="- topic/section " id="section_gz3_n1n_tsb">
+      <title class="- topic/title "><b class="+ topic/ph hi-d/b ">Sharing a Plugin Class Loader</b></title>
+      <p class="- topic/p ">If your <term class="- topic/term ">framework</term> uses the same JAVA extensions/classes as a <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref>, it is recommended that they share
+        the same classloader. This way, the common classes are loaded by only one <i class="+ topic/ph hi-d/i ">Class
+          Loader</i> and they will both use the same static objects and have the ability to cast
+        objects between one
+        another.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_vy5_qbn_tsb" outputclass="language-xml" xml:space="preserve">&lt;classpath parentClassLoaderID="com.oxygenxml.git.plugin"/&gt;</codeblock></p>
+    </section>
+    <section class="- topic/section " id="section_xqk_h1f_twb">
+      <title class="- topic/title ">Setting a Default Schema</title>
+      <p class="- topic/p " id="p_f21_2jf_twb">You can specify a default schema for <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> to use if an
+        XML document does not contain a schema declaration and no default validation scenario is
+        associated with it.</p>
+      <p class="- topic/p " id="p_g21_2jf_twb"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Setting a Default XML Schema Relative to the Script
+            Location</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_yqk_h1f_twb" outputclass="language-xml" xml:space="preserve">&lt;defaultSchema schemaType="xmlschema" href="xsd/my-schema.xsd"/&gt;</codeblock></p>
+    </section>
+    <section class="- topic/section " id="section_cv1_ztm_knb">
+      <title class="- topic/title ">Changing XML Catalogs</title>
+      <p class="- topic/p " id="p_fyz_cgk_54b">For cases where you need to reference the location of a schema file from a remote web
+        location and an internet connection may not be available, an <xref class="- topic/xref " href="../glossary/xml-catalog.dita" keyref="glossentry_xml-catalog" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">XML Catalog</term></xref> may be used to map the web
+        location to a local file system entry.</p>
+      <p class="- topic/p " id="p_gyz_cgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Customizing and Extending the XML Catalogs Inherited From
+            the Base
+        Framework</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_hyz_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xmlCatalogs inherit="all"&gt;
+  &lt;!-- Contribute this resource before the ones inherited from the base framework
+    because Oxygen loads the resources looking in the folders in the order they 
+    appear in the list.
+    --&gt;
+  &lt;addEntry path="${framework}/catalog.xml" position="before"/&gt;
+  
+  &lt;removeEntry path="${baseFramework}/oldCatalog.xml"/&gt;
+&lt;/xmlCatalogs&gt;</codeblock></p>
+      <note class="- topic/note " id="note_u44_wzw_dwb" type="notice">Relative paths in the framework extension file are
+      automatically resolved to the location of the script file.</note>
+    </section>
+    <section class="- topic/section " id="section_fdb_2xm_knb">
+      <title class="- topic/title ">Changing the Document Templates</title>
+      <p class="- topic/p " id="p_iyz_cgk_54b">You can create your own custom document templates or remove templates inherited from the
+        base framework.</p>
+      <p class="- topic/p " id="p_jyz_cgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Customizing and Extending the XML Catalogs Inherited From
+            the Base
+          Framework</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_kyz_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;documentTemplates inherit="all"&gt;
+  &lt;!-- Contribute this resource before the ones inherited from the base framework
+    to make them appear first in the list.
+    --&gt;
+  &lt;addEntry path="${framework}/newTemplates" position="before"/&gt;
+  
+  &lt;removeEntry path="${baseFramework}/oldTemplates"/&gt;
+&lt;/documentTemplates&gt;</codeblock><note class="- topic/note " id="note_cgc_wzw_dwb" type="notice">Relative paths in the framework extension file are
+      automatically resolved to the location of the script file.</note></p>
+    </section>
+    <section class="- topic/section " id="section_u4j_5xm_knb">
+      <title class="- topic/title ">Adding New Transformation Scenarios and Removing Existing Ones</title>
+      <p class="- topic/p " id="p_lyz_cgk_54b">You can create new transformation scenarios and export them in one of
+        the following locations:<ul class="- topic/ul " id="ul_fw5_dzm_knb">
+          <li class="- topic/li " id="li_myz_cgk_54b">The <xref class="- topic/xref " href="scenarios-view.dita" type="topic"><?ditaot gentext?>Transformation Scenarios View</xref>.</li>
+          <li class="- topic/li " id="li_nyz_cgk_54b">The <xref class="- topic/xref " href="configure-transformation-dialog.dita" type="topic"><?ditaot gentext?>Configure Transformation Scenario(s) Dialog Box</xref>.</li>
+          <li class="- topic/li " id="li_oyz_cgk_54b">The <xref class="- topic/xref " href="document-type-transformation-tab.dita" type="topic"><?ditaot gentext?>Transformation Tab</xref>.</li>
+        </ul></p>
+      <p class="- topic/p " id="p_pyz_cgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Importing New Transformation Scenarios</u></b></p>
+      <p class="- topic/p " id="p_a1p_3rb_fpb">The <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">href</xmlatt> attribute from the
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">addScenarios</xmlelement> element is used to point to the location of the
+      scenarios export file. Relative paths are resolved relative to the script's location. The
+        <term class="- topic/term ">${framework}</term> editor variable also resolves to the script's location. You can
+      also remove any scenario inherited from the base framework or set the default scenario (the
+      one used when another specific scenario is not specified).</p>
+      <p class="- topic/p ">
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ryz_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;transformationScenarios&gt;
+  &lt;addScenarios href="scenarioExport.scenarios"/&gt;
+  &lt;removeScenario name="DITA HTML5"/&gt;
+  &lt;defaultScenarios&gt;
+    &lt;name&gt;DITA&lt;/name&gt;
+    &lt;name&gt;XML&lt;/name&gt;
+  &lt;/defaultScenarios&gt;
+&lt;/transformationScenarios&gt;</codeblock>
+      </p>
+    </section>
+    <section class="- topic/section " id="section_bkx_zym_knb">
+      <title class="- topic/title ">Adding New Validation Scenarios and Removing Existing Ones</title>
+      <p class="- topic/p " id="p_syz_cgk_54b">You can create new validation scenarios and export them in one of the
+        following locations:<ul class="- topic/ul " id="ul_ckx_zym_knb">
+          <li class="- topic/li " id="li_tyz_cgk_54b">The <xref class="- topic/xref " href="create-validation-scenario.dita" type="task"><?ditaot usertext?>Configure
+              Validation Scenario Dialog Box</xref>.</li>
+          <li class="- topic/li " id="li_uyz_cgk_54b">The <xref class="- topic/xref " href="document-type-validation-tab.dita" type="topic"><?ditaot gentext?>Validation Tab</xref>.</li>
+        </ul></p>
+      <p class="- topic/p " id="p_vyz_cgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Importing New Validation Scenarios</u></b></p>
+      <p class="- topic/p " id="p_krg_jrb_fpb">The <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">href</xmlatt> attribute from the
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">addScenarios</xmlelement> element is used to point to the location of the
+      scenarios export file. Relative paths are resolved relative to the script's location. The
+        <term class="- topic/term ">${framework}</term> editor variable also resolves to the script's location. You can
+      also remove any scenario inherited from the base framework or set the default scenario (the
+      one used when another specific scenario is not specified).</p>
+      <p class="- topic/p " id="p_wyz_cgk_54b">
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xyz_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;validationScenarios&gt;
+  &lt;addScenarios href="validationScenarioExport.scenarios"/&gt;
+  &lt;removeScenario name="DITA"/&gt;
+  &lt;defaultScenarios&gt;
+    &lt;name&gt;DITA Validation&lt;/name&gt;
+    &lt;name&gt;XML Validation&lt;/name&gt;
+  &lt;/defaultScenarios&gt;
+&lt;/validationScenarios&gt;</codeblock>
+      </p>
+    </section>
+    <section class="- topic/section " id="section_kyz_sry_jnb">
+      <title class="- topic/title ">Customizing the Author Mode Through New CSS Files</title>
+      <p class="- topic/p " id="p_yyz_cgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode layout is driven by CSS rules. To customize it, you
+        need to create new CSS files and add them in the new framework.</p>
+      <p class="- topic/p " id="p_zyz_cgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Using Larger Fonts in
+        Titles</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_azz_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;author&gt;
+    &lt;css&gt;
+      &lt;removeCss path="${framework}/base.css"/&gt;
+      &lt;!-- 
+        Adding CSS after the ones in the base gives the opportunity to 
+        override rules from previous CSSs. 
+      --&gt;
+      &lt;addCss path="${framework}/titles.css" position="after"/&gt;
+    &lt;/css&gt;
+  &lt;/author&gt;</codeblock></p>
+      <p class="- topic/p " id="p_bzz_cgk_54b">The <filepath class="+ topic/ph sw-d/filepath ">${framework}/titles.css</filepath> file contains a rule like
+        this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_czz_cgk_54b" outputclass="language-css" xml:space="preserve">*[class~='topic/title'] {
+  font-size:larger;
+}</codeblock></p>
+      <p class="- topic/p " id="p_dzz_cgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Creating an Alternate CSS That Activates When the User Selects it in the
+            Styles Menu</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ezz_cgk_54b" outputclass="language-xml" xml:space="preserve">  &lt;author&gt;
+    &lt;css&gt;
+      &lt;addCss path="${framework}/pink.css" title="Pink titles" alternate="true"/&gt;
+    &lt;/css&gt;
+  &lt;/author&gt;</codeblock></p>
+      <p class="- topic/p " id="p_fzz_cgk_54b">The <filepath class="+ topic/ph sw-d/filepath ">${framework}/pink.css</filepath> file contains a rule like
+        this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_gzz_cgk_54b" outputclass="language-css" xml:space="preserve">*[class~='topic/title'] {
+  color:#FF1493;
+}</codeblock></p>
+    </section>
+    <section class="- topic/section " id="section_hlr_c2c_45b">
+      <title class="- topic/title ">Control How CSS Styles are Handled in the Author mode</title>
+      <p class="- topic/p " id="p_ilr_c2c_45b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode layout is driven by CSS rules.
+        You can configure how CSS styles are handled in the framework by using the following
+        attributes in the script file:</p>
+      <p class="- topic/p " id="p_ycf_bfc_45b">
+        <dl class="- topic/dl " id="dl_ikj_bfc_45b">
+          <dlentry class="- topic/dlentry " id="dlentry_jkj_bfc_45b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">selectMultipleAlternateCSS</uicontrol></dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_y5s_hfc_45b">If set to <i class="+ topic/ph hi-d/i ">true</i>, any number of alternate CSS files can be
+                activated and they will be applied like layers. If set to false, the alternate
+                styles are treated like a main CSS style and only one can be selected at a time.</p>
+              <p class="- topic/p " id="p_whn_3fc_45b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Using the selectMultipleAlternateCSS Attribute in
+                    the
+                Script</u></b><codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;css selectMultipleAlternateCSS="true"/&gt;</codeblock></p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_u2t_5fc_45b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">mergeDocumentCSS</uicontrol></dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_v2t_5fc_45b">Controls how CSS files are handled if there are CSS styles
+                specified in the document. If set to true, they will be merged with the CSS files
+                from the framework. If set to false, they will be ignored.</p>
+              <p class="- topic/p " id="p_w2t_5fc_45b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Using the mergeDocumentCSS Attribute in the
+                    Script</u></b><codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;css mergeDocument="true"/&gt;</codeblock></p>
+            </dd>
+          </dlentry>
+        </dl>
+      </p>
+      <p class="- topic/p "><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Changing the styling in the author mode</u></b></p>
+      <p class="- topic/p ">We add a new CSS located in the new framework directory and we remove a CSS contributed by
+        the base framework.</p>
+      <p class="- topic/p ">
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_dk3_kzv_dwb" outputclass="language-xml" xml:space="preserve">  &lt;author&gt;
+    &lt;css&gt;
+      &lt;addCss path="css/style.css" /&gt;
+      
+      &lt;removeCss path="${baseFramework}/resources/css/base.css"/&gt;
+    &lt;/css&gt;
+  &lt;/author&gt;</codeblock>
+      </p>
+      <note class="- topic/note " id="note_i2k_vzw_dwb" type="notice">Relative paths in the framework extension file are
+      automatically resolved to the location of the script file.</note>
+    </section>
+    <section class="- topic/section " id="section_qzt_5ry_jnb">
+      <title class="- topic/title ">Defining Author Actions for the New Framework</title>
+      <p class="- topic/p " id="p_hzz_cgk_54b">Create <xref class="- topic/xref " href="dg-create-custom-actions.dita#dg-create-custom-actions/section_2" type="section"><?ditaot usertext?>external author actions</xref>, save them in a <xref class="- topic/xref " href="dg-create-custom-actions.dita#dg-create-custom-actions/section_ht2_3jg_jlb" type="section"><?ditaot usertext?>specific
+          subdirectory of your particular framework directory</xref>, and they will be loaded
+        automatically.</p>
+    </section>
+    <section class="- topic/section " id="section_f3p_2ld_4nb">
+      <title class="- topic/title ">Removing Author Actions from the Base Framework</title>
+      <p class="- topic/p " id="p_izz_cgk_54b">Suppose that the base framework configuration defines some <xref class="- topic/xref " href="dg-create-custom-actions.dita" type="topic"><?ditaot usertext?>author actions</xref> that are added in <xref class="- topic/xref " href="the-menu-sub-tab.dita" type="topic"><?ditaot usertext?>the main menu</xref>, <xref class="- topic/xref " href="the-contextual-menu-sub-tab.dita" type="topic"><?ditaot usertext?>contextual menu</xref>, <xref class="- topic/xref " href="the-toolbar-tab.dita" type="topic"><?ditaot usertext?>toolbar</xref>, or <xref class="- topic/xref " href="the-content-completion-tab.dita" type="topic"><?ditaot usertext?>content completion window</xref>. If you do not
+        want to inherit one of these actions in the new framework and you also want to remove it
+        from all the GUI elements, you can use the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">removeAction</xmlelement>
+          element:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jzz_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;author&gt;
+  &lt;authorActions&gt;
+    &lt;removeAction id="action.to.remove"/&gt;
+  &lt;/authorActions&gt;
+&lt;/author&gt;</codeblock><note class="- topic/note " id="note_kzz_cgk_54b">If the new framework has an <xref class="- topic/xref " href="dg-create-custom-actions.dita#dg-create-custom-actions/section_2" type="section"><?ditaot usertext?>external author
+            action</xref> with the same ID as one of the actions specified in a
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">removeAction</xmlelement> element, the action will not be removed from the
+          GUI elements (menus, toolbars, content completion window).</note></p>
+    </section>
+    <section class="- topic/section " id="section_slg_m2h_g5b">
+      <title class="- topic/title ">Replacing Author Actions from the Base Framework</title>
+      <p class="- topic/p ">Suppose that the base framework configuration defines some <xref class="- topic/xref " href="dg-create-custom-actions.dita" type="topic"><?ditaot usertext?>author actions</xref> that are added in <xref class="- topic/xref " href="the-menu-sub-tab.dita" type="topic"><?ditaot usertext?>the main menu</xref>, <xref class="- topic/xref " href="the-contextual-menu-sub-tab.dita" type="topic"><?ditaot usertext?>contextual menu</xref>, <xref class="- topic/xref " href="the-toolbar-tab.dita" type="topic"><?ditaot usertext?>toolbar</xref>, or <xref class="- topic/xref " href="the-content-completion-tab.dita" type="topic"><?ditaot usertext?>content completion window</xref>. If you want to
+        keep one of these actions in all the GUI elements, but to perform differently in the new
+        framework, just create an <xref class="- topic/xref " href="dg-create-custom-actions.dita#dg-create-custom-actions/section_2" type="section"><?ditaot usertext?>external author
+          action</xref> with the same ID as the action to replace and save it in the <xref class="- topic/xref " href="dg-create-custom-actions.dita#dg-create-custom-actions/section_ht2_3jg_jlb" type="section"><?ditaot usertext?>specific
+            subdirectory within your new framework directory</xref>.</p>
+    </section>
+    <section class="- topic/section " id="section_b3l_yb2_knb">
+      <title class="- topic/title ">Author Toolbar Configuration</title>
+      <p class="- topic/p " id="p_lzz_cgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode-specific toolbars for the new framework can be
+        customized by:</p>
+      <ul class="- topic/ul " id="ul_i5v_yry_jnb">
+        <li class="- topic/li " id="li_mzz_cgk_54b">Adding or removing actions from toolbars.</li>
+        <li class="- topic/li " id="li_nzz_cgk_54b">Changing toolbar groups by adding or removing actions.</li>
+        <li class="- topic/li " id="li_ozz_cgk_54b">Creating new toolbars and action groups.</li>
+      </ul>
+      <p class="- topic/p " id="p_pzz_cgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Customizing the
+          Toolbar</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qzz_cgk_54b" outputclass="language-xml" xml:space="preserve">  &lt;author&gt;
+    &lt;toolbars&gt;
+      &lt;toolbar&gt;
+
+        &lt;!-- Remove an action inherited from the base framework. --&gt;
+        &lt;removeAction id="bold"/&gt;
+        
+        &lt;!-- Insert an action into an existing group --&gt;
+        &lt;group name="${i18n(link)}"&gt;
+          &lt;addAction id="insert.note"/&gt;
+        &lt;/group&gt;
+        
+        &lt;!-- Add actions, separators and new groups--&gt;
+        &lt;separator/&gt;
+        &lt;addAction id="insert.note"/&gt;
+        
+        &lt;group name="New group"&gt;
+          &lt;addAction id="insert.note"/&gt;
+          &lt;addAction id="insert.table"/&gt;
+        &lt;/group&gt;
+      &lt;/toolbar&gt;
+    &lt;/toolbars&gt;
+  &lt;/author&gt;</codeblock><note class="- topic/note " id="note_rzz_cgk_54b">If you create a toolbar or group
+          configuration and a toolbar/group with the same name already exists in the base framework,
+          you will change the one inherited instead of creating a new one. You can inspect the names
+          of the existing toolbars/groups inherited from the base framework in the <xref class="- topic/xref " href="the-toolbar-tab.dita" type="topic"><?ditaot gentext?>Toolbar Subtab</xref>.</note></p>
+      <p class="- topic/p " id="p_szz_cgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Creating a New Toolbar</u></b></p>
+      <p class="- topic/p " id="p_tzz_cgk_54b">A new toolbar is created if the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">name</xmlatt> attribute does not match a toolbar
+        inherited from the base.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_uzz_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;author&gt;
+    &lt;toolbars&gt;
+      &lt;toolbar name="Extra Toolbar"&gt;
+        &lt;!-- Add actions, separators and new groups--&gt;
+        &lt;separator/&gt;
+        &lt;addAction id="insert.note"/&gt;
+        
+        &lt;group name="New group"&gt;
+          &lt;addAction id="insert.note"/&gt;
+          &lt;addAction id="insert.table"/&gt;
+        &lt;/group&gt;
+      &lt;/toolbar&gt;
+    &lt;/toolbars&gt;
+  &lt;/author&gt;</codeblock></p>
+      <p class="- topic/p " id="p_vzz_cgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Adding an Action in the Toolbar at a Specific Location</u></b></p>
+      <p class="- topic/p " id="p_wzz_cgk_54b">You can insert items (actions or groups) relative to other items already present in the
+        toolbar because they were inherited from the base framework configuration. The
+          <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">anchor</xmlatt> attribute specifies either the ID of an action or the name of a
+        group already present in the toolbar and the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">position</xmlatt> attribute specifies
+        whether the new item should be added before or after it.<note class="- topic/note " id="note_xzz_cgk_54b">If the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">anchor</xmlatt>
+          attribute is missing, the entries will be added either first or last, according to
+            <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">position</xmlatt>
+        value.</note><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_yzz_cgk_54b" outputclass="language-xml" xml:space="preserve">      &lt;toolbar&gt;
+        &lt;addAction id="insert.note" anchor="bold" position="before"/&gt;
+        
+        &lt;group name="Table menu" anchor="${i18n(link)}" position="after"&gt;
+          &lt;addAction id="insert.table"/&gt;
+        &lt;/group&gt;
+      &lt;/toolbar&gt;</codeblock></p>
+    </section>
+    <section class="- topic/section " id="section_egc_zr2_knb">
+      <title class="- topic/title ">Author Menu and Contextual Menu Configuration</title>
+      <p class="- topic/p " id="p_zzz_cgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode-specific menus for the new framework can be
+        customized by:</p>
+      <ul class="- topic/ul " id="ul_yky_pz2_knb">
+        <li class="- topic/li " id="li_a11_dgk_54b">Adding or removing actions and submenus.</li>
+        <li class="- topic/li " id="li_b11_dgk_54b">Changing existing submenus by adding or removing actions.</li>
+      </ul>
+      <p class="- topic/p " id="p_c11_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Customizing the Contextual
+          Menu</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_d11_dgk_54b" outputclass="language-xml" xml:space="preserve">    &lt;contextualMenu&gt;
+      &lt;!-- Add new actions and submenu --&gt;
+      &lt;separator/&gt;
+      &lt;addAction id="insert.table"/&gt;
+      &lt;submenu name="Other actions"&gt;
+        &lt;addAction id="insert.note"/&gt;
+      &lt;/submenu&gt;
+      
+      &lt;!-- Contribute to an existing submenu --&gt;
+      &lt;submenu name="${i18n(section)}"&gt;
+        &lt;addAction id="paragraph"/&gt;
+      &lt;/submenu&gt;
+      
+      &lt;!-- Remove a submenu inherited from the base framework. --&gt;
+      &lt;removeSubmenu name="${i18n(link)}"/&gt;
+    &lt;/contextualMenu&gt;</codeblock><note class="- topic/note " id="note_e11_dgk_54b">The framework main menu is configured similarly,
+          inside a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">menu</xmlelement> container.</note><note class="- topic/note " id="note_f11_dgk_54b" type="tip">You can inspect
+          the names of the submenus inherited from the base framework in the <xref class="- topic/xref " href="the-contextual-menu-sub-tab.dita" type="topic"><?ditaot gentext?>Contextual Menu Subtab</xref> and <xref class="- topic/xref " href="the-menu-sub-tab.dita" type="topic"><?ditaot gentext?>Menu Subtab</xref>.</note></p>
+      <p class="- topic/p " id="p_g11_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Adding an Action in the Contextual Menu at a Specific Location</u></b></p>
+      <p class="- topic/p " id="p_h11_dgk_54b">You can insert new actions and submenus relative to other actions and submenus already
+        present in the menu because they were inherited from the base framework configuration. The
+          <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">anchor</xmlatt> attribute specifies the ID of an <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol>
+        mode action or a name of a submenu already present in the menu and the
+          <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">position</xmlatt> attribute specifies whether the new action should be added
+        before or after it.<note class="- topic/note " id="note_i11_dgk_54b">If the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">anchor</xmlatt> attribute is missing, the entries
+          will be added either first or last, according to <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">position</xmlatt>
+        value.</note><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_j11_dgk_54b" outputclass="language-xml" xml:space="preserve">    &lt;contextualMenu&gt;
+      &lt;addAction id="insert.note" anchor="edit.image.map" position="before"/&gt;
+      
+      &lt;submenu name="Table menu" anchor="${i18n(insert)}" position="after"&gt;
+        &lt;addAction id="insert.table"/&gt;
+      &lt;/submenu&gt;
+    &lt;/contextualMenu&gt;</codeblock></p>
+    </section>
+    <section class="- topic/section " id="section_cgh_yzm_knb">
+      <title class="- topic/title ">Configuring the Content Completion in Author Mode</title>
+      <p class="- topic/p " id="p_k11_dgk_54b">You can replace content completion entries obtained from the associated schema with <xref class="- topic/xref " href="dg-create-custom-actions.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode
+        actions</xref>.</p>
+      <p class="- topic/p " id="p_l11_dgk_54b">In the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">authorActions</xmlelement> container, you can specify the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode actions to be contributed. Optionally, you can mark
+        them as a replacement for an existing schema proposal with the
+          <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">replacedElement</xmlatt> attribute.</p>
+      <p class="- topic/p " id="p_m11_dgk_54b">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">schemaProposals</xmlelement> element allows you to
+        remove proposals detected from the associated schema through the
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">removeProposal</xmlelement> element. If some proposals were removed in the
+        base framework configuration and you want them re-added, you can do so through the
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">addProposal</xmlelement> element.</p>
+      <p class="- topic/p " id="p_n11_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Customizing the Content Completion
+        Assistant</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_o11_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;contentCompletion&gt;
+  &lt;authorActions&gt;
+    &lt;addAction id="insert.note" replacedElement="note" inCCWindow="true"/&gt; 
+  &lt;/authorActions&gt;
+  
+  &lt;schemaProposals&gt;
+    &lt;removeProposal renderName="table"/&gt;
+    
+    &lt;!-- The base framework removed the "list" element proposal. We want it back... --&gt;
+    &lt;addProposal renderName="list"/&gt;
+  &lt;/schemaProposals&gt;
+&lt;/contentCompletion&gt;</codeblock></p>
+    </section>
+    <section class="- topic/section " id="section_ffm_k1s_knb">
+      <title class="- topic/title ">Using Framework Extension Points</title>
+      <p class="- topic/p " id="p_p11_dgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Extensions</uicontrol> tab specifies implementations of Java interfaces used
+        to provide advanced functionality to the document type. Libraries that contain the
+        implementations must be present in the <xref class="- topic/xref " format="dita" href="#framework-customization-script-usecases/section_snf_rry_jnb" type="section"><?ditaot usertext?>classpath of your framework</xref>. The Javadoc available at <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/" scope="external"/> contains details about how each API implementation functions.</p>
+      <p class="- topic/p " id="p_q11_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Setting a Custom Extensions
+        Bundle</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_r11_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;extensionPoints&gt;
+  &lt;extension 
+    name="extensionsBundleClassName" 
+    value="ro.sync.ecss.extensions.dita.map.DITAMapExtensionsBundle"/&gt;
+&lt;/extensionPoints&gt;</codeblock></p>
+    </section>
+    <section class="- topic/section " id="section_dfy_d5d_qnb">
+      <title class="- topic/title ">Reusing Parts of the Script Using XInclude</title>
+      <p class="- topic/p " id="p_s11_dgk_54b">Elements in the script can be specified in dedicated files that can then be referenced
+        using XInclude in the script.</p>
+      <p class="- topic/p " id="p_t11_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Using XInclude to Reference Elements in the
+        Script</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_u11_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;script xmlns="http://www.oxygenxml.com/ns/framework/extend"&gt;
+    &lt;name&gt;New framework&lt;/name&gt;
+    &lt;xi:include href="classpath.xml" xmlns:xi="http://www.w3.org/2001/XInclude"/&gt;
+&lt;/script&gt;</codeblock></p>
+      <p class="- topic/p " id="p_v11_dgk_54b">Where the referenced <filepath class="+ topic/ph sw-d/filepath ">classpath.xml</filepath> has this
+        content:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_w11_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;classpath xmlns="http://www.oxygenxml.com/ns/framework/extend"&gt;
+    &lt;addEntry path="test.jar"/&gt;
+&lt;/classpath&gt;</codeblock></p>
+    </section>
+    <p class="- topic/p " id="p_pmn_tmr_dwb">
+      <note class="- topic/note " id="note_ghh_qzw_dwb" type="notice">Relative paths in the framework extension file are
+      automatically resolved to the location of the script file.</note>
+    </p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="framework-customization-script.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating a Framework Using an Extension Script</linktext></link></linkpool></related-links></topic>

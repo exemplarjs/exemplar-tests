@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="eppo-inline-linking" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Linking in DITA Topics</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Linking<indexterm class="- topic/indexterm ">Cross
+          reference</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Linking<indexterm class="- topic/indexterm ">File
+          reference</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Linking<indexterm class="- topic/indexterm ">Web link</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Linking<indexterm class="- topic/indexterm ">Related
+          links</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Cross references</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <section class="- topic/section " id="direct_links">
+      <title class="- topic/title ">Direct Links</title>
+      <p class="- topic/p " id="p_q1n_dgk_54b">Inline links can be created DITA topics using the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xref</xmlelement> element. The
+        destination of the link can be expressed directly by using the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">href</xmlatt>
+        attribute and the target can be another topic or a specific element within the other topic,
+        another location within the same topic, a file, or a web link. You can also create direct
+          <i class="+ topic/ph hi-d/i ">related links</i> to topics, files, or websites in a DITA topic using the
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">related-links</xmlelement> element.</p>
+    </section>
+    <section class="- topic/section " id="indirect_links_using_keys">
+      <title class="- topic/title ">Indirect Links Using Keys</title>
+      <p class="- topic/p " id="p_r1n_dgk_54b">The destination of the link can also be expressed indirectly by using <xref class="- topic/xref " href="eppo-background-keys.dita" keyref="dita_background_keys" type="topic"><?ditaot usertext?>keys</xref> to create either inline links or <i class="+ topic/ph hi-d/i ">related
+          links</i> (with the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attribute). By using keys, you avoid creating
+        a direct dependency between topics. This makes links easier to manage and can make it easier
+        to reuse topics in various publications. It can also be helpful in verifying the
+        completeness of a publication, by ensuring that a publication map provides a key definition
+        for every key reference used in the content. </p>
+      <p class="- topic/p " id="p_s1n_dgk_54b">Links based on keys require two pieces:<ul class="- topic/ul " id="ul_t1n_dgk_54b">
+          <li class="- topic/li " id="li_u1n_dgk_54b">Key Definition - Assigns a key to a topic so that other topics can link to it. For
+            more information, see <xref class="- topic/xref " href="insert-define-keys.dita#insert-define-keys" type="topic"><?ditaot gentext?>Defining Keys in DITA Maps</xref>.</li>
+        <li class="- topic/li " id="li_v1n_dgk_54b">Key Reference - Created in an <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xref</xmlelement> element and specifies the key to
+            link to.</li>
+        </ul>The key reference points to a key definition, and the key definition points to a topic.
+        Key definitions are created in maps, as an element on the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement> element
+        that points to a topic. This allows you to assign a particular key to one topic in one map
+        and to another topic in another map. When a topic that links to that key is used in each of
+        these maps, the links work correctly in both maps.</p>
+    </section>
+    <section class="- topic/section " id="inserting_a_link_in">
+      <title class="- topic/title ">Inserting a Link in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></title>
+      <p class="- topic/p " id="p_w1n_dgk_54b">To insert a link in <xref class="- topic/xref " href="author-editor.dita#author-editor" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode</xref>, use the actions available in the
+            <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/LinkDrop.png" id="image_nbp_mkx_sr" placement="inline"/>Link</uicontrol>
+        drop-down menu from the toolbar (or the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Link16.png" placement="inline"/>Link</uicontrol> submenu in the contextual menu or <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol> menu).
+        You can choose between the following types of inline links:</p>
+      <p class="- topic/p " id="p_x1n_dgk_54b">
+        <dl class="- topic/dl " id="dl_y1n_dgk_54b">
+          <dlentry class="- topic/dlentry " id="cross-reference-dlentry">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Cross Reference</uicontrol></dt>
+            <dd class="- topic/dd ">Opens the <xref class="- topic/xref " format="dita" href="#eppo-inline-linking/cross_reference_xref_dialog_box" type="section"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Cross Reference (xref)</uicontrol> dialog box</xref> that
+              allows you to insert a cross reference link to a target DITA resource at the current
+              location within a document. The target resource can be the location of a file or a key
+              that is already defined in your DITA map structure. Once the target resource has been
+              selected, you can also target specific elements within that resource. Depending on the
+              context where it is invoked, the action inserts one of the following two elements: <ul class="- topic/ul " id="ul_tx4_ggb_2r">
+                <li class="- topic/li " id="li_z1n_dgk_54b"><xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xref</xmlelement> - Used to link to other topics or another location within
+                  the same topic and points to the target using the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">href</xmlatt> or
+                    <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attribute.</li>
+                <li class="- topic/li " id="li_abn_dgk_54b"><xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">fragref</xmlelement> - A logical reference to a fragment element within a
+                  syntax diagram and points to the target using the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">href</xmlatt> or
+                    <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attribute.</li>
+              </ul></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="file-reference-dlentry">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">File Reference</uicontrol></dt>
+            <dd class="- topic/dd ">Opens a dialog box that allows you to insert a link to a target non-DITA file
+              resource at the current location within a document. The target resource can be the
+              location of a file or a key that is already defined in your <term class="- topic/term ">DITA map</term>
+              structure. It inserts an <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xref</xmlelement> element with either an
+                <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">href</xmlatt> attribute or a <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attribute. If you
+              select <uicontrol class="+ topic/ph ui-d/uicontrol ">Location</uicontrol> for the target, the link is expressed in an
+                <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">href</xmlatt> attribute. If you select <uicontrol class="+ topic/ph ui-d/uicontrol ">Key</uicontrol> for the
+              target, keys will be used to express the link in a <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attribute.
+              You can select a key from the drop-down list or click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Conkeyref20.png" placement="inline"/>Choose Key Reference</uicontrol>
+              button to use the <xref class="- topic/xref " href="eppo-inline-linking.dita#eppo-inline-linking/key-dialog-box" keyref="dita_linking_inline/key-dialog-box" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Choose
+                  Key</uicontrol> dialog box</xref>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="web-link-dlentry">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Web Link</uicontrol></dt>
+            <dd class="- topic/dd ">Opens a dialog box that allows you to insert a link to a target web-related resource
+              at the current location within a document. The target resource can be a URL or a key
+              that is already defined in your <term class="- topic/term ">DITA map</term> structure. It inserts an
+              <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xref</xmlelement> element with either an <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">href</xmlatt> attribute or a
+                <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attribute. If you select <uicontrol class="+ topic/ph ui-d/uicontrol ">URL</uicontrol> for the
+              target resource, the link is expressed in an <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">href</xmlatt> attribute. If you
+              select <uicontrol class="+ topic/ph ui-d/uicontrol ">Key</uicontrol> for the target, keys will be used to express the
+              link in a <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attribute. You can select a key from the drop-down
+              list or click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Conkeyref20.png" placement="inline"/>Choose Key Reference</uicontrol> button to use the <xref class="- topic/xref " href="eppo-inline-linking.dita#eppo-inline-linking/key-dialog-box" keyref="dita_linking_inline/key-dialog-box" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Choose Key</uicontrol> dialog
+                box</xref>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="related-topic-dlentry">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Related Link to Topic</uicontrol></dt>
+            <dd class="- topic/dd ">Opens the <xref class="- topic/xref " format="dita" href="#eppo-inline-linking/cross_reference_xref_dialog_box" type="section"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Cross Reference (xref)</uicontrol> dialog box</xref> that
+              allows you to insert a link to a target DITA resource in a related links section that
+              is typically at the bottom of your topic (although this depends on the behavior of the
+              output transformation). The target resource can be the location of a file or a key
+              that is already defined in your <term class="- topic/term ">DITA map</term> structure. Once the target
+              resource has been selected, you can also target specific elements within that
+              resource. If a related links section does not already exist, this action creates one.
+              Specifically, it inserts a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">link</xmlelement> element inside a <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/dita/1.3/specs/langRef/containers/related-links-elements.html" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">related-links</i> element</xref>. <note class="- topic/note " id="note_bbn_dgk_54b" type="tip">You can use the <uicontrol class="+ topic/ph ui-d/uicontrol ">Find Similar
+        Topics</uicontrol> action (available in the contextual menu or <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol>
+      menu) to quickly find related topics that can be added as related links. It opens the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Open/Find Resource</uicontrol> view and performs a search using text content from
+      the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">title</xmlelement>, <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">shortdesc</xmlelement>,
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">keyword</xmlelement>, and <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">indexterm</xmlelement> elements.</note></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="related-file-dlentry">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Related Link to File</uicontrol></dt>
+            <dd class="- topic/dd ">Opens a dialog box that allows you to insert a link to a target non-DITA file
+              resource in a related links section that is typically at the bottom of your topic
+              (although this depends on the behavior of the output transformation). The target
+              resource can be the location of a file or a key that is already defined in your
+                <term class="- topic/term ">DITA map</term> structure. If a related links section does not already exist,
+              this action creates one. Specifically, it inserts a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">link</xmlelement> element
+              inside a <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/dita/1.3/specs/langRef/containers/related-links-elements.html" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">related-links</i> element</xref>. If you select
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Location</uicontrol> for the target, the link is expressed in an
+                <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">href</xmlatt> attribute. If you select <uicontrol class="+ topic/ph ui-d/uicontrol ">Key</uicontrol> for the
+              target, keys will be used to express the link in a <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attribute.
+              You can select a key from the drop-down list or click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Conkeyref20.png" placement="inline"/>Choose Key Reference</uicontrol>
+              button to use the <xref class="- topic/xref " href="eppo-inline-linking.dita#eppo-inline-linking/key-dialog-box" keyref="dita_linking_inline/key-dialog-box" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Choose
+                  Key</uicontrol> dialog box</xref>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="related-web-dlentry">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Related Link to Web Page</uicontrol></dt>
+            <dd class="- topic/dd ">Opens the <uicontrol class="+ topic/ph ui-d/uicontrol ">Web Link</uicontrol> dialog box that allows you to insert a
+              link to a target web-related resource in a related links section that is typically at
+              the bottom of your topic (although this depends on the behavior of the output
+              transformation). The target resource can be a URL or a key that is already defined in
+              your <term class="- topic/term ">DITA map</term> structure. If a related links section does not already
+              exist, this action creates one. Specifically, it inserts a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">link</xmlelement>
+              element inside a <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/dita/1.3/specs/langRef/containers/related-links-elements.html" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">related-links</i> element</xref>. If you select
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">URL</uicontrol> for the target resource, the link is expressed in an
+                <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">href</xmlatt> attribute. If you select <uicontrol class="+ topic/ph ui-d/uicontrol ">Key</uicontrol> for the
+              target, keys will be used to express the link in a <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attribute.
+              You can select a key from the drop-down list or click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Conkeyref20.png" placement="inline"/>Choose Key Reference</uicontrol>
+              button to use the <xref class="- topic/xref " href="eppo-inline-linking.dita#eppo-inline-linking/key-dialog-box" keyref="dita_linking_inline/key-dialog-box" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Choose
+                  Key</uicontrol> dialog box</xref>.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="cross_reference_xref_dialog_box">
+      <title class="- topic/title ">Cross Reference (xref) Dialog Box</title>
+      <p class="- topic/p " id="p_cbn_dgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Cross Reference (xref)</uicontrol> dialog box is displayed when you insert a
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Cross Reference</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">Related Link to Topic</uicontrol>
+        (from the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/LinkDrop.png" placement="inline"/> Link</uicontrol> drop-down menu).
+        It allows you to insert a link to a target resource at the current location within a
+        document (for a <uicontrol class="+ topic/ph ui-d/uicontrol ">Cross Reference</uicontrol> link) or in a related links section
+        (for a <uicontrol class="+ topic/ph ui-d/uicontrol ">Related Link to Topic</uicontrol>). The target resource can be the
+        location of a file or a key that is already defined in your <term class="- topic/term ">DITA map</term> structure.
+        Once the target resource has been selected, you can also target specific elements within
+        that resource. </p>
+      <p class="- topic/p " id="p_dbn_dgk_54b">
+        <fig class="- topic/fig " id="cross-ref-dialog-fig-sa" product="editor author">
+          <title class="- topic/title ">Cross Reference (xref) Dialog Box</title>
+          <image class="- topic/image " href="../img/sa_dita_insert_xref.png" id="image_ibp_ggb_2r" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_ebn_dgk_54b">
+        
+      </p>
+      <p class="- topic/p " id="xref-dialog-sections-p">This dialog box includes the following sections and fields:<dl class="- topic/dl " id="insert-ref-dialog-dl">
+          <dlentry class="- topic/dlentry " id="choose-target-dlentry">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Choose the Target Resource</uicontrol> Section</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_fbn_dgk_54b">
+                <dl class="- topic/dl " id="dl_gbn_dgk_54b">
+                  <dlentry class="- topic/dlentry " id="dlentry_hbn_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Location</uicontrol></dt>
+                  <dd class="- topic/dd ">If you select <uicontrol class="+ topic/ph ui-d/uicontrol ">Location</uicontrol> for the target, the link is
+                    expressed in an <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">href</xmlatt> attribute.</dd>
+                </dlentry>
+                  <dlentry class="- topic/dlentry " id="key-dialog-box">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Key</uicontrol></dt>
+                  <dd class="- topic/dd ">
+                    <p class="- topic/p " id="p_is3_bgk_54b">If you select <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Key</uicontrol> for the target, keys will be used to
+                      express the link in a <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attribute. You can use the
+                          <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Conkeyref20.png" id="image_lqy_zq1_1jb" placement="inline"/>Choose Key Reference</uicontrol> button to open
+                      the <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Choose Key</uicontrol> dialog box that allows you to select one
+                      from a list of all the keys that are gathered from the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="../glossary/root-map_glossentry.dita" keyref="glossentry_root-map" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webhelp-responsive ope" type="glossentry"><?ditaot usertext?><term class="- topic/term ">root map</term></xref> (you can also
+                      select one from the drop-down list in the <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Key</uicontrol>
+                        field).<note class="- topic/note " id="note_js3_bgk_54b" type="tip">You can also use the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="dita-reusable-components-view.dita#dita-reusable-components-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Reusable Components</uicontrol> view</xref> for similar
+                        purposes.</note></p>
+                    <p class="- topic/p " id="p_ks3_bgk_54b">
+                      <fig class="- topic/fig " id="fig_ls3_bgk_54b">
+                        <title xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/title ">Choose Key Dialog Box</title>
+                        <image xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/image " href="../img/insert_key_ref_dialog.png" placement="inline"/>
+                      </fig>
+                    </p>
+                    <p class="- topic/p " id="p_ms3_bgk_54b">The <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Choose Key</uicontrol> dialog box includes the following:<ul class="- topic/ul " id="ul_ns3_bgk_54b">
+                        <li class="- topic/li " id="li_os3_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">Change Root Map</b> - Opens a small dialog box that allows you to
+                            <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="root-map.dita" keyref="dita_root-map" type="topic"><?ditaot usertext?>select a <term class="- topic/term ">root map</term></xref>.</li>
+                        <li class="- topic/li " id="li_ps3_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">Search Filter</b> - You can enter text in the filter field at the top
+                          of the dialog box to filter the list and search for specific keys.</li>
+                        <li class="- topic/li " id="li_qs3_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">Sortable Columns</b> - The dialog box includes the following columns
+                          that can be sorted by clicking on the heading:<ul class="- topic/ul " id="ul-columns-for-choosing-keys">
+                            <li class="- topic/li " id="li_rs3_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Key</uicontrol> - The name of the key (the value of the
+                                <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keys</xmlatt> attribute).</li>
+                            <li class="- topic/li " id="li_ss3_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Description</uicontrol> - The description of the key that
+                              is obtained from its definition. Keys that are defined with a text
+                              value in the <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">navtitle</xmlelement> or
+                                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">keyword</xmlelement> element have that value listed in
+                              this column.</li>
+                            <li class="- topic/li " id="li_ts3_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Href</uicontrol> - Keys that are defined with a value in
+                              an <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">href</xmlatt> attribute have that href value listed in this
+                              column.</li>
+                            <li class="- topic/li " id="li_us3_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Definition Location</uicontrol> - The name of the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA map</term></xref> where the
+                              key is defined.</li>
+                          </ul></li>
+                        <li class="- topic/li " id="li_vs3_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b "><uicontrol class="+ topic/ph ui-d/uicontrol ">Group by Definition Location</uicontrol></b> - A
+                          contextual menu action that can be used to group (and sort) all the keys
+                          based upon the value in the <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Definition Location</uicontrol>
+                          column.</li>
+                      </ul></p>
+                  </dd>
+                </dlentry>
+                </dl>
+              </p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_ibn_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Select the Target Element</uicontrol> Section</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_ws3_bgk_54b">This section can be used to target a specific element inside the target resource.</p>
+            <p class="- topic/p " id="p_xs3_bgk_54b">
+              <dl class="- topic/dl " id="dl_ys3_bgk_54b">
+                <dlentry class="- topic/dlentry " id="dlentry_zs3_bgk_54b">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Show elements of type</uicontrol></dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">You can use this drop-down list to select specific types of elements to be
+                    displayed in the subsequent table. This can help you narrow down the list of
+                    possible source elements that you can select.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_at3_bgk_54b">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">Text Filter Field</dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">You can also use the text filter field to narrow down the list of possible
+                    source elements to be displayed in the subsequent table.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_bt3_bgk_54b">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">Element Table</dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Presents all the element IDs defined in the source topic. Use this table to
+                    select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Target ID</uicontrol> of the element that you want to
+                    reference.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_ct3_bgk_54b">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Preview</uicontrol> Pane</dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Displays the content that will be references.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_dt3_bgk_54b">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Source</uicontrol> Pane</dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Displays the XML source code of the element to be referenced.</dd>
+                </dlentry>
+              </dl>
+            </p>
+          </dd>
+        </dlentry>
+        </dl>Once you click <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert and
+        close</uicontrol>, the configured cross reference is inserted into your document. <note class="- topic/note " id="note_jbn_dgk_54b" type="tip">You can easily insert multiple cross references by keeping the dialog box
+          opened, using the <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert</uicontrol> button.</note></p>
+    </section>
+    <section class="- topic/section " id="using_copypaste_actions_to_create_a_content_refer">
+      <title class="- topic/title ">Using Copy/Paste or Drag/Drop Actions to Insert a Cross Reference</title>
+      <p class="- topic/p " id="p_kbn_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> also includes support for inserting cross reference links with
+        simple copy/paste or drag/drop actions (additionally, you can insert them using the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Paste as Link</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">Paste as Link (keyref)</uicontrol>
+        actions found in the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/PasteSpecialDITA16.png" id="image_p2m_jrp_lkb" placement="inline"/>Paste Special</uicontrol> submenu from the contextual menu). The
+        copied/dragged content must be an entire DITA XML element with an <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">id</xmlatt>
+        attribute or a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement>. Also, the location in the document where
+        you paste or drop the link must be valid, although as long as the <xref class="- topic/xref " href="preferences-schema-aware.dita#preferences-schema-aware/smart-paste-drag-drop" type="li"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Smart paste and drag and drop</uicontrol> option</xref> is selected in the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Schema-Aware</uicontrol> preferences page, if you try to paste it in an invalid
+        location, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will attempt to place it in a valid location, and may
+        prompt you with one or more choices for where to place it.</p>
+      <p class="- topic/p " id="p_lbn_dgk_54b">When the link is inserted, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> automatically tries to populate certain
+        attributes based on detected values. The <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">format</xmlatt>, <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">scope</xmlatt>,
+        and <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">type</xmlatt> attributes are populated if their corresponding options are
+        selected in the <xref class="- topic/xref " href="preferences-dita-new-topics.dita#preferences-dita-new-topics/insert-link-section" type="section"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Inserting Links</uicontrol> section of the DITA Topics preferences
+          page</xref>. Even if their corresponding options are not selected, the
+          <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">format</xmlatt> and <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">scope</xmlatt> attributes are populated if their
+        detected values are different than the default values.</p>
+      <note class="- topic/note " id="note_mbn_dgk_54b">For the sake of performance, the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">type</xmlatt> attribute is never automatically
+        computed in the following cases:<ul class="- topic/ul " id="ul_igj_tm5_lkb">
+          <li class="- topic/li " id="li_nbn_dgk_54b">When using drag/drop or copy/paste actions from the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+                Manager</uicontrol> view</xref> or from the <uicontrol class="+ topic/ph ui-d/uicontrol ">Keys</uicontrol> tab of the
+              <xref class="- topic/xref " href="dita-reusable-components-view.dita#dita-reusable-components-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Reusable Components</uicontrol> view</xref>.</li>
+          <li class="- topic/li " id="li_obn_dgk_54b">When using the <uicontrol class="+ topic/ph ui-d/uicontrol ">Paste as Link</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">Paste as Link
+              (keyref)</uicontrol> actions to paste a topic reference that was copied from the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+                Manager</uicontrol> view</xref> and its <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement> elements
+            do not have the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">type</xmlatt> attribute defined.</li>
+        </ul></note>
+      <p class="- topic/p " id="p_pbn_dgk_54b">Typically, cross reference links are inserted with an <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">href</xmlatt> attribute, but
+        it is also possible to insert them with a <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attribute using the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Paste as Link (keyref)</uicontrol> contextual menu action or copy/paste or
+        drag/drop actions. For the latter method, follow these steps :<ol class="- topic/ol " id="ol_cxy_npp_lkb">
+          <li class="- topic/li " id="li_qbn_dgk_54b">In the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+                Manager</uicontrol> view</xref>, make sure that the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager/root-map" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Context</uicontrol> combo box</xref> points to the correct map that
+            stores the keys.</li>
+          <li class="- topic/li " id="li_rbn_dgk_54b">Make sure the topic that contains the content you want to reference has a key assigned
+            to it. To assign a key, right-click the topic with its parent map opened in the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+                Manager</uicontrol></xref>, select <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit Properties</uicontrol>, and enter
+            a value in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Keys</uicontrol> field.</li>
+          <li class="- topic/li " id="li_sbn_dgk_54b">Copy an entire DITA element that has an ID attribute assigned to it from a topic with
+            an assigned key, or a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement> from a <term class="- topic/term ">DITA map</term>. </li>
+          <li class="- topic/li " id="li_tbn_dgk_54b">Place the cursor at a location, where you want to insert the link.</li>
+          <li class="- topic/li " id="li_ubn_dgk_54b">Select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Paste as Link (keyref)</uicontrol> action from the
+                <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/PasteSpecialDITA16.png" id="image_dxy_npp_lkb" placement="inline"/>Paste
+              Special</uicontrol> submenu from the contextual menu.</li>
+        </ol></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="eppo-pathfinder-linking.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Linking in DITA</linktext></link><link class="- topic/link " format="dita" href="eppo-hierarchical-linking.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Hierarchical Linking in DITA Maps</linktext></link><link class="- topic/link " format="dita" href="eppo-relationship-table-linking.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Linking with Relationship Tables in DITA</linktext></link></linkpool>
+      <link class="- topic/link " href="insert-define-keys.dita#insert-define-keys" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Defining Keys in DITA Maps</linktext></link>
+      <link class="- topic/link " href="dita-reusable-components-view.dita#dita-reusable-components-view" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">DITA Reusable Components View</linktext></link>
+    <link class="- topic/link " format="html" href="https://blog.oxygenxml.com/topics/shorts_insert_links.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">Short Video Clip: Learn DITA Editing with Oxygen - Various Ways to Insert
+        Links</linktext></link>
+  </related-links>
+</topic>

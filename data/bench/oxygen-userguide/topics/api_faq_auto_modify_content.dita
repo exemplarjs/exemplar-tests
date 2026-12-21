@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="api_faq_auto_modify_content" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Modify the XML Content on Open</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <section class="- topic/section " id="question">
+      <title class="- topic/title ">Use Case</title>
+      <p class="- topic/p " id="p_nmg_dgk_54b">You want to convert fixed paths in an attribute value to relative paths. </p>
+    </section>
+    <section class="- topic/section " id="answer">
+      <title class="- topic/title ">Solution</title>
+      <p class="- topic/p " id="p_omg_dgk_54b">The <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_sdk.html#Developer_Plugins" scope="external"><?ditaot usertext?>Plugins SDK</xref> contains a sample plugin type called
+          <codeph class="+ topic/ph pr-d/codeph ">WorkspaceAccess</codeph>. Such a plugin is notified when the application starts
+        and it can do what you want in a couple of ways:</p>
+      <p class="- topic/p " id="p_pmg_dgk_54b">
+        <ol class="- topic/ol " id="ol_zxx_l1n_nm">
+          <li class="- topic/li " id="li_qmg_dgk_54b">Add a listener that notifies you when the user opens an XML document. Then if the XML
+            document is opened in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> visual editing mode you can use
+            the <i class="+ topic/ph hi-d/i ">Author API</i> to change
+            attributes:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rmg_dgk_54b" outputclass="language-java" xml:space="preserve">   pluginWorkspaceAccess.addEditorChangeListener(new  WSEditorChangeListener() {
+      /**
+       * @see WSEditorChangeListener#editorOpened(java.net.URL) 
+       */
+      @Override
+      public void editorOpened(URL editorLocation) {
+        WSEditor openedEditor = pluginWorkspaceAccess.getCurrentEditorAccess
+(StandalonePluginWorkspace.MAIN_EDITING_AREA); 
+        if(openedEditor.getCurrentPage() instanceof WSAuthorEditorPage) {     
+        WSAuthorEditorPage authPage = (WSAuthorEditorPage)  
+openedEditor.getCurrentPage();
+        AuthorDocumentController docController = 
+authPage.getDocumentController();
+        try {
+         //All changes will be undone by pressing Undo once.            
+         docController.beginCompoundEdit();
+         fixupImageRefs(docController,
+          docController.getAuthorDocumentNode());
+        } finally {       
+           docController.endCompoundEdit();
+          }
+        }   
+      }
+
+      private void fixupImageRefs
+(AuthorDocumentController docController, AuthorNode authorNode) {
+          if(authorNode instanceof AuthorParentNode) {
+            //Recurse
+            List&lt;AuthorNode&gt; contentNodes = 
+((AuthorParentNode)authorNode).getContentNodes();   
+            if(contentNodes != null) {
+               for (int i = 0; i &lt; contentNodes.size(); i++) {
+                 fixupImageRefs(docController, contentNodes.get(i));
+               }
+             }       
+          }
+          if(authorNode.getType() == AuthorNode.NODE_TYPE_ELEMENT) {   
+            AuthorElement elem = (AuthorElement) authorNode;         
+            if("image".equals(elem.getLocalName())) {           
+               if(elem.getAttribute("href") != null) {
+                 String originalHref = elem.getAttribute("href").getValue();
+    URL currentLocation = docController.getAuthorDocumentNode().getXMLBaseURL();
+                //TODO here you compute the new href.
+                String newHref = null;   
+              docController.setAttribute("href", new AttrValue(newHref), elem); 
+             }
+          }
+        }
+      }
+    },
+  StandalonePluginWorkspace.MAIN_EDITING_AREA);</codeblock></li>
+          <li class="- topic/li " id="li_smg_dgk_54b">An API to open XML documents in the
+            application:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_tmg_dgk_54b" outputclass="language-javascript" xml:space="preserve">ro.sync.exml.workspace.api.Workspace.open(URL)</codeblock>So
+            you can create a plugin that automatically opens XML documents one at a time from a
+            certain folder in the application, makes modifications to them, and saves the content by
+            calling:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_umg_dgk_54b" outputclass="language-javascript" xml:space="preserve">ro.sync.exml.workspace.api.editor.WSEditorBase.save()</codeblock>then
+            closes the editor by
+            calling:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_vmg_dgk_54b" outputclass="language-javascript" xml:space="preserve">ro.sync.exml.workspace.api.Workspace.close(URL)</codeblock></li>
+        </ol>
+      </p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="api_faq_introduction.dita" mapclass="- map/topicref " product="author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>SDK Common Use Cases</linktext></link><link class="- topic/link " format="dita" href="api-faq-insert-element-with-required-content.dita" mapclass="- map/topicref " product="author editor author developer editor author developer editor" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Insert an Element with all the Required Content</linktext></link><link class="- topic/link " format="dita" href="api_faq_auto_modify_content_save.dita" mapclass="- map/topicref " product="author editor author developer editor author developer editor" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Modify the XML Content on Save</linktext></link></linkpool></related-links></topic>

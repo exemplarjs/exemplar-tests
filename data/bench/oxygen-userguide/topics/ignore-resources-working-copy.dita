@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="ignore-resources-working-copy" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Ignore Resources Not Under Version Control</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">SVN Client<indexterm class="- topic/indexterm ">Working copy resource management<indexterm class="- topic/indexterm ">Ignore
+              resources</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_zwh_dgk_54b">Some resources inside your working copy do not need to be subject to version control. These
+      resources can be files created by the compiler, <filepath class="+ topic/ph sw-d/filepath ">*.obj</filepath>,
+        <filepath class="+ topic/ph sw-d/filepath ">*.class</filepath>, <filepath class="+ topic/ph sw-d/filepath ">*.lst</filepath>, or output folders used to store
+      temporary files. Whenever you <xref class="- topic/xref " href="send-changes.dita" type="topic"><?ditaot usertext?>commit changes</xref>, <tm class="- topic/tm " tmtype="tm">Apache Subversion</tm> shows your modified files in the commit dialog box, but
+      the unversioned files are also listed. Since the unversioned files are committed unless
+      otherwise specified, it is difficult to see exactly what you are committing.</p>
+    <p class="- topic/p " id="p_axh_dgk_54b">The best way to avoid these problems is to add the derived files to the Subversion ignore
+      list. That way they are never displayed in the commit dialog box and only genuine unversioned
+      files that must be committed are displayed.</p>
+    <p class="- topic/p " id="p_bxh_dgk_54b">You can choose to ignore a resource by using the <uicontrol class="+ topic/ph ui-d/uicontrol ">Add to svn:ignore</uicontrol>
+      action in the contextual menu of the <xref class="- topic/xref " href="working-copy-view.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Working
+          Copy</uicontrol> view</xref>.</p>
+    <p class="- topic/p " id="p_cxh_dgk_54b">In the <uicontrol class="+ topic/ph ui-d/uicontrol ">Add to svn:ignore</uicontrol> dialog box, you can specify the resource to
+      be ignored by name or by a custom pattern. The custom pattern can contain the following
+      wildcard characters:</p>
+    <ul class="- topic/ul " id="ul_dxh_dgk_54b">
+      <li class="- topic/li " id="li_exh_dgk_54b">* - Matches any string of characters of any size, including the empty string.</li>
+      <li class="- topic/li " id="li_fxh_dgk_54b">? - Matches any single character.</li>
+    </ul>
+    <p class="- topic/p " id="p_gxh_dgk_54b">For example, you can choose to ignore all text documents by using the pattern:
+      <filepath class="+ topic/ph sw-d/filepath ">*.txt</filepath>.</p>
+    <p class="- topic/p " id="p_hxh_dgk_54b">The action <uicontrol class="+ topic/ph ui-d/uicontrol ">Add to svn:ignore</uicontrol> adds a predefined Subversion property
+      called <codeph class="+ topic/ph pr-d/codeph ">svn:ignore</codeph> to the parent directory of the specified resource. In this
+      property, there are specified all the child resources of that directory that must be ignored.
+      The result is visible in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Working Copy</uicontrol> view. The ignored resources
+      are represented with gray icons.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="manage-working-copy-resources.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Manage Working Copy Resources</linktext></link><link class="- topic/link " format="dita" href="add-resources-working-copy.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Add Resources to Version Control</linktext></link><link class="- topic/link " format="dita" href="delete-resources-working-copy.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Delete Resources</linktext></link></linkpool></related-links></topic>

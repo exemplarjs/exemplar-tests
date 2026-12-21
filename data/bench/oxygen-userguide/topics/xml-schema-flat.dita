@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="xml-schema-flat" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Flatten an XML Schema</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">XML Schemas<indexterm class="- topic/indexterm ">Flatten Schema tool</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Flatten Schema tool</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_o2d_cgk_54b">You can organize an XML schema linked by <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xs:include</xmlelement> and
+      <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xs:import</xmlelement> statements on several levels. In some cases, working on such a
+      schema as if it were a single file is more convenient than working on multiple files
+      separately. The <uicontrol class="+ topic/ph ui-d/uicontrol ">Flatten Schema</uicontrol> operation allows you to flatten an
+      entire hierarchy of XML schemas. Starting with the main XML schema, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+      calculates its hierarchy by processing the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xs:include</xmlelement> and
+      <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xs:import</xmlelement> statements.</p>
+    <p class="- topic/p " id="p_p2d_cgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Flatten Schema</uicontrol> action is available from the <ph class="- topic/ph " product="developer editor json"><uicontrol class="+ topic/ph ui-d/uicontrol ">Tools</uicontrol> menu or the contextual menu in <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol>
+        mode</ph>. This action opens the <uicontrol class="+ topic/ph ui-d/uicontrol ">Flatten Schema</uicontrol> dialog box that
+      allows you to configure the operation.</p>
+    <p class="- topic/p " id="p_q2d_cgk_54b">
+      <fig class="- topic/fig " id="fig_r2d_cgk_54b">
+        <title class="- topic/title ">Flatten Schema Dialog Box</title>
+        <image class="- topic/image " href="../img/flatten-schema-dialog.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_s2d_cgk_54b">For the main schema file and for each imported schema, a new flattened schema is generated in
+      the specified output folder. These schemas have the same name as the original ones.<note class="- topic/note " id="note_t2d_cgk_54b">If
+        necessary, the operation renames the resulted schemas to avoid duplicated file
+      names.</note></p>
+    <p class="- topic/p " id="p_u2d_cgk_54b">A flattened XML schema is obtained by recursively adding the components of the included
+      schemas into the main one. This means <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> replaces the
+      <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xs:include</xmlelement>, <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xs:redefine</xmlelement>, and <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xs:override</xmlelement>
+      elements with the ones coming from the included files.</p>
+    <section class="- topic/section " id="options_in_the_flatten_schema_dialog_box">
+      <title class="- topic/title ">Options in the Flatten Schema Dialog Box</title>
+      <p class="- topic/p " id="p_v2d_cgk_54b">The following options are available in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Flatten Schema</uicontrol> dialog
+        box:</p>
+      <p class="- topic/p " id="p_w2d_cgk_54b">
+        <dl class="- topic/dl " id="dl_x2d_cgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_y2d_cgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">File name</uicontrol></dt>
+            <dd class="- topic/dd ">The name of the output file.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_z2d_cgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Output directory</uicontrol></dt>
+            <dd class="- topic/dd ">The path of the output directory where the flattened schema file will be saved.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_afd_cgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Open the flattened XML Schema file in editor</uicontrol></dt>
+            <dd class="- topic/dd ">Opens the main flattened schema in the editing area after the operation
+              completes.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_bfd_cgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Use the XML Catalogs when collecting the referenced XML
+                Schemas</uicontrol></dt>
+            <dd class="- topic/dd ">Enables the imported and included schemas to be resolved through the available <xref class="- topic/xref " href="../glossary/xml-catalog.dita" keyref="glossentry_xml-catalog" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">XML Catalogs</term></xref>.<note class="- topic/note " id="note_cfd_cgk_54b">Changing this
+                option triggers the recalculation of the dependencies graph for the main
+                schema.</note></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_dfd_cgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Process the imported XML Schemas resolved through the XML
+                Catalogs</uicontrol></dt>
+            <dd class="- topic/dd ">Specifies whether or not the imported schemas that were resolved through an <xref class="- topic/xref " href="../glossary/xml-catalog.dita" keyref="glossentry_xml-catalog" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">XML Catalog</term></xref> are also
+              processed.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_efd_cgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Flatten the imported XML Schema(s)</uicontrol></dt>
+            <dd class="- topic/dd ">Specifies whether or not the imported schemas are flattened.<note class="- topic/note " id="note_ffd_cgk_54b">For the schemas
+                skipped by the flatten operation, no files are created in the output folder and the
+                corresponding import statements remain unchanged.</note></dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <note class="- topic/note " id="note_gfd_cgk_54b" product="author developer editor authorEclipse developerEclipse editorEclipse" type="tip">This function
+      can be executed from an automated command-line script, for more details, see <xref class="- topic/xref " href="scripting_oxygen.dita" type="topic"><?ditaot gentext?>Scripting Oxygen</xref>.</note>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="editing-xml-schema-schemas.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing XML Schemas (XSD)</linktext></link><link class="- topic/link " format="dita" href="convert-db-to-xml-schema.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Converting Database to XML Schema</linktext></link><link class="- topic/link " format="dita" href="generate-java-classes.dita" mapclass="- map/topicref " product="developer editor editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Generating Java Classes from XML Schema</linktext></link></linkpool></related-links></topic>

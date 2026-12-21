@@ -38,9 +38,9 @@ const XMARK_QUERIES: readonly string[] = [
  * positions after `//` and on steps, predicates, unions and string values, then the operations that
  * read only part of a path (existence, first items, counts, quantifiers). A walk gives its nodes,
  * which the workload counts itself, so that no processor can count them without visiting them; one
- * marked `value` gives a number, and one marked `truth` a boolean, counted as 1 or 0.
+ * marked `number` gives a number, and one marked `boolean` a boolean, counted as 1 or 0.
  */
-export const AXIS_QUERIES: readonly (readonly [axis: string, query: string, gives?: 'value' | 'truth'])[] = [
+export const AXIS_QUERIES: readonly (readonly [axis: string, query: string, resultType?: 'number' | 'boolean'])[] = [
   ['child', '/site/people/person'],
   ['child', '/site/*/*/*'],
   ['child', '//person/*'],
@@ -85,21 +85,21 @@ export const AXIS_QUERIES: readonly (readonly [axis: string, query: string, give
   ['predicate', "//item[location = 'United States']"],
   ['union', '//bidder | //person'],
   ['union', '(//bidder, //person)/..'],
-  ['string value', 'sum(//closed_auction/price)', 'value'],
-  ['string value', "string-length(string-join(//person/name, ' '))", 'value'],
-  ['existence', 'exists(//keyword)', 'truth'],
-  ['existence', 'empty(//person[profile/@income > 1000000])', 'truth'],
-  ['existence', "boolean(//item[location = 'United States'])", 'truth'],
-  ['existence', 'not(//closed_auction[price > 1000000])', 'truth'],
+  ['string value', 'sum(//closed_auction/price)', 'number'],
+  ['string value', "string-length(string-join(//person/name, ' '))", 'number'],
+  ['existence', 'exists(//keyword)', 'boolean'],
+  ['existence', 'empty(//person[profile/@income > 1000000])', 'boolean'],
+  ['existence', "boolean(//item[location = 'United States'])", 'boolean'],
+  ['existence', 'not(//closed_auction[price > 1000000])', 'boolean'],
   ['first items', 'head(//bidder)'],
   ['first items', '(//item[quantity > 1])[1]'],
   ['first items', '(//keyword)[3]'],
   ['first items', 'exactly-one(/site/regions)'],
-  ['count of a path', 'count(//open_auction/bidder)', 'value'],
-  ['count of a path', 'count(//keyword/ancestor::*)', 'value'],
-  ['count of a path', 'count(//person//@*)', 'value'],
-  ['quantifier', "some $person in //person satisfies $person/@id = 'person0'", 'truth'],
-  ['quantifier', 'every $bidder in //bidder satisfies $bidder/increase', 'truth'],
+  ['count of a path', 'count(//open_auction/bidder)', 'number'],
+  ['count of a path', 'count(//keyword/ancestor::*)', 'number'],
+  ['count of a path', 'count(//person//@*)', 'number'],
+  ['quantifier', "some $person in //person satisfies $person/@id = 'person0'", 'boolean'],
+  ['quantifier', 'every $bidder in //bidder satisfies $bidder/increase', 'boolean'],
   ['position after //', '//keyword[2]'],
   ['position after //', '//*:keyword[1]'],
   ['predicate', '//person[homepage]'],

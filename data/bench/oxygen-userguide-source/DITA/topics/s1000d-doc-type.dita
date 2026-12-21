@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="s1000d-doc-type">
+  <title>S1000D® Document Type (Framework)</title>
+  <prolog>
+    <metadata>
+      <keywords>
+        <indexterm>Built-in frameworks<indexterm>S1000D</indexterm></indexterm>
+        <indexterm>S1000D document type</indexterm>
+      </keywords>
+    </metadata>
+  </prolog>
+  <body>
+    <p id="p_qsk_cgk_54b"><b>S1000D®</b> is an international specification for the procurement and
+      production of technical publications (mainly used in aerospace and aviation industries). It is
+      an XML-based specification for preparing, managing, and using equipment maintenance and
+      operations information.</p>
+    <p id="p_rsk_cgk_54b"><b>S1000D®</b> has a modular architecture based on the following
+        components:<ul id="ul_awq_pzn_5jb">
+        <li id="li_ssk_cgk_54b">
+          <p id="p_tsk_cgk_54b"><b>Data Module</b> - An XML-based, uniquely identified unit of
+            information that can be managed, reused, and exchanged independently within the S1000D
+            environment.</p>
+        </li>
+        <li id="li_usk_cgk_54b">
+          <p id="p_vsk_cgk_54b"><b>Data Module Structure</b> - Describes the internal organization
+            of a <term>Data Module</term>, typically divided into:<ul id="ul_dck_wzn_5jb">
+              <li id="li_wsk_cgk_54b">The <term>Identification</term> and <term>Status</term> part
+                that identifies the <term>Data Module</term> within the CSDB structure.</li>
+              <li id="li_xsk_cgk_54b">The <term>Content</term> part that contains the detailed
+                information of the <term>Data Module</term>.</li>
+            </ul></p>
+        </li>
+        <li id="li_ysk_cgk_54b">
+          <p id="p_zsk_cgk_54b"><b>Common Source DataBase (CSDB)</b> - The managed repository where
+            S1000D objects (such as <term>Data Modules</term>, <term>Publication Modules</term>, and
+            illustrations) are stored, controlled, and related to each other. Publications are
+            assembled from this repository.</p>
+        </li>
+        <li id="li_brex_s1000d">
+          <p id="p_brex_s1000d"><b>Business Rules Exchange (BREX)</b> - A specialized <term>Data
+              Module</term> that defines project- or organization-specific business rules governing
+            how S1000D is applied, and against which other <term>Data Modules</term> can be checked
+            for conformance.</p>
+        </li>
+        <li id="li_pm_s1000d">
+          <p id="p_pm_s1000d"><b>Publication Module (PM)</b> - An XML-based control file that
+            defines the structure, sequence, and inclusion of <term>Data Modules</term> in a
+            deliverable publication, effectively acting as the publication's table of contents.</p>
+        </li>
+        <li id="li_icn_s1000d">
+          <p id="p_icn_s1000d"><b>Information Control Number (ICN)</b> - A unique identifier
+            assigned to illustrations and other multimedia objects, allowing them to be managed and
+            referenced as standalone entities within the <term>CSDB</term>.</p>
+        </li>
+        <li id="li_ddn_s1000d">
+          <p id="p_ddn_s1000d"><b>Data Dispatch Note (DDN)</b> - A control document used to
+            describe, package, and manage the exchange of <term>Data Modules</term> and related
+            S1000D objects between organizations or systems.</p>
+        </li>
+        <li id="li_dmrl_s1000d">
+          <p id="p_dmrl_s1000d"><b>Data Module Requirement List (DMRL)</b> - A structured list of
+            required <term>Data Modules</term> for a project, used as a planning and tracking tool
+            before and during authoring.</p>
+        </li>
+        <li id="li_comment_s1000d">
+          <p id="p_comment_s1000d"><b>Comment</b> - A Data Module type used to record review
+            comments, feedback, or annotations that reference one or more existing <term>Data
+              Modules</term>.</p>
+        </li>
+      </ul></p>
+    <section id="section_tkn_nlq_wkc">
+      <title>Built-in S1000D Support</title>
+      <p id="p_atk_cgk_54b"><ph keyref="product"/> includes built-in support for <b>S1000D</b>. You
+        can work with S1000D issues 4.0, 4.1, 4.2, 5.0, 6, and 7 using built-in support for editing,
+        visual authoring, templates, BREX handling, and smart paste.</p>
+    </section>
+    <section id="project_templates" product="author developer editor">
+      <title>Project Templates</title>
+      <p id="p_project_templates_intro">You can start a new S1000D project for Issue 4.0, 4.1, 4.2,
+        5.0, 6, or 7 by using the project templates available in the <uicontrol>S1000D</uicontrol>
+        category when you create a new project (<menucascade>
+          <uicontrol>File</uicontrol>
+          <uicontrol>New</uicontrol>
+          <uicontrol>New Project</uicontrol>
+        </menucascade>). Each template creates a bicycle-based sample project that you can adapt to
+        your own product manually or with help from the AI assistant.</p>
+      <p id="p_project_templates_content">A project created from one of these templates includes:<ul
+          id="ul_project_templates_content">
+          <li id="li_project_templates_modules">Sample Data Modules, a Publication Module, a Data
+            Management List, and illustrations (ICNs), all valid against the schemas for that
+            issue.</li>
+          <li id="li_project_templates_brex">The project's BREX and applicability objects (ACT, CCT,
+            and PCT), grouped in the <uicontrol>BREX &amp; Applicability</uicontrol> folder in the
+              <uicontrol>Project</uicontrol> view.</li>
+          <li id="li_project_templates_templates">Data Module, Publication Module, and other S1000D
+            object templates for that issue, available in the <uicontrol>S1000D [Issue
+              x]</uicontrol> category when you create new documents within the project.</li>
+          <li id="li_project_templates_ai">A <filepath>README.md</filepath> file and an AI skill (in
+            the <filepath>.agents/skills</filepath> folder) that describe the project and explain
+            how to adapt it.</li>
+        </ul></p>
+    </section>
+    <section id="document_templates">
+      <title>Default New Document Templates</title>
+      <p id="p_btk_cgk_54b">You can use the provided file templates to create new S1000D® Data
+        Modules or Publication Modules for issue 4.2. The templates are available when creating
+          <xref href="new-dialog-sa.dita#new-dialog-sa" product="author developer editor">new
+          documents from templates</xref><xref
+          href="creating-from-templates.dita#creating-from-templates"
+          product="authorEclipse developerEclipse editorEclipse">new documents from
+        templates</xref>.</p>
+    </section>
+    <section product="author editor authorEclipse editorEclipse" id="author_mode_actions">
+      <title>Author Mode Actions</title>
+      <p id="p_dtk_cgk_54b">S1000D documents can be edited in the <uicontrol>Author</uicontrol>
+        visual editing mode, where you can switch between full-width and large-font styles. The
+        following dedicated actions are available on the toolbar and in the
+          <uicontrol>S1000D</uicontrol> menu when editing S1000D documents:</p>
+      <p id="p_etk_cgk_54b">
+        <dl id="dl_s1000d_actions">
+          <dlentry id="dlentry_cjt_3qf_202733">
+            <dt><uicontrol><image href="../img/link.png"/>Insert Reference</uicontrol></dt>
+            <dd>Inserts a reference to a data module (DM) or project module (PM).</dd>
+          </dlentry>
+          <dlentry id="dlentry_dvj_cgk_2342">
+            <dt><uicontrol><image href="../img/Image16.gif" id="image_p4x_qrn_ps"/>Insert
+                Image</uicontrol></dt>
+            <dd>Inserts a reference to an image (for example, CGM, PNG, or JPG) at the cursor
+              position. You can optionally specify values for the <uicontrol>Title</uicontrol>,
+                <uicontrol>Width</uicontrol>, <uicontrol>Height</uicontrol>, or
+                <uicontrol>Scale</uicontrol> attributes.</dd>
+          </dlentry>
+          <dlentry id="dlentry_bold">
+            <dt><uicontrol><image href="../img/Bold16.gif" id="image_bold"/>Bold</uicontrol></dt>
+            <dd>Surrounds the selected text with an <term>emphasis</term> element with
+                <codeph>emphasisType="em01"</codeph> (bold). </dd>
+          </dlentry>
+          <dlentry id="dlentry_overline">
+            <dt><uicontrol><image href="../img/Overline16.png" id="image_uwm_hdv_n3c"
+                />Overline</uicontrol></dt>
+            <dd>Surrounds the selected text with an <term>emphasis</term> element with
+                <codeph>emphasisType="em04"</codeph> (overline). </dd>
+          </dlentry>
+          <dlentry id="dlentry_strikethrough">
+            <dt><uicontrol><image href="../img/StrikeThrough16.png" id="image_crc_ldv_n3c"
+                />Strikethrough</uicontrol></dt>
+            <dd>Surrounds the selected text with an <term>emphasis</term> element with
+                <codeph>emphasisType="em05"</codeph> (strikethrough). </dd>
+          </dlentry>
+          <dlentry id="dlentry_subscript">
+            <dt><uicontrol><image href="../img/Subscript16.png" id="image_sub"
+                />Subscript</uicontrol></dt>
+            <dd>Surrounds the selected text with a <term>subscript</term> element, used to insert a
+              character (number, letter, or symbol) that appears slightly below the baseline and
+              slightly smaller than the rest of the text.</dd>
+          </dlentry>
+          <dlentry id="dlentry_superscript">
+            <dt><uicontrol><image href="../img/Superscript16.png" id="image_super"
+                />Superscript</uicontrol></dt>
+            <dd>Surrounds the selected text with a <term>superscript</term> element, used to insert
+              a character (number, letter, or symbol) that appears slightly above the baseline and
+              slightly smaller than the rest of the text.</dd>
+          </dlentry>
+          <dlentry id="dlentry_variable_list">
+            <dt><uicontrol><image href="../img/ListItem16.png" id="image_ftm_j2v_n3c"/>Insert List
+                Item</uicontrol></dt>
+            <dd>Inserts a list item in the current list type.</dd>
+          </dlentry>
+          <dlentry id="dlentry_ordered_list">
+            <dt><uicontrol><image href="../img/OrderedList16.png" id="image_ol"/>Insert Sequential
+                List</uicontrol></dt>
+            <dd>Inserts a sequential list at the cursor position. A child list item is also inserted
+              automatically by default. </dd>
+          </dlentry>
+          <dlentry id="dlentry_itemized_list">
+            <dt><uicontrol><image href="../img/UnorderedList16.png" id="image_ul"/>Insert Simple
+                Random List</uicontrol></dt>
+            <dd>Inserts a simple random (unordered) list at the cursor position. A child list item
+              is also inserted automatically by default. </dd>
+          </dlentry>
+          <dlentry>
+            <dt><uicontrol><image href="../img/RandomList16.png" id="image_myz_vdv_n3c"/>Insert
+                Unordered Random List</uicontrol></dt>
+            <dd>Inserts an unordered random list at the cursor position. A child list item is also
+              automatically inserted by default. </dd>
+          </dlentry>
+          <dlentry id="dlentry_definition_list">
+            <dt><uicontrol><image href="../img/DefinitionList16.png" id="image_ws4_12v_n3c"/>Insert
+                Definition List</uicontrol></dt>
+            <dd>Inserts a definition list at the cursor position. A child list item is also
+              automatically inserted by default.</dd>
+          </dlentry>
+          <dlentry id="dlentry_insert_table">
+            <dt><uicontrol><image href="../img/Table16.png" id="image_table"/>Insert
+                Table</uicontrol></dt>
+            <dd>Opens a dialog box that allows you to configure and insert a table. You can generate
+              a header and footer, set the number of rows and columns, and decide how the table is
+              framed.</dd>
+          </dlentry>
+          <dlentry id="dlentry_insert_row">
+            <dt><uicontrol><image href="../img/TableRow16.gif" id="image_row"/>Insert
+                Row</uicontrol></dt>
+            <dd>Inserts a new table row with empty cells below the current row. This action is
+              available when the cursor is positioned inside a table.</dd>
+          </dlentry>
+          <dlentry>
+            <dt><uicontrol><image href="../img/DeleteRow16.png" id="image_scg_y2v_n3c"/>Delete
+                Row</uicontrol></dt>
+            <dd>Deletes the table row at the cursor position or multiple rows in a selection.</dd>
+          </dlentry>
+          <dlentry id="dlentry_insert_column">
+            <dt><uicontrol><image href="../img/TableColumn16.gif" id="image_col"/>Insert
+                Column</uicontrol></dt>
+            <dd>Inserts a new table column with empty cells after the current column. This action is
+              available when the cursor is positioned inside a table.</dd>
+          </dlentry>
+          <dlentry>
+            <dt><uicontrol><image href="../img/DeleteColumn16.gif" id="image_n1z_qfv_n3c"/>Delete
+                Column</uicontrol></dt>
+            <dd>Deletes the table column at the cursor position or multiple columns in a
+              selection.</dd>
+          </dlentry>
+          <dlentry id="dlentry_join_cells">
+            <dt><uicontrol><image href="../img/TableJoin16.png" id="image_join"/>Join
+                Cells</uicontrol></dt>
+            <dd>Joins the content of the selected table cells (both horizontally and
+              vertically).</dd>
+          </dlentry>
+          <dlentry id="dlentry_split_cell">
+            <dt><uicontrol><image href="../img/TableSplitCell16.png" id="image_split"/>Split
+                Cell</uicontrol></dt>
+            <dd>Splits the cell at the cursor location. If <ph keyref="product"/> detects more than
+              one option to split the cell, a dialog box is displayed where you can select the
+              number of rows or columns to split the cell into.</dd>
+          </dlentry>
+        </dl>
+      </p>
+      <p id="p_p5z_cnl_t3c">The following legacy actions are available in the
+          <uicontrol>S1000D</uicontrol> menu (but not on the toolbar):</p>
+      <p id="p_asx_jnl_t3c">
+        <dl>
+          <dlentry id="dlentry_kzh_knl_t3c">
+            <dt><uicontrol><image href="../img/Italic16.png"/>Italic</uicontrol></dt>
+            <dd>Surrounds the selected text with an <term>emphasis</term> element with
+                <codeph>emphasisType="em02"</codeph> (italic). </dd>
+          </dlentry>
+          <dlentry id="dlentry_lzh_knl_t3c">
+            <dt><uicontrol><image href="../img/Underline16.gif"/>Underline</uicontrol></dt>
+            <dd>Surrounds the selected text with an <term>emphasis</term> element with
+                <codeph>emphasisType="em03"</codeph> (underline). </dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section id="section_gsx_bcw_djc" product="author editor authorEclipse editorEclipse">
+      <title>Floating Contextual Toolbar</title>
+      <p id="p_hsx_bcw_djc">Some of the most common S1000D <xref href="#./author_mode_actions"
+          >Author mode actions</xref> are available on a dynamic floating toolbar that appears when
+        you select content in supported locations within an S1000D document. The toolbar offers
+        actions tailored to the current S1000D editing context.</p>
+      <p id="p_gny_p2w_djc">
+        <fig id="fig_hhw_3fw_djc">
+          <title>S1000D Floating Toolbar</title>
+          <image href="../img/S1000D-floating-toolbar.png"/>
+        </fig>
+      </p>
+    </section>
+    <section id="section_r1d_nfk_cjc">
+      <title>Default Schema for Validation and Content Completion</title>
+      <p id="p_s1d_nfk_cjc">The default schemas (issue 4.x, 5, 6, and 7) used for validation and
+        content completion are stored in <filepath><term
+            conkeyref="reusables-user-guide/oxy-install-dir"/>/frameworks/s1000d-base/</filepath>
+        (with separate folders for each supported issue).</p>
+      <p id="p_t1d_nfk_cjc">S1000D document editing features include schema-guided editing,
+        validation, and content completion support. You can also view documentation for S1000D
+        elements and attributes directly in the content completion window and in the
+          <uicontrol>Attributes</uicontrol> view.</p>
+      <p id="p_u1d_nfk_cjc">
+        <note type="tip" id="note_v1d_nfk_cjc">You can integrate support for other S1000D versions
+          (such as 2.x or 3.x). For details, see <xref
+            href="how-to-add-support-for-s1000d-schemas.dita"/>.</note>
+      </p>
+    </section>
+    <section id="section_v1q_ncn_clc">
+      <title>Built-in Validation and Transformation Scenarios</title>
+      <p id="p_w1q_ncn_clc"><ph keyref="product"/> includes various built-in validation and
+        transformation scenarios for S1000D. There are built-in default validation scenarios for
+        issues 4.0, 4.1, 4.2, 5.0, 6, and 7, CALS tables, and complete validation in categories for
+        Data Modules, Publication Modules, and BREX.</p>
+      <p id="p_bzx_42n_clc">Built-in transformation scenarios are available to convert data modules
+        to PDF or HTML output, or to convert BREX modules to Schematron.</p>
+    </section>
+    <section id="section_vcv_1fn_clc">
+      <title>Publication Module Validation and Completeness Check</title>
+      <p id="p_wcv_1fn_clc">In addition to its other default S1000D validation scenarios, <ph
+          keyref="product"/> includes the <uicontrol>S1000D PM Validation and Completeness
+          Check</uicontrol> scenario that validates a publication module, checks the completeness of
+        the publication it defines, and validates the data modules included in the publication.</p>
+      <p id="p_jx5_dgn_clc"><u>S1000D PM Validation and Completeness Check Scenario Validation
+          Process:</u><ul id="ul_xdz_dgn_clc">
+          <li id="li_ydz_dgn_clc">Validates the publication module against its schema, the BREX data
+            module it declares, and the S1000D business rules.</li>
+          <li id="li_zdz_dgn_clc">Checks the publication module for completeness by following
+            included publication modules and treating them as a single publication.</li>
+          <li id="li_a2z_dgn_clc">Validates each data module in the publication as it would be
+            validated individually, using its associated validation scenarios or, if none are
+            associated, the default validation scenarios for its document type. If the
+              <uicontrol>Report table layout problems</uicontrol> setting is selected, the layout of
+            tables is also checked.</li>
+          <li id="li_b2z_dgn_clc">Displays errors and warnings in the Results panel, where you can
+            select an error to open the module at the problem location.</li>
+        </ul></p>
+      <p id="p_vr2_1hn_clc"><u>Examples of Problems Reported by the Completeness Check:</u><ul
+          id="ul_d2z_dgn_clc">
+          <li id="li_e2z_dgn_clc">References to data modules and publication modules that cannot be
+            found.</li>
+          <li id="li_f2z_dgn_clc">BREX data modules declared by a module but not found.</li>
+          <li id="li_g2z_dgn_clc">References to a module that exists, but not in the issue or
+            language specified by the reference (the available issues and languages are
+            listed).</li>
+          <li id="li_h2z_dgn_clc">References with missing or incomplete codes.</li>
+          <li id="li_i2z_dgn_clc">Any <codeph>referredFragment</codeph> attributes whose ID is not
+            in the referenced module.</li>
+          <li id="li_j2z_dgn_clc">ICNs that cannot be found.</li>
+          <li id="li_k2z_dgn_clc">External publications whose local files cannot be found and, when
+            requested, remote locations that cannot be reached.</li>
+          <li id="li_l2z_dgn_clc">References to modules that are not part of the publication, when
+            requested.</li>
+          <li id="li_m2z_dgn_clc">Data modules entered twice in the same publication module or in
+            more than one publication module in the publication.</li>
+          <li id="li_n2z_dgn_clc">Publication modules entered within themselves.</li>
+          <li id="li_o2z_dgn_clc">Any <codeph>pmRef</codeph> references that point to a module that
+            is not a publication module.</li>
+          <li id="li_p2z_dgn_clc">Modules that are not well-formed.</li>
+          <li id="li_q2z_dgn_clc">Documents that are not publication modules and publication modules
+            whose folders cannot be listed.</li>
+          <li id="li_r2z_dgn_clc">Table layout problems, when requested.</li>
+          <li id="li_s2z_dgn_clc">Unexpected check failures, which are reported instead of causing
+            the validation to fail.</li>
+        </ul></p>
+      <p id="p_lpt_lhn_clc"><u>Validation Engine Configuration Settings:</u></p>
+      <p id="p_prv_nhn_clc">When you configure a validation engine for an S1000D validation
+        scenario, the <xref href="create-validation-scenario.dita">Configure Validation Engine
+          dialog box</xref> contains the following options:<ul id="ul_igc_xhn_clc">
+          <li id="li_jgc_xhn_clc"><uicontrol>Include remote resources</uicontrol> - Checks whether
+            the remote HTTP(S) or (S)FTP locations of external publications can be reached. Disabled
+            by default.</li>
+          <li id="li_u4f_yhn_clc"><uicontrol>Report table layout problems</uicontrol> - Checks the
+            layout of CALS tables in the publication's data modules as they are read for the
+            completeness check. Reports short rows, column and span mismatches, and incorrect column
+            names. Enabled by default.</li>
+          <li id="li_pnb_23n_clc"><uicontrol>Validate references to modules outside the
+              publication</uicontrol> - Also looks up referenced modules that are not part of the
+            publication, matching their issue and language and looking for the referred fragment
+            within them. When disabled, these references are excluded from the check, and nothing is
+            reported about them. Enabled by default.</li>
+          <li id="li_d4s_g3n_clc"><uicontrol>Warn about references to modules not part of the
+              publication</uicontrol> - Reports each reference that resolves to a module outside the
+            publication, helping keep a publication self-contained when intended. This option is
+            independent of the preceding setting. Disabled by default.</li>
+        </ul></p>
+    </section>
+    <section id="brex_support">
+      <title>BREX Editing, Validation, and Transformation</title>
+      <p id="p_ftk_cgk_54b">BREX modules can be edited in the <uicontrol>Text</uicontrol> or
+          <uicontrol>Author</uicontrol> mode with content completion and validation support. You can
+        validate S1000D documents directly against a BREX module (the schema type is automatically
+        set to Schematron).</p>
+      <p id="p_umn_mjq_wkc">If a BREX module is referenced in the current S1000D document, <ph
+          keyref="product"/> automatically validates the file against the detected BREX.</p>
+      <p id="p_pm5_ljq_wkc">Built-in BREX validation scenarios are available, including default
+        scenarios for issues 4.0, 4.1, 4.2, 5.0, 6, and 7.</p>
+      <p id="p_ldq_svf_jkc">You can also convert BREX modules to Schematron using the built-in
+          <uicontrol>S1000D Brex To Schematron</uicontrol> transformation scenario. This
+        transformation also converts SNS (Standard Numbering System) rules (checking the data module
+        code numbering against the SNS tree declared in the BREX) and notation rules (allowed and
+        forbidden values). </p>
+    </section>
+    <section id="section_quick-fix-S1000D">
+      <title>Quick Fix Support</title>
+      <p id="p_bty_klf_cjc">S1000D documents support some <xref keyref="glossentry_quick-fix"
+            ><term>Quick Fixes</term></xref>. For example, a default Schematron rule checks whether
+        the DM code is consistent with the file name in S1000D data modules. If a mismatch is
+        detected, a Quick Fix option is available to automatically align the two.</p>
+    </section>
+    <section id="smart_paste" product="author editor authorEclipse editorEclipse">
+      <title>Smart Paste</title>
+      <p id="p_gtk_cgk_54b">Content can be copied from web browsers or Word documents and pasted
+        into S1000D documents while preserving structure and formatting.</p>
+    </section>
+    <section id="section_flr_ws2_y3c">
+      <title>Inserting References via Drag/Drop</title>
+      <p id="p_glr_ws2_y3c">You can drag Data Modules (DM), Publication Modules (PM), or Illustrated
+        Content Numbers (ICN) into an S1000D document. The system will automatically generate the
+        appropriate reference structure according to S1000D standards.</p>
+    </section>
+    <note product="author editor authorEclipse editorEclipse" id="note_cgm_s1000d">To display the
+      CGM images that are commonly used in S1000D documents, you have to install the <xref
+        href="https://www.oxygenxml.com/doc/ug-addons/add-ons/cgm-addon.html" scope="external"
+        format="html">CGM Add-on</xref>.</note>
+    <section id="section_q3x_rnj_blc">
+      <title>Show Dependent and Referenced Resources</title>
+      <p id="p_r3x_rnj_blc">You can view how S1000D files (DMC-, DME-, PMC-, DML-, UPF-) reference
+        each other as a dependency graph. Right-click a file, then select one of the following
+          actions:<ul id="ul_ny4_14j_blc">
+          <li id="li_oy4_14j_blc"><uicontrol>Show referenced resources</uicontrol> - Displays the
+            resources referenced by the selected file.</li>
+          <li id="li_tsl_h4j_blc"><uicontrol>Show dependent resources</uicontrol> - Displays the
+            resources that reference the selected file.</li>
+        </ul><note id="note_hls_l4j_blc">Only references to files within the current project are
+          resolved.</note></p>
+    </section>
+    <section id="section_gzx_2tj_blc">
+      <title>Find S1000D Resources</title>
+      <p id="p_hzx_2tj_blc">You can use the <uicontrol>Open/Find Resource</uicontrol> view to find
+        S1000D data modules and publication modules based on the modules they reference. When the
+          <uicontrol>In content</uicontrol> option is selected, a search for the code of a
+        referenced module returns every module that contains a <codeph>dmRef</codeph> or
+          <codeph>pmRef</codeph> reference to it. You can search for the code in the following
+        forms:</p>
+      <ul id="ul_zvg_jtj_blc">
+        <li id="li_awg_jtj_blc">The data module code (for example:
+          DMC-S1000DBIKE-AAA-D00-00-00-00AA-041A-A).</li>
+        <li id="li_bwg_jtj_blc">
+          <p id="p_cwg_jtj_blc">The code with the issue and language, as it appears in CSDB file
+            names (for example: DMC-S1000DBIKE-AAA-D00-00-00-00AA-041A-A_001-00_EN-US).</p>
+        </li>
+        <li id="li_ewg_jtj_blc">External data module references (DME-...) and publication module
+          references (PMC-...).</li>
+      </ul>
+      <p id="p_fwg_jtj_blc">A file is considered an S1000D module when its root element has an
+          <codeph>xsi:noNamespaceSchemaLocation</codeph> attribute that starts with
+          <codeph>http://www.s1000d.org/S1000D</codeph>. This is the same rule used by the S1000D
+        framework.</p>
+      <p id="p_gwg_jtj_blc">A data module title in the search results is derived from the
+          <codeph>techName</codeph>, <codeph>infoName</codeph>, and <codeph>infoNameVariant</codeph>
+        elements in its <codeph>dmTitle</codeph>, separated by " - ". For example: Brake -
+        Description - Front wheel. Missing parts are omitted. A publication module title is taken
+        from its <codeph>pmTitle</codeph>.</p>
+      <p id="p_hwg_jtj_blc">The index is rebuilt automatically the first time <ph keyref="product"/>
+        starts after an update.</p>
+    </section>
+    <section id="section_z1l_zfv_rjc">
+      <title>Commenting</title>
+      <p id="p_abl_zfv_rjc">Commented sections in S1000D modules can be collapsed or expanded using
+        an inline toggle button that appears before the comment.</p>
+    </section>
+    <section id="section_nby_vhj_4jc">
+      <title>Publishing</title>
+      <p>Data Modules (DMs) can be published for preview in either PDF or HTML format. Any images
+        referenced in the original files are preserved in the generated output.</p>
+      <ul>
+        <li>Use the <uicontrol>S1000D Data Module PDF</uicontrol> transformation scenario to
+          generate PDF output for previewing.</li>
+        <li>Use the <uicontrol>S1000D Data Module HTML</uicontrol> transformation scenario to
+          generate HTML output for offline preview in a web browser.</li>
+      </ul>
+      <note id="note_dts_syv_vjc" type="attention">These transformation scenarios are provided for
+        preview purposes only and are not designed for production.</note>
+    </section>
+    <section id="section_p5y_1tb_3jc">
+      <title>Resources</title>
+      <p id="p_q5y_1tb_3jc">
+        <ul id="ul_bk1_htb_3jc">
+          <li id="li_ck1_htb_3jc"><xref
+              href="https://www.oxygenxml.com/events/2026/webinar_streamlining_s1000d_authoring_with_oxygen_xml_editor.html"
+              format="html" scope="external">Webinar: Streamlining S1000D Authoring with Oxygen XML
+              Editor</xref></li>
+          <li id="li_mdl_htb_3jc"><xref
+              href="https://www.oxygenxml.com/partners.html?technology=S1000D" format="html"
+              scope="external">Ask some of our partners for more advanced S1000D editing
+              features</xref></li>
+        </ul>
+      </p>
+    </section>
+  </body>
+</topic>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="user-entry-sqf-operation" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">User Entry SQF Operation</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Schematron Quick Fixes<indexterm class="- topic/indexterm ">User Entry operation</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">SQF<indexterm class="- topic/indexterm ">User Entry operation</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">User Entry SQF operation</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_ckh_cgk_54b">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">sqf:user-entry</xmlelement> element defines a value that must be set manually
+      by the user. If multiple <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">user-entry</xmlelement> elements are defined, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will display a dialog box for each one where the user can specify
+      values. Also, the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">user-entry</xmlelement> element can be used as an XPath variable
+      where the XPath variable is the name of the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">user-entry</xmlelement>. Note that the
+        <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">default</xmlatt> attribute defines a default value for the operation by using an
+      XPath expression (as in the example below) and its value will be presented in the user entry
+      dialog box.</p>
+    <p class="- topic/p " id="p_dkh_cgk_54b"><b class="+ topic/ph hi-d/b ">An Example of the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">sqf:user-entry</xmlelement>
+      Element:</b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ekh_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;sqf:fix id="editTitle"&gt;
+    &lt;sqf:description&gt;
+        &lt;sqf:title&gt;Edit the journal title&lt;/sqf:title&gt;
+    &lt;/sqf:description&gt;
+    &lt;sqf:user-entry name="newTitle" default="@title"&gt;
+        &lt;sqf:description&gt;
+            &lt;sqf:title&gt;Edit the title:&lt;/sqf:title&gt;
+        &lt;/sqf:description&gt;
+    &lt;/sqf:user-entry&gt;
+    &lt;sqf:replace match="@title" target="title" node-type="keep" select="$newTitle"/&gt;
+&lt;/sqf:fix&gt;</codeblock></p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="customizing-sqf.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Defining Schematron Quick Fixes</linktext></link><link class="- topic/link " format="dita" href="sqf-operations.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Basic Schematron Quick Fix Operations</linktext></link><link class="- topic/link " format="dita" href="use-when-sqf-condition.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Restricting Quick Fix Operations</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="sqf-operations.dita#sqf-operations" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Basic Schematron Quick Fix Operations</linktext></link>
+      <link class="- topic/link " href="examples-schematron-sqf.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Examples of Schematron Rules and Quick Fixes</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

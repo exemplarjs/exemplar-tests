@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr_how_to_replace_webhelp_search_engine" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Replacing the Search Engine Only</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        
+        
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+        <p class="- topic/p " id="p_q3z_n5f_czb">It is possible to replace the internal search engine that is used by
+        <b class="+ topic/ph hi-d/b ">Oxygen XML WebHelp</b> by using a custom JavaScript file. This customization method
+      allows you to replace the search engine but keep the search results presentation.</p>
+    <p class="- topic/p " id="p_r3z_n5f_czb">To replace WebHelp's internal search engine, follow this procedure:</p>
+        <ol class="- topic/ol " id="ol_ebs_hhn_1vb">
+            <li class="- topic/li ">If you have not already created a Publishing Template, see <xref class="- topic/xref " href="ope-create-publishing-template.dita" type="topic"><?ditaot usertext?>How to Create a Publishing
+        Template</xref>.</li>
+            <li class="- topic/li ">Create the following items in the folder that contains your publishing descriptor
+                file (the <b class="+ topic/ph hi-d/b ">.opt</b> file):<ul class="- topic/ul " id="ul_fbs_hhn_1vb">
+                    <li class="- topic/li ">A folder named <filepath class="+ topic/ph sw-d/filepath ">js</filepath>.</li>
+                    <li class="- topic/li ">A folder named <filepath class="+ topic/ph sw-d/filepath ">fragments</filepath>.</li>
+                </ul></li>
+            <li class="- topic/li ">In the <filepath class="+ topic/ph sw-d/filepath ">js</filepath> folder, create a file named
+          <filepath class="+ topic/ph sw-d/filepath ">search-engine.js</filepath>.</li>
+            <li class="- topic/li ">As a starting point, you can copy the following content to the
+          <filepath class="+ topic/ph sw-d/filepath ">search-engine.js</filepath>
+          file:<codeblock class="+ topic/pre pr-d/codeblock " id="pre_gbs_hhn_1vb" outputclass="language-javascript" xml:space="preserve">/**
+ * Object that implements the methods required by WebHelp to run a search engine.
+ */
+function CustomSearchEngine() {
+     
+  /**
+   * Method required to run the search engine in webhelp. Handler when the users 
+   * executes the query in the search page. 
+   * 
+   * @param {String} query            The search input string from the user.
+   * @param {Function} successHandler Needs to be called if the search operation is executed
+   *                                  successfully. The parameter needs to have the type of 
+   *                                  WebHelpAPI.SearchResult
+   * @param {Function} errorHandler   Needs to be called if the search operation fails to
+   *                                  execute successfully. It needs to have the type 
+   *                                  of String. 
+   */
+  this.performSearchOperation = function(query, successHandler, errorHandler) {
+      // implement search engine
+      // const searchRestult = externalSearchEngine(query);
+
+      // convert the result to WebHelpApi.SearchResult
+      // const formattedResult = convert(searchRestult);
+
+      // call successHanlder with the converted result.
+      // successHandler(formattedResult)  
+  }
+
+  /**
+   * Method required to run the search engine in webhelp. Handler when the 
+   * page is changed in the search page.
+   * 
+   * @param {Integer} pageToShow      The page to be dispalyed.
+   * @param {Integer} maxItemsPerPage The maximum # of items that can be displayed on a page.
+   * @param {String} query            The search input string from the user.
+   * @param {Function} successHandler Needs to be called if the search operation is executed
+   *                                  successfully. The parameter needs to have the type of
+   *                                  WebHelpAPI.SearchResult 
+   * @param {Function} errorHandler   Needs to be called if the search operation fails to
+   *                                  execute successfully. It needs to have the type 
+   *                                  of String.  
+   */
+  this.onPageChangedHandler = function(pageToShow, maxItemsPerPage, query, successHandler, 
+errorHandler) {
+      // implement search engine
+      // const searchRestult = externalSearchEngine(pageToShot, maxItemsPerPage, query);
+
+      // convert the result to WebHelpApi.SearchResult
+      // const formattedResult = convert(searchRestult);
+
+      // call successHanlder with the converted result.
+      // successHandler(formattedResult)  
+  }
+}
+
+// Set the Search Engine to WebHelp
+WebHelpAPI.setCustomSearchEngine(new CustomSearchEngine());</codeblock><note class="- topic/note " id="note_jsw_253_bvb">See the <xref class="- topic/xref " href="#whr_how_to_replace_webhelp_search_engine/section_rsg_vn3_bvb" type="section"><?ditaot usertext?>API Search Objects
+            section</xref> for details on how to convert your custom search engine results to
+            <codeph class="+ topic/ph pr-d/codeph ">WebHelpAPI.SearchResult</codeph>.</note></li>
+            <li class="- topic/li ">Implement your search engine.</li>
+            <li class="- topic/li ">In the <filepath class="+ topic/ph sw-d/filepath ">fragments</filepath> folder, create a file named
+          <filepath class="+ topic/ph sw-d/filepath ">search-engine-script-fragment.xml</filepath>.</li>
+            <li class="- topic/li ">In the <filepath class="+ topic/ph sw-d/filepath ">search-engine-script-fragment.xml</filepath> file, define the
+        scripts that are required for your search engine to run. For
+        example:<codeblock class="+ topic/pre pr-d/codeblock " id="pre_hbs_hhn_1vb" outputclass="language-xml" xml:space="preserve">&lt;div&gt;
+    &lt;script src="${oxygen-webhelp-template-dir}/js/search-engine.js"&gt;&lt;/script&gt;
+&lt;/div&gt;</codeblock></li>
+            <li class="- topic/li ">Copy the <filepath class="+ topic/ph sw-d/filepath ">js</filepath> folder to the output folder during the
+        transformation process. For this, open the <filepath class="+ topic/ph sw-d/filepath ">.opt</filepath> file and add the
+        following content in the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">resources</xmlelement> section (see <xref class="- topic/xref " href="whr_publishing_template_contents.dita#template_resources" type="topic"><?ditaot usertext?>Template Resources</xref>
+        for more
+        details):<codeblock class="+ topic/pre pr-d/codeblock " id="pre_ibs_hhn_1vb" outputclass="language-xml" xml:space="preserve">&lt;fileset&gt;
+  &lt;include name="js/**"/&gt;
+&lt;/fileset&gt;</codeblock></li>
+            <li class="- topic/li ">Set the transformation parameters needed to enable the search filter. For this, open
+        the <filepath class="+ topic/ph sw-d/filepath ">.opt</filepath> file and add the following content inside the
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">webhelp</xmlelement>
+        element:<codeblock class="+ topic/pre pr-d/codeblock " id="pre_jbs_hhn_1vb" outputclass="language-xml" xml:space="preserve">&lt;html-fragments&gt;
+  &lt;fragment file="fragments/search-engine-script-fragment.xml" 
+      placeholder="webhelp.fragment.head.search.page"/&gt;
+&lt;/html-fragments&gt;</codeblock></li>
+        </ol>
+        <section class="- topic/section " id="section_rsg_vn3_bvb">
+            <title class="- topic/title ">API  Search Objects</title>
+            <p class="- topic/p ">To replace the WebHelp Search Engine, you will need to convert your custom search
+        result into WebHelp API Objects that WebHelp will use to render your search result on the
+        search page. To convert your custom search result, you will have to create the following
+          objects:<ol class="- topic/ol " id="ol_twx_rbj_bvb">
+          <li class="- topic/li "><i class="+ topic/ph hi-d/i ">WebHelpAPI.SearchMeta</i> is a JavaScript object used to hold additional
+            information for the search result. To create such an object, the following fields are
+              required:<ul class="- topic/ul " id="ul_vr1_wr3_bvb">
+              <li class="- topic/li "><uicontrol class="+ topic/ph ui-d/uicontrol ">String: searchEngineName</uicontrol> - The name of the search engine
+                used to retrieve the search result. </li>
+              <li class="- topic/li "><uicontrol class="+ topic/ph ui-d/uicontrol ">Integer: totalSearchItems</uicontrol> - The total number of search
+                items the search engine returned. </li>
+              <li class="- topic/li "><uicontrol class="+ topic/ph ui-d/uicontrol ">Integer: currentPage</uicontrol> - The current page to display. </li>
+              <li class="- topic/li "><uicontrol class="+ topic/ph ui-d/uicontrol ">Integer: maxItemsPerPage</uicontrol> - The maximum number of items that
+                can be displayed on a page. </li>
+              <li class="- topic/li "><uicontrol class="+ topic/ph ui-d/uicontrol ">Integer: totalPages</uicontrol> - The number of total pages for the
+                search result. </li>
+              <li class="- topic/li "><uicontrol class="+ topic/ph ui-d/uicontrol ">String: originalSearchExpression</uicontrol> - The query string the
+                user typed in the search input field.</li>
+            </ul><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_j3l_hs3_bvb" outputclass="language-javascript" xml:space="preserve">conse searchMeta = new WebHelpAPI.SearchMeta(searchEngineName, totalSearchItems, currentPage, 
+maxItemsPerPage, totalPages, origianlSearchExpresion);</codeblock></li>
+          <li class="- topic/li "><i class="+ topic/ph hi-d/i ">WebHelpAPI.SearchDocument</i> is a JavaScript object used to hold the search result
+            for a single topic/HTML page. To create such an object, the following fields are
+              required:<ul class="- topic/ul " id="ul_chq_dt3_bvb">
+              <li class="- topic/li "><uicontrol class="+ topic/ph ui-d/uicontrol ">String: linkLocation</uicontrol> - The URL to the topic. </li>
+              <li class="- topic/li "><uicontrol class="+ topic/ph ui-d/uicontrol ">String: title</uicontrol> - The topic title. </li>
+              <li class="- topic/li "><uicontrol class="+ topic/ph ui-d/uicontrol ">String: shortDescription</uicontrol> - The topic short
+                description.</li>
+            </ul><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xwp_ht3_bvb" outputclass="language-javascript" xml:space="preserve">const searchDocument = new WebHelpAPI.SearchDocument(linkLocation, title, shortDescription);</codeblock></li>
+          <li class="- topic/li "><i class="+ topic/ph hi-d/i ">WebHelpAPI.SearchResult</i> is a JavaScript object used to display the search
+            results in the search page. To create such an object, the following fields are
+              required:<ul class="- topic/ul " id="ul_mwf_zcj_bvb">
+              <li class="- topic/li "><uicontrol class="+ topic/ph ui-d/uicontrol ">WebHelpAPI.SearchMeta: searchMeta</uicontrol> - Contains additional
+                information for the search result.</li>
+              <li class="- topic/li "><uicontrol class="+ topic/ph ui-d/uicontrol ">Array[WebHelpAPI.SearchDocument]: documents</uicontrol> - An array with
+                the matching documents (HTML pages) for the search result.</li>
+            </ul><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_nwf_zcj_bvb" outputclass="language-javascript" xml:space="preserve">conse searchMeta = new WebHelpAPI.SearchMeta(searchEngineName, totalSearchItems, currentPage, 
+maxItemsPerPage, totalPages, origianlSearchExpresion);
+const searchDocument = new WebHelpAPI.SearchDocument(linkLocation, title, shortDescription);
+const documents = [searchDocument]; // An array with one element.
+const searchResult = new WebHelpAPI.SearchResult(searchMeta, documents);</codeblock></li>
+        </ol></p>
+        </section>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr_searching.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Searching the Output</linktext></link></linkpool></related-links></topic>

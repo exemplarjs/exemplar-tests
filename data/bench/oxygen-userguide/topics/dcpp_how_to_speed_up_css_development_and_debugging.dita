@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Task//EN?><?doctype-system task.dtd?><task xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic task/task " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="dcpp_how_to_speed_up_css_development_and_debugging" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Speed up CSS Development and Debugging</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <taskbody class="- topic/body task/taskbody ">
+    <prereq class="- topic/section task/prereq " id="prereq_cxv_1vk_2yb">
+      <p class="- topic/p ">You may have already run the <uicontrol class="+ topic/ph ui-d/uicontrol " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</uicontrol> transformation
+        scenario before using this procedure.</p>
+    </prereq>
+    <context class="- topic/section task/context " id="context_vtz_2kn_cfb">
+      <p class="- topic/p " id="p_pkq_cgk_54b">You can speed up your CSS development considerably by not invoking the
+        entire pipeline of transforming your DITA maps to PDF. Instead, you can directly transform
+        the <xref class="- topic/xref " href="dcpp_debugging_the_css.dita#dcpp_debugging_the_css/merged_map_file" type="section"><?ditaot usertext?>merged
+          map</xref> (<codeph class="+ topic/ph pr-d/codeph ">.merged.html</codeph>) into PDF using <b class="+ topic/ph hi-d/b ">Oxygen PDF Chemistry</b>.</p>
+    </context>
+    <steps class="- topic/ol task/steps ">
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Open the <codeph class="+ topic/ph pr-d/codeph ">.merged.html</codeph> located in the output directory in the
+          editor.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Configure a new <uicontrol class="+ topic/ph ui-d/uicontrol ">XML to PDF transformation with CSS</uicontrol> scenario.
+          There is no need to set the CSS URL in the resulting dialog box. The stylesheets are
+          already declared in the file <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">head</xmlelement>. This scenario uses the
+          Chemistry CSS processor.</cmd>
+      </step>
+      <step class="- topic/li task/step " importance="optional">
+        <cmd class="- topic/ph task/cmd ">Enable the console output of the CSS processor from: <menucascade class="+ topic/ph ui-d/menucascade ">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">XML</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">PDF Output</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">CSS-based Processors</uicontrol>
+          </menucascade>.</cmd>
+      </step>
+    </steps>
+    <result class="- topic/section task/result " id="result_nrt_1mn_cfb">
+      <p class="- topic/p " id="p_qkq_cgk_54b">Now you can make incremental changes to the CSS stylesheet and quickly
+        see the results by transforming the merged file directly.<note class="- topic/note " id="note_rkq_cgk_54b" type="fastpath">If your changes only involve element styling (with no specific paged
+          media CSS rules and properties), you can simply open the merged file in a browser (such as
+          Chrome or Firefox) and refresh at each CSS change, as shown in: <xref class="- topic/xref " href="dcpp_debugging_the_css.dita" type="topic"><?ditaot gentext?>Debugging the CSS</xref>.</note></p>
+    </result>
+  </taskbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_debugging_the_css.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Debugging the CSS</linktext></link></linkpool></related-links></task>

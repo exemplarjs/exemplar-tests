@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="validation-example" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Validation Example - A DocBook Validation Error</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_ykz_bgk_54b">In the following DocBook 4 document, the content of the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">listitem</xmlelement> element
+      does not match the rules of the DocBook 4 schema (<filepath class="+ topic/ph sw-d/filepath ">docbookx.dtd</filepath>).</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_zkz_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.4//EN"
+     "http://www.docbook.org/xml/4.4/docbookx.dtd"&gt;
+&lt;article&gt;
+    &lt;title&gt;Article Title&lt;/title&gt;
+    &lt;sect1&gt;
+      &lt;title&gt;Section1 Title&lt;/title&gt;
+      &lt;itemizedlist&gt;
+        &lt;listitem&gt;
+          &lt;link&gt;a link here&lt;/link&gt;
+        &lt;/listitem&gt;
+      &lt;/itemizedlist&gt;
+    &lt;/sect1&gt;
+&lt;/article&gt;</codeblock>
+    <p class="- topic/p " id="p_alz_bgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Validate16.png" placement="inline"/>Validate Document</uicontrol> action will
+      return the following error:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_blz_bgk_54b" outputclass="language-ini" xml:space="preserve">
+Unexpected element "link". The content of the parent element type must match 
+"(calloutlist|glosslist|bibliolist|itemizedlist|orderedlist|segmentedlist|simplelist
+|variablelist|caution|important|note|tip|warning|literallayout|programlisting
+|programlistingco|screen|screenco|screenshot|synopsis|cmdsynopsis|funcsynopsis
+|classsynopsis|fieldsynopsis|constructorsynopsis|destructorsynopsis|methodsynopsis
+|formalpara|para|simpara|address|blockquote|graphic|graphicco|mediaobject|mediaobjectco
+|informalequation|informalexample|informalfigure|informaltable|equation|example|figure
+|table|msgset|procedure|sidebar|qandaset|task|anchor|bridgehead|remark|highlights
+|abstract|authorblurb|epigraph|indexterm|beginpage)+".
+</codeblock>
+    <p class="- topic/p " id="p_clz_bgk_54b">This error message is a little more difficult to understand, so understanding of the syntax
+      or processing rules for the DocBook XML DTD <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">listitem</xmlelement> element is recommended.
+      However, the error message does offer a clue as to the source of the problem, indicating that
+        <q class="- topic/q ">The content of element type must match</q>.</p>
+    <p class="- topic/p " id="p_dlz_bgk_54b">Fortunately, most standards-based DTDs, XML Schemas, and Relax NG schemas are supplied with
+      reference documentation. This enables you to read about the element. In this case, you should
+      learn about the child elements of <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">listitem</xmlelement> and their nesting rules.
+      Once you have correctly inserted the required child element and nested it in accordance with
+      the XML rules, the document will become valid.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="validating-XML-documents-against-schema.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Validating XML Documents Against a Schema</linktext></link><link class="- topic/link " format="dita" href="validation-resolve-schema-ref-with-xml-catalog.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Resolving References to Remote Schemas with an XML Catalog</linktext></link></linkpool></related-links></topic>

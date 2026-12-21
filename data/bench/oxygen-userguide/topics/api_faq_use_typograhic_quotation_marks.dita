@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="api_faq_use_typograhic_quotation_marks" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Dynamically Modify the Content Inserted by the Author</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <section class="- topic/section " id="question">
+      <title class="- topic/title ">Use Case</title>
+      <p class="- topic/p " id="p_akg_dgk_54b">You want to insert typographic quotation marks instead of double
+        quotes.</p>
+    </section>
+    <section class="- topic/section " id="answer">
+      <title class="- topic/title ">Solution</title>
+      <p class="- topic/p " id="p_bkg_dgk_54b">By using the API you can set a document filter to change the text that is inserted in the
+        document in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode. You can use this method to change the
+        insertion of double quotes with the typographic quotes. </p>
+      <p class="- topic/p " id="p_ckg_dgk_54b">Here is some sample code:
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_dkg_dgk_54b" outputclass="language-java" xml:space="preserve">    authorAccess.getDocumentController().setDocumentFilter
+(new AuthorDocumentFilter() {
+    /**
+     * @see ro.sync.ecss.extensions.api.AuthorDocumentFilter#insertText
+(ro.sync.ecss.extensions.api.AuthorDocumentFilterBypass, int, java.lang.String)
+     */
+    @Override
+    public void insertText(AuthorDocumentFilterBypass filterBypass, 
+int offset, String toInsert) {
+      if(toInsert.length() == 1 &amp;&amp; "\"".equals(toInsert)) {
+        //User typed a quote but he actually needs a smart quote.
+        //So we either have to add \u201E (start smart quote)
+        //Or we add \u201C (end smart quote)
+        //Depending on whether there's already a start smart quote inserted
+in the current paragraph.
+     
+      try {
+        AuthorNode currentNode = 
+authorAccess.getDocumentController().getNodeAtOffset(offset);
+        int startofTextInCurrentNode = currentNode.getStartOffset();
+        if(offset &gt; startofTextInCurrentNode) {
+          Segment seg = new Segment();
+        authorAccess.getDocumentController().getChars(startofTextInCurrentNode, 
+offset - startofTextInCurrentNode, seg);
+          String previosTextInNode = seg.toString();
+          boolean insertStartQuote = true;
+          for (int i = previosTextInNode.length() - 1; i &gt;= 0; i--) {
+            char ch = previosTextInNode.charAt(i);
+            if('\u201C' == ch) {
+              //Found end of smart quote, so yes, we should insert a start one
+              break;
+            } else if('\u201E' == ch) {
+              //Found start quote, so we should insert an end one.
+              insertStartQuote = false;
+              break;
+            }
+          }
+         
+          if(insertStartQuote) {
+            toInsert = "\u201E";
+          } else {
+            toInsert = "\u201C";
+          }
+        }
+      } catch (BadLocationException e) {
+        e.printStackTrace();
+      }
+    }
+    System.err.println("INSERT TEXT |" + toInsert + "|");
+    super.insertText(filterBypass, offset, toInsert);
+  }
+});
+</codeblock></p>
+      <p class="- topic/p " id="p_ekg_dgk_54b">You can find the online Javadoc for <codeph class="+ topic/ph pr-d/codeph ">AuthorDocumentFilter</codeph> API here: <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/AuthorDocumentFilter.html" scope="external"/></p>
+      <p class="- topic/p " id="p_fkg_dgk_54b">An alternative to using a document filtering is the use of a <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/AuthorSchemaAwareEditingHandlerAdapter.html" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">ro.sync.ecss.extensions.api.AuthorSchemaAwareEditingHandlerAdapter</i></xref>,
+        which has clear callbacks indicating the source from where the API is called (Paste, Drag
+        and Drop, Typing).</p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="api_faq_introduction.dita" mapclass="- map/topicref " product="author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>SDK Common Use Cases</linktext></link><link class="- topic/link " format="dita" href="api_faq_add_form_control_from_filter.dita" mapclass="- map/topicref " product="author editor author developer editor author developer editor" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Dynamically Add Form Controls Using a Styles Filter</linktext></link><link class="- topic/link " format="dita" href="api_faq_extend_bundle.dita" mapclass="- map/topicref " product="author editor author developer editor author developer editor" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Extend the Java Functionality of an Existing Framework (Document Type)</linktext></link></linkpool></related-links></topic>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="installing-license-server-WAR" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Installing the License Server WAR Distribution</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Installing license server all-platform distribution</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_efn_bgk_54b">
+      <ol class="- topic/ol " id="ol_ffn_bgk_54b">
+        <li class="- topic/li " id="li_gfn_bgk_54b">Make sure that you have a Java Servlet Container installed on the
+          server you have selected as the license server. Apache Tomcat 10.x is required (available
+          at <xref class="- topic/xref " format="org" href="http://tomcat.apache.org" scope="external"/>).<note class="- topic/note " id="note_hfn_bgk_54b" type="important">By default, the license server stores the
+            statistics database and other data in the Java Servlet Container's temporary directory.
+            If you are not using Apache Tomcat, this directory may be deleted when the server is
+            stopped or restarted. However, you can set the
+              <codeph class="+ topic/ph pr-d/codeph ">oxygen.license.server.work.dir</codeph> system property to specify a different
+            path for the directory that stores the database.</note></li>
+        <li class="- topic/li " id="li_ifn_bgk_54b">Download the <uicontrol class="+ topic/ph ui-d/uicontrol ">Web Application Archive</uicontrol>
+            (<b class="+ topic/ph hi-d/b ">.war</b>) distribution from the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/license_server.html" scope="external"><?ditaot usertext?>Oxygen License Server website</xref>. </li>
+        <li class="- topic/li " id="li_jfn_bgk_54b">
+          <p class="- topic/p " id="p_kfn_bgk_54b">Configure three user roles in your installation of the Java Servlet
+            Container (such as Apache Tomcat):<ol class="- topic/ol " id="ol_asc_kb5_53b">
+              <li class="- topic/li " id="li_lfn_bgk_54b">One user with the role <i class="+ topic/ph hi-d/i ">user</i>, used by an
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Oxygen</uicontrol> application to connect to the license server. In the
+                following example, this user name is <b class="+ topic/ph hi-d/b ">John</b>.</li>
+              <li class="- topic/li " id="li_mfn_bgk_54b">Another user with the role <i class="+ topic/ph hi-d/i ">admin</i>, used to access the
+                License Server administrative interface and the management interface. In the
+                following example, this user name is <b class="+ topic/ph hi-d/b ">Mary</b>.</li>
+              <li class="- topic/li ">Another user with the role <i class="+ topic/ph hi-d/i ">manager-gui</i>, used to access the Apache Tomcat
+                Web Application Manager. In the following example, this user name is
+                <b class="+ topic/ph hi-d/b ">tomcat</b>.</li>
+            </ol></p>
+          <p class="- topic/p " id="p_nfn_bgk_54b">For example, in Apache Tomcat, a typical way to do this is to edit
+            the <filepath class="+ topic/ph sw-d/filepath ">tomcat-users.xml</filepath> file in your Tomcat installation (if using a
+            Tomcat <b class="+ topic/ph hi-d/b ">zip</b>/<b class="+ topic/ph hi-d/b ">tar.gz</b> distribution, this configuration file is found by
+            default in the <filepath class="+ topic/ph sw-d/filepath ">/TomcatInstallFolder/conf/</filepath> directory). After adding
+            the three users, the configuration file might look like
+            this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ofn_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;tomcat-users xmlns="http://tomcat.apache.org/xml"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://tomcat.apache.org/xml tomcat-users.xsd"
+              version="1.0"&gt;
+  &lt;!-- ... other user and role definitions ... --&gt;
+  &lt;role rolename="user"/&gt;
+  &lt;role rolename="admin"/&gt;
+  &lt;role rolename="manager-gui"/&gt;
+  &lt;user username="John" password="user_pass" roles="user"/&gt;
+  &lt;user username="Mary" password="admin_pass" roles="admin"/&gt;
+  &lt;user username="tomcat" password="s3cret" roles="manager-gui"/&gt;
+&lt;/tomcat-users&gt;</codeblock></p>
+        </li>
+        <li class="- topic/li " id="li_pfn_bgk_54b">
+          <p class="- topic/p " id="p_qfn_bgk_54b">Deploy the WAR file.</p>
+          <p class="- topic/p " id="p_rfn_bgk_54b">For example, in Apache Tomcat, go to the Web Application Manager
+            page and log in with the user account you configured with the <i class="+ topic/ph hi-d/i ">manager-gui</i> role
+              (<i class="+ topic/ph hi-d/i ">tomcat</i> in the example above). In the <uicontrol class="+ topic/ph ui-d/uicontrol ">WAR file to deploy</uicontrol>
+            section, choose the WAR file and click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Deploy</uicontrol> button. The
+              <codeph class="+ topic/ph pr-d/codeph ">oXygenLicenseServlet</codeph> application is now up and running, but the
+            license key is not yet registered. </p>
+        </li>
+        <li class="- topic/li " id="li_sfn_bgk_54b">
+          <p class="- topic/p " id="p_tfn_bgk_54b">Go to the HTTP License Server administration page. By default, the
+            address of this page is
+            <codeph class="+ topic/ph pr-d/codeph ">http://&lt;server-address&gt;/oXygenLicenseServlet</codeph>. In Apache Tomcat, you
+            can also open this page by clicking the <codeph class="+ topic/ph pr-d/codeph ">oXygenLicenseServlet</codeph> link in
+            the manager page.</p>
+          <p class="- topic/p " id="p_ufn_bgk_54b">You need to authenticate with the user configured with the
+            <codeph class="+ topic/ph pr-d/codeph ">manager-gui</codeph> role (<i class="+ topic/ph hi-d/i ">tomcat</i> in the example above).</p>
+        </li>
+        <li class="- topic/li " id="activate-li">
+          <p class="- topic/p " id="p_vfn_bgk_54b"><b class="+ topic/ph hi-d/b ">Activate the license key</b>. This process involves binding your
+            license key to your license server deployment. The browser used for activation needs
+            Internet access.<note class="- topic/note " id="note_wfn_bgk_54b">If you cannot access the internet during the
+              deployment, you can manually activate the license key.</note></p>
+          <p class="- topic/p " id="p_xfn_bgk_54b">Once the process is completed, you cannot activate the license on
+            another license server. Follow these steps to activate the license:<ol class="- topic/ol " id="substeps_sjt_w54_5r">
+              <li class="- topic/li " id="li_yfn_bgk_54b">
+                <p class="- topic/p " id="p_zfn_bgk_54b">Paste your license key into the form and click
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">Register/Activate</uicontrol>.</p>
+                <p class="- topic/p " id="p_agn_bgk_54b"><b class="+ topic/ph hi-d/b ">Step Result:</b> You will be redirected to an online form
+                  hosted on the <uicontrol class="+ topic/ph ui-d/uicontrol ">Oxygen</uicontrol> website. This form is pre-filled with
+                  your license key and an activation code that uniquely identifies your license
+                  server deployment.</p>
+              </li>
+              <li class="- topic/li " id="li_bgn_bgk_54b">
+                <p class="- topic/p " id="p_cgn_bgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">Register/Activate</uicontrol>.</p>
+                <p class="- topic/p " id="p_dgn_bgk_54b">If the activation process is completed successfully, your
+                  license server is running. Follow the on-screen instructions to configure the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> client applications.</p>
+              </li>
+            </ol></p>
+        </li>
+        <li class="- topic/li " id="li_egn_bgk_54b">
+          <p class="- topic/p " id="p_fgn_bgk_54b">The application's log file location is specified by the
+              <codeph class="+ topic/ph pr-d/codeph ">log4j.appender.R2.File</codeph> property in the
+              <filepath class="+ topic/ph sw-d/filepath ">WEB-INF/lib/log4j.properties</filepath> configuration file.</p>
+          <p class="- topic/p " id="p_ggn_bgk_54b">For example, in Apache Tomcat, the configuration file is located at:
+            <filepath class="+ topic/ph sw-d/filepath ">TomcatInstallDir/webapps/oXygenLicenseServlet/WEB-INF/lib/log4j.properties</filepath>
+            and the default log file location is
+            <filepath class="+ topic/ph sw-d/filepath ">TomcatInstallDir/logs/oxygenLicenseServlet.log</filepath>.</p>
+        </li>
+      </ol>
+    </p>
+    <section class="- topic/section " id="section_f34_mzg_rgc">
+      <title class="- topic/title ">HTTPS Support</title>
+      <p class="- topic/p " id="p_g34_mzg_rgc">If you need HTTPS, install Tomcat and follow its <xref class="- topic/xref " format="html" href="https://tomcat.apache.org" scope="external"><?ditaot usertext?>respective
+          documentation</xref> for enabling and configuring TLS support.<note class="- topic/note " id="note_tnl_zzg_rgc" type="important"><b class="+ topic/ph hi-d/b ">If you use HTTPS, you will need an SSL certificate that is issued by a
+            trusted authority</b>. Self-signed certificates (or certificates issued by a local
+          authority) are not accepted by the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> application (client
+          side).</note></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="floating-license-servlet-setup.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Installing License Servers</linktext></link><link class="- topic/link " format="dita" href="installing-license-server-all-platforms.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Installing the License Server All-Platform Distribution</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="installing-license-server-WAR-multiple-instances.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Installing Multiple Instances of WAR Distribution on a Tomcat Web Server</linktext></link></linkpool></linkpool></related-links></topic>

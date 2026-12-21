@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr-how-to-generate-google-structured-data" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">How to Generate Google Structured Data</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+        <p class="- topic/p ">It is possible to generate Google Structured Data (<codeph class="+ topic/ph pr-d/codeph ">&lt;script&gt;</codeph> elements
+      that contain a JSON-LD object) in the DITA WebHelp Responsive output. Google uses this JSON-LD
+      object to better understand the contents of the page and display special search results in a
+      Google Search.<note class="- topic/note " id="note_grm_wfy_x5b" type="tip">For more details, see <xref class="- topic/xref " format="html" href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" scope="external"><?ditaot usertext?>Google Search Central: Understand how structured data
+          works</xref>.</note></p>
+        <p class="- topic/p ">To generate Google Structured Data in WebHelp output, use the following transformation
+        parameter:<dl class="- topic/dl " id="dl_efz_chy_x5b">
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">google.structured.data</dt>
+          <dd class="- topic/dd ">Specifies whether or not Google Structured Data will be generated in the output. If
+            set to <b class="+ topic/ph hi-d/b ">yes</b>, the transformation automatically generates Google Structured Data for
+              <b class="+ topic/ph hi-d/b ">Questions and Answers</b> topics, DITA Task topics, and from
+              <codeph class="+ topic/ph pr-d/codeph ">&lt;data&gt;</codeph> elements found inside a topic that has the
+              <codeph class="+ topic/ph pr-d/codeph ">@name="oxy:question"</codeph> construct. If set to <b class="+ topic/ph hi-d/b ">no</b> (default value),
+            the transformation will not generate Google Structured Data. </dd>
+        </dlentry>
+      </dl></p>
+        <section class="- topic/section " id="section_lzq_mry_x5b">
+            <title class="- topic/title ">Generating Google Structured Data for DITA Tasks Topics</title>
+            <p class="- topic/p ">When Google Structured Data is enabled, the DITA Task <codeph class="+ topic/ph pr-d/codeph ">&lt;title&gt;</codeph>,
+          <codeph class="+ topic/ph pr-d/codeph ">&lt;shordesc&gt;</codeph>, and <codeph class="+ topic/ph pr-d/codeph ">&lt;step&gt;</codeph> elements are mapped to
+          the<xref class="- topic/xref " format="html" href="https://developers.google.com/search/docs/appearance/structured-data/how-to" scope="external"><?ditaot usertext?> HowTo</xref> JSON-LD object. For example, the following
+        DITA Task
+        topic:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_knq_pty_x5b" outputclass="language-xml" xml:space="preserve">&lt;task id="task_id"&gt;
+  &lt;title&gt;My task&lt;/title&gt;
+  &lt;shortdesc&gt;Task description&lt;/shortdesc&gt;
+  &lt;steps&gt;
+    &lt;step&gt;
+      &lt;cmd&gt;Step 1 content.&lt;/cmd&gt;
+    &lt;/step&gt;
+    &lt;step&gt;
+      &lt;cmd&gt;Step 2 content.&lt;/cmd&gt;
+    &lt;/step&gt;
+  &lt;/steps&gt;
+&lt;/task&gt;</codeblock></p>
+            <p class="- topic/p ">will generate the following structure in the
+        output:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rsw_tty_x5b" outputclass="language-json" xml:space="preserve">&lt;script type="application/ld+json" id="jsonld-howto"&gt;
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "My task",
+    "description": "Task description",
+    "supply": [],
+    "tool": [],
+    "step":[
+      {
+        "@type": "HowToStep",
+        "text": "&lt;span class=\"topic/ph task/cmd ph cmd\"&gt;Step 1 content.&lt;/span&gt;"
+      }
+      ,
+      {
+        "@type": "HowToStep",
+        "text": "&lt;span class=\"topic/ph task/cmd ph cmd\"&gt;Step 2 content.&lt;/span&gt;"
+      }
+    ]
+  }
+&lt;/script&gt;</codeblock></p>
+        </section>
+        <section class="- topic/section " id="section_qz1_5cz_x5b">
+            <title class="- topic/title ">Generating for Questions and Answers Topics</title>
+            <p class="- topic/p ">When Google Structured Data is enabled, the QA topic <codeph class="+ topic/ph pr-d/codeph ">&lt;qagroup&gt;</codeph>
+        elements are mapped to the <xref class="- topic/xref " format="html" href="https://developers.google.com/search/docs/appearance/structured-data/faqpage" scope="external"><?ditaot usertext?>FAQPage</xref> JSON-LD object. For example, the following
+        QA
+        topic:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_twk_n2z_x5b" outputclass="language-xml" xml:space="preserve">&lt;qatopic id="qa_id"&gt;
+  &lt;title&gt;Faq Page 1&lt;/title&gt;
+  &lt;qabody&gt;
+    &lt;qagroup&gt;
+      &lt;question&gt;What is a car engine?&lt;/question&gt;
+      &lt;answer&gt;The car engine is a device that uses fuel to create mechanical power that can
+              turn the car's wheels.&lt;/answer&gt;
+    &lt;/qagroup&gt;
+  &lt;/qabody&gt;
+&lt;/qatopic&gt;</codeblock></p>
+            <p class="- topic/p ">will generate the following structure in the
+        output:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ymk_1fz_x5b" outputclass="language-json" xml:space="preserve">&lt;script type="application/ld+json" id="jsonld-faq"&gt;
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is a car engine?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "&lt;div class=\"- topic/div qatopic/answer div answer\"&gt;The car engine is a 
+device that uses fuel to create mechanical power that can turn the car's wheels.&lt;/div&gt;"
+        }
+      }
+    ]
+  }
+&lt;/script&gt;</codeblock></p>
+        </section>
+        <section class="- topic/section " id="section_w1g_fgz_x5b">
+            <title class="- topic/title ">Generating from <codeph class="+ topic/ph pr-d/codeph ">data</codeph> elements found inside a topic</title>
+            <p class="- topic/p ">When Google Structured Data is enabled, the WebHelp Responsive transformation will
+        map the <codeph class="+ topic/ph pr-d/codeph ">&lt;data&gt;</codeph> elements found inside a topic to a <xref class="- topic/xref " format="html" href="https://developers.google.com/search/docs/appearance/structured-data/faqpage" scope="external"><?ditaot usertext?>FAQPage</xref> JSON-LD object. There are 2 different use
+        cases depending on where the <codeph class="+ topic/ph pr-d/codeph ">&lt;data&gt;</codeph> element is found in the document:<ul class="- topic/ul " id="ol_ur3_z3z_x5b">
+          <li class="- topic/li ">In the <codeph class="+ topic/ph pr-d/codeph ">&lt;prolog&gt;</codeph> element. For example, this
+              content:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_gws_4rz_x5b" outputclass="language-xml" xml:space="preserve">&lt;concept id="lawnmowerconcept"&gt;
+  &lt;title&gt;Lawnmower&lt;/title&gt;
+  &lt;shortdesc&gt;The lawnmower is a machine used to cut grass in the yard.&lt;/shortdesc&gt;
+  &lt;prolog&gt;
+    &lt;metadata&gt;
+      &lt;data name="oxy:question"&gt;What tools are necessary to cut the grass?&lt;/data&gt;
+    &lt;/metadata&gt;
+  &lt;/prolog&gt;
+  &lt;conbody&gt;
+    &lt;p&gt;Lawnmowers can be electric, gas-powered, or manual.&lt;/p&gt;
+  &lt;/conbody&gt;
+&lt;/concept&gt;</codeblock><p class="- topic/p ">will generate the following structure in the
+              output:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_kbz_1sz_x5b" outputclass="language-json" xml:space="preserve">&lt;script type="application/ld+json" id="jsonld-faq"&gt;
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What tools are necessary to cut the grass?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "&lt;div class=\"- topic/body concept/conbody body conbody\"&gt;
+                     &lt;p class=\"- topic/shortdesc shortdesc\"&gt;The lawnmower is a machine 
+used to cut grass in the yard.&lt;/p&gt; &lt;p class=\"- topic/p p\"&gt;Lawnmowers can be electric, 
+gas-powered, or manual.&lt;/p&gt; &lt;/div&gt;"
+        }
+      }
+    ]
+  }
+&lt;/script&gt;  </codeblock></p><note class="- topic/note " id="note_m1w_nsz_x5b" type="important">The answer
+              represents the HTML result of the entire content inside the topic.</note></li>
+          <li class="- topic/li ">Inside the topic body elements. For example,
+              content:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_wjs_dtz_x5b" outputclass="language-xml" xml:space="preserve">&lt;topic id="concept-id"&gt;
+  &lt;title&gt;Morning&lt;/title&gt;
+  &lt;shortdesc&gt;In the morning we have breakfast.&lt;/shortdesc&gt;
+  &lt;body&gt;
+    &lt;ul&gt;
+      &lt;data name="oxy:question"&gt;What do people drink in the morning?&lt;/data&gt;
+      &lt;li&gt;Tea&lt;/li&gt;
+      &lt;li&gt;Milk&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/body&gt;
+&lt;/topic&gt;</codeblock><p class="- topic/p ">will generate the following structure in the
+                output:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xn2_s5z_x5b" outputclass="language-json" xml:space="preserve">&lt;script type="application/ld+json" id="jsonld-faq"&gt;
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What do people drink in the morning?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "&lt;div class=\"- topic/body body\"&gt;&lt;ul class=\"- topic/ul ul\"&gt;&lt;/ul&gt; 
+&lt;li class=\"- topic/li li\"&gt;Tea&lt;/li&gt; &lt;li class=\"- topic/li li\"&gt;Milk&lt;/li&gt; &lt;/div&gt;"
+        }
+      }
+    ]
+  }
+&lt;/script&gt;  </codeblock><note class="- topic/note " id="note_pcj_dvz_x5b" type="important">The answer
+                represents the HTML result of the entire block where the <codeph class="+ topic/ph pr-d/codeph ">&lt;data&gt;</codeph>
+                element is located inside.</note></p></li>
+        </ul></p>
+        </section>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr-misc-how-to.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Miscellaneous Customization Topics</linktext></link><link class="- topic/link " format="dita" href="whr-how-to-create-custom-component.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Add a Custom Component for WebHelp Output</linktext></link><link class="- topic/link " format="dita" href="wh_how_to_hide_related_links_descriptions.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Hide Related Link Descriptions</linktext></link></linkpool></related-links></topic>

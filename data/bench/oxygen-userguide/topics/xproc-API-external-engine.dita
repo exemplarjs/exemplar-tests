@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Task//EN?><?doctype-system task.dtd?><task xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic task/task " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="xproc-API-external-engine" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Integrating an External XProc Engine</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Transformation Scenarios<indexterm class="- topic/indexterm ">Integrate external XProc
+          engine</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <taskbody class="- topic/body task/taskbody ">
+    <context class="- topic/section task/context ">
+      <p class="- topic/p " id="p_lbm_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes a bundled version of the <i class="+ topic/ph hi-d/i ">Calabash</i> XProc engine that
+        can be used for XProc transformations and validation, but you can also integrate other
+        external XProc engines. When you edit an XProc transformation scenario, there is a
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Processor</uicontrol> drop-down menu where you can select the XProc engine to
+        be used for the transformation.</p>
+      <p class="- topic/p " id="p_mbm_cgk_54b">If you do not need the external XProc engine to be used for automatic validation or pass
+        parameters/ports and it is not Java-based, you can simply add the external engine by using
+        the <xref class="- topic/xref " href="preferences-xproc-engines.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">XProc</uicontrol> preferences
+          page</xref>. Otherwise, if the external engine is Java-based, or it has validation
+        support, or it can receive parameters or ports passed from the transformation, you need to
+        integrate it using the plugin extension procedure below.</p>
+      <p class="- topic/p " id="p_nbm_cgk_54b">For example, there is a public project on GitHub that is an
+        implementation for integrating <i class="+ topic/ph hi-d/i ">Morgana XProc</i> with <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>: <xref class="- topic/xref " format="html" href="https://github.com/xml-project/support-for-xmleditor" scope="external"/>. Also, the Javadoc documentation of the XProc API is available for download from the
+        application website as a zip file: <xref class="- topic/xref " format="zip" href="https://www.oxygenxml.com/InstData/Editor/SDK/xprocAPI.zip" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">xprocAPI.zip</i></xref>.</p>
+      <p class="- topic/p " id="p_obm_cgk_54b">To create an XProc integration project, follow these steps:</p>
+    </context>
+    <steps class="- topic/ol task/steps ">
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Move the <filepath class="+ topic/ph sw-d/filepath ">oxygen.jar</filepath> file from <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/lib</filepath> to the
+            <filepath class="+ topic/ph sw-d/filepath ">lib</filepath> folder of your project.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Implement the <i class="+ topic/ph hi-d/i ">ro.sync.xml.transformer.xproc.api.XProcTransformerInterface</i>
+          interface.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Create a <xref class="- topic/xref " href="../glossary/jar.dita" keyref="glossentry_jar" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse waCustom fusion fusion-cloud chemistry json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Java archive (JAR)</term></xref> from the
+          classes you created.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Create an <filepath class="+ topic/ph sw-d/filepath ">engine.xml</filepath> file according to the
+          <filepath class="+ topic/ph sw-d/filepath ">engine.dtd</filepath> file. The attributes of the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">engine</xmlelement>
+          element are as follows: </cmd>
+        <info class="- topic/itemgroup task/info ">
+          <ol class="- topic/ol " id="ol_pbm_cgk_54b">
+            <li class="- topic/li " id="li_qbm_cgk_54b"><b class="+ topic/ph hi-d/b ">name</b> - The name of the XProc engine.</li>
+            <li class="- topic/li " id="li_rbm_cgk_54b"><b class="+ topic/ph hi-d/b ">description</b> - A short description of the XProc engine.</li>
+            <li class="- topic/li " id="li_sbm_cgk_54b"><b class="+ topic/ph hi-d/b ">class</b> - The complete name of the class that implements
+                <i class="+ topic/ph hi-d/i ">ro.sync.xml.transformer.xproc.api.XProcTransformerInterface</i>.</li>
+            <li class="- topic/li " id="li_tbm_cgk_54b"><b class="+ topic/ph hi-d/b ">version</b> - The version of the integration.</li>
+            <li class="- topic/li " id="li_ubm_cgk_54b"><b class="+ topic/ph hi-d/b ">engineVersion</b> - The version of the integrated engine.</li>
+            <li class="- topic/li " id="li_vbm_cgk_54b"><b class="+ topic/ph hi-d/b ">vendor</b> - The name of the vendor / implementer.</li>
+            <li class="- topic/li " id="li_wbm_cgk_54b"><b class="+ topic/ph hi-d/b ">supportsValidation</b> - <b class="+ topic/ph hi-d/b ">true</b> if the engine supports validation
+              (otherwise, <b class="+ topic/ph hi-d/b ">false</b>).</li>
+          </ol>
+          <p class="- topic/p " id="p_xbm_cgk_54b">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">engine</xmlelement> element has only one child,
+              <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">runtime</xmlelement>. The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">runtime</xmlelement> element
+            contains one or more <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">library</xmlelement> elements with the
+              <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">name</xmlatt> attribute that contains either of the following:<ul class="- topic/ul " id="ul_n44_w3h_bhc">
+              <li class="- topic/li " id="li_o44_w3h_bhc">The relative or absolute location of the libraries necessary
+                to run this integration.</li>
+              <li class="- topic/li " id="li_kjp_x3h_bhc">A folder name (for example, <filepath class="+ topic/ph sw-d/filepath ">lib/</filepath>) that
+                contains the libraries necessary to run this integration. Note that the folder name
+                must end in a slash character (<b class="+ topic/ph hi-d/b ">/</b>).</li>
+            </ul></p>
+        </info>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Create a new folder (for example, named <filepath class="+ topic/ph sw-d/filepath ">MyXprocEngine</filepath>) and place
+          the <filepath class="+ topic/ph sw-d/filepath ">engine.xml</filepath> and all the libraries necessary to run the new
+          integration in that folder.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Place that new folder (e.g. <filepath class="+ topic/ph sw-d/filepath ">MyXprocEngine</filepath>) inside a new plugin
+          folder. This new plugin folder should also contain a <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath> file
+          that points to the new engine folder (e.g. <filepath class="+ topic/ph sw-d/filepath ">MyXprocEngine</filepath>).</cmd>
+        <info class="- topic/itemgroup task/info ">The <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath> file would look like this<ph class="- topic/ph " product="author developer editor"> (it is based on the <xref class="- topic/xref " href="additional-xproc-engine.dita#additional-xproc-engine" type="topic"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">AditionalXProcEngine</b>
+          extension<?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> contributes a     folder that contains an external XProc engine.</desc></xref>)</ph>:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ybm_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;plugin
+ id="morgana.xproc.addon"
+ name="Contribute Morgana XProc"
+ description="Contribute Morgana XProc"
+ version="1.0"
+ vendor="Syncro Soft"
+ class="ro.sync.exml.plugin.Plugin"
+ classLoaderType="preferReferencedResources"&gt;
+ &lt;extension type="AdditionalXProcEngine" path="MyXprocEngine/"&gt;&lt;/extension&gt;
+&lt;/plugin&gt;</codeblock></info>
+      </step>
+    </steps>
+  </taskbody>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="xproc-transformation-scenario.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XProc Transformation</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of transformation specifies the parameters and location of an XProc     script.</desc></link><link class="- topic/link " format="dita" href="configuring_calabash_with_xep.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Calabash XProc Processor for Generating PDF Output</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="editing-xproc-scripts.dita#editing-xproc-scripts" product="developer editor developerEclipse editorEclipse" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Editing XProc Scripts</linktext></link>
+      <link class="- topic/link " href="xproc-transformation-scenario.dita#xproc-transformation-scenario" type="topic"><?ditaot usertext?><linktext class="- topic/linktext ">Creating an XProc Transformation Scenario</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of transformation specifies the parameters and location of an XProc     script.</desc></link>
+      <link class="- topic/link " href="additional-xproc-engine.dita" product="author developer editor" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Additional XProc Engine Plugin Extension</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> contributes a     folder that contains an external XProc engine.</desc></link>
+    </linklist>
+  </related-links>
+</task>

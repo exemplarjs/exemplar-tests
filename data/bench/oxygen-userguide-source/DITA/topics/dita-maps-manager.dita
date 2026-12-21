@@ -1,0 +1,882 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic
+  PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="dita-maps-manager">
+  <title>DITA Maps Manager</title>
+  <prolog>
+    <metadata>
+      <keywords>
+        <indexterm>DITA<indexterm>Maps<indexterm>DITA Maps
+          Manager</indexterm></indexterm></indexterm>
+      </keywords>
+    </metadata>
+  </prolog>
+  <body>
+    <p id="p_g2l_dgk_54b"><ph keyref="product"/> provides a view for managing and editing <term
+        keyref="glossentry_ditamap">DITA maps</term>. The <uicontrol>DITA Maps Manager</uicontrol>
+      view presents a <term>DITA map</term> as a tree or table of contents. It allows you to
+      navigate the topics and maps, make changes, and apply transformation scenarios to obtain
+      various output formats. By default, it is located to the left of the main editor. <ph
+        conkeyref="reusables-user-guide/reopen-view"/></p>
+    <p id="p_h2l_dgk_54b">The <uicontrol>DITA Maps Manager</uicontrol> includes a variety of useful actions to help you
+      edit and organize the structure of your <term>DITA maps</term> and topics. The actions that
+      are available and their functions depend on the type of nodes that are selected in the
+        <uicontrol>DITA Maps Manager</uicontrol>. If you select multiple sibling nodes, the result
+      of the actions will be applied to all the selected nodes. If you select multiple nodes that
+      are not on the same hierarchical level, the actions will be applied to the parent node and the
+      child nodes will inherit certain attributes from the parent node.</p>
+    <p id="p_i2l_dgk_54b">
+      <fig id="figure-dita-maps-manager-view-oxygen">
+        <title>DITA Maps Manager View</title>
+        <image href="../img/sa_dita_maps_manager_view.png"/>
+      </fig>
+    </p>
+    <p id="p_j2l_dgk_54b">An icon that represents its type of DITA resource is displayed on the left
+      side of each node. For example, a DITA <b>Map</b> is displayed with the <image
+        href="../img/DITAMap16.png" id="image_brs_21k_nnb" alt="DITA map"/> icon, a DITA
+        <b>Topic</b> is displayed with <image href="../img/DITATopic16.png" id="image_kp2_tzj_nnb"
+        alt="DITA topic"/>, a DITA <b>Task</b> is displayed with <image href="../img/DITATask16.png"
+        id="image_llk_l1k_nnb" alt="DITA task"/>, etc. Any node that has
+        <codeph>processing-role="resource-only"</codeph> set in its properties is displayed with a
+      gray dot in the bottom-right corner of the icon (<image href="../img/DITAResourceOnly16.png"
+        id="image_e1f_cbk_nnb"/>).</p>
+    <p id="p_bhm_5pr_l5b">The title of the DITA resource is also displayed for each node. The
+      displayed title depends on how the referenced resource is configured within the DITA
+      structure. For example, the title could be resolved as the text value inside the referenced
+      topic's <xmlelement>title</xmlelement> element or the value of the <xmlatt>navtitle</xmlatt>
+      attribute specified within the DITA map. For non-DITA resources that are referenced in a DITA
+      map, the file name of the resource is usually displayed for the title. However, it is possible
+      to obtain the title from the referenced non-DITA documents by dynamically converting them
+      using the process described in: <xref
+        href="dynamically_convert_word_excel_html_markdown_to_dita.dita"/>. In this case, the
+      document title obtained from the conversion process is displayed as the resource title in the
+        <uicontrol>DITA Maps Manager</uicontrol>.</p>
+    <p>If there are no DITA maps opened in the <uicontrol>DITA Maps Manager</uicontrol> view, the
+      main area contains actions to quickly create or open a DITA map, as well as a list of recent
+      DITA map files that you can click to open in the view.</p>
+    <p id="p_xzn_rxg_dhc"><image href="../img/dmm-startup.png"/></p>
+    <section id="opening_maps_in_the_dita_maps_manager">
+      <title>Opening Maps in the DITA Maps Manager</title>
+      <p id="p_k2l_dgk_54b">The <uicontrol>DITA Maps Manager</uicontrol> view supports opening multiple maps at the
+        same time, with each one presented in its own tab. To open a <term>DITA map</term> in the
+          <uicontrol>DITA Maps Manager</uicontrol>, use any of the following methods:<ul id="ul_l2l_dgk_54b">
+          <li id="li_m2l_dgk_54b">To open a submap in its own tab, simply double-click it (or right-click it and select
+              <uicontrol>Open</uicontrol>).</li>
+          <li product="author editor" id="li_n2l_dgk_54b">If you open a file with a <filepath>.ditamap</filepath> or
+              <filepath>.bookmap</filepath> extension (from the <xref
+              href="../topics/using-the-project-view.dita#using-the-project-view"
+                ><uicontrol>Project</uicontrol> view</xref> or a system browser), a dialog box is
+            opened that offers you the choice of opening it in the <uicontrol>DITA Maps
+              Manager</uicontrol> or the XML editor.<note id="note_o2l_dgk_54b">If you select the <uicontrol>Do not show
+                the dialog again</uicontrol> option, it will always be opened in the method that you
+              choose and you will not be asked in the future. However, you can reset this by
+              selecting the <uicontrol>Always ask</uicontrol> choice for the <xref
+                href="preferences-dita-maps.dita#preferences-dita-maps/when-opening-dlentry"><uicontrol>When
+                  opening a map</uicontrol> option in the <uicontrol>DITA</uicontrol> preferences
+                page</xref>.</note></li>
+          <li product="author editor" id="li_p2l_dgk_54b">Right-click a map file in the <xref
+              href="../topics/using-the-project-view.dita#using-the-project-view"
+                ><uicontrol>Project</uicontrol> view</xref> and select <menucascade>
+              <uicontrol>Open with</uicontrol>
+              <uicontrol>DITA Maps Manager</uicontrol>
+            </menucascade>.</li>
+          <li product="authorEclipse editorEclipse" id="li_q2l_dgk_54b">Right-click a map file in the <xref
+              href="using-the-project-view.dita#using-the-project-view"
+                ><uicontrol>Project Explorer</uicontrol> view</xref> and select <uicontrol>Open in DITA
+              Maps Manager</uicontrol>.</li>
+          <li product="author editor" id="li_r2l_dgk_54b">If you have a <term>DITA map</term> file open in the XML
+            editor, you can right-click the title tab and select <uicontrol>Open in DITA Maps
+              Manager View</uicontrol>.</li>
+        </ul></p>
+      <p product="author editor" id="p_s2l_dgk_54b">By default, when a map is opened in the <uicontrol>DITA Maps
+          Manager</uicontrol>, its index is automatically refreshed. You can disable this feature by
+        deselecting the <xref
+          href="preferences-open-find-resources.dita#preferences-open-find-resources/refresh-index"
+            ><uicontrol>Refresh index when opening a map in DITA Maps Manager</uicontrol>
+          option</xref> in the <uicontrol>Open/Find Resource</uicontrol> preferences page.</p>
+    </section>
+    <section id="section_ord_gbh_dhc">
+      <title>Quick Find Filter</title>
+      <p id="p_prd_gbh_dhc">When a DITA map is open in the <uicontrol>DITA Maps Manager</uicontrol>
+        view, there is a search field and some filtering options at the top of the view to help you
+        locate particular referenced resources. The filter uses the indexer in <b>Oxygen</b> to
+        locate topics that match the entered text that are referenced in the DITA map.</p>
+      <p id="p_jmx_1ch_dhc">The <uicontrol><image href="../img/dmm-search-titles.png"/>Search only
+          in titles</uicontrol> option can be toggled on to filter it to only perform the search
+        within titles, or off to search all content.</p>
+      <p id="p_y5g_tdh_dhc">The <uicontrol><image href="../img/dmm-display-flat.png"/>Display
+          results as a flat list</uicontrol> option can be toggled on to display the results in a
+        list, or off to display the results in the tree. When the results are displayed as a list,
+        you can double-click a resource (or right-click and choose <uicontrol>Locate in DITA
+          map</uicontrol>) to locate the corresponding reference in the DITA map.</p>
+    </section>
+    <section id="submap_nodes">
+      <title>Submap Nodes</title>
+      <p id="p_t2l_dgk_54b">If your <xref keyref="glossentry_root-map"><term>root map</term></xref>
+          (<term>main DITA map</term>) references other maps (submaps), they can be expanded and you
+        can navigate their content in the <uicontrol>DITA Maps Manager</uicontrol>.</p>
+      <p>References within those submaps are not editable, by default, unless you open the submap
+        separately in its own tab. <ph
+          conkeyref="reusables-author-for-dita/ph-allow-submaps-editing"/> The references within
+        submap nodes are shown with a gray background if they are not editable.</p>
+      <p id="p_u2l_dgk_54b"><image href="../img/submap_nodes.png"/></p>
+    </section>
+    <section id="drag_and_drop_in_the_dita_maps_manager">
+      <title>Moving Nodes in the DITA Maps Manager</title>
+      <p id="p_w2l_dgk_54b">You can move topics or nodes within the same map, or other maps, by dragging and dropping
+        them into the desired position. You can arrange the nodes by dragging and dropping one or
+        more nodes at a time. You can arrange multiple topics by dragging them while pressing the
+            <uicontrol><shortcut>Ctrl</shortcut></uicontrol> or
+            <uicontrol><shortcut>Shift</shortcut></uicontrol> key. Drop operations can be performed
+        before, after, or as child of the targeted node.</p>
+      <p id="p_x2l_dgk_54b">Operations include:</p>
+      <p id="p_y2l_dgk_54b">
+        <dl id="dl_z2l_dgk_54b">
+          <dlentry id="dlentry_afl_dgk_54b">
+            <dt><uicontrol>Copy</uicontrol></dt>
+            <dd>Select the nodes you want to copy and start dragging them. Before dropping them in
+              the appropriate place, press and hold the
+                <uicontrol><shortcut>Ctrl</shortcut></uicontrol> key. The mouse pointer changes to a
+                <image href="../img/DocExpand16.png" alt="plus sign"/> symbol to indicate that a
+              copy operation is being performed.</dd>
+          </dlentry>
+          <dlentry id="dlentry_bfl_dgk_54b">
+            <dt><uicontrol>Move</uicontrol></dt>
+            <dd>Select the nodes you want to move and drag and drop them in the appropriate
+              place.</dd>
+          </dlentry>
+          <dlentry id="dlentry_cfl_dgk_54b">
+            <dt><uicontrol>Promote</uicontrol> (<uicontrol
+                conkeyref="reusable-oxygen-shortcuts-list/alt_left"/>)
+                /<uicontrol>Demote</uicontrol> (<uicontrol
+                conkeyref="reusable-oxygen-shortcuts-list/alt_right"/>)</dt>
+            <dd>You can move nodes between child and parent nodes by using the
+                <uicontrol>Promote</uicontrol> (<uicontrol
+                conkeyref="reusable-oxygen-shortcuts-list/alt_left"/>) and
+                <uicontrol>Demote</uicontrol> (<uicontrol
+                conkeyref="reusable-oxygen-shortcuts-list/alt_right"/>) operations.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section id="dita_maps_manager_toolbar">
+      <title>DITA Maps Manager Toolbar</title>
+      <p id="p_dfl_dgk_54b">The toolbar includes the following actions (also available in the
+          <uicontrol>DITA Maps</uicontrol> menu) and their availability depend on the nodes that are
+        selected:</p>
+      <p id="p_ffl_dgk_54b">
+        <dl id="dl_gfl_dgk_54b">
+          <dlentry id="dlentry_hfl_dgk_54b">
+            <dt><uicontrol><image href="../img/New16.png" id="image_jnc_y4r_flb"/>New DITA
+                Map</uicontrol></dt>
+            <dd>Opens the <xref href="new-dialog-sa.dita" product="author editor"><uicontrol>New
+                  Document</uicontrol> wizard</xref><xref href="new-dialog-eclipse.dita"
+                product="authorEclipse editorEclipse"><uicontrol>New Document</uicontrol>
+                wizard</xref> that you can use to create a new DITA map document.</dd>
+          </dlentry>
+          <dlentry id="dlentry_ifl_dgk_54b">
+            <dt><uicontrol><image href="../img/BrowseDrop.png" id="image_y4b_dpq_sr"
+                />Open</uicontrol> Drop-down Menu</dt>
+            <dd>You can use this drop-down menu to open new <term>DITA maps</term> or to reopen
+              recently viewed maps. The drop-down menu contains the following:<ul id="ul_ncb_jtw_5q">
+                <li id="li_jfl_dgk_54b">List of recently viewed <term>DITA maps</term> that can be selected to reopen
+                  them.</li>
+                <li id="li_kfl_dgk_54b"><uicontrol>Clear history</uicontrol> - Clears the history list of the recently
+                  viewed <term>DITA maps</term>.</li>
+                <li id="li_lfl_dgk_54b"><uicontrol><image href="../img/Open16.png" id="image_jg4_2lp_sr"
+                    />Open</uicontrol> - Allows you to open the map in the <xref
+                    href="#dita-maps-manager" format="dita"><uicontrol>DITA Maps Manager</uicontrol>
+                    view</xref>. You can also open a map by dragging it from the file system
+                  explorer and dropping it into the <xref href="#dita-maps-manager" format="dita"
+                      ><uicontrol>DITA Maps Manager</uicontrol> view</xref>.</li>
+                <li product="authorEclipse editorEclipse" id="li_mfl_dgk_54b"><uicontrol><image
+                      href="../img/OpenWS16.png" id="image_jys_nch_5r"/>Browse workspace</uicontrol>
+                  - Opens a file browser dialog box allowing you to select a file from the local
+                  workspace.</li>
+                <li id="li_nfl_dgk_54b"><uicontrol><image href="../img/OpenURL16.png" id="image_ivv_x3p_sr"/>Open
+                    URL</uicontrol> - Displays the <uicontrol product="author editor">Open
+                    URL</uicontrol><uicontrol product="authorEclipse editorEclipse">Choose DITA
+                    Map</uicontrol> dialog box where you can specify a URL (defined by a protocol,
+                  host, resource path, and an optional port) or use the browsing actions in the
+                      <uicontrol><image href="../img/URL_Drop.png" id="image_n4x_qrn_ps"/>Browse for
+                    remote file</uicontrol> drop-down menu.</li>
+              </ul></dd>
+          </dlentry>
+          <dlentry id="dlentry_ofl_dgk_54b">
+            <dt><uicontrol><image href="../img/Save16.png" id="image_p5s_1jq_sr"/>Save
+                  <shortcut>(Ctrl + S (Meta + S on macOS))</shortcut></uicontrol></dt>
+            <dd>Saves the current <term>DITA map</term>.</dd>
+          </dlentry>
+          <dlentry id="dlentry_pfl_dgk_54b" product="author editor">
+            <dt><uicontrol><image href="../img/ValidateDrop.png" id="image_g4m_2xq_y3b"
+                />Validation</uicontrol> drop-down menu</dt>
+            <dd>This drop-down menu contains options for validating the current map. The following
+              options are available:<p id="p_mfr_rsf_tpb">
+                <dl id="dl_mf5_rsf_tpb">
+                  <dlentry id="dlentry_nf5_rsf_tpb">
+                    <dt><uicontrol><image href="../img/ValidateAndCheck16.png" id="image_vjz_3vv_sr"
+                        />Validate and Check for Completeness</uicontrol></dt>
+                    <dd>Opens the <uicontrol>DITA Map Completeness Check</uicontrol> dialog box
+                      where you can configure options for <xref
+                        keyref="dita_validate-and-check-for-completeness" format="dita">checking the
+                        validity and integrity</xref> of the map.</dd>
+                  </dlentry>
+                  <dlentry id="dlentry_cmz_ssf_tpb">
+                    <dt><uicontrol><image href="../img/Validate16.png"/>Validate</uicontrol></dt>
+                    <dd>Validates the current map that is open in the <uicontrol>DITA Maps
+                        Manager</uicontrol> using the associated validation scenarios.</dd>
+                  </dlentry>
+                  <dlentry id="dlentry_uzw_2tf_tpb">
+                    <dt><uicontrol><image href="../img/ValidationConfig16.png" id="image_k3g_x5v_sr"
+                        />Configure Validation Scenario(s)</uicontrol></dt>
+                    <dd>Use this option to <xref href="edit-validation-scenario.dita">configure
+                        validation scenarios and their associations</xref>.</dd>
+                  </dlentry>
+                </dl>
+              </p></dd>
+          </dlentry>
+          <dlentry id="dlentry_xhx_xtf_tpb" product="authorEclipse editorEclipse">
+            <dt><uicontrol><image href="../img/ValidateAndCheck16.png"/>Validate and Check for
+                Completeness</uicontrol></dt>
+            <dd>Opens the <uicontrol>DITA Map Completeness Check</uicontrol> dialog box where you
+              can configure options for <xref keyref="dita_validate-and-check-for-completeness"
+                format="dita">checking the validity and integrity</xref> of the map.</dd>
+          </dlentry>
+          <dlentry>
+            <dt><image href="../img/DitaMetrics16.png" id="image_qhl_hr4_zsb"/><uicontrol>Generate
+                Metrics Report</uicontrol></dt>
+            <dd>Generate a <xref href="dita-map-metrics-report.dita">report that contains
+                statistics</xref> about the entire DITA map in HTML format.</dd>
+          </dlentry>
+          <dlentry id="dlentry_qfl_dgk_54b">
+            <dt><uicontrol><image href="../img/ApplyStyleSheet16.png" placement="inline"
+                  id="image_mrv_w3v_kr"/>Apply Transformation Scenario(s)</uicontrol></dt>
+            <dd><xref href="builtin-transformation-scenarios.dita#builtin-transformation-scenarios"
+                >Applies the DITA Map transformation scenario</xref> that is associated with the
+              current map.</dd>
+          </dlentry>
+          <dlentry id="dlentry_rfl_dgk_54b">
+            <dt><uicontrol><image href="../img/TransformConfig16.png" id="image_mwj_lvv_sr"
+                />Configure Transformation Scenario(s)</uicontrol></dt>
+            <dd>Opens the <xref
+                href="configure-transformation-dialog.dita#configure-transformation-dialog"
+                  ><uicontrol>Configure Transformation Scenarios(s)</uicontrol> dialog box</xref>
+              where you can edit or create transformation scenarios or <xref
+                href="dita-ot-transformation.dita">associate a DITA Map transformation
+                scenario</xref> with the current map.</dd>
+          </dlentry>
+          <dlentry id="dlentry_sfl_dgk_54b">
+            <dt><uicontrol><image href="../img/OpenMapInEditorResolvedTopics16.png"
+                  id="image_yx1_xm1_5r"/>Open Map in Editor with Resolved Topics</uicontrol></dt>
+            <dd>
+              <p id="p_tfl_dgk_54b">Opens the <term>DITA map</term> in the main editor area with content from all topic
+                references expanded in-place. Referenced content is presented as read-only by
+                default. To edit it, you must use the <b>Edit Reference</b> contextual menu action
+                to open the source topic that contains the referenced content.</p>
+              <p id="p_ufl_dgk_54b">If you want to edit the referenced topics directly without
+                having to open the source document, go to <menucascade>
+                  <uicontrol>Options</uicontrol>
+                  <uicontrol>Preferences</uicontrol>
+                  <uicontrol>Editor</uicontrol>
+                  <uicontrol>Edit Modes</uicontrol>
+                  <uicontrol>Author</uicontrol>
+                </menucascade> and select the <xref
+                  href="preferences-author.dita#preferences-author/allow-referenced-content"
+                    ><uicontrol>Allow referenced content to be edited</uicontrol> option</xref>.
+                Since a single topic may be referenced in multiple places in the DITA map, be
+                careful not to make conflicting changes to that topic.</p>
+              <note type="tip" id="note_vfl_dgk_54b">If you want to print the expanded content, you should consider
+                changing selecting <uicontrol>+ Print ready</uicontrol> from the
+                  <uicontrol>Styles</uicontrol> drop-down menu on the toolbar.</note>
+            </dd>
+          </dlentry>
+          <dlentry id="dlentry_wfl_dgk_54b">
+            <dt><uicontrol><image href="../img/OpenMapInEditor16.png" id="image_zrr_wm1_5r"/>Open
+                Map in Editor</uicontrol></dt>
+            <dd>For complex operations that cannot be performed in the simplified <uicontrol>DITA
+                Maps Manager</uicontrol> view (for instance, editing a relationship table) you can
+              open the map in the main editing area. <note id="note_xfl_dgk_54b">You can also use this action to open
+                referenced <term>DITA maps</term> in the <uicontrol>Editor</uicontrol>.</note></dd>
+          </dlentry>
+          <dlentry id="link-with-editor">
+            <dt><uicontrol><image href="../img/CaretUpdateOff16.png" id="image_xzr_nft_tr"/>Link
+                with Editor</uicontrol></dt>
+            <dd>Toggles the synchronization between the file path of the current editor and the
+              selected topic reference in the <uicontrol>DITA Maps Manager</uicontrol> view. If
+              enabled, it results in the following types of synchronizations:<ul id="ul_nq4_xkq_jkb">
+                <li id="li_yfl_dgk_54b">If you select a topic tab in the main editing area and it is referenced in the
+                  map currently opened in the <uicontrol>DITA Maps Manager</uicontrol>, the
+                  reference to that topic is selected in the <uicontrol>DITA Maps
+                    Manager</uicontrol>.</li>
+                <li id="li_zfl_dgk_54b">If you have a map opened in both the <uicontrol>DITA Maps Manager</uicontrol>
+                  and the main editor, selecting the map tab in the main editing area opens that map
+                  in the <uicontrol>DITA Maps Manager</uicontrol>.</li>
+                <li id="li_agl_dgk_54b">If you have a map opened in both the <uicontrol>DITA Maps
+                    Manager</uicontrol> and the main editor (<uicontrol>Author</uicontrol> mode),
+                  selecting one or more <i>topicrefs</i> in the <uicontrol>DITA Maps
+                    Manager</uicontrol> will also select the same <i>topicrefs</i> in the main
+                  editor.</li>
+                <li id="li_bgl_dgk_54b">If you have a map opened in both the <uicontrol>DITA Maps
+                    Manager</uicontrol> and the main editor (<uicontrol>Author</uicontrol> mode),
+                  selecting one or more <i>topicrefs</i> in the main editor will also select the
+                  same <i>topicrefs</i> in the <uicontrol>DITA Maps Manager</uicontrol>.</li>
+              </ul></dd>
+          </dlentry>
+          <dlentry id="dlentry_cgl_dgk_54b">
+            <dt><uicontrol><image href="../img/Settings16.png" id="image_xyt_t3v_1q"
+                />Settings</uicontrol></dt>
+            <dd>
+              <p id="p_dgl_dgk_54b">
+                <dl id="dl_egl_dgk_54b">
+                  <dlentry id="show-extended-toolbar">
+                    <dt><uicontrol>Show extended toolbar</uicontrol></dt>
+                    <dd>Toggles whether or not the extended toolbar will be displayed in the
+                        <uicontrol>DITA Maps Manager</uicontrol> toolbar.</dd>
+                  </dlentry>
+                  <dlentry id="dlentry_fgl_dgk_54b">
+                    <dt><uicontrol>Show context toolbar</uicontrol></dt>
+                    <dd>Toggles whether or not the <xref href="#dita-maps-manager/root-map"
+                        format="dita"><uicontrol>Context</uicontrol> option</xref> will be displayed
+                      in the <uicontrol>DITA Maps Manager</uicontrol> toolbar.</dd>
+                  </dlentry>
+                  <dlentry id="dlentry_ggl_dgk_54b">
+                    <dt><uicontrol>Show topic titles</uicontrol></dt>
+                    <dd>Toggles how topics are presented in the <uicontrol>DITA Maps
+                        Manager</uicontrol>. If selected, the title of each topic is shown.
+                      Otherwise, the file path (value of the <xmlatt>href</xmlatt> attribute) for
+                      each topic is shown. </dd>
+                  </dlentry>
+                  <dlentry id="dlentry_hgl_dgk_54b">
+                    <dt><uicontrol>Show key reference values</uicontrol></dt>
+                    <dd>Toggles how key references are presented in the <uicontrol>DITA Maps
+                        Manager</uicontrol>. If selected, the value of the <xmlatt>keyref</xmlatt>
+                      attribute for each key reference is shown.</dd>
+                  </dlentry>
+                </dl>
+              </p>
+            </dd>
+          </dlentry>
+          <dlentry id="root-map">
+            <dt>Context Root Map Drop-down menu </dt>
+            <dd>The drop-down menu displayed after <uicontrol>Context</uicontrol> can be used to
+              specify the <xref keyref="glossentry_root-map"><term>DITA root map</term></xref>) that
+                <ph keyref="product"/> uses to define a hierarchical structure of submaps and to
+              establish a <xref keyref="glossentry_key-space"><term>key space</term></xref> that
+              defines the keys that are propagated throughout the entire map structure. For more
+              information, see <xref keyref="dita_root-map"/>.</dd>
+          </dlentry>
+          <dlentry id="dlentry_igl_dgk_54b">
+            <dt><uicontrol><image href="../img/DITAMapChooserDrop.png" id="image_xv5_dpq_sr"/>Choose
+                context root map</uicontrol> browsing/search menu</dt>
+            <dd>You can use this drop-down menu to browse or search for <term>root maps</term> with
+              the following choices:<ul id="ul_mnq_2ww_5q">
+                <li id="li_jgl_dgk_54b"><uicontrol><image href="../img/Open16.png"
+                      id="image_kq3_fmp_sr"/>Browse for local file</uicontrol> - Opens a local file
+                  browser dialog box, allowing you to select a local <term>root map</term>.</li>
+                <li product="authorEclipse editorEclipse" id="li_kgl_dgk_54b"><uicontrol><image
+                      href="../img/OpenWS16.png" id="image_ewk_4ch_5r"/>Browse workspace</uicontrol>
+                  - Allows you to select a <term>root map</term> from the local workspace.</li>
+                <li id="li_lgl_dgk_54b"><uicontrol><image href="../img/OpenURL16.png"
+                      id="image_znd_wvm_ks"/>Browse for remote file</uicontrol> - Displays the <ph
+                    product="author editor"><xref href="sa-open-url-dialog.dita#sa-open-url-dialog"
+                        ><uicontrol>Open URL </uicontrol> dialog box</xref></ph><xref
+                    href="ec-open-url-dialog.dita#ec-open-url-dialog"
+                    product="authorEclipse editorEclipse"><uicontrol>Open using SFTP</uicontrol>
+                    dialog box</xref> that allows you to select a remotely stored <term>root
+                    map</term>.</li>
+                <li id="li_mgl_dgk_54b"><uicontrol><image href="../img/OpenArchive16.png"
+                      id="image_fhm_h4p_sr"/>Browse for archived file</uicontrol> - Displays the
+                    <xref href="archive-browser-view.dita#archive-browser-view"><uicontrol>Archive
+                      Browser</uicontrol></xref> that allows you to browse the content of an archive
+                  and choose a <term>root map</term>.</li>
+                <li id="li_ngl_dgk_54b"><uicontrol><image href="../img/OpenDatasourceExplorer16.png"
+                      placement="inline" id="image_cqn_fww_5q"/>Browse Data Source
+                    Explorer</uicontrol> - Opens the <xref
+                    href="../topics/relational-database-explorer.dita#relational-database-explorer"
+                      ><uicontrol>Data Source Explorer</uicontrol></xref> that allows you to browse
+                  the data sources defined in the <xref
+                    href="preferences-data-sources.dita#preferences-data-sources">Data Sources
+                    preferences page</xref>.<note type="tip" id="note_ogl_dgk_54b">You can open the
+                      <uicontrol>Data Sources</uicontrol> preferences page by using the
+                      <uicontrol>Configure Database Sources</uicontrol> shortcut from the
+                      <uicontrol>Open URL</uicontrol> dialog box.</note></li>
+                <li id="li_pgl_dgk_54b"><uicontrol><image href="../img/OpenResource16.png"
+                      placement="inline" id="image_fqn_fww_5q"/>Search for file</uicontrol> -
+                  Displays the <xref href="open-find-resource-dialog.dita#open-find-resource-dialog"
+                    product="author editor"><uicontrol>Find Resource</uicontrol> dialog
+                    box</xref><ph product="authorEclipse editorEclipse"><uicontrol>Find
+                      Resource</uicontrol> dialog box</ph> to search for a <term>root
+                  map</term>.</li>
+                <li id="li_r2s_qhs_mwb"><uicontrol><image href="../img/ProjectMasterFilesAero16.png"
+                      placement="inline"/>Choose context from main files</uicontrol> - Allows you to
+                  choose a context root map from the DITA maps and the DITA-OT project files that
+                  are set in the <xref href="dita-main-files.dita">Main Files</xref> folder.</li>
+              </ul></dd>
+          </dlentry>
+          <dlentry id="dlentry_qgl_dgk_54b">
+            <dt><uicontrol><image href="../img/ProfilingDrop.png" id="image_gvd_tn1_5r"
+                />Profiling/Conditional Text</uicontrol> Drop-down Menu</dt>
+            <dd>You can use this drop-down menu to select and <xref
+                href="dita-apply-profiling-conditional-set.dita">apply a defined profiling condition
+                set</xref> to filter the content based on that condition set. The drop-down menu
+              also contains the following other options: <ul id="ul_csv_w3v_kr">
+                <li id="li_rgl_dgk_54b"><uicontrol>Show Profiling Colors and Styles</uicontrol> -
+                  Select this option to turn on conditional styling. To configure the colors and
+                  styles <ph conkeyref="reusables-preferences-pages/open-the-preferences-page"/> and
+                  go to <menucascade>
+                    <uicontrol>Editor</uicontrol>
+                    <uicontrol>Edit modes</uicontrol>
+                    <uicontrol>Author</uicontrol>
+                    <uicontrol>Profiling/Conditional Text</uicontrol>
+                    <uicontrol>Colors and Styles</uicontrol>
+                  </menucascade>.</li>
+                <li id="li_sgl_dgk_54b"><uicontrol>Show Profiling Attributes</uicontrol> - Select this option to display
+                  the values of the profiling attributes at the end of the titles of topic
+                  references. When selected, the values of the profiling attributes are displayed in
+                  both the <uicontrol>DITA Maps Manager</uicontrol> view and in the
+                    <uicontrol>Author</uicontrol> view.</li>
+                <li id="li_tgl_dgk_54b"><uicontrol>Show Excluded Content</uicontrol> - Controls if the content filtered
+                  out by a particular condition set is hidden or grayed-out in the editor area and
+                  in the <xref href="outliner-view.dita#outliner-view"
+                      ><uicontrol>Outline</uicontrol></xref> and <uicontrol>DITA Maps
+                    Manager</uicontrol> views. When this option is selected, the content filtered by
+                  the currently applied condition set is grayed-out. To show only the content that
+                  matches the currently applied condition set, deselect this option.</li>
+                <li id="li_ugl_dgk_54b"><uicontrol><image href="../img/Options16.png" id="image_a22_2pt_tr"/>Profiling
+                    Settings</uicontrol> - Opens the preferences page for adding and editing the
+                  profiling conditions that you can apply in the <uicontrol>DITA Maps
+                    Manager</uicontrol> view and the <uicontrol>Author</uicontrol> mode editing
+                  pane. When a <xref href="condition-sets-management.dita#condition-sets-management"
+                    >profiling condition set</xref> is applied, the keys that are defined in the
+                    <term>DITA map</term> are gathered by filtering out the excluded content.</li>
+              </ul></dd>
+          </dlentry>
+        </dl>
+      </p>
+      <p id="p_vgl_dgk_54b"><ph product="author editor">The following additional actions are displayed in the toolbar
+          when the <uicontrol>Show extended toolbar</uicontrol> option is selected in the
+              <uicontrol><image href="../img/Settings16.png" id="image_q4m_2zr_js"
+            />Settings</uicontrol> menu:</ph><dl id="dl_wgl_dgk_54b">
+          <dlentry id="dlentry_xgl_dgk_54b">
+            <dt><uicontrol><image href="../img/Topicref16.png" id="image_hqh_4zr_js"/>Insert Topic
+                Reference</uicontrol></dt>
+            <dd>Opens <xref href="dita-insert-topic-ref.dita#dita-insert-topic-ref">the
+                  <uicontrol>Insert Reference</uicontrol> dialog box</xref> that allows you to
+              insert references to targets such as topics, maps, topic sets, or key
+              definitions.</dd>
+          </dlentry>
+          <dlentry id="dlentry_ygl_dgk_54b">
+            <dt><uicontrol><image href="../img/RefreshReferences16.png" id="image_vrn_nhw_sr"
+                />Refresh References</uicontrol></dt>
+            <dd>You can use this action to manually trigger a refresh and update of all referenced
+              documents. This action is useful when the referenced documents are modified
+              externally. When they are modified and saved from <ph keyref="product"/>, the
+                <term>DITA map</term> is updated automatically.</dd>
+          </dlentry>
+          <dlentry conkeyref="reusables-author-for-dita/edit-properties-dlentry" id="dlentry_zgl_dgk_54b">
+            <dt/>
+            <dd/>
+          </dlentry>
+          <dlentry id="edit-attributes-dlentry">
+            <dt><uicontrol><image href="../img/Attribute16.gif" id="image_urr_xbs_js"/>Edit
+                Attributes</uicontrol></dt>
+            <dd>Opens a small in-place editor that allows you to edit the attributes of a selected
+              node. You can find more details about this action in the <xref
+                href="author-attributes-view.dita#author-attributes-view"/> topic.</dd>
+          </dlentry>
+          <dlentry id="dlentry_ahl_dgk_54b">
+            <dt><uicontrol><image href="../img/Remove16.png" id="image_vnx_bcs_js"
+                />Delete</uicontrol></dt>
+            <dd>Deletes the selected node.</dd>
+          </dlentry>
+          <dlentry id="dlentry_bhl_dgk_54b">
+            <dt><uicontrol><image href="../img/NodeUp16.png" id="image_jfs_dcs_js"/>Move
+                Up</uicontrol></dt>
+            <dd>Moves the selected node up within the <term>DITA map</term> tree.</dd>
+          </dlentry>
+          <dlentry id="dlentry_chl_dgk_54b">
+            <dt><uicontrol><image href="../img/NodeDown16.png" id="image_hqc_fcs_js"/>Move
+                Down</uicontrol></dt>
+            <dd>Moves the selected node down within the <term>DITA map</term> tree.</dd>
+          </dlentry>
+          <dlentry id="dlentry_dhl_dgk_54b">
+            <dt><uicontrol><image href="../img/NodePromote16.png" id="image_o5w_fcs_js"
+                />Promote</uicontrol><ph product="author editor">(<uicontrol
+                  conkeyref="reusable-oxygen-shortcuts-list/alt_left"/>)</ph></dt>
+            <dd>Moves the selected node up one level to the level of its parent node.</dd>
+          </dlentry>
+          <dlentry id="dlentry_ehl_dgk_54b">
+            <dt><uicontrol><image href="../img/NodeDemote16.png" id="image_fxr_gcs_js"
+                />Demote</uicontrol><ph product="author editor">(<uicontrol
+                  conkeyref="reusable-oxygen-shortcuts-list/alt_right"/>)</ph></dt>
+            <dd>Moves the selected node down one level to the level of its child nodes.</dd>
+          </dlentry>
+        </dl></p>
+    </section>
+    <section id="contextual_menu_of_the_dita_maps_manager">
+      <title>Contextual Menu of the DITA Maps Manager</title>
+      <p id="p_fhl_dgk_54b">
+        <dl id="dl_ghl_dgk_54b">
+          <dlentry id="dlentry_hhl_dgk_54b">
+            <dt>Root Map</dt>
+            <dd>
+              <p id="p_ihl_dgk_54b">The following actions can be invoked from the contextual menu on the <xref
+                  keyref="glossentry_root-map"><term>root map</term></xref> of an opened <term>DITA
+                  map</term> (many of them are also available in the<uicontrol>DITA Maps</uicontrol>
+                menu):</p>
+              <p id="p_jhl_dgk_54b">
+                <dl id="dl_khl_dgk_54b">
+                  <dlentry id="dlentry_lhl_dgk_54b">
+                    <dt><uicontrol><image href="../img/OpenMapInEditor16.png" id="image_k1w_ym1_5r"
+                        />Open Map in Editor</uicontrol></dt>
+                    <dd>For complex operations that cannot be performed in the simplified
+                        <uicontrol>DITA Maps Manager</uicontrol> view (for instance, editing a
+                      relationship table) you can open the map in the main editing area.</dd>
+                  </dlentry>
+                  <dlentry id="dlentry_mhl_dgk_54b">
+                    <dt><uicontrol><image href="../img/OpenMapInEditorResolvedTopics16.png"
+                          id="image_xsd_zm1_5r"/>Open Map in Editor with Resolved
+                      Topics</uicontrol></dt>
+                    <dd>Opens the <term>DITA map</term> in the main editor area with content from
+                      all topic references, expanded in-place. Content from the referenced topics is
+                      presented as read-only and you have to use the contextual menu action <b>Edit
+                        Reference</b> to open the topic for editing.</dd>
+                  </dlentry>
+                  <dlentry id="dlentry_nhl_dgk_54b">
+                    <dt><uicontrol>Export DITA Map</uicontrol></dt>
+                    <dd>Opens a dialog box that allows you to choose a destination for exporting the
+                        <term>DITA map</term>. It also includes an <uicontrol>Export as Zip
+                        archive</uicontrol> option that allows you to package the <term>DITA
+                        map</term> as a zip archive. The result will contain all directly and
+                      indirectly referenced topics from the DITA Map.</dd>
+                  </dlentry>
+                  <dlentry id="dlentry_ohl_dgk_54b">
+                    <dt><uicontrol>Find Unreferenced Resources</uicontrol></dt>
+                    <dd>Allows you to search for orphaned resources that are not referenced in the
+                        <term>DITA maps</term>.</dd>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/edit-properties-dlentry" id="dlentry_rhl_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/fast-create-topics" id="dlentry_shl_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/append-child-dlentry" id="dlentry_thl_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/search-references-dlentry" id="dlentry_uhl_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry id="refactoring-dlentry">
+                    <dt><uicontrol>Refactoring</uicontrol> submenu</dt>
+                    <dd>
+                      <p id="p_vhl_dgk_54b">The following actions are available from this submenu
+                        when invoked from a root map:</p>
+                      <p id="p_whl_dgk_54b">
+                        <dl id="dl_xhl_dgk_54b">
+                          <dlentry conkeyref="reusables-author-for-dita/rename-resource" id="dlentry_yhl_dgk_54b">
+                            <dt/>
+                            <dd/>
+                          </dlentry>
+                          <dlentry conkeyref="reusables-author-for-dita/move-resource" id="dlentry_zhl_dgk_54b">
+                            <dt/>
+                            <dd/>
+                          </dlentry>
+                          <dlentry conkeyref="reusables-author-for-dita/rename-key" id="dlentry_a3l_dgk_54b">
+                            <dt/>
+                            <dd/>
+                          </dlentry>
+                          <dlentry conkeyref="reusables-author-for-dita/convert-to-concept" id="dlentry_b3l_dgk_54b">
+                            <dt/>
+                            <dd/>
+                          </dlentry>
+                          <dlentry conkeyref="reusables-author-for-dita/convert-to-general" id="dlentry_c3l_dgk_54b">
+                            <dt/>
+                            <dd/>
+                          </dlentry>
+                          <dlentry conkeyref="reusables-author-for-dita/convert-to-reference" id="dlentry_d3l_dgk_54b">
+                            <dt/>
+                            <dd/>
+                          </dlentry>
+                          <dlentry conkeyref="reusables-author-for-dita/convert-to-task" id="dlentry_e3l_dgk_54b">
+                            <dt/>
+                            <dd/>
+                          </dlentry>
+                          <dlentry conkeyref="reusables-author-for-dita/convert-to-topic" id="dlentry_f3l_dgk_54b">
+                            <dt/>
+                            <dd/>
+                          </dlentry>
+                          <dlentry conkeyref="reusables-author-for-dita/convert-to-trouble" id="dlentry_g3l_dgk_54b">
+                            <dt/>
+                            <dd/>
+                          </dlentry>
+                          <dlentry conkeyref="reusables-author-for-dita/generate-ids" id="dlentry_h3l_dgk_54b">
+                            <dt/>
+                            <dd/>
+                          </dlentry>
+                          <dlentry conkeyref="reusables-author-for-dita/other-xml-refactoring" id="dlentry_i3l_dgk_54b">
+                            <dt/>
+                            <dd/>
+                          </dlentry>
+                          <dlentry conkeyref="reusables-author-for-dita/xml-refactoring" id="dlentry_j3l_dgk_54b">
+                            <dt/>
+                            <dd/>
+                          </dlentry>
+                        </dl>
+                      </p>
+                    </dd>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/find-replace-files-dlentry"
+                    product="author editor" id="dlentry_k3l_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/check-spelling-dlentry" id="dlentry_l3l_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/paste-dlentry" id="dlentry_m3l_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/paste-before-dlentry" id="dlentry_n3l_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/paste-after-dlentry" id="dlentry_o3l_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry id="dlentry_j4h_3rh_rhc" product="author editor">
+                    <dt><uicontrol><image href="../img/DockableFrameAITranslator16.png"/>Translate
+                        (Fluenta)</uicontrol></dt>
+                    <dd>Initiates the installation process for the <xref
+                        href="https://www.oxygenxml.com/doc/ug-addons/add-ons/fluenta-dita-translation-add-on.html"
+                        format="html" scope="external">Fluenta DITA Translation add-on</xref>. This
+                      add-on allows you to manage Fluenta translation workflows directly from within
+                        <ph keyref="product"/>. Once installed, this action is replaced by
+                      Fluenta-related contextual actions contributed by the add-on.</dd>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-actions/dmm-add-to-content-fusion"
+                    product="author editor" id="dlentry_phl_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry id="dlentry_qhl_dgk_54b">
+                    <dt><uicontrol><image href="../img/Feedback16.png" id="image_lmr_vlx_pkb"/>Show
+                        Feedback Comments Manager</uicontrol></dt>
+                    <dd>Opens the <xref
+                        href="https://www.oxygenxml.com/doc/ug-addons/add-ons/ofb-feedback-comments-manager.html#ofb-feedback-comments-manager-using-view"
+                        format="html" scope="external"><uicontrol>Feedback Comments
+                          Manager</uicontrol> view</xref>. This view is for those who use <xref
+                        href="https://www.oxygenxml.com/doc/ug-feedback/index.html" format="html"
+                        scope="external"><b>Oxygen Feedback</b></xref> to provide a commenting
+                      component in WebHelp output. This view makes it possible to see all the
+                      comments added by users in WebHelp output directly in <ph keyref="product"
+                      />.</dd>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/expand-all-dlentry" id="dlentry_p3l_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/collapse-all-dlentry" id="dlentry_q3l_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                </dl>
+              </p>
+            </dd>
+          </dlentry>
+          <dlentry id="dlentry_r3l_dgk_54b">
+            <dt>Editable Child Nodes</dt>
+            <dd>
+              <p id="p_s3l_dgk_54b">The following actions are available when the contextual menu is
+                invoked on an editable child node of a <term>DITA map</term>:<note
+                  conkeyref="reusables-author-for-dita/multiple-node-note" id="note_s13_3rd_hxb"
+                /></p>
+              <p>
+                <note id="note_sp3_hrd_hxb">Topic references inside submaps are not editable by
+                  default. <ph conkeyref="reusables-author-for-dita/ph-allow-submaps-editing"
+                  /></note>
+              </p>
+              <p id="p_u3l_dgk_54b">
+                <dl id="dl_v3l_dgk_54b">
+                  <dlentry conkeyref="reusables-author-for-dita/open-dlentry" id="dlentry_w3l_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-actions/dmm-add-to-content-fusion"
+                    product="author editor" id="dlentry_x3l_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/edit-properties-dlentry" id="dlentry_y3l_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/fast-create-topics" id="dlentry_z3l_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/append-child-dlentry" id="dlentry_ajl_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry id="dlentry_bjl_dgk_54b">
+                    <dt><uicontrol>Insert Before</uicontrol> submenu</dt>
+                    <dd>Container sub-menus for a number of actions that create a map node as a
+                      sibling of the currently selected node, above the current node in the map:<ul
+                        conkeyref="reusables-author-for-dita/append-or-insert-ul" id="ul_cjl_dgk_54b">
+                        <li id="li_djl_dgk_54b"/>
+                      </ul></dd>
+                  </dlentry>
+                  <dlentry id="insert-after-dlentry">
+                    <dt><uicontrol>Insert After</uicontrol> submenu</dt>
+                    <dd>Container sub-menus for a number of actions that create a map node as a
+                      sibling of the currently selected node, below the current node in the map:<ul
+                        conkeyref="reusables-author-for-dita/append-or-insert-ul" id="ul_ejl_dgk_54b">
+                        <li id="li_fjl_dgk_54b"/>
+                      </ul></dd>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/search-references-dlentry" id="dlentry_gjl_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/refactoring-dlentry" id="dlentry_hjl_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/find-replace-files-dlentry"
+                    product="author editor" id="dlentry_ijl_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/check-spelling-dlentry" id="dlentry_jjl_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry id="dlentry_kjl_dgk_54b">
+                    <dt><uicontrol><image href="../img/Cut16.png" id="image_brg_3z1_5r"
+                        />Cut</uicontrol>
+                    </dt>
+                    <dd>Deletes the currently selected node and copies it to the clipboard.</dd>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/copy-dlentry" id="dlentry_ljl_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/paste-dlentry" id="dlentry_mjl_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/paste-before-dlentry" id="dlentry_njl_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/paste-after-dlentry" id="dlentry_ojl_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry id="dlentry_pjl_dgk_54b">
+                    <dt><uicontrol><image href="../img/Remove16.png" id="image_arl_jpd_cs"
+                        />Delete</uicontrol></dt>
+                    <dd>Deletes the currently selected node from the <term>DITA map</term>.</dd>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/remove-from-disk" id="dlentry_qjl_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry id="dlentry_rjl_dgk_54b">
+                    <dt><uicontrol>Organize</uicontrol></dt>
+                    <dd>Allows you to organize the <term>DITA map</term> with the several submenu
+                        actions:<ul id="ul_ujg_112_vq">
+                        <li id="li_sjl_dgk_54b"><uicontrol><image href="../img/NodeUp16.png" id="image_hns_3q1_5r"/>Move
+                            Up</uicontrol> - Moves the selected node up within the <term>DITA
+                            map</term> tree.</li>
+                        <li id="li_tjl_dgk_54b"><uicontrol><image href="../img/NodeDown16.png" id="image_evb_jq1_5r"
+                            />Move Down</uicontrol> - Moves the selected node down within the
+                            <term>DITA map</term> tree.</li>
+                        <li id="li_ujl_dgk_54b"><uicontrol><image href="../img/NodePromote16.png"
+                              id="image_ljl_jq1_5r"/>Promote</uicontrol><ph product="author editor"
+                              >(<uicontrol conkeyref="reusable-oxygen-shortcuts-list/alt_left"
+                            />)</ph> - Moves the selected node up one level to the level of its
+                          parent node.</li>
+                        <li id="li_vjl_dgk_54b"><uicontrol><image href="../img/NodeDemote16.png"
+                              id="image_ylv_jq1_5r"/>Demote</uicontrol><ph product="author editor"
+                              >(<uicontrol conkeyref="reusable-oxygen-shortcuts-list/alt_right"
+                            />)</ph> - Moves the selected node down one level to the level of its
+                          child nodes.</li>
+                      </ul></dd>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/expand-all-dlentry" id="dlentry_wjl_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry conkeyref="reusables-author-for-dita/collapse-all-dlentry" id="dlentry_xjl_dgk_54b">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                </dl>
+              </p>
+            </dd>
+          </dlentry>
+          <dlentry id="dlentry_yjl_dgk_54b">
+            <dt>Other Nodes</dt>
+            <dd>
+              <p id="p_zjl_dgk_54b">The following additional actions are available when the contextual menu is invoked
+                from other nodes, such as a <term>submap</term> node or a relationship table:</p>
+              <p id="p_akl_dgk_54b">
+                <dl id="dl_bkl_dgk_54b">
+                  <dlentry id="dlentry_ckl_dgk_54b">
+                    <dt><uicontrol>Open Map in Editor</uicontrol> (available when invoking on a
+                      submap)</dt>
+                    <dd>Opens the currently selected <term>DITA map</term> in the editor.</dd>
+                  </dlentry>
+                  <dlentry id="dlentry_dkl_dgk_54b">
+                    <dt><uicontrol>Open parent DITA map</uicontrol> (available when invoking on a
+                      read-only topic reference or a submap reference)</dt>
+                    <dd>Opens the parent <term>DITA map</term> of the currently selected reference
+                      in the <uicontrol>DITA Maps Manager</uicontrol>.</dd>
+                  </dlentry>
+                  <dlentry id="dlentry_ekl_dgk_54b">
+                    <dt><uicontrol><image href="../img/Attribute16.gif" id="image_qms_vyb_qs"/>Edit
+                        Attributes</uicontrol> (only available for relationship table nodes)</dt>
+                    <dd>Opens a small in-place editor that allows you to edit the attributes of a
+                      selected node. You can find more details about this action in the <xref
+                        href="author-attributes-view.dita#author-attributes-view"/> topic.</dd>
+                  </dlentry>
+                  <dlentry id="dlentry_fkl_dgk_54b">
+                    <dt><uicontrol>Edit Profiling Attributes</uicontrol> (only available for
+                      relationship table nodes)</dt>
+                    <dd>Allows you to change the <xref
+                        href="profiling-conditional-text.dita#profiling-conditional-text">profiling
+                        attributes</xref> defined on the selected node.</dd>
+                  </dlentry>
+                </dl>
+              </p>
+            </dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section id="section_tnc_t2f_w5b">
+      <title>Resources</title>
+      <p id="p_gkl_dgk_54b">For more information about the <uicontrol>DITA Maps Manager</uicontrol>
+        view and many of its features, watch our video demonstration:</p>
+      <p id="p_hkl_dgk_54b"><object width="450" height="250"
+          data="https://www.youtube.com/embed/ozFZz6YZMCY" outputclass="iframe">
+          <param name="allowfullscreen" value="true"/>
+        </object></p>
+    </section>
+  </body>
+  <related-links>
+      <link keyref="dita_validate-and-check-for-completeness"/>
+      <link href="author-dita-map-extensions.dita"/>
+      <link href="find-and-replace-text-in-files.dita#find-and-replace-text-in-files"
+        product="author editor"/>
+  </related-links>
+</topic>

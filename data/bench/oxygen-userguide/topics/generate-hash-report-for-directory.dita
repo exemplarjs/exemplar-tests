@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="generate-hash-report-for-directory" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Generate Hash Report for Directory</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p ">Use this feature to generate a report that contains a content-aware fingerprint (hash) for
+      every file in a directory or archive. Unlike a plain checksum of a file's bytes, this
+      fingerprint reflects the file's <i class="+ topic/ph hi-d/i ">meaningful</i> content. The same "ignore" settings
+      available in the Compare Directories tool (ignore attribute order, ignore whitespaces, ignore
+      specific nodes by XPath, etc.) can be applied before the hash is computed. Therefore, two
+      files that differ only in ways you choose to disregard produce the <i class="+ topic/ph hi-d/i ">same</i> hash.</p>
+    <p class="- topic/p ">This is especially useful when you need to check whether the same content is deployed
+      identically across multiple locations (servers, branches, or environments) without running
+      pairwise comparisons between every pair of locations. Generate a report for each location,
+      then compare the <codeph class="+ topic/ph pr-d/codeph ">hash</codeph> values for matching file paths. No direct access
+      between the locations is required.</p>
+    <section class="- topic/section " id="section_tsl_t4q_wkc">
+      <title class="- topic/title ">Generating a Report</title>
+      <p class="- topic/p " id="p_usl_t4q_wkc">
+        <fig class="- topic/fig " id="fig_mcd_54q_wkc">
+          <title class="- topic/title ">Generate Hash Report for Directory Dialog Box</title>
+          <image class="- topic/image " href="../img/hash-generator-dlg.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_mq4_2pq_wkc">To generate a hash report:<ol class="- topic/ol " id="ol_lpy_dpq_wkc">
+          <li class="- topic/li " id="li_mpy_dpq_wkc">Go to <menucascade class="+ topic/ph ui-d/menucascade ">
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Tools</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Comparison Tools</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Generate Hash Report for Directory</uicontrol>
+            </menucascade>.</li>
+          <li class="- topic/li " id="li_npy_dpq_wkc">In the <b class="+ topic/ph hi-d/b ">Directory or archive</b> field, browse to or enter the
+            path to the directory or archive to fingerprint.</li>
+          <li class="- topic/li " id="li_opy_dpq_wkc">In the <b class="+ topic/ph hi-d/b ">Report file</b> field, choose where to save the
+            generated XML report.</li>
+          <li class="- topic/li ">If the <uicontrol class="+ topic/ph ui-d/uicontrol ">Open in Editor</uicontrol> option is selected, the report will be
+            opened in the editor once generated.</li>
+          <li class="- topic/li " id="li_ppy_dpq_wkc"><i class="+ topic/ph hi-d/i ">(Optional)</i> In the <b class="+ topic/ph hi-d/b ">Diff options configuration file</b>
+            field, select a JSON, YAML, or XML configuration file that specifies the differences to
+            ignore when computing hashes. This is the same format used by the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/doc/versions/28.1/ug-editor/topics/scripting-arguments-comparison-scripts.html" scope="external"><?ditaot usertext?>scripting comparison arguments</xref>. If you leave
+            this field empty, no differences are ignored, and hashes reflect the exact file
+            content.</li>
+          <li class="- topic/li " id="li_qpy_dpq_wkc">Click <b class="+ topic/ph hi-d/b ">Generate report</b>.</li>
+        </ol></p>
+      <p class="- topic/p " id="p_mfx_dpq_wkc">
+        <note class="- topic/note " id="note_w55_gpq_wkc" type="important">If you plan to compare hash values across
+          reports generated separately (for example, for different locations and possibly by
+          different people), ensure that every report uses the <i class="+ topic/ph hi-d/i ">same</i> diff options
+          configuration file. Hashes computed with different ignore settings cannot be compared,
+          even when the content is identical.</note>
+      </p>
+    </section>
+    <section class="- topic/section " id="section_osx_jpq_wkc">
+      <title class="- topic/title ">Content Type Coverage</title>
+      <p class="- topic/p " id="p_psx_jpq_wkc">
+        <table class="- topic/table " id="table_sry_kpq_wkc">
+          <tgroup class="- topic/tgroup " cols="3">
+            <colspec class="- topic/colspec " colname="col1" colnum="1"/>
+            <colspec class="- topic/colspec " colname="col2" colnum="2"/>
+            <colspec class="- topic/colspec " colname="col3" colnum="3"/>
+            <thead class="- topic/thead ">
+              <row class="- topic/row ">
+                <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="1">Content</entry>
+                <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="1">How the fingerprint is computed</entry>
+                <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="1">Which "ignore" options apply</entry>
+              </row>
+            </thead>
+            <tbody class="- topic/tbody ">
+              <row class="- topic/row ">
+                <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2">XML, XHTML, HTML, XSL, XSD, RNG, Schematron, XProc, WSDL, SVG, DITA
+                  maps</entry>
+                <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2">Canonical form of the parsed document tree</entry>
+                <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="2">All: ignore attribute order, ignore whitespaces, ignore nodes by XPath,
+                  ignore expansion state of empty elements, etc.</entry>
+              </row>
+              <row class="- topic/row ">
+                <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="3">Markdown, CSS, LESS, JavaScript, JSON, JSON5, JSONL, YAML, and other formats
+                  with syntax highlighting support</entry>
+                <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3">Canonical form of the tokenized content</entry>
+                <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="3">Ignore whitespaces only</entry>
+              </row>
+              <row class="- topic/row ">
+                <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="4">Plain text or unrecognized content, or content that fails to parse</entry>
+                <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="4">Raw byte fingerprint of the file</entry>
+                <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="4">None</entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </table>
+      </p>
+      <p class="- topic/p " id="p_c4s_lpq_wkc">When a file falls back to a raw byte fingerprint, the report flags it
+        with an <codeph class="+ topic/ph pr-d/codeph ">additionalInfo</codeph> attribute explaining why (unsupported content type,
+        or a parsing failure).</p>
+    </section>
+    <section class="- topic/section " id="section_bqs_mpq_wkc">
+      <title class="- topic/title ">Report Format</title>
+      <codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;fileHashReport directoryPath="D:/deployments/location-046" 
+                diffOptionsFilePath="D:/deployments/diffOptions.json"&gt;
+  &lt;meta name="description" content="File hash report"/&gt;
+  &lt;meta name="author" content="Oxygen XML App Suite"/&gt;
+  &lt;meta name="userName" content="john_doe"/&gt;
+  &lt;meta name="reportTimestamp" content="2026-09-17T10:18:01.3927923"/&gt;
+  &lt;meta name="diffOptions" content= "
+    Include files filter:*;
+    Include folders filter:*;
+    Exclude files filter:.DS_Store;
+    Exclude folders filter:CVS,.svn,_svn,.git;    
+    ......
+    Ignore prefixes:false;
+    Ignore attribute order:true;
+    Ignore expansion state for empty elements:true;"/&gt;  
+  &lt;dir name="app"&gt;
+    &lt;file name="log.xml" path="app/log.xml" size="1204" modified="2026-09-16T11:30:12.374Z" 
+          hash="7e83f485e6ea30e7c7b52614e2f08daaf5c0a6496d5b31091d8a3e162918387f"/&gt;
+    &lt;file name="log-ext.xml" path="app/log-ext.xml" size="2555" modified="2026-09-16T11:31:09.875Z" 
+          hash="89dfb8c5f66beabb045d7d6cfd45883fc3593015440baa0054fab7e09730edf9"/&gt;
+    &lt;file name="notes.txt" path="app/notes.txt" size="598" modified="2026-09-16T15:02:10.657Z" 
+          hash="1505a90671f30a6c6af075493d77a1b1eb04985ae82716102c42fd8d7c334a64"
+          additionalInfo="hash based on raw file bytes"/&gt;          
+  &lt;/dir&gt;
+  ......
+  &lt;file name="results-023.json" path="results-023.json" size="4522" modified="2026-08-16T16:22:19.571Z" 
+        hash="1c23bebcbf488bbfa3b6f5f2be6c82a1d490b7a641eda526570ee9ffd0233b4c"/&gt;  
+&lt;/fileHashReport&gt;</codeblock>
+      <p class="- topic/p " id="p_wwq_npq_wkc">File paths are relative to the directory for which the hash report was
+        generated. Therefore, the same file at the same relative location in different reports can
+        be matched directly (for example, through a SQL join on <codeph class="+ topic/ph pr-d/codeph ">path</codeph>), even when
+        the reports are generated independently on different machines and from different absolute
+        locations.</p>
+    </section>
+    <section class="- topic/section " id="section_pl4_4pq_wkc">
+      <title class="- topic/title ">Known Limitations</title>
+      <p class="- topic/p " id="p_ql4_4pq_wkc">
+        <ul class="- topic/ul " id="ul_nvf_ppq_wkc">
+          <li class="- topic/li " id="li_ovf_ppq_wkc">For JSON and YAML content, property order is significant. Two
+            files that are otherwise identical but have properties in a different order produce
+              <i class="+ topic/ph hi-d/i ">different</i> hashes, although property order has no meaning in JSON or YAML
+            itself.</li>
+          <li class="- topic/li " id="li_pvf_ppq_wkc">For HTML content, attribute order is generally preserved, and the
+              <b class="+ topic/ph hi-d/b ">ignore attribute order</b> option works as expected. However, if a file is
+            sufficiently "malformed" to require the most lenient internal HTML-to-XHTML conversion
+            step, that step alphabetically normalizes attributes, and the option has no effect for
+            that file.</li>
+        </ul>
+      </p>
+    </section>
+    <section class="- topic/section " id="section_kfs_ppq_wkc">
+      <title class="- topic/title ">Example: Verifying Consistent Deployment Across Multiple Locations</title>
+      <p class="- topic/p " id="p_cql_spq_wkc">If you manage the same content deployed across many separate locations
+        (servers, branches, or environments), you can use the generated reports to detect drift
+        without directly comparing every pair of locations. Generate a report for each location,
+        using the <i class="+ topic/ph hi-d/i ">same</i> diff options configuration file for all reports (see the <xref class="- topic/xref " href="#generate-hash-report-for-directory/note_w55_gpq_wkc" type="note"><?ditaot usertext?>important note</xref> above), and then compare the reports.</p>
+      <p class="- topic/p " id="p_dql_spq_wkc">The most actionable approach is to designate one location's report as
+        the <b class="+ topic/ph hi-d/b ">reference</b> (a known-good or golden copy, a certified build, a production baseline,
+        etc.) and compare every other location's report with it. Comparing reports with a reference
+        immediately identifies <i class="+ topic/ph hi-d/i ">which</i> locations deviated and <i class="+ topic/ph hi-d/i ">how</i>. This information is
+        needed for further investigation, so use this approach first when you have a location,
+        build, or environment that you trust to be correct.</p>
+      <p class="- topic/p " id="p_cyd_fqq_wkc"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Comparing Against a Reference Location (XQuery)</u></b></p>
+      <p class="- topic/p " id="p_ebc_wpq_wkc">This example assumes that the reports are collected in one folder and
+        queried as a collection, and that the reference report's file name is known in advance:</p>
+      <codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xquery" xml:space="preserve">let $referenceReport := doc('file:///path/to/reports/reference-report.xml')
+let $referenceHashes :=
+    map:merge(
+      for $f in $referenceReport//file
+      return map:entry(string($f/@path), string($f/@hash))
+    )
+for $file in collection('file:///path/to/reports/')//file
+let $path := string($file/@path)
+let $refHash := map:get($referenceHashes, $path)
+let $report := $file/ancestor::fileHashReport
+where exists($refHash) and string($file/@hash) != $refHash
+return
+  &lt;mismatch path="{$path}"
+            report="{base-uri(root($file))}"
+            user="{$report/meta[@name='userName']/@content}"
+            referenceHash="{$refHash}" actualHash="{$file/@hash}"/&gt;</codeblock>
+      <p class="- topic/p " id="p_fbc_wpq_wkc">The reference report's <codeph class="+ topic/ph pr-d/codeph ">path</codeph>/<codeph class="+ topic/ph pr-d/codeph ">hash</codeph> pairs
+        are loaded once into a map (<codeph class="+ topic/ph pr-d/codeph ">$referenceHashes</codeph>), then every
+          <codeph class="+ topic/ph pr-d/codeph ">&lt;file&gt;</codeph> in every report in the collection (including the reference
+        report itself, which trivially matches its own hashes and so never appears in the result) is
+        checked against it. The result lists every file, in every location, whose hash does not
+        match the reference (exactly the locations and files worth investigating further). The
+          <codeph class="+ topic/ph pr-d/codeph ">user</codeph> attribute (from the report's own <codeph class="+ topic/ph pr-d/codeph ">&lt;meta
+          name="userName"&gt;</codeph>) identifies who generated <i class="+ topic/ph hi-d/i ">that</i> report. This is useful
+        when different people run the report for different locations, though if the same person
+        generates several reports for several locations, it will not tell those apart. In that case,
+          <codeph class="+ topic/ph pr-d/codeph ">report</codeph> (the report file's own path) is the reliable way to identify the
+        location.</p>
+      <p class="- topic/p " id="p_gbc_wpq_wkc">In <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, the most convenient way to run this query is
+        to define a <b class="+ topic/ph hi-d/b ">Collection</b> input that points to the report folder in an XQuery scenario,
+        then use <codeph class="+ topic/ph pr-d/codeph ">collection()</codeph> without an argument to refer to it. Alternatively,
+        enable the XPath/XQuery Builder view and run the XQuery code directly in the view.</p>
+      <p class="- topic/p " id="p_z5s_hqq_wkc"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Running a Quick Drift Check</u></b></p>
+      <p class="- topic/p " id="p_dnf_1qq_wkc">If you do not yet have a specific reference location to compare with,
+        you can check whether any file differs <i class="+ topic/ph hi-d/i ">at all</i> between locations without designating
+        one as the reference. For example, use this as an inexpensive initial check across peer
+        locations that should all be identical, where no location is considered "more correct" than
+        the others:</p>
+      <codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xquery" xml:space="preserve">for $file in collection('file:///path/to/reports/')//file
+group by $path := string($file/@path)
+where count(distinct-values($file/@hash)) &gt; 1
+return $path</codeblock>
+      <p class="- topic/p " id="p_enf_1qq_wkc">This query indicates only <i class="+ topic/ph hi-d/i ">that</i> a path has more than one distinct
+        hash across locations, not <i class="+ topic/ph hi-d/i ">which</i> location or locations deviated, or from what. Use it
+        as a trigger for further investigation, preferably by choosing one flagged location as a
+        reference and running the preceding comparison, not as a complete diagnosis.</p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="comparing-and-merging-documents.dita" mapclass="- map/topicref " product="author developer editor json author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Compare Files or Directories</linktext></link><link class="- topic/link " format="dita" href="generate-html-report-for-directory-comparison.dita" mapclass="- map/topicref " product="author developer editor json author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Generate HTML Report for Directory Comparison</linktext></link></linkpool></related-links></topic>

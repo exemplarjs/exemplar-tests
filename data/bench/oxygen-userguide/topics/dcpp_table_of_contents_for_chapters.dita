@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><dita xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" ditaarch:DITAArchVersion="2.0"><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_table_of_contents_for_chapters" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Table of Contents on a Page (Mini TOC)</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+		<p class="- topic/p " id="p_phs_cgk_54b">To add a mini table of contents for each chapter, you need to:</p>
+		<ul class="- topic/ul " id="ul_mxq_ph2_3hb">
+			<li class="- topic/li " id="li_qhs_cgk_54b">Use DITA bookmaps instead of regular maps.</li>
+			<li class="- topic/li " id="li_rhs_cgk_54b">Set the <codeph class="+ topic/ph pr-d/codeph ">args.chapter.layout</codeph> transformation parameter to either of the
+        following values: <b class="+ topic/ph hi-d/b ">MINITOC</b> or <b class="+ topic/ph hi-d/b ">MINITOC-BOTTOM-LINKS</b>.</li>
+		</ul>
+		<note class="- topic/note " id="note_shs_cgk_54b">If the chapter does not have child topics, it will not have a mini TOC in the PDF
+			output.</note>
+		<section class="- topic/section " id="section_ssw_zzf_xhb"><title class="- topic/title ">Layout for MINITOC</title><p class="- topic/p " id="p_ths_cgk_54b">This table of contents is
+				positioned between the chapter title and the chapter child topics. It consists of a list of
+				links pointing to the child topics, positioned in the left side of the page, and a
+				description in the right side. This content is collected from the topic file referenced by
+				the chapter <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement> in the map.</p><image class="- topic/image " href="../img/dcpp_table_of_contents_for_chapters.png" id="image_i2y_122_3hb" placement="inline"/></section>
+		<section class="- topic/section " id="section_hrv_b1g_xhb">
+			<title class="- topic/title ">Layout for MINITOC-BOTTOM-LINKS</title>
+			<p class="- topic/p " id="p_uhs_cgk_54b">This table of contents is positioned between the chapter title and the chapter child
+				topics. It consists of a chapter description and list of links pointing to the child topics,
+				under the description. This description is collected from the topic file referenced by the
+				chapter <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement> in the map.</p>
+			<p class="- topic/p " id="p_vhs_cgk_54b"><image class="- topic/image " href="../img/dcpp_table_of_contents_for_chapters_bottom_links.png" id="image_icb_k1g_xhb" placement="inline"/></p>
+		</section>
+		<p class="- topic/p " id="p_whs_cgk_54b">The above chapter example has the following DITA map fragment:</p>
+		<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xhs_cgk_54b" outputclass="language-xml" xml:space="preserve">  &lt;chapter href="topics/chapter-introduction.dita"&gt;
+    &lt;topicref href="topics/introduction-about.dita" /&gt;
+    &lt;topicref href="topics/introduction-description.dita" /&gt;
+  &lt;/chapter&gt;</codeblock>
+		<p class="- topic/p " id="p_yhs_cgk_54b">The <filepath class="+ topic/ph sw-d/filepath ">chapter-introduction.dita</filepath> file provides the description content that
+			is in the right side of the page. The children <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement> elements
+			generate the mini TOC links.</p>
+	</body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_the_customization_css.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing PDF Output Using CSS</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Numerous topics that provide instructions for how to customize your PDF
+        output</desc></link><link class="- topic/link " format="dita" href="dcpp_table_of_contents.dita#dcpp_table_of_contents" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Table of Contents</linktext></link><link class="- topic/link " format="dita" href="dcpp_list_of_tables___list_of_figures.dita#dcpp_list_of_tables___list_of_figures" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>List of Tables/Figures</linktext></link><linkpool class="- topic/linkpool "><link class="- topic/link " format="dita" href="dcpp_table_of_contents_for_chapters.dita#dcpp_table_of_contents_for_chapters___xml_fragment" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Table of Contents for Chapters (Mini TOC) - XML Fragment</linktext></link><link class="- topic/link " format="dita" href="dcpp_table_of_contents_for_chapters.dita#dcpp_table_of_contents_for_chapters___built_in_css" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Table of Contents for Chapters (Mini TOC) - Built-in CSS</linktext></link><link class="- topic/link " format="dita" href="dcpp_table_of_contents_for_chapters.dita#dcpp_how_to_style_the_table_of_contents_for_chapters" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Style the Table of Contents for Chapters (Mini TOC)</linktext></link></linkpool></linkpool></related-links><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_table_of_contents_for_chapters___xml_fragment" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Table of Contents for Chapters (Mini TOC) - XML Fragment</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_e3s_cgk_54b">In the merged XML file, the mini TOC is built from a related links section and some
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">div</xmlelement> elements that wrap the entire mini TOC and the description
+      area.</p>
+    <p class="- topic/p " id="p_f3s_cgk_54b">
+      <dl class="- topic/dl " id="dl_g3s_cgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_h3s_cgk_54b">
+          <dt class="- topic/dt ">chapter/minitoc</dt>
+          <dd class="- topic/dd ">Wraps the entire structure, including the content of the chapter
+              <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement>.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_i3s_cgk_54b">
+          <dt class="- topic/dt ">chapter/minitoc-links</dt>
+          <dd class="- topic/dd ">Wraps the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">related-links</xmlelement> element. Note that the label of the
+            related links list is internationalized.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_j3s_cgk_54b">
+          <dt class="- topic/dt ">chapter/minitoc-desc</dt>
+          <dd class="- topic/dd ">Contains the entire content of the topic file referenced by the chapter
+              <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement> element in the map.</dd>
+        </dlentry>
+      </dl>
+    </p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_k3s_cgk_54b" outputclass="language-xml" xml:space="preserve">
+&lt;div class="- topic/div chapter/minitoc "&gt;
+  &lt;div class="- topic/div chapter/minitoc-links "&gt;
+    &lt;related-links class="- topic/related-links "&gt;
+      &lt;linklist class="- topic/linklist "&gt;
+        &lt;desc class="- topic/desc "&gt;
+          &lt;ph class="- topic/ph chapter/minitoc-label "&gt;Topics: &lt;/ph&gt;
+        &lt;/desc&gt;
+        &lt;link class="- topic/link " href="#unique_2" type="topic" role="child"&gt;
+          &lt;linktext class="- topic/linktext "&gt;About this framework.&lt;/linktext&gt;
+        &lt;/link&gt;
+        &lt;link class="- topic/link " href="#unique_3" type="topic" role="child"&gt;
+          &lt;linktext class="- topic/linktext "&gt;Description&lt;/linktext&gt;
+        &lt;/link&gt;
+      &lt;/linklist&gt;
+    &lt;/related-links&gt;
+  &lt;/div&gt;
+  &lt;div class="- topic/div chapter/minitoc-desc "&gt;
+    &lt;shortdesc class="- topic/shortdesc "&gt;DITA Open Toolkit, or DITA-OT for 
+      short, is a set of Java-based, open-source tools that provide processing 
+      for content authored in the Darwin Information Typing 
+      Architecture&lt;/shortdesc&gt;
+    &lt;body class="- topic/body "&gt;
+      &lt;p class="- topic/p "&gt;The DITA Open Toolkit documentation provides information about
+        installing, running, configuring and extending the toolkit.&lt;/p&gt;
+    &lt;/body&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</codeblock>
+    <p class="- topic/p " id="p_l3s_cgk_54b">When using the <codeph class="+ topic/ph pr-d/codeph ">pdf-css-html5</codeph> transformation, this structure is converted to
+      a set of HTML elements, preserving the class values:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_m3s_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;div class="- topic/div chapter/minitoc div minitoc"&gt;
+ &lt;div class="- topic/div chapter/minitoc-links div minitoc-links"&gt;
+  &lt;div class="wh_related_links"&gt;
+   &lt;nav role="navigation" class="- topic/related-links related-links"&gt;
+    &lt;div class="- topic/linklist linklist linklistwithchild"&gt;
+     &lt;div class="- topic/desc desc"&gt;
+      &lt;span class="- topic/ph chapter/minitoc-label ph minitoc-label"&gt;Topics: &lt;/span&gt;
+       &lt;/div&gt;
+        &lt;ul class="linklist"&gt;
+         &lt;li class="- topic/link link ulchildlink" href="#unique_2" 
+           type="topic" role="child"&gt;
+           &lt;strong&gt;
+             &lt;a href="#unique_2"&gt;About this framework.&lt;/a&gt;
+           &lt;/strong&gt;
+           &lt;br/&gt;
+         &lt;/li&gt;
+         &lt;li class="- topic/link link ulchildlink" href="#unique_3" 
+           type="topic" role="child"&gt;
+           &lt;strong&gt;
+             &lt;a href="#unique_3"&gt;Description&lt;/a&gt;
+           &lt;/strong&gt;
+           &lt;br/&gt;
+         &lt;/li&gt;
+        &lt;/ul&gt;
+       &lt;/div&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="- topic/div chapter/minitoc-desc div minitoc-desc"&gt;
+    &lt;div class="- topic/body body"&gt;
+      &lt;p class="- topic/shortdesc shortdesc"&gt;DITA Open Toolkit, or DITA-OT for short, 
+        is a set of Java-based, open-source tools that provide processing for content 
+        authored in the Darwin Information Typing Architecture&lt;/p&gt;
+      &lt;p class="- topic/p p"&gt;The DITA Open Toolkit documentation provides information
+        about installing, running, configuring and extending the toolkit.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</codeblock>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_table_of_contents_for_chapters.dita#dcpp_table_of_contents_for_chapters" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Table of Contents on a Page (Mini TOC)</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_table_of_contents_for_chapters___built_in_css" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Table of Contents for Chapters (Mini TOC) - Built-in CSS</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_x3s_cgk_54b">The built-in CSS rules are in:
+        <filepath class="+ topic/ph sw-d/filepath ">[PLUGIN_DIR]/css/print/p-chapters-minitoc.css</filepath>.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_table_of_contents_for_chapters.dita#dcpp_table_of_contents_for_chapters" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Table of Contents on a Page (Mini TOC)</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_style_the_table_of_contents_for_chapters" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Style the Table of Contents for Chapters (Mini TOC)</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_njs_cgk_54b">Suppose that you do not want the links and the chapter description to be side by side, but
+      instead place the links above the description. Also, you may choose to remove the label above
+      the links and put all the links in a colored rectangle with decimal numbers before them.</p>
+    <p class="- topic/p " id="p_ojs_cgk_54b">In your <xref class="- topic/xref " href="dcpp_the_customization_css.dita" type="topic"><?ditaot usertext?>customization CSS</xref>, add the
+      following selectors: </p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_pjs_cgk_54b" outputclass="language-css" xml:space="preserve">/* Change from inline to blocks to stack them one over the other. */
+
+*[class~="chapter/minitoc-desc"],
+*[class~="chapter/minitoc-links"] {
+	display: block;
+	width: 100%;
+}
+/* No need for the 'Topics:' label. */
+*[class~="chapter/minitoc-links"] *[class~="topic/desc"] {
+	display:none;
+}
+
+/* Add background for the links list. */
+*[class~="chapter/minitoc-links"] {
+	background-color:silver;
+	padding:0.5em;
+}
+
+/* Remove the border and the padding from the description. We do not need that separator. */
+*[class~="chapter/minitoc-desc"] {
+	border-left:none;
+	padding-left:0;
+}
+
+/* Add a number before each of the links. */
+*[class~="chapter/minitoc-links"] *[class~="topic/link"] {
+	display:list-item;
+	list-style-type:decimal;
+	margin-left:1em;
+}</codeblock>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_table_of_contents_for_chapters.dita#dcpp_table_of_contents_for_chapters" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Table of Contents on a Page (Mini TOC)</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="dcpp_how_to_speed_up_css_development_and_debugging.dita" type="task"><?ditaot gentext?><linktext class="- topic/linktext ">How to Speed up CSS Development and Debugging</linktext></link>
+    </linklist>
+  </related-links>
+</topic></topic></dita>

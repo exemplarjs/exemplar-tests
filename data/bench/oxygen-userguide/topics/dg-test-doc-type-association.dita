@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-test-doc-type-association" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Step 7: Testing the Framework Customization</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_azb_dgk_54b">To test the new <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref>
+      customization, create an XML instance that conforms with the association rules that you
+      specified in your <term class="- topic/term ">framework</term> customization. You will not specify an XML Schema
+      location directly in the document, using an <codeph class="+ topic/ph pr-d/codeph ">xsi:schemaLocation</codeph> attribute.
+      Instead, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will detect its associated document type and use the specified
+      schema.</p>
+    <p class="- topic/p " id="p_bzb_dgk_54b">
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_czb_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;book xmlns="http://www.oxygenxml.com/sample/documentation" 
+      xmlns:abs="http://www.oxygenxml.com/sample/documentation/abstracts"&gt;
+
+    &lt;title&gt;My Technical Book&lt;/title&gt;
+    &lt;section&gt;
+        &lt;title&gt;XML&lt;/title&gt;
+        &lt;abs:def&gt;Extensible Markup Language&lt;/abs:def&gt;
+        &lt;para&gt;In this section of the book I will 
+           explain different XML applications.&lt;/para&gt;
+    &lt;/section&gt;
+&lt;/book&gt;</codeblock>
+    </p>
+    <p class="- topic/p " id="p_dzb_dgk_54b">When trying to validate the document there should be no errors. Now modify the
+        <codeph class="+ topic/ph pr-d/codeph ">title</codeph> to <codeph class="+ topic/ph pr-d/codeph ">title2</codeph>. Validate again. This time there should be
+      as error.</p>
+    <p class="- topic/p " id="p_ezb_dgk_54b">
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_fzb_dgk_54b" outputclass="language-ini" xml:space="preserve">  Invalid content was found starting with element 
+  'title2'. One of '{"http://www.oxygenxml.com/sample/documentation":title}' 
+  is expected.</codeblock>
+    </p>
+    <p class="- topic/p " id="p_gzb_dgk_54b">Undo the tag name change, go to <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, and <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> should load the CSS from the <xref class="- topic/xref " href="../glossary/document-type-association.dita" keyref="glossentry_document_type_association" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">document type association</term></xref> and create a layout similar to this:</p>
+    <p class="- topic/p " id="p_hzb_dgk_54b">
+      <fig class="- topic/fig " id="fig_izb_dgk_54b">
+        <title class="- topic/title ">Example: Testing a Framework Customization</title>
+        <image class="- topic/image " href="../img/dg_testing_document_type_association.png" placement="inline"/>
+      </fig>
+    </p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-simple-customization-tutorial-steps.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating and Configuring a Custom Framework</linktext></link><link class="- topic/link " format="dita" href="dg-associate-css.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Step 6: Associate the Custom CSS to the Framework</linktext></link></linkpool></related-links></topic>

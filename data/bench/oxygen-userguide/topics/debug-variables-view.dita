@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="debug-variables-view" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Variables View</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Debugging XSLT<indexterm class="- topic/indexterm ">Information views<indexterm class="- topic/indexterm ">Variables
+            view</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XSLT Debugger perspective<indexterm class="- topic/indexterm ">Information views<indexterm class="- topic/indexterm ">Variables
+              view</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Debugging XQuery<indexterm class="- topic/indexterm ">Information views<indexterm class="- topic/indexterm ">Variables
+            view</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XQuery Debugger perspective<indexterm class="- topic/indexterm ">Information views<indexterm class="- topic/indexterm ">Variables
+              view</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_xlz_cgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Variables</uicontrol> view displays variables and parameters (local and
+      global), along with their values. <ph class="- topic/ph ">If the view is not displayed, it can be opened by selecting it from the <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Window</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Show View</uicontrol>
+        </menucascade> menu.</ph></p>
+    <p class="- topic/p " id="p_ylz_cgk_54b">Variables and parameters play an important role during an XSLT/XQuery transformation. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> uses the following icons to differentiate variables and parameters:<ul class="- topic/ul " id="ul_gpz_gdn_wr">
+        <li class="- topic/li " id="li_zlz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/GlobalVar12.png" id="image_lmy_fcn_wr" placement="inline"/></uicontrol> -
+          Global variable.</li>
+        <li class="- topic/li " id="li_amz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/LocalVar12.png" id="image_z2d_hcn_wr" placement="inline"/></uicontrol> -
+          Local variable.</li>
+        <li class="- topic/li " id="li_bmz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/GlobalParam12.png" id="image_rlm_fcn_wr" placement="inline"/></uicontrol> -
+          Global parameter.</li>
+        <li class="- topic/li " id="li_cmz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/LocalParam12.png" id="image_nd5_gcn_wr" placement="inline"/></uicontrol> -
+          Local parameter.</li>
+      </ul></p>
+    <p class="- topic/p " id="p_dmz_cgk_54b">The following value types are available:</p>
+    <ul class="- topic/ul " id="possible-values">
+      <li class="- topic/li " id="li_emz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Boolean</uicontrol></li>
+      <li class="- topic/li " id="li_fmz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">String</uicontrol></li>
+      <li class="- topic/li " id="li_gmz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Date</uicontrol> - XSLT 2.0 / 3.0 only.</li>
+      <li class="- topic/li " id="li_hmz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Number</uicontrol></li>
+      <li class="- topic/li " id="li_imz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Set</uicontrol></li>
+      <li class="- topic/li " id="li_jmz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Object</uicontrol></li>
+      <li class="- topic/li " id="li_kmz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Fragment</uicontrol> - Tree fragment.</li>
+      <li class="- topic/li " id="li_lmz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Any</uicontrol></li>
+      <li class="- topic/li " id="li_mmz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Undefined</uicontrol> - The value was not yet set, or it is not accessible. <note class="- topic/note " id="note_nmz_cgk_54b">
+          <p class="- topic/p " id="p_omz_cgk_54b">When Saxon 6.5 is used, if the value is unavailable, then the following message is
+            displayed in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Value</uicontrol> field: "The variable value is
+            unavailable". </p>
+          <p class="- topic/p " id="p_pmz_cgk_54b">When Saxon 9 is used:</p>
+          <ul class="- topic/ul " id="ul_qmz_cgk_54b">
+            <li class="- topic/li " id="li_rmz_cgk_54b">If the variable is not used, the <uicontrol class="+ topic/ph ui-d/uicontrol ">Value</uicontrol> field displays "The
+              variable is declared but never used".</li>
+            <li class="- topic/li " id="li_smz_cgk_54b">If the variable value cannot be evaluated, the <uicontrol class="+ topic/ph ui-d/uicontrol ">Value</uicontrol> field
+              displays "The variable value is unavailable".</li>
+          </ul>
+        </note></li>
+      <li class="- topic/li " id="li_tmz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Document</uicontrol></li>
+      <li class="- topic/li " id="li_umz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Element</uicontrol></li>
+      <li class="- topic/li " id="li_vmz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Attribute</uicontrol></li>
+      <li class="- topic/li " id="li_wmz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">ProcessingInstruction</uicontrol></li>
+      <li class="- topic/li " id="li_xmz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Comment</uicontrol></li>
+      <li class="- topic/li " id="li_ymz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol></li>
+      <li class="- topic/li " id="li_zmz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Namespace</uicontrol></li>
+      <li class="- topic/li " id="li_anz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Evaluating</uicontrol> - Value under evaluation.</li>
+      <li class="- topic/li " id="li_bnz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Not Known</uicontrol> - Unknown types.</li>
+    </ul>
+    <p class="- topic/p " id="p_cnz_cgk_54b">
+      <fig class="- topic/fig " id="the-variables-view-oxygen">
+        <title class="- topic/title ">Variables View</title>
+        <image class="- topic/image " href="../img/sa_variables_view.png" placement="inline"/>
+      </fig>
+    </p>
+    <table class="- topic/table " colsep="1" frame="all" id="table-debug-variables-details" rowsep="1">
+      <title class="- topic/title ">Variables Columns</title>
+      <tgroup class="- topic/tgroup " cols="2">
+        <colspec class="- topic/colspec " colname="col1" colnum="1" colsep="1" colwidth="66pt" rowsep="1"/>
+        <colspec class="- topic/colspec " colname="col2" colnum="2" colsep="1" colwidth="177.75pt" rowsep="1"/>
+        <thead class="- topic/thead ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="1">Column</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="1">Description</entry>
+          </row>
+        </thead>
+        <tbody class="- topic/tbody ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2">Name</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2">Name of variable / parameter.</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="3">Value Type</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3">Type of variable/parameter.</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="4">Value</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="4">Current value of variable / parameter.</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+    <p class="- topic/p " id="p_enz_cgk_54b">The value of a variable (the <uicontrol class="+ topic/ph ui-d/uicontrol ">Value</uicontrol> column) can be copied to the
+      clipboard for pasting it to other editor areas with the <uicontrol class="+ topic/ph ui-d/uicontrol ">Copy value</uicontrol>
+      action from the contextual menu. This is useful if you have long and complex values that
+      cannot be easily remembered just by looking at them once.</p>
+    <note class="- topic/note " id="note_fnz_cgk_54b" type="important">Remarks:<ul class="- topic/ul " id="ul_gnz_cgk_54b">
+        <li class="- topic/li " id="li_hnz_cgk_54b">Local variables and parameters are the first entries presented in the table.</li>
+        <li class="- topic/li " id="li_inz_cgk_54b">Clicking a record highlights the variable definition line.</li>
+        <li class="- topic/li " id="li_jnz_cgk_54b">Variable values could differ depending on the transformation engine used or stylesheet
+          version set.</li>
+        <li class="- topic/li " id="li_knz_cgk_54b">If the value of the variable is a node set or a tree fragment, clicking it causes the
+            <xref class="- topic/xref " href="debug-node-set-view.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Node Set</uicontrol> view</xref> to be
+          shown with the corresponding set of values.</li>
+        <li class="- topic/li " id="li_lnz_cgk_54b">Variable table values can be sorted by clicking the corresponding column header.
+          Clicking the column header switches between the orders: ascending, descending, no
+          sort.</li>
+      </ul></note>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="debug-info-view.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Debugging Information Views</linktext></link><link class="- topic/link " format="dita" href="debug-node-set-view.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Nodes/Values Set View</linktext></link></linkpool></related-links></topic>

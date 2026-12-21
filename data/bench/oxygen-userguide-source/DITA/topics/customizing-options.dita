@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="customizing-options">
+  <title>Configuring Options</title>
+  <prolog>
+    <metadata>
+      <keywords>
+        <indexterm>Customizing options</indexterm>
+      </keywords>
+    </metadata>
+  </prolog>
+  <body>
+    <p id="p_erq_dgk_54b">The <ph keyref="webappProduct"/> shares many of the same options as the
+      standalone distribution of <term>Oxygen XML Editor/Author</term> for features common to both
+      products. This helps you provide a consistent editing experience for all users.<note
+        id="note_ezp_zmw_1bc" type="important">Whenever you change options for <ph
+          keyref="webappProduct"/>, restart the server to ensure that the changes are
+        applied.</note></p>
+    <section id="author_mode_options">
+      <title>Author Mode Options</title>
+      <p id="p_frq_dgk_54b"><ph keyref="webappProduct"/> stores its options in an <filepath>options.xml</filepath>
+        file. The file is located in the <filepath>options</filepath> folder of the <xref
+          href="wa-oxygen-data-dir.dita"><term>Oxygen Data Directory</term></xref>.</p>
+      <p id="p_grq_dgk_54b">If you use the <xref
+          href="https://github.com/oxygenxml/web-author-component-integration" format="html"
+          scope="external">Web Author Component integration project</xref>, zip the
+          <filepath>options.xml</filepath> file and save it in the
+          <filepath>src/main/weapp/WEB-INF</filepath> directory. During deployment, this file is
+        copied to the <xref href="wa-oxygen-data-dir.dita"><term>Oxygen Data Directory</term></xref>
+        if an <filepath>options.xml</filepath> file is not already present there.</p>
+      <p id="p_hrq_dgk_54b">You can configure these options in several ways:</p>
+      <ul id="ul_irq_dgk_54b">
+        <li id="li_jrq_dgk_54b">Some of the options can be changed using the <xref
+            href="webapp-admin-page.dita#webapp-admin-page">Administration Page</xref> in your web
+          browser.</li>
+        <li id="li_krq_dgk_54b">Use an options file exported from a standalone <term>Oxygen</term>
+          application. To export the file, use the <xref
+            href="https://www.oxygenxml.com/doc/ug-editor/topics/import-export-preferences.html"
+            format="html" scope="external"><menucascade>
+              <uicontrol>Options</uicontrol>
+              <uicontrol>Export Global Options</uicontrol>
+            </menucascade> menu action</xref>.<note id="note_lrq_dgk_54b">Archived options are
+            extracted to the <filepath>options</filepath> folder only if an
+              <filepath>options.xml</filepath> file is not already present.</note></li>
+        <li id="li_mrq_dgk_54b">Manually edit the options file. To learn more about the supported options and the file
+          format, continue reading the section below.</li>
+      </ul>
+    </section>
+    <section id="oxygen_standalone_options_supported_by_web_author">
+      <title>Oxygen Standalone Options Supported by Web Author</title>
+      <p id="p_nrq_dgk_54b"><ph keyref="webappProduct"/> supports some of the options used by <term>Oxygen XML
+          Editor/Author</term>. The supported options are applied for all Web Author users.</p>
+      <p conkeyref="reusables-cf-wa-waCustom/options-p1" id="p_orq_dgk_54b"/>
+      <p conkeyref="reusables-cf-wa-waCustom/options-p2" id="options-table"/>
+    </section>
+    <section id="other_options_supported_by_web_author">
+      <title>Web Author-Specific Options</title>
+      <p id="p_prq_dgk_54b"><ph keyref="webappProduct"/> supports some additional options that can be configured using
+        the <filepath>options.xml</filepath> file.</p>
+      <p id="p_qrq_dgk_54b">
+        <table colsep="1" rowsep="1" frame="all" id="table_rrq_dgk_54b">
+          <tgroup cols="3">
+            <colspec colname="c1" colnum="1" colwidth="3.25*"/>
+            <colspec colname="c2" colnum="2" colwidth="1*"/>
+            <colspec colname="newCol3" colnum="3" colwidth="2.75*"/>
+            <thead>
+              <row>
+                <entry>Option name</entry>
+                <entry>Type</entry>
+                <entry>Description</entry>
+              </row>
+            </thead>
+            <tbody>
+              <row>
+                <entry>ADMIN_PAGE_IS_DISABLED</entry>
+                <entry>Boolean</entry>
+                <entry>Set value to <codeph>true</codeph> to disable the Administration Page
+                  completely.</entry>
+              </row>
+              <row>
+                <entry>WEBAPP_SHOW_ADMIN_PAGE_LINK</entry>
+                <entry>Boolean</entry>
+                <entry>Set value to <codeph>true</codeph> to display the admin page link on the
+                  dashboard.</entry>
+              </row>
+              <row>
+                <entry id="enable_edit_profiling_attributes">WEBAPP_ALLOW_EDIT_PROFILING_ATTRIBUTES</entry>
+                <entry>String</entry>
+                <entry>Set value to <codeph>true</codeph> to always show the "Edit Profiling
+                  Attributes" contextual menu action, <codeph>false</codeph> to never show it, and
+                    <codeph>auto</codeph> to show it only for DITA XML maps and topics. By default,
+                  the value is <codeph>auto</codeph>.</entry>
+              </row>
+              <row id="force-cookies">
+                <entry>force.cookies.samesite.none</entry>
+                <entry>Boolean</entry>
+                <entry>Set value to <codeph>true</codeph> to force cookies to be set with the
+                    <codeph>SameSite=None</codeph> attribute and the <codeph>Secure</codeph>
+                  attribute for cases where it is unavoidable to serve <ph keyref="webappProduct"/>
+                  on a hostname that is different from the parent web application.</entry>
+              </row>
+              <row>
+                <entry>ime_interface</entry>
+                <entry>String</entry>
+                <entry>Set value to <codeph>EditContext</codeph> to support <i>Sougou Chinese
+                    IME</i> on Chrome and Safari.</entry>
+              </row>
+              <row>
+                <entry>validate.frameworks</entry>
+                <entry>Boolean</entry>
+                <entry>Set value to <codeph>false</codeph> to deactivate the framework validation
+                  option that appears in the Administration page for uploading frameworks. The
+                  default value is <codeph>true</codeph>.</entry>
+              </row>
+              <row>
+                <entry>loadAuthorDocumentModelForUnboundDocs</entry>
+                <entry>Boolean</entry>
+                <entry>Set value to <codeph>true</codeph> to load XML documents in Author mode, even
+                  if they do not have an associated framework or CSS. Otherwise, those documents are
+                  loaded in Text mode by default.</entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </table>
+      </p>
+      <p id="p_srq_dgk_54b"><b>Example:</b> The <filepath>options.xml</filepath> file would look like
+        this:<codeblock outputclass="language-xml" id="codeblock_trq_dgk_54b">&lt;entry> 
+  &lt;String>force.cookies.samesite.none&lt;/String>
+  &lt;Boolean>true&lt;/Boolean>
+&lt;/entry></codeblock></p>
+    </section>
+    <section id="webapp_config_file">
+      <title>Other Web Author Configurations</title>
+      <p id="p_urq_dgk_54b">A small number of configurations, specific only to <ph
+          keyref="webappProduct"/>, can be configured in the <filepath>WEB-INF/web.xml</filepath>
+        file. Each configuration is specified as a <xmlelement>context-param</xmlelement>
+        element.</p>
+      <p id="p_vrq_dgk_54b">The following is a list of these configurations and their accepted
+          values:<table frame="all" rowsep="1" colsep="1" id="table_qhw_t1t_1r">
+          <tgroup cols="4">
+            <colspec colname="c1" colnum="1" colwidth="3.37*"/>
+            <colspec colname="c2" colnum="2" colwidth="1*" align="center"/>
+            <colspec colname="newCol3" colnum="3" colwidth="1*" align="center"/>
+            <colspec colname="c3" colnum="4" colwidth="3*"/>
+            <thead>
+              <row>
+                <entry>Key</entry>
+                <entry>Value</entry>
+                <entry>Default Value</entry>
+                <entry>Description</entry>
+              </row>
+            </thead>
+            <tbody>
+              <row>
+                <entry><i>com.oxygenxml.loadBuiltinProtocolHandlers</i></entry>
+                <entry>Boolean</entry>
+                <entry>True</entry>
+                <entry>Controls whether or not the built-in handlers for HTTP/HTTPS and SFTP
+                  protocols are installed. Default value is <i>true</i>.</entry>
+              </row>
+              <row>
+                <entry><i>com.oxygenxml.validation.threads.no</i></entry>
+                <entry>An integer number</entry>
+                <entry>Half the number of cores on the server</entry>
+                <entry>Configures the number of validation threads.</entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </table></p>
+      <p id="p_wrq_dgk_54b"><b><u>Example:</u></b></p>
+      <p id="p_xrq_dgk_54b">Here is an example of how to configure a context
+        parameter:<codeblock outputclass="language-xml" id="codeblock_yrq_dgk_54b">&lt;context-param>
+  &lt;param-name>com.oxygenxml.loadBuiltinProtocolHandlers&lt;/param-name>
+  &lt;param-value>false&lt;/param-value>
+&lt;/context-param> </codeblock></p>
+    </section>
+    <section id="custom_options_for_the_git_plugin">
+      <title>Custom Options for the Git Plugin</title>
+      <p id="p_zrq_dgk_54b">It is possible to configure a master account for the <xref
+          href="webapp-integrate-github-plugin.dita#webapp-integrate-github-plugin">Git
+          connector</xref> so that users do not have to log in to edit documents. The following
+        options can be set in the <xref href="customizing-options.dita#customizing-options"><ph
+            keyref="webappProduct"/>
+          <filepath>options.xml</filepath> file</xref>.<table frame="all" rowsep="1" colsep="1" id="table_asq_dgk_54b">
+          <tgroup cols="3">
+            <colspec colname="c1" colnum="1" colwidth="3.37*"/>
+            <colspec colname="c2" colnum="2" colwidth="1*" align="center"/>
+            <colspec colname="c3" colnum="3" colwidth="3*"/>
+            <thead>
+              <row>
+                <entry>Option name</entry>
+                <entry>Value</entry>
+                <entry>Description</entry>
+              </row>
+            </thead>
+            <tbody>
+              <row>
+                <entry><i>PLUGIN_CUSTOM_OPTIONS.git.enforced_user</i></entry>
+                <entry>string</entry>
+                <entry>The master account username.</entry>
+              </row>
+              <row>
+                <entry><i>PLUGIN_CUSTOM_OPTIONS.git.enforced_pass</i></entry>
+                <entry>string</entry>
+                <entry>The master account password.</entry>
+              </row>
+              <row>
+                <entry><i>PLUGIN_CUSTOM_OPTIONS.git.enforced_mail</i></entry>
+                <entry>string</entry>
+                <entry>The master account address.</entry>
+              </row>
+              <row>
+                <entry><i>PLUGIN_CUSTOM_OPTIONS.github.size_in_megabytes_for_a_read_file</i></entry>
+                <entry>string</entry>
+                <entry>The maximum allowed size for uploaded images (default value is 50M).</entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </table></p>
+      <p id="p_bsq_dgk_54b"><b>Example:</b> The <filepath>options.xml</filepath> file would contain
+        the following
+        snippet:<codeblock outputclass="language-xml" id="csp_options_example">&lt;entry>
+  &lt;String>PLUGIN_CUSTOM_OPTIONS.git.enforced_user&lt;/String>
+  &lt;String>example_username&lt;/String>
+&lt;/entry>
+&lt;entry>
+  &lt;String>PLUGIN_CUSTOM_OPTIONS.git.enforced_pass&lt;/String>
+  &lt;String>example_password&lt;/String>
+&lt;/entry>
+&lt;entry>
+  &lt;String>PLUGIN_CUSTOM_OPTIONS.git.enforced_mail&lt;/String>
+  &lt;String>mail@example.com&lt;/String>
+&lt;/entry>
+&lt;entry>
+  &lt;String>PLUGIN_CUSTOM_OPTIONS.github.size_in_megabytes_for_a_read_file&lt;/String>
+  &lt;String>20&lt;/String>
+&lt;/entry></codeblock></p>
+    </section>
+    <section id="section_t1v_dqh_42c">
+      <title>Custom Options for the AI Positron Plugin</title>
+      <p id="p_u1v_dqh_42c">It is possible to configure options for the <xref
+          href="https://www.oxygenxml.com/doc/ug-waCustom/topics/wa-integrate-ai-positron-overview.html"
+          format="html" scope="external"><uicontrol>Oxygen AI Positron Enterprise for Web
+            Author</uicontrol> plugin</xref>. The following option can be set in the <xref
+          href="customizing-options.dita#customizing-options"><ph keyref="webappProduct"/>
+          <filepath>options.xml</filepath> file</xref>.<table frame="all" rowsep="1" colsep="1"
+          id="table_v1v_dqh_42c">
+          <tgroup cols="3">
+            <colspec colname="c1" colnum="1" colwidth="3.37*"/>
+            <colspec colname="c2" colnum="2" colwidth="1*" align="center"/>
+            <colspec colname="c3" colnum="3" colwidth="3*"/>
+            <thead>
+              <row>
+                <entry>Option name</entry>
+                <entry>Value</entry>
+                <entry>Description</entry>
+              </row>
+            </thead>
+            <tbody>
+              <row>
+                <entry><i>PLUGIN_CUSTOM_OPTIONS.oxygen.positron.plugin.connection.read.timeout</i></entry>
+                <entry>string</entry>
+                <entry>Controls the read timeout (in seconds) for the AI Positron service connection
+                  (default value is 600).</entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </table></p>
+    </section>
+    <section id="custom_sharepoint_options">
+      <title>Custom Options for the SharePoint Plugin</title>
+      <p id="p_dsq_dgk_54b">If your documents use absolute URLs to reference other resources (such as images or DITA
+        conrefs), <ph keyref="webappProduct"/> considers them as external and does not use the
+        current user account to retrieve them. As a result, they may not be displayed in the editor.
+        To fix this problem, you need to set the following option in the <xref
+          href="customizing-options.dita#customizing-options"><ph keyref="webappProduct"/>
+          <filepath>options.xml</filepath> file</xref>. If you use SharePoint Online, this option is
+        not necessary.<table frame="all" rowsep="1" colsep="1" id="table_lbh_s2r_yfb">
+          <tgroup cols="3">
+            <colspec colname="c1" colnum="1" colwidth="3.37*"/>
+            <colspec colname="c2" colnum="2" colwidth="1*" align="center"/>
+            <colspec colname="c3" colnum="3" colwidth="3*"/>
+            <thead>
+              <row>
+                <entry>Option name</entry>
+                <entry>Value</entry>
+                <entry>Description</entry>
+              </row>
+            </thead>
+            <tbody>
+              <row>
+                <entry>PLUGIN_CUSTOM_OPTIONS.sharepoint_domain_name</entry>
+                <entry>string</entry>
+                <entry>The domain name of the SharePoint installation. </entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </table></p>
+      <p id="p_esq_dgk_54b"><b>Example:</b> The <filepath>options.xml</filepath> file would look like
+        this:<codeblock outputclass="language-xml" id="codeblock_fsq_dgk_54b">&lt;entry> 
+  &lt;String>PLUGIN_CUSTOM_OPTIONS.sharepoint_domain_name&lt;/String>
+  &lt;String>sharepoint.my-company.com&lt;/String>
+&lt;/entry></codeblock></p>
+    </section>
+    <section id="section_psl_rrl_rnb">
+      <title>Custom Options for the Outline Plugin</title>
+      <p id="p_gsq_dgk_54b">
+        <table frame="all" rowsep="1" colsep="1" id="table_ifg_5rl_rnb">
+          <tgroup cols="3">
+            <colspec colname="c1" colnum="1" colwidth="3.37*"/>
+            <colspec colname="newCol2" colnum="2" colwidth="1*" align="center"/>
+            <colspec colname="c2" colnum="3" colwidth="3*"/>
+            <thead>
+              <row>
+                <entry>Option name</entry>
+                <entry>Value</entry>
+                <entry>Description</entry>
+              </row>
+            </thead>
+            <tbody>
+              <row>
+                <entry>PLUGIN_CUSTOM_OPTIONS.outlinePlacement</entry>
+                <entry>string</entry>
+                <entry>Specifies which side of the interface that the <uicontrol>Outline</uicontrol>
+                  pane is placed. Accepted values are: <b>left</b> or <b>right</b>.</entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </table>
+      </p>
+    </section>
+    <section id="csp_options">
+      <title>Custom Options for Content Security Policy (CSP)</title>
+      <p>
+        <table frame="all" rowsep="1" colsep="1" id="table_lc2_qxz_gdc">
+          <tgroup cols="3">
+            <colspec colname="c1" colnum="1" colwidth="3.37*"/>
+            <colspec colname="newCol2" colnum="2" colwidth="1*" align="center"/>
+            <colspec colname="c2" colnum="3" colwidth="3*"/>
+            <thead>
+              <row>
+                <entry>Option name</entry>
+                <entry>Value</entry>
+                <entry>Description</entry>
+              </row>
+            </thead>
+            <tbody>
+              <row>
+                <entry>use_csp_header</entry>
+                <entry>Boolean</entry>
+                <entry>Set to <codeph>true</codeph> to use the
+                    <codeph>Content-Security-Policy</codeph> header. This is recommended for
+                  enhanced security.</entry>
+              </row>
+              <row>
+                <entry>csp_use_custom_policy</entry>
+                <entry>Boolean</entry>
+                <entry>Set to <codeph>true</codeph> to customize the value of the
+                    <codeph>Content-Security-Policy</codeph> header.</entry>
+              </row>
+              <row>
+                <entry>You can contribute to each directive of the Content Security Policy using the
+                  following options:<ul id="ul_vry_xyz_gdc">
+                    <li>csp.default.src</li>
+                    <li>
+                      <p>csp.script.src</p>
+                    </li>
+                    <li>
+                      <p>csp.style.src</p>
+                    </li>
+                    <li>
+                      <p>csp.img.src</p>
+                    </li>
+                    <li>
+                      <p>csp.connect.src</p>
+                    </li>
+                    <li>
+                      <p>csp.font.src</p>
+                    </li>
+                    <li>
+                      <p>csp.object.src</p>
+                    </li>
+                    <li>
+                      <p>csp.media.src</p>
+                    </li>
+                    <li>
+                      <p>csp.frame.src</p>
+                    </li>
+                    <li>csp.sandbox</li>
+                  </ul></entry>
+                <entry>String Array</entry>
+                <entry>Specify an array of strings that will be appended the value of the CSP
+                    directive.<note id="note_qwk_szz_gdc" type="attention">These options are only
+                    taken into account if the value of <codeph>csp_use_custom_policy</codeph> is
+                      <i>true</i>. </note><note id="note_spp_2c1_hdc" type="tip">For more
+                    information about the CSP directives, see: <xref
+                      href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy#directives"
+                      format="html" scope="external"/>.</note></entry>
+              </row>
+            </tbody>
+          </tgroup>
+        </table>
+      </p>
+      <p><b>Example:</b> The <filepath>options.xml</filepath> file would contain the following
+        snippet:<codeblock id="codeblock_qhm_yzz_gdc" outputclass="language-xml">&lt;entry> 	
+  &lt;String>use_csp_header&lt;/String> 	
+  &lt;Boolean>true&lt;/Boolean> &lt;/entry>
+&lt;entry> 	
+  &lt;String>csp_use_custom_policy&lt;/String> 	
+  &lt;Boolean>true&lt;/Boolean> &lt;/entry>
+&lt;entry> 	
+  &lt;String>csp.default.src&lt;/String> 	
+  &lt;String-array> 		
+    &lt;String>'self'&lt;/String> 		
+    &lt;String>https://www.oxygenxml.com&lt;/String> 	
+  &lt;/String-array>
+ &lt;/entry> </codeblock></p>
+    </section>
+    <section id="impose_a_set_of_options_using_a_sample_plugin">
+      <title>Impose a Set of Options Using a Plugin</title>
+      <p id="p_hsq_dgk_54b">A set of sample plugins can be found at <xref
+          href="https://github.com/oxygenxml/web-author-sample-plugins" format="html"
+          scope="external"/>. It contains a JavaScript-based sample plugin called
+          <term>web-author-impose-options</term> that provides an example of how you can impose a
+        set of options for <ph keyref="webappProduct"/>.</p>
+    </section>
+  </body>
+</topic>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-author-op-SurroundWithFragmentOperation-arguments" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Arguments of SurroundWithFragmentOperation </title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_u41_dgk_54b">
+      <dl class="- topic/dl " id="dl_v41_dgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_w41_dgk_54b">
+          <dt class="- topic/dt "><i class="+ topic/ph hi-d/i ">fragment</i></dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_x41_dgk_54b">The XML fragment that will surround the selection. For example, consider the
+              fragment:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_y41_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;F&gt;
+   &lt;A&gt;&lt;/A&gt;
+   &lt;B&gt;
+     &lt;C&gt;&lt;/C&gt;
+   &lt;/B&gt;
+&lt;/F&gt;</codeblock></p>
+            <p class="- topic/p " id="p_z41_dgk_54b">and the
+              document:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ap1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;doc&gt;
+  &lt;X&gt;&lt;/X&gt;
+  &lt;Y&gt;&lt;/Y&gt;
+  &lt;Z&gt;&lt;/Z&gt;
+&lt;doc&gt;</codeblock></p>
+            <p class="- topic/p " id="p_bp1_dgk_54b">Considering the selected content to be surrounded is the sequence of elements
+                <codeph class="+ topic/ph pr-d/codeph ">X</codeph> and <codeph class="+ topic/ph pr-d/codeph ">Y</codeph>, then the result
+              is:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_cp1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;doc&gt;
+   &lt;F&gt;
+      &lt;A&gt;
+         &lt;X&gt;&lt;/X&gt;
+         &lt;Y&gt;&lt;/Y&gt;
+      &lt;/A&gt;
+      &lt;B&gt;
+        &lt;C&gt;&lt;/C&gt;
+      &lt;/B&gt;
+   &lt;/F&gt; 
+  &lt;Z&gt;&lt;/Z&gt;
+&lt;doc&gt;</codeblock></p>
+            <p class="- topic/p " id="p_dp1_dgk_54b">Since the element <codeph class="+ topic/ph pr-d/codeph ">A</codeph> was the first leaf in the fragment, it received
+              the selected content. The fragment was then inserted in the place of the
+              selection.</p>
+            <note class="- topic/note " id="note_ep1_dgk_54b">If the first leaf is not the desired location for the surrounded fragment, you can
+              use <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/commons/operations/InsertOrReplaceFragmentOperation.html" scope="external"><?ditaot usertext?>ro.sync.ecss.extensions.commons.operations.InsertOrReplaceFragmentOperation</xref>
+              and set the following arguments:<p class="- topic/p " id="p_fp1_dgk_54b">
+                <dl class="- topic/dl " id="dl_gp1_dgk_54b">
+                  <dlentry class="- topic/dlentry " id="dlentry_hp1_dgk_54b">
+                    <dt class="- topic/dt ">fragment</dt>
+                    <dd class="- topic/dd ">The XML fragment that will surround the selection. Use the
+                        <codeph class="+ topic/ph pr-d/codeph ">${selection}</codeph> editor variable in the location you want to
+                      place the surrounded fragment.</dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_ip1_dgk_54b">
+                    <dt class="- topic/dt ">schemaAware</dt>
+                    <dd class="- topic/dd ">Set it to <i class="+ topic/ph hi-d/i ">false</i> to avoid moving the fragment if it is not valid at
+                      the given location.</dd>
+                  </dlentry>
+                </dl>
+              </p></note>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_jp1_dgk_54b">
+          <dt class="- topic/dt "><i class="+ topic/ph hi-d/i ">schemaAware</i></dt>
+          <dd class="- topic/dd "><ph class="- topic/ph ">This argument applies only on the surround with element
+        operation and controls whether or not the insertion is valid, based upon the schema. If the
+        insertion is not valid, then wrapping action will be broken up into smaller intervals until
+        the wrapping action is valid. For example, if you try to wrap a <i class="+ topic/ph hi-d/i ">paragraph</i> element
+        with a <i class="+ topic/ph hi-d/i ">bold</i> element, it would not be valid, so the operation will wrap the text
+        inside the paragraph instead, since it would be valid at that position.</ph><note class="- topic/note ">If a
+              selection exists, the surround with fragment operation is not schema
+            aware.</note></dd>
+        </dlentry>
+      </dl>
+    </p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-default-author-operations.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Built-in Author Mode Operations</linktext></link><link class="- topic/link " format="dita" href="dg-author-op-InsertFragmentOperation-arguments.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Arguments of InsertFragmentOperation</linktext></link><link class="- topic/link " format="dita" href="addCustomActionHowTo.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Adding a Custom Operation to an Existing Framework</linktext></link></linkpool></related-links></topic>

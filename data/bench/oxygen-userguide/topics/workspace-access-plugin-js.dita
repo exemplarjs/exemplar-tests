@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="workspace-access-plugin-js" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Workspace Access Plugin Extension (JavaScript-Based)</title>
+  <shortdesc class="- topic/shortdesc ">This is a JavaScript-based <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref>
+    extension that allows you to contribute actions to the main menu and toolbars, create custom
+    views, interact with the application workspace, make modifications to opened documents, and add
+    listeners for various events. </shortdesc>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Plugin extensions<indexterm class="- topic/indexterm ">Workspace Access
+          (JavaScript-based)</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Workspace Access (JavaScript-based) plugin extension</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_eh2_dgk_54b">This extension can use the same API as the <xref class="- topic/xref " href="workspace-access-plugin.dita" type="concept"><?ditaot usertext?>Workspace Access plugin extension<?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> allows you to     contribute actions to the main menu and toolbars, create custom views, interact with the     application workspace, make modifications to opened documents, and add listeners for various     events.</desc></xref>, but the implementation is JavaScript-based and
+      uses the bundled <xref class="- topic/xref " format="html" href="https://github.com/mozilla/rhino" scope="external"><?ditaot usertext?>Rhino</xref> library to create and work with Java API from
+      the JavaScript code.</p>
+    <p class="- topic/p " id="custom_plugin_folder">First, you need to create a custom plugin folder inside the
+        <b class="+ topic/ph hi-d/b ">plugins</b> folder (for example, <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/plugins/myPlugin</filepath>). This
+      folder will contain your custom <term class="- topic/term ">plugin</term> descriptor file
+        (<filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath>) and all other resources for the plugin.</p>
+    <p class="- topic/p " id="p_fh2_dgk_54b">The <term class="- topic/term ">plugin</term> descriptor file (named <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath>) needs to
+      reference a JavaScript file, as in the following
+      example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_gh2_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;!DOCTYPE plugin PUBLIC "-//Oxygen Plugin" "../plugin.dtd"&gt;
+&lt;plugin
+ id="unique.id.value"
+ name="Add Action To DITA Maps Manager popup-menu"
+ description="Plugin adds action to DITA Maps Manager contextual menu."
+ version="1.0"
+ vendor="Syncro Soft"
+ class="ro.sync.exml.plugin.Plugin"
+ classLoaderType="preferReferencedResources"&gt;
+ &lt;extension type="WorkspaceAccessJS" href="wsAccess.js"/&gt;
+&lt;/plugin&gt;</codeblock>In
+      the example above, the JavaScript file <filepath class="+ topic/ph sw-d/filepath ">wsAccess.js</filepath> (located in <xref class="- topic/xref " format="dita" href="#workspace-access-plugin-js/custom_plugin_folder" type="p"><?ditaot usertext?>your custom plugin
+        folder</xref>) will be called. This JavaScript file needs to have two JavaScript methods
+      defined inside. Methods that will be called when the application starts and when it
+      ends:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_hh2_dgk_54b" outputclass="language-javascript" xml:space="preserve">function applicationStarted(pluginWorkspaceAccess) {
+..........
+}
+
+function applicationClosing(pluginWorkspaceAccess) {
+..........
+}</codeblock></p>
+    <p class="- topic/p " id="p_ih2_dgk_54b">With regard to the <codeph class="+ topic/ph pr-d/codeph ">applicationStarted</codeph> callback, besides
+      using the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/exml/workspace/api/standalone/StandalonePluginWorkspace.html" scope="external"><?ditaot usertext?><term class="- topic/term ">StandalonePluginWorkspace</term></xref> API with the
+        <codeph class="+ topic/ph pr-d/codeph ">pluginWorkspaceAccess</codeph> parameter, you can also use a globally defined field
+      called <codeph class="+ topic/ph pr-d/codeph ">jsDirURL</codeph> that points to the folder where the JavaScript file is
+      located.</p>
+    <note class="- topic/note " id="note_ar4_sbz_3dc" type="important">For security reasons, if a plugin's
+        <term class="- topic/term ">applicationStarted</term> callback delays the startup of the entire application by
+      more than 15 seconds, it will continue to be loaded on a separate thread and may no longer
+      properly contribute UI customizations.</note>
+    <p class="- topic/p " id="p_jh2_dgk_54b">Below is a much larger example with a JavaScript Workspace Access <term class="- topic/term ">plugin</term>
+      extension implementation that adds a new action in the contextual menu<ph class="- topic/ph " product="author editor authorEclipse editorEclipse"> of the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>
+          view</xref></ph>. The action starts the <filepath class="+ topic/ph sw-d/filepath ">notepad.exe</filepath> application and
+      passes the reference to the currently selected <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement> to
+      it.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_kh2_dgk_54b" outputclass="language-javascript" xml:space="preserve">function applicationStarted(pluginWorkspaceAccess) {
+ Packages.java.lang.System.err.println("Application started "
+      + pluginWorkspaceAccess);
+ edChangedListener = {
+  /*Called when a DITA Map is opened*/
+   editorOpened: function (editorLocation) {
+   Packages.java.lang.System.err.println("\nrunning " + editorLocation);
+  /*Get the opened DITA Map*/
+   editor = pluginWorkspaceAccess.getEditorAccess(editorLocation, 
+   Packages.ro.sync.exml.workspace.api.PluginWorkspace.DITA_MAPS_EDITING_AREA);
+   ditaMapPage = editor.getCurrentPage();
+  /*Add listener called when right-click is done in the DITA Maps manager*/
+   customizerObj = {
+   customizePopUpMenu: function (popUp, ditaMapDocumentController) {
+   Packages.java.lang.System.err.println("RIGHT CLICK" + popUp);
+   tree = ditaMapPage.getDITAMapTreeComponent();
+  /*Selected tree path*/
+   sel = tree.getSelectionPath();
+   if (sel != null) {
+   selectedElement = sel.getLastPathComponent();
+  /*Reference attribute*/
+   href = selectedElement.getAttribute("href");
+   if (href != null) {
+     try {
+  /*Create absolute reference*/
+   absoluteRef = new Packages.java.net.URL(selectedElement.getXMLBaseURL(), 
+           href.getValue());
+   Packages.java.lang.System.err.println("Computed absolute reference "
+         + absoluteRef);
+   mi = new Packages.javax.swing.JMenuItem("Run notepad");
+        popUp.add(mi);
+        actionPerfObj = {
+        actionPerformed: function (e) {
+          try {
+           Packages.java.lang.Runtime.getRuntime().exec("notepad.exe " 
+               + pluginWorkspaceAccess.getUtilAccess().locateFile(absoluteRef));
+          }
+        catch (e1) {
+         e1.printStackTrace();
+          }
+         }
+        }
+   mi.addActionListener(new JavaAdapter(Packages.java.awt.event.ActionListener, 
+            actionPerfObj));
+       }
+       catch (e1) {
+        Packages.java.lang.System.err.println(e1);
+       }
+      }
+     }
+    }
+   }
+   
+   ditaMapPage.setPopUpMenuCustomizer(new Packages.ro.sync.exml.workspace.api.
+editor.page.ditamap.DITAMapPopupMenuCustomizer(customizerObj));
+  }
+ }
+   edChangedListener = new JavaAdapter(Packages.ro.sync.exml.workspace.api.
+listeners.WSEditorChangeListener, edChangedListener);
+   pluginWorkspaceAccess.addEditorChangeListener(
+   edChangedListener,
+   Packages.ro.sync.exml.workspace.api.PluginWorkspace.DITA_MAPS_EDITING_AREA);
+}
+
+ function applicationClosing(pluginWorkspaceAccess) {
+   Packages.java.lang.System.err.println("Application closing "
+        + pluginWorkspaceAccess);
+}</codeblock></p>
+    <section class="- topic/section " id="section_m3r_12p_thb">
+      <title class="- topic/title ">Declaring Multiple Modules</title>
+      <p class="- topic/p " id="p_lh2_dgk_54b">JavaScript-based plugins can include multiple modules of JavaScript
+        files in the plugin. In those files, you can declare functions that can be used in the main
+          <term class="- topic/term ">WorkspaceAccessJS</term> JavaScript file. Thus, you can use those external script
+        files as a library of functions. The modules must be declared in the plugin descriptor file
+          (<filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath>).</p>
+      <p class="- topic/p " id="p_mh2_dgk_54b">For
+        example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_nh2_dgk_54b" outputclass="language-javascript" xml:space="preserve">&lt;!DOCTYPE plugin PUBLIC "-//Oxygen Plugin" "../plugin.dtd"&gt;
+&lt;plugin
+ id="unique.id.value"
+ name="Add Action To DITA Maps Manager popup-menu"
+ description="Plugin adds action to DITA Maps Manager contextual menu."
+ version="1.0"
+ vendor="Syncro Soft"
+ class="ro.sync.exml.plugin.Plugin"
+ classLoaderType="preferReferencedResources"&gt;
+ &lt;extension type="WorkspaceAccessJS" href="wsAccess.js"/&gt;
+ &lt;extension type="WorkspaceAccessJSModule" href="wsAccessModule1.js"/&gt;
+ &lt;extension type="WorkspaceAccessJSModule" href="wsAccessModule2.js"/&gt;
+&lt;/plugin&gt;</codeblock></p>
+    </section>
+    <p class="- topic/p " id="p_oh2_dgk_54b">For more information and some samples, see <xref class="- topic/xref " format="html" href="https://github.com/oxygenxml/wsaccess-javascript-sample-plugins" scope="external"><?ditaot usertext?>GitHub Project with Multiple Workspace Access JavaScript-Based Plugin
+        Samples</xref>.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="pluginTypes.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Types of Plugin Extensions Available with the SDK</linktext></link><link class="- topic/link " format="dita" href="workspace-access-plugin.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="previous" scope="local" type="concept"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Workspace Access Plugin Extension</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> allows you to     contribute actions to the main menu and toolbars, create custom views, interact with the     application workspace, make modifications to opened documents, and add listeners for various     events.</desc></link><link class="- topic/link " format="dita" href="trusted-hosts-plugin-extension.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Trusted Hosts Plugin Extension</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> can be used by     developers to automatically allow or reject remote connections that <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> would     normally ask the user for confirmation.</desc></link></linkpool></related-links></topic>

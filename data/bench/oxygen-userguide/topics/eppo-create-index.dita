@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Task//EN?><?doctype-system task.dtd?><task xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic task/task " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="eppo-create-index" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Creating an Index in DITA</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Index creation</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <taskbody class="- topic/body task/taskbody ">
+    <context class="- topic/section task/context ">
+      <p class="- topic/p " id="p_z5l_dgk_54b">In DITA, indexes are created from <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">indexterm</xmlelement> elements. You can
+        insert index term elements in the following:<ul class="- topic/ul " id="ul_tf2_tr1_bq">
+          <li class="- topic/li " id="li_avl_dgk_54b"><b class="+ topic/ph hi-d/b ">The header of a topic:</b> In paginated media, such as a printed book or a PDF,
+            this results in an index entry that points to the page where the topic starts, even if
+            it is not the page in which the indexed term occurs. </li>
+          <li class="- topic/li " id="li_bvl_dgk_54b"><b class="+ topic/ph hi-d/b ">In the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement> element in a map that references the
+              topic:</b> This applies those index terms to that topic only when used in that map,
+            allowing you to index topics differently in various publications. In paginated media,
+            index entries point to the page where the topic starts.</li>
+          <li class="- topic/li " id="li_cvl_dgk_54b"><b class="+ topic/ph hi-d/b ">In the body of a topic:</b> In paginated media, this results in an index entry that
+            points to the page where the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">indexterm</xmlelement> element occurs, even if
+            that is not the page where the topic starts.</li>
+        </ul></p>
+      <p class="- topic/p " id="p_dvl_dgk_54b">To add index terms to the text of a topic of the topic header, <xref class="- topic/xref " href="eppo-edit-topics.dita" keyref="dita_edit-topics" type="topic"><?ditaot usertext?>create the elements as you normally would in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></xref>. To add index terms to a map, open the map in the editor and
+        add the elements, as you normally would, in a topic.</p>
+      <p class="- topic/p " id="p_evl_dgk_54b">In some media, indexes will be generated automatically when index entries are found in the
+        source. For other media, such as books, you may need to tell DITA where to place the index.
+        For instance, to add an index to a <xref class="- topic/xref " href="../glossary/bookmap.dita" keyref="glossentry_bookmap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">bookmap</term></xref>, you need to add an <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">indexlist</xmlelement> element to the
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">backmatter</xmlelement> of the book.</p>
+    </context>
+    <steps class="- topic/ol task/steps ">
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Open your <xref class="- topic/xref " href="eppo-create-book-map.dita" keyref="dita_book-map" type="task"><?ditaot usertext?><term class="- topic/term ">bookmap</term></xref> in the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+            Manager</uicontrol></xref>.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Right-click the <term class="- topic/term ">bookmap</term> and select <menucascade class="+ topic/ph ui-d/menucascade ">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Append Child</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Backmatter</uicontrol>
+          </menucascade>.</cmd>
+        <stepresult class="- topic/itemgroup task/stepresult ">The <xref class="- topic/xref " href="dita-insert-topic-ref.dita#dita-insert-topic-ref" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Reference</uicontrol> dialog box</xref> appears.</stepresult>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert and Close</uicontrol> to insert the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">backmatter</xmlelement>
+          element.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Right-click the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">backmatter</xmlelement> element and create a
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">booklists</xmlelement> element using <menucascade class="+ topic/ph ui-d/menucascade ">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Append Child</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Book Lists</uicontrol>
+          </menucascade>.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Use the same steps to create an <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">indexlist</xmlelement> element. </cmd>
+      </step>
+    </steps>
+    <result class="- topic/section task/result ">
+      <note class="- topic/note " id="note_fvl_dgk_54b" type="caution">Adding <i class="+ topic/ph hi-d/i ">index</i> entries and an <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">indexlist</xmlelement>
+        to your project creates an instruction to the DITA publishing routines to create an index.
+        There is no guarantee that all DITA output types or third-party customizations obey that
+        instruction or create the index the way you want it. Modifying the output may be necessary
+        to get the result you want. </note>
+    </result>
+  </taskbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="eppo-manage-map.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Managing DITA Maps</linktext></link><link class="- topic/link " format="dita" href="eppo-create-toc.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Generating a Table of Contents in DITA</linktext></link><link class="- topic/link " format="dita" href="dita-map-resolve-references-through-catalog.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Resolving Topic References Through an XML Catalog</linktext></link></linkpool></related-links></task>

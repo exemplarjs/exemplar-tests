@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="configure-exist-datasource" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Configure an eXist Connection Manually</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Databases<indexterm class="- topic/indexterm ">Connections<indexterm class="- topic/indexterm ">eXist<indexterm class="- topic/indexterm ">Manual
+                configuration</indexterm></indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">eXist database<indexterm class="- topic/indexterm ">Manual configuration</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <note class="- topic/note " id="note_ckx_cgk_54b" type="attention">For this manual procedure, you need to already have
+      an <term class="- topic/term ">eXist</term> database server installed. Also, <ph class="- topic/ph "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> has been tested to work with the latest stable
+          <term class="- topic/term ">eXist</term> version (version 6). It might work with previous <term class="- topic/term ">eXist</term>
+        versions, but they have not been tested and cannot be guaranteed to be compatible.</ph></note>
+    <note class="- topic/note " id="note_dkx_cgk_54b" type="tip">There is an easier way to configure an <term class="- topic/term ">eXist</term>
+      database connection using a built-in wizard. For more information, see <xref class="- topic/xref " href="how-to-exist.dita" type="topic"><?ditaot gentext?>How to Configure an eXist Connection Using the Built-in Wizard</xref>.</note>
+    <section class="- topic/section " id="step_1_configure_exist_data_source_drivers">
+      <title class="- topic/title ">Step 1: Configure eXist Data Source Drivers</title>
+      <p class="- topic/p " id="p_ekx_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> supports <term class="- topic/term ">eXist</term> database server
+        versions up to and including version 5.0. To configure a data source for an
+          <term class="- topic/term ">eXist</term> database, follow these steps:<ol class="- topic/ol " id="ol_fkx_cgk_54b">
+          <li class="- topic/li " id="li_gkx_cgk_54b"><ph class="- topic/ph "><ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>Open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and
+        go to <uicontrol class="+ topic/ph ui-d/uicontrol ">Data Sources</uicontrol>.</ph>
+          </li>
+          <li class="- topic/li " id="li_hkx_cgk_54b"><ph class="- topic/ph ">Click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Add16.png" placement="inline"/>New</uicontrol>
+        button in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Data Sources</uicontrol> panel.</ph>
+          </li>
+          <li class="- topic/li " id="li_ikx_cgk_54b"><ph class="- topic/ph ">Enter a unique name for the data source.</ph>
+          </li>
+          <li class="- topic/li " id="li_jkx_cgk_54b">Select <i class="+ topic/ph hi-d/i ">eXist</i> from the driver <uicontrol class="+ topic/ph ui-d/uicontrol ">Type</uicontrol>
+            drop-down menu. </li>
+          <li class="- topic/li " id="li_kkx_cgk_54b">Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Add Files</uicontrol> button to add the
+              <term class="- topic/term ">eXist</term> driver files. <itemgroup class="- topic/itemgroup ">The following driver files should be added
+              and they are found in the installation directory of the <term class="- topic/term ">eXist</term> database
+              server. Make sure you copy the files from the installation of the <term class="- topic/term ">eXist</term>
+              server where you want to connect from <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.<p class="- topic/p " id="p_lkx_cgk_54b">
+                <ul class="- topic/ul " id="ul_mkx_cgk_54b">
+                  <li class="- topic/li " id="li_nkx_cgk_54b">The <filepath class="+ topic/ph sw-d/filepath ">exist.jar</filepath> file located in the
+                    base directory (if present, depending on the server version).</li>
+                  <li class="- topic/li " id="li_okx_cgk_54b">All JAR files in the <filepath class="+ topic/ph sw-d/filepath ">lib/core/</filepath>
+                    directory (if present) or all JAR files located in the <filepath class="+ topic/ph sw-d/filepath ">lib</filepath>
+                    directory except for the JAR libraries with the pattern
+                      <filepath class="+ topic/ph sw-d/filepath ">log4j-*.jar</filepath>, which may interfere with the logging in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.</li>
+                </ul>
+              </p></itemgroup></li>
+          <li class="- topic/li " id="li_qkx_cgk_54b"><ph class="- topic/ph ">Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> button to finish the data source
+        configuration.</ph>
+          </li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="step_2_configure_an_exist_connection">
+      <title class="- topic/title ">Step 2: Configure an eXist Connection</title>
+      <p class="- topic/p " id="p_rkx_cgk_54b">To configure a connection to an <term class="- topic/term ">eXist</term> database, follow
+        these steps:<ol class="- topic/ol " id="ol_skx_cgk_54b">
+          <li class="- topic/li " id="li_tkx_cgk_54b"><ph class="- topic/ph "><ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>Open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and
+        go to <uicontrol class="+ topic/ph ui-d/uicontrol ">Data Sources</uicontrol>.</ph></li>
+          <li class="- topic/li " id="li_ukx_cgk_54b"><ph class="- topic/ph ">Click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Add16.png" placement="inline"/>New</uicontrol> button in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Connections</uicontrol> panel.</ph></li>
+          <li class="- topic/li " id="li_vkx_cgk_54b"><ph class="- topic/ph ">Enter a unique name for the connection.</ph></li>
+          <li class="- topic/li " id="li_wkx_cgk_54b">Select a previously configured <term class="- topic/term ">eXist</term> data source from
+            the <uicontrol class="+ topic/ph ui-d/uicontrol ">Data Source</uicontrol> drop-down menu.</li>
+          <li class="- topic/li " id="li_xkx_cgk_54b">Enter the connection details:<ol class="- topic/ol " id="ol_ykx_cgk_54b">
+              <li class="- topic/li " id="li_zkx_cgk_54b">Set the URI to the installed <term class="- topic/term ">eXist</term> engine in the
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">XML DB URI</uicontrol> field.</li>
+              <li class="- topic/li " id="li_alx_cgk_54b">Set the user name in the <uicontrol class="+ topic/ph ui-d/uicontrol ">User</uicontrol>
+                field.</li>
+              <li class="- topic/li " id="li_blx_cgk_54b">Set the password in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Password</uicontrol>
+                field.</li>
+              <li class="- topic/li " id="li_clx_cgk_54b">
+                <p class="- topic/p " id="p_dlx_cgk_54b">Enter the start collection in the
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">Collection</uicontrol> field.</p>
+                <p class="- topic/p " id="p_elx_cgk_54b"><term class="- topic/term ">eXist</term> organizes all documents in hierarchical
+                  collections. Collections are like directories. They are used to group related
+                  documents together. This text field allows the user to set the default collection
+                  name.</p>
+              </li>
+            </ol></li>
+          <li class="- topic/li " id="li_flx_cgk_54b"><ph class="- topic/ph ">Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> button to finish the
+        connection configuration.</ph></li>
+          <li class="- topic/li " id="li_glx_cgk_54b">To view your connection, go to the <xref class="- topic/xref " href="relational-database-explorer.dita#relational-database-explorer" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Data
+                Source Explorer</uicontrol> view</xref>
+            <ph class="- topic/ph ">(if the view is not displayed, it can be opened by selecting
+        it from the <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Window</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Show View</uicontrol>
+        </menucascade> menu)</ph> or switch to the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Database</uicontrol>
+            <xref class="- topic/xref " href="../glossary/perspective.dita" keyref="glossentry_perspective" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse" type="glossentry"><?ditaot usertext?><term class="- topic/term ">perspective</term></xref>.</li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="section_hh4_ls2_w5b">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_gxf_ns2_w5b">For more information about running XQuery against an <term class="- topic/term ">eXist</term>
+        XML database, watch our video demonstration:</p>
+    </section>
+    <p class="- topic/p " id="p_ygh_4s2_w5b"><object class="- topic/object " data="https://www.youtube.com/embed/Yoc5h1zSddA" height="250" outputclass="iframe" width="450">
+        <param class="- topic/param " name="allowfullscreen" value="true"/>
+      </object></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="configure-exist.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse editor editorEclipse author authorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Configuring an eXist Database Connection</linktext></link><link class="- topic/link " format="dita" href="how-to-exist.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse editor editorEclipse author authorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Configure an eXist Connection Using the Built-in Wizard</linktext></link></linkpool></related-links></topic>

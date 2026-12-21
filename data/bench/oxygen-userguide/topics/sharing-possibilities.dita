@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="sharing-possibilities" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Sharing Application Settings</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Sharing settings</indexterm>
+        <indexterm class="- topic/indexterm ">Sharing project level options</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_yyr_bgk_54b">There are a variety of ways that you can share the settings in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> with
+      other members of your team so that you all use a common set of options. This topic describes
+      various possibilities.</p>
+    <section class="- topic/section " id="share_settings_through_a_project_file">
+      <title class="- topic/title ">Share Settings Through a Project File</title>
+      <p class="- topic/p " id="p_zyr_bgk_54b">Most of the preference pages in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> include a <xref class="- topic/xref " href="../glossary/project-options.dita" keyref="glossentry_project-options" linking="none" product="author developer editor json" type="glossentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Project Options</uicontrol></xref> button
+        that allows you to pass changes to the settings to the current project file that is opened
+        in the <xref class="- topic/xref " href="using-the-project-view.dita#using-the-project-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Project</uicontrol> view</xref>. That project file can then be shared with
+        other users. For instance, if your project file is saved on a version control system (such
+        as SVN, CVS, or Source Safe) or in a shared folder, your team will have access to the same
+        option configuration that you stored in the project file.</p>
+      <p class="- topic/p " id="p_azr_bgk_54b">For more information about sharing projects, see <xref class="- topic/xref " href="sharing-projects.dita#sharing-projects" type="topic"><?ditaot gentext?>Sharing a Project - Team Collaboration</xref>.</p>
+    </section>
+    <section class="- topic/section " id="share_settings_by_exportingimporting_global_optio">
+      <title class="- topic/title ">Share Settings by Exporting/Importing Global Options</title>
+      <p class="- topic/p " id="p_bzr_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes actions in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol> menu that
+        allow you to export and import the <xref class="- topic/xref " href="../glossary/global-options.dita" keyref="glossentry_global-options" linking="none" product="author developer editor json" type="glossentry"><?ditaot usertext?>global
+          settings</xref>. The <uicontrol class="+ topic/ph ui-d/uicontrol ">Export Global Options</uicontrol> action will save the
+        global settings as an XML properties file. You can then share those settings with others by
+        using the <uicontrol class="+ topic/ph ui-d/uicontrol ">Import Global Options</uicontrol> action to import that properties file
+        on their computer.</p>
+      <p class="- topic/p " id="p_czr_bgk_54b">For more information about global options, see <xref class="- topic/xref " href="import-export-preferences.dita#import-export-preferences" type="topic"><?ditaot gentext?>Importing/Exporting/Resetting Global Options</xref>.</p>
+    </section>
+    <section class="- topic/section " id="share_settings_with_a_custom_options_file_during_">
+      <title class="- topic/title ">Share Settings with a Custom Options File During Installation</title>
+      <p class="- topic/p " id="p_dzr_bgk_54b">When <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> in installed, all the settings are set to default values. You
+        can customize the set of default values by creating an XML <i class="+ topic/ph hi-d/i ">options file</i> that you will
+        use when installing <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> on each computer. You can then copy the XML
+        options file to the installation directory or specify its path in a startup parameter.</p>
+      <p class="- topic/p " id="p_ezr_bgk_54b" product="author developer editor">For more information about creating
+        and referencing a custom options file, see <xref class="- topic/xref " href="default-options.dita#default-options" type="topic"><?ditaot gentext?>Customizing Default Options</xref>.</p>
+    </section>
+    <section class="- topic/section " id="share_settings_by_imposing_fixed_options_with_an_">
+      <title class="- topic/title ">Share Settings by Imposing Fixed Options with an API</title>
+      <p class="- topic/p " id="p_fzr_bgk_54b">The Maven-based <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_sdk.html" scope="external"><?ditaot usertext?>Oxygen XML SDK</xref> includes a sample <term class="- topic/term ">plugin</term> called
+          <b class="+ topic/ph hi-d/b ">ImposeOptions</b> that imposes a fixed set of options when the application starts. This
+        can be achieved by using the
+          <i class="+ topic/ph hi-d/i ">PluginWorkspaceProvider.getPluginWorkspace().setGlobalObjectProperty(key, value)</i>
+        API method.</p>
+      <p class="- topic/p " id="p_gzr_bgk_54b">For more information about this API, see <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/exml/workspace/api/PluginWorkspaceProvider.html#getPluginWorkspace--" scope="external"><?ditaot usertext?>PluginWorkspaceProvider Class</xref>.</p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links " product="author developer editor"><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="option-layers.dita" mapclass="- map/topicref " product="author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Configuring Options</linktext></link><link class="- topic/link " format="dita" href="preferences-storing.dita" mapclass="- map/topicref " product="author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Storing Global and Project Level Options</linktext></link><link class="- topic/link " format="dita" href="import-export-preferences.dita" mapclass="- map/topicref " product="author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Importing/Exporting/Resetting Global Options</linktext></link></linkpool>
+    <link class="- topic/link " href="sharing-projects.dita#sharing-projects" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Sharing a Project - Team Collaboration</linktext></link>
+    <link class="- topic/link " href="transformation-scenarios-sharing.dita#transformation-scenarios-sharing" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Sharing Transformation Scenarios</linktext></link>
+    <link class="- topic/link " href="validation-scenarios-sharing.dita#validation-scenarios-sharing" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Sharing Validation Scenarios</linktext></link>
+    <link class="- topic/link " href="default-options.dita#default-options" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Customizing Default Options</linktext></link>
+    <link class="- topic/link " href="import-export-preferences.dita#import-export-preferences" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Importing/Exporting/Resetting Global Options</linktext></link>
+    <link class="- topic/link " href="author-document-type-extension-sharing.dita#author-document-type-extension-sharing" product="author editor" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Sharing a Framework</linktext></link>
+  </related-links>
+</topic>

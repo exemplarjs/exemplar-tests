@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr-responsive-override-xslt-dita-xslt-import-sample" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Use XSLT Extension Points from a DITA-OT Plugin</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_kn4_cgk_54b">In this example, the main page footer is modified by adding copyright
+      information extracted from the DITA bookmap or by adding the output generation time. The first
+      use-case uses an <term class="- topic/term ">XSLT-Import</term> extension point while the second uses an
+        <term class="- topic/term ">XSLT-Parameter</term> extension point.</p>
+    <note class="- topic/note " id="note_ln4_cgk_54b">This customization is available as a GitHub project at: <xref class="- topic/xref " format="html" href="https://github.com/oxygenxml/com.oxygenxml.webhelp.responsive.custom.footer" scope="external"/>. </note>
+    <section class="- topic/section " id="section_edl_ycb_3z">
+      <title class="- topic/title ">Use Case 1: WebHelp <term class="- topic/term ">XSLT-Import</term> extension point to add copyright
+        information extracted from a DITA Bookmap</title>
+      <p class="- topic/p " id="p_mn4_cgk_54b">Suppose you want to customize the WebHelp Responsive main page by adding information about
+        the legal rights associated with the book in the footer (for example, copyright dates and
+        owner). This information is specified in the bookmap:</p>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_nn4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;bookrights&gt;            
+  &lt;copyrfirst&gt;
+    &lt;year&gt;2002&lt;/year&gt;
+  &lt;/copyrfirst&gt;
+  &lt;copyrlast&gt;
+    &lt;year&gt;2017&lt;/year&gt;
+  &lt;/copyrlast&gt;
+  &lt;bookowner&gt;
+    &lt;organization&gt;SyncRO Soft SRL&lt;/organization&gt;                
+  &lt;/bookowner&gt;
+&lt;/bookrights&gt;</codeblock>
+      <p class="- topic/p " id="p_on4_cgk_54b">
+        <fig class="- topic/fig " id="fig_f5m_bdb_3z">
+          <title class="- topic/title ">Example: Copyright Information Added in the WebHelp Footer</title>
+          <image class="- topic/image " href="../img/WH-XSLT-customization.png" id="image_h4x_prg_dx" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_pn4_cgk_54b">The XSLT stylesheet that generates the main page is located in:
+            <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>\plugins\com.oxygenxml.webhelp.responsive\xsl\mainFiles\createMainPage.xsl</filepath>.
+        This XSLT stylesheet declares the <codeph class="+ topic/ph pr-d/codeph ">copy_template</codeph> mode that processes the
+        main page template to expand its components. The <xref class="- topic/xref " href="html_page_templates.dita#html_page_templates/main-page" type="section"><?ditaot usertext?>main page template</xref>
+        declares a component for the footer section that looks like this:</p>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qn4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;div class=" footer-container text-center "&gt;
+  &lt;whc:include_html href="${webhelp.fragment.footer}"/&gt;
+&lt;/div&gt;</codeblock>
+      <p class="- topic/p " id="p_rn4_cgk_54b">In the following example, the extension stylesheet will add a template that matches this
+        component. It applies the default processing and adds the copyright information at the
+        end.</p>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_sn4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xsl:template match="*:div[contains(@class, 'footer-container')]" mode="copy_template"&gt;
+  &lt;!-- Apply the default processing --&gt;
+  &lt;xsl:next-match/&gt;
+    
+  &lt;!-- Add a div containing the copyright information --&gt;
+  &lt;div class="copyright_info"&gt;        
+      &lt;xsl:choose&gt;
+          &lt;!-- Adds the start-end years if they are defined --&gt;
+          &lt;xsl:when test="exists($toc/*:topicmeta/*:bookrights/*:copyrfirst) and 
+                              exists($toc/*:topicmeta/*:bookrights/*:copyrlast)"&gt;
+              &lt;span class="copyright_years"&gt;
+                 &amp;#xa9;&lt;xsl:value-of select="$toc/*:topicmeta/*:bookrights/*:copyrfirst"/&gt;
+                       -&lt;xsl:value-of select="$toc/*:topicmeta/*:bookrights/*:copyrlast"/&gt;
+              &lt;/span&gt;
+          &lt;/xsl:when&gt;
+            
+          &lt;!-- Adds only the first year if last is not defined. --&gt;
+          &lt;xsl:when test="exists($toc/*:topicmeta/*:bookrights/*:copyrfirst)"&gt;
+              &lt;span class="copyright_years"&gt;
+                 &amp;#xa9;&lt;xsl:value-of select="$toc/*:topicmeta/*:bookrights/*:copyrfirst"/&gt;
+              &lt;/span&gt;
+          &lt;/xsl:when&gt;
+      &lt;/xsl:choose&gt;
+                    
+        
+      &lt;xsl:if test="exists($toc/*:topicmeta/*:bookrights/*:bookowner/*:organization)"&gt;
+          &lt;span class="organization"&gt;
+              &lt;xsl:text&gt; &lt;/xsl:text&gt;&lt;xsl:value-of 
+                   select="$toc/*:topicmeta/*:bookrights/*:bookowner/*:organization"/&gt;
+              &lt;xsl:text&gt;. All rights reserved.&lt;/xsl:text&gt;
+          &lt;/span&gt;
+      &lt;/xsl:if&gt;
+  &lt;/div&gt;
+&lt;/xsl:template&gt;</codeblock>
+      <p class="- topic/p " id="p_tn4_cgk_54b">You can implement this functionality with a WebHelp extension plugin that uses the <xref class="- topic/xref " href="whr-responsive-override-xslt-dita-xslt-import.dita#whr-responsive-override-xslt-dita-xslt-import/xsl-creatMainPage" type="dlentry"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">com.oxygenxml.webhelp.xsl.createMainPage</b> extension point</xref>. This extension
+        point allows you to specify a customization stylesheet that will override the template
+        described above.</p>
+      <p class="- topic/p " id="first-procedure">To add this functionality as a DITA-OT plugin, follow these steps:<ol class="- topic/ol " id="ol_at4_wk1_dx">
+          <li class="- topic/li " id="li_un4_cgk_54b">In the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>\plugins\</filepath> folder,
+            create a folder for this plugin (for example,
+              <filepath class="+ topic/ph sw-d/filepath ">com.oxygenxml.webhelp.responsive.custom.footer</filepath>).</li>
+          <li class="- topic/li " id="li_vn4_cgk_54b">Create a <b class="+ topic/ph hi-d/b ">plugin.xml</b> file (in the folder you created in step 1) that specifies
+            the extension point and your customization stylesheet. For
+            example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_wn4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;plugin id="com.oxygenxml.webhelp.responsive.custom.footer"&gt;
+  &lt;feature extension="com.oxygenxml.webhelp.xsl.createMainPage"
+              file="custom_mainpage.xsl"/&gt;    
+&lt;/plugin&gt;</codeblock></li>
+          <li class="- topic/li " id="li_xn4_cgk_54b">Create your customization stylesheet (for example, <b class="+ topic/ph hi-d/b ">custom_mainpage.xsl</b>), and
+            edit it to override the template that produces the footer
+            section:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_yn4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xsl:template match="*:div[contains(@class, 'footer-container')]" mode="copy_template"&gt;
+  &lt;!-- Apply the default processing --&gt;
+  &lt;xsl:next-match/&gt;
+
+  &lt;!-- Add a div containing the copyright information --&gt;
+  &lt;div class="copyright_info"&gt;        
+      &lt;xsl:choose&gt;
+          &lt;!-- Adds the start-end years if they are defined --&gt;
+          &lt;xsl:when test="exists($toc/*:topicmeta/*:bookrights/*:copyrfirst) and 
+                        exists($toc/*:topicmeta/*:bookrights/*:copyrlast)"&gt;
+              &lt;span class="copyright_years"&gt;
+                 &amp;#xa9;&lt;xsl:value-of select="$toc/*:topicmeta/*:bookrights/*:copyrfirst"/&gt;
+                       -&lt;xsl:value-of select="$toc/*:topicmeta/*:bookrights/*:copyrlast"/&gt;
+              &lt;/span&gt;
+          &lt;/xsl:when&gt;
+            
+          &lt;!-- Adds only the first year if last is not defined. --&gt;
+          &lt;xsl:when test="exists($toc/*:topicmeta/*:bookrights/*:copyrfirst)"&gt;
+              &lt;span class="copyright_years"&gt;
+                 &amp;#xa9;&lt;xsl:value-of select="$toc/*:topicmeta/*:bookrights/*:copyrfirst"/&gt;
+              &lt;/span&gt;
+          &lt;/xsl:when&gt;
+      &lt;/xsl:choose&gt;
+                    
+        
+      &lt;xsl:if test="exists($toc/*:topicmeta/*:bookrights/*:bookowner/*:organization)"&gt;
+          &lt;span class="organization"&gt;
+              &lt;xsl:text&gt; &lt;/xsl:text&gt;&lt;xsl:value-of 
+                   select="$toc/*:topicmeta/*:bookrights/*:bookowner/*:organization"/&gt;
+              &lt;xsl:text&gt;. All rights reserved.&lt;/xsl:text&gt;
+          &lt;/span&gt;
+      &lt;/xsl:if&gt;
+  &lt;/div&gt;
+&lt;/xsl:template&gt;</codeblock></li>
+          <li class="- topic/li " id="li_zn4_cgk_54b" product="author developer editor authorEclipse developerEclipse editorEclipse">Use the <xref class="- topic/xref " href="ditamap-run-dita-ot-integrator-2.dita" keyref="ditamap-run-dita-ot-integrator" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Integrate/Install DITA-OT Plugins</uicontrol> transformation
+              scenario</xref> found in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Map</uicontrol> section in the <xref class="- topic/xref " href="configure-transformation-dialog.dita#configure-transformation-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Configure Transformation Scenario(s)</uicontrol> dialog box</xref>.</li>
+          
+          <li class="- topic/li " id="li_d44_cgk_54b" product="author developer editor authorEclipse developerEclipse editorEclipse">Run a
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Map WebHelp Responsive</uicontrol> transformation scenario to obtain
+            the customized side TOC.</li>
+          
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="section_hp1_phg_dx">
+      <title class="- topic/title ">Use-Case 2: WebHelp <term class="- topic/term ">XSLT-Parameter</term> Extension Point to Control if
+        Generation Time is Displayed in the Output</title>
+      <p class="- topic/p " id="p_f44_cgk_54b">Another possible customization for the main page is to add the
+        generation time in its footer. You can use an <term class="- topic/term ">XSLT-Parameter</term> extension point to
+        control whether or note this customization is active. In this case, you can use the <xref class="- topic/xref " href="whr-responsive-override-xslt-dita-xslt-import.dita#whr-responsive-override-xslt-dita-xslt-import/param-ext-point-xsl-creatMainPage" type="dlentry"><?ditaot usertext?><codeph class="+ topic/ph pr-d/codeph ">com.oxygenxml.webhelp.xsl.createMainPage.param</codeph> extension
+        point</xref>.</p>
+      <p class="- topic/p " id="p_g44_cgk_54b">
+        <fig class="- topic/fig " id="fig_wjy_ldz_2bb">
+          <title class="- topic/title ">Generation Time Added in the WebHelp Footer</title>
+          <image class="- topic/image " href="../img/WH-XSLT-customization-gen-date.png" id="image_jlh_hdz_2bb" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_h44_cgk_54b">To add this functionality, follow these steps:<ol class="- topic/ol " id="ol_i44_cgk_54b">
+          <li class="- topic/li " id="li_j44_cgk_54b">Create a DITA-OT plugin structure by following the first 3 steps in the <xref class="- topic/xref " format="dita" href="#whr-responsive-override-xslt-dita-xslt-import-sample" type="topic"><?ditaot usertext?>procedure
+              above</xref>. </li>
+          <li class="- topic/li " id="li_k44_cgk_54b">In the customization stylesheet that you just created (for example,
+              <b class="+ topic/ph hi-d/b ">custom_mainpage.xsl</b>), declare
+              <codeph class="+ topic/ph pr-d/codeph ">webhelp.footer.add.generation.time</codeph> as a global parameter and modify
+            the template by adding the following XSLT code at the
+            end.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_l44_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xsl:if test="$webhelp.footer.add.generation.time = 'yes'"&gt;
+    &lt;div class="generation_time"&gt;
+        Generation date: &lt;xsl:value-of select="format-dateTime(
+              current-dateTime(), '[h1]:[m01] [P] on [M01]/[D01]/[Y0001].')"/&gt;
+    &lt;/div&gt;    
+&lt;/xsl:if&gt;</codeblock></li>
+          <li class="- topic/li " id="li_m44_cgk_54b">Edit the <b class="+ topic/ph hi-d/b ">plugin.xml</b> file to specify the
+              <b class="+ topic/ph hi-d/b ">com.oxygenxml.webhelp.xsl.createMainPage.param</b> extension point and a custom
+            parameter file by adding the following
+            line:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_n44_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;feature extension="com.oxygenxml.webhelp.xsl.createMainPage.param" file="params.xml"/&gt;</codeblock></li>
+          <li class="- topic/li " id="li_o44_cgk_54b">Create a custom parameter file (for example, <b class="+ topic/ph hi-d/b ">params.xml</b>). It should look like
+            this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_p44_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;dummy&gt;
+    &lt;param name="webhelp.footer.add.generation.time" 
+        expression="${webhelp.footer.add.generation.time}"
+        if="webhelp.footer.add.generation.time"/&gt;    
+&lt;/dummy&gt;</codeblock></li>
+          <li class="- topic/li " id="li_q44_cgk_54b" product="author developer editor authorEclipse developerEclipse editorEclipse">Use the <xref class="- topic/xref " href="ditamap-run-dita-ot-integrator-2.dita" keyref="ditamap-run-dita-ot-integrator" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Integrate/Install DITA-OT Plugins</uicontrol> transformation
+              scenario</xref> found in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Map</uicontrol> section in the <xref class="- topic/xref " href="configure-transformation-dialog.dita#configure-transformation-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Configure Transformation Scenario(s)</uicontrol> dialog box</xref>.</li>
+          
+          <li class="- topic/li " id="li_u44_cgk_54b" product="author developer editor authorEclipse developerEclipse editorEclipse">Edit a
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Map WebHelp Responsive</uicontrol> transformation scenario and in the
+              <xref class="- topic/xref " href="dita-map-edit-parameters.dita#dita-map-edit-parameters" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab</xref>, specify the desired value (<i class="+ topic/ph hi-d/i ">yes</i>
+            or <i class="+ topic/ph hi-d/i ">no</i>) for your custom parameter
+              (<codeph class="+ topic/ph pr-d/codeph ">webhelp.footer.add.generation.time</codeph>).</li>
+          
+          <li class="- topic/li " id="li_w44_cgk_54b">Run the transformation scenario.</li>
+        </ol></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr-responsive-override-xslt-processing.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XSLT Extensions for WebHelp Responsive</linktext></link><link class="- topic/link " format="dita" href="whr-pt-xslt-import.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Use XSLT Extension Points from a Publishing Template</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " format="html" href="http://www.dita-ot.org/dev/extension-points/plugin-extension-points-xslt-import" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">[DITA-OT] <term class="- topic/term ">XSLT-Import</term> Extension Points</linktext></link>
+      <link class="- topic/link " format="html" href="http://www.dita-ot.org/dev/extension-points/plugin-extension-points-xslt-parameters" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">[DITA-OT] <term class="- topic/term ">XSLT-Parameter</term> Extension Points</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

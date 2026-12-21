@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Troubleshooting//EN?><?doctype-system troubleshooting.dtd?><troubleshooting xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic troubleshooting/troubleshooting " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic troubleshooting++task) (topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="scroll-function-not-working-on-notebook" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Scroll Function of my Notebook Trackpad is Not Working</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Trackpad scroll function doesn't work on Lenovo Thinkpad</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <troublebody class="- topic/body troubleshooting/troublebody ">
+    <condition class="- topic/section troubleshooting/condition " id="problem">
+      <title class="- topic/title ">Problem</title>
+      <p class="- topic/p " id="p_oxk_dgk_54b">I got a new notebook (<tm class="- topic/tm " tmtype="tm">Lenovo Thinkpad</tm> with Windows) and noticed that
+        the scroll function of my trackpad is not working in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.</p>
+    </condition>
+    <troubleSolution class="- topic/bodydiv troubleshooting/troubleSolution ">
+      <cause class="- topic/section troubleshooting/cause " id="cause">
+        <title class="- topic/title ">Cause</title>
+        <p class="- topic/p " id="p_pxk_dgk_54b">It is most likely a problem with the <tm class="- topic/tm " tmtype="tm">Synaptics</tm> trackpads.</p>
+      </cause>
+      <remedy class="- topic/section troubleshooting/remedy " id="solution">
+        <title class="- topic/title ">Solution</title>
+        <steps-informal class="- topic/section task/steps-informal ">
+          <p class="- topic/p " id="p_qxk_dgk_54b">Try adding the following lines to the <filepath class="+ topic/ph sw-d/filepath ">C:\Program
+              Files\Synaptics\SynTP\TP4table.dat</filepath> file (depending on your version of <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>). For example:
+            <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rxk_dgk_54b" outputclass="language-ini" product="author developer editor authorEclipse developerEclipse json" xml:space="preserve">*,*,oxygen20.1.exe,*,*,*,WheelStd,1,9
+*,*,oxygenAuthor20.1.exe,*,*,*,WheelStd,1,9
+*,*,oxygenDeveloper20.1.exe,*,*,*,WheelStd,1,9
+*,*,syncroSVNClient.exe,*,*,*,WheelStd,1,9
+*,*,diffDirs.exe,*,*,*,WheelStd,1,9
+*,*,diffFiles.exe,*,*,*,WheelStd,1,9</codeblock></p>
+        </steps-informal>
+      </remedy>
+    </troubleSolution>
+  </troublebody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="common-problems.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Misc Problems and Solutions</linktext></link><link class="- topic/link " format="dita" href="saxon-issues.dita" mapclass="- map/topicref " product="author developer editor author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Saxon 9.7 Transformer Issues</linktext></link><link class="- topic/link " format="dita" href="special-characters-replaced-with-square.dita" mapclass="- map/topicref " product="author developer editor json author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Special Characters are Replaced with a Square</linktext></link></linkpool></related-links></troubleshooting>

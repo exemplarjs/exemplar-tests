@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="bidi-support" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Special Character Support in Author Mode</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Author editing mode<indexterm class="- topic/indexterm ">Bidirectional text</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Bidirectional text in Author mode</indexterm>
+        <indexterm class="- topic/indexterm ">Author editing mode<indexterm class="- topic/indexterm ">Special characters</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Special characters in Author mode</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_p5y_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> offers support for bidirectional text, such as
+      Arabic or Hebrew languages that require right-to-left scripts, certain Asian languages (such
+      as <term class="- topic/term ">Devanagari</term>, <term class="- topic/term ">Bengali</term>, <term class="- topic/term ">Gurmukhi</term>,
+      <term class="- topic/term ">Gujarati</term>, <term class="- topic/term ">Oriya</term>, <term class="- topic/term ">Tamil</term>, <term class="- topic/term ">Telugu</term>,
+        <term class="- topic/term ">Kannada</term>, <term class="- topic/term ">Malayalam</term>, <term class="- topic/term ">Sinhala</term>, <term class="- topic/term ">Thai</term>,
+        <term class="- topic/term ">Khmer</term>), or other special characters (such as combining characters). To achieve
+      this, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> uses the <xref class="- topic/xref " format="html" href="http://www.unicode.org/reports/tr9/" scope="external"><?ditaot usertext?>Unicode Bidirectional Algorithm</xref>, as specified by the
+      Unicode Consortium. The text arrangement is similar to what you get in a modern HTML browser.
+      The final text layout is rendered according to the directional CSS properties matching the XML
+      elements and the Unicode directional formatting codes.</p>
+    <p class="- topic/p " id="p_q5y_bgk_54b">By default, when navigating bidirectional text with the arrow keys in
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, pressing the right arrow key moves the cursor in the
+      writing direction and the left arrow moves it in the opposite direction. However, if the <xref class="- topic/xref " href="caret-navigation.dita#caret-navigation/arrow-keys-writing-direction" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Arrow
+          keys move the cursor in the writing direction</uicontrol> option</xref> in the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Cursor Navigation</uicontrol> preferences page is not selected, pressing the
+      right arrow will simply move the cursor to the right (and the left arrow moves it to the
+      left), regardless of the text direction.</p>
+    <note class="- topic/note " id="note_r5y_bgk_54b" type="tip">If you experience performance issues when editing documents that contain
+      bidirectional text, you could try <ph class="- topic/ph " product="author editor">one of the following
+        solutions</ph>:<ul class="- topic/ul " id="ul_s5y_bgk_54b">
+        <li class="- topic/li " id="li_t5y_bgk_54b" product="author editor">The Eclipse plugin distribution of <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> is
+          faster than the standalone version when working with bidirectional text.</li>
+        <li class="- topic/li " id="li_u5y_bgk_54b">You could try changing the font. For example, you could try using
+            the<term class="- topic/term ">David</term> font in Hebrew content. If it is not already installed in your
+          operating system, this font is available at: <xref class="- topic/xref " format="html" href="https://www.microsoft.com/typography/fonts/family.aspx?FID=234" scope="external"/>. To change the font in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph>, go to <menucascade class="+ topic/ph ui-d/menucascade " product="author editor">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Appearance</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Fonts</uicontrol>
+          </menucascade>, and
+          change the font using the <xref class="- topic/xref " href="preferences-fonts.dita#preferences-fonts/author_default_font" product="author editor" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Author default font</uicontrol> option in the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Fonts</uicontrol> preferences page</xref>.</li>
+      </ul></note>
+    <section class="- topic/section " id="section_ddy_lr2_w5b">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_v5y_bgk_54b">For more information about the bidirectional text support in the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, watch our video demonstration:</p>
+      <p class="- topic/p " id="p_w5y_bgk_54b"><object class="- topic/object " data="https://www.youtube.com/embed/IC0ahH1IS7s" height="250" outputclass="iframe" width="450">
+          <param class="- topic/param " name="allowfullscreen" value="true"/>
+        </object></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="editing-xml-documents-author.dita" mapclass="- map/topicref " product="author editor authorEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing XML Documents in Author Mode</linktext></link><link class="- topic/link " format="dita" href="author-editing-mathml.dita" mapclass="- map/topicref " product="author editor authorEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing MathML Notations</linktext></link><link class="- topic/link " format="dita" href="author-editing-refreshing.dita" mapclass="- map/topicref " product="author editor authorEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Refreshing the Content</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="control-text-direction-markup.dita" mapclass="- map/topicref " product="author editor authorEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Controlling the Text Direction Using XML Markup</linktext></link><link class="- topic/link " format="dita" href="control-text-direction-dfc.dita" mapclass="- map/topicref " product="author editor authorEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Controlling the Text Direction Using the Unicode Direction Formatting Codes</linktext></link></linkpool></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="bidirectional-support.dita" product="author editor" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Special Character Support in Text Mode</linktext></link>
+      <link class="- topic/link " href="grid-bidi.dita" product="developer editor developerEclipse editorEclipse" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Special Character Support in Grid Mode</linktext></link>
+      <link class="- topic/link " href="unicode-toolbar.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Inserting Special Characters with the Character Map</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

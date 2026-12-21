@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><dita xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" ditaarch:DITAArchVersion="2.0"><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="set-parameter-in-startup-script" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Setting a Java Virtual Machine Parameter when Launching <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></title>
+    <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords "><indexterm class="- topic/indexterm ">Startup parameters</indexterm>
+        <indexterm class="- topic/indexterm ">Java VM parameters</indexterm></keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+    <p class="- topic/p " id="p_jks_bgk_54b">You can set Java Virtual Machine parameters (for example, if you want to increase the maximum
+      amount of memory available) for the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+      <xref class="- topic/xref " href="set-parameter-in-startup-script.dita#set-parameters-for-application-launchers" type="topic"><?ditaot usertext?>application launchers</xref> or <xref class="- topic/xref " href="set-parameter-in-startup-script.dita#set-parameters-command-line-scripts" type="topic"><?ditaot usertext?>command-line scripts</xref>. You can also create a <xref class="- topic/xref " href="set-parameter-in-startup-script.dita#custom-startup-parameters-file" type="topic"><?ditaot usertext?>custom startup
+        parameters file</xref>.</p>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="configure-application.dita" mapclass="- map/topicref bookmap/chapter " product="author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Configuring Oxygen XML Editor</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Description of all of the options that allow you to configure <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></desc></link><link class="- topic/link " format="dita" href="changing-user-interface-language.dita" mapclass="- map/topicref " product="author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Localizing the User Interface</linktext></link><link class="- topic/link " format="dita" href="increase-memory.dita" mapclass="- map/topicref " product="author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Increase the Amount of Available Memory</linktext></link><linkpool class="- topic/linkpool "><link class="- topic/link " format="dita" href="set-parameter-in-startup-script.dita#set-parameters-for-application-launchers" mapclass="- map/topicref " product="author developer editor svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Setting Parameters for the Application Launchers</linktext></link><link class="- topic/link " format="dita" href="set-parameter-in-startup-script.dita#set-parameters-command-line-scripts" mapclass="- map/topicref " product="author developer editor svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Setting Parameters in the Command-Line Scripts</linktext></link><link class="- topic/link " format="dita" href="set-parameter-in-startup-script.dita#custom-startup-parameters-file" mapclass="- map/topicref " product="author developer editor svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating Custom Startup Parameters File</linktext></link></linkpool></linkpool></related-links><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="set-parameters-for-application-launchers" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Setting Parameters for the Application Launchers</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Startup parameter<indexterm class="- topic/indexterm ">Application launcher
+          parameters</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <section class="- topic/section " id="increasing_the_amount_of_memory_that_uses_on_wind">
+      <title class="- topic/title ">Increasing the Amount of Memory that <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> Uses on Windows and
+        Linux</title>
+      <p class="- topic/p " id="p_kks_bgk_54b">For Windows and Linux installations of <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, the
+        startup launchers for the application and its executable internal tools (<uicontrol class="+ topic/ph ui-d/uicontrol ">Tree
+          Editor</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">XML Schema Regular Expressions Builder</uicontrol>,
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Large File Viewer</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">SVN Client</uicontrol>,
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Compare Directories</uicontrol>, and <uicontrol class="+ topic/ph ui-d/uicontrol ">Compare Files</uicontrol>)
+        include a default <filepath class="+ topic/ph sw-d/filepath ">.vmoptions</filepath> file in the installation directory that
+        contains some startup parameters (such the <b class="+ topic/ph hi-d/b ">-Xmx</b> parameter, which is used for
+        allocating memory for that particular application). If your installation contains these
+          <filepath class="+ topic/ph sw-d/filepath ">.vmoptions</filepath> files, you can edit the parameters in them so that the
+        applications will launch with your desired values. <b class="+ topic/ph hi-d/b ">However, if you re-install the
+          application, install an update for the application, or deploy it to other users or
+          machines, those parameters will be reset to their default values</b>.</p>
+      <p class="- topic/p " id="p_lks_bgk_54b">To increase the memory available to the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> application on Windows:<ol class="- topic/ol " id="ol_mks_bgk_54b">
+          <li class="- topic/li " id="li_nks_bgk_54b">Browse the installation directory of <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.</li>
+          <li class="- topic/li " id="li_oks_bgk_54b">Locate the <b class="+ topic/ph hi-d/b ">-Xmx</b> parameter in the <ph class="- topic/ph " product="editor"><filepath class="+ topic/ph sw-d/filepath ">oxygen<term class="- topic/term " keyref="minorVersion" product="author developer editor authorEclipse developerEclipse editorEclipse chemistry pdf-css webhelp-responsive ope license-server json">29.0</term>.vmoptions</filepath></ph> file. If it is located in a
+            directory where you do not have write access, copy the file to another folder (where you
+            do have write access), modify it there, and then copy it back to the original
+              location.<note class="- topic/note " id="note_pks_bgk_54b">The parameters from the
+                <filepath class="+ topic/ph sw-d/filepath ">.vmoptions</filepath> file are used when you start <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+              with the <i class="+ topic/ph hi-d/i ">oxygen</i> launcher (or with the desktop shortcut). If you use the
+              command-line script (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">oxygen.bat</xmlelement> or
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">oxygen.sh</xmlelement>), make sure you use the following procedure
+              instead: <xref class="- topic/xref " href="set-parameter-in-startup-script.dita#set-parameters-command-line-scripts" type="topic"><?ditaot gentext?>Setting Parameters in the Command-Line Scripts</xref>.</note><note class="- topic/note " id="note_qks_bgk_54b" type="tip">By default, the maximum memory available to the
+              application is about a quarter of the internal memory available on the machine. It is
+              recommended to not use more than half of your existing physical RAM.</note></li>
+          <li class="- topic/li " id="li_rks_bgk_54b">Restart <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>. Go to <menucascade class="+ topic/ph ui-d/menucascade ">
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Help</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">About</uicontrol>
+            </menucascade> and verify the amount of memory that is actually available (see the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">JVM Memory Used</uicontrol> in the last row in the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Copyright</uicontrol> tab). If <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> does not start and
+            you receive and error message saying that it could not start the JVM, decrease the
+              <b class="+ topic/ph hi-d/b ">-Xmx</b> parameter and try again.</li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="increasing_the_amount_of_memory_that_uses_on_os_x">
+      <title class="- topic/title ">Increasing the Amount of Memory that <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> Uses on macOS</title>
+      <p class="- topic/p " id="p_sks_bgk_54b">To increase the memory available to <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> on macOS:<ol class="- topic/ol " id="ol_tks_bgk_54b">
+          <li class="- topic/li " id="li_uks_bgk_54b">Create a file named <filepath class="+ topic/ph sw-d/filepath ">vmoptions.txt</filepath>.</li>
+          <li class="- topic/li " id="li_vks_bgk_54b">Add the <b class="+ topic/ph hi-d/b ">-Xmx</b> argument (or other Java VM arguments), one per
+            line, and do not add extra new lines at the beginning or end of the file. For
+            example:<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">-Xmx4g
+-Dcom.oxygenxml.editor.plugins.dir="$OXYGEN_HOME/plugins"</codeblock></li>
+          <li class="- topic/li " id="li_wks_bgk_54b">Make sure you save the file as plain text (in the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">TextEdit</uicontrol>, go to <menucascade class="+ topic/ph ui-d/menucascade ">
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Menu</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Format</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Make plain text</uicontrol>
+            </menucascade>) and copy the file to the <filepath class="+ topic/ph sw-d/filepath ">Contents</filepath> folder for the
+            main application launcher<ph class="- topic/ph " product="author developer editor"> (i.e. <filepath class="+ topic/ph sw-d/filepath " product="editor">Oxygen XML Editor.app/Contents</filepath>)</ph>. To show the <filepath class="+ topic/ph sw-d/filepath ">Contents</filepath>
+            folder for the application launcher, right-click (or
+                <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Command+Single-Click</shortcut></uicontrol>) the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> icon in <uicontrol class="+ topic/ph ui-d/uicontrol ">Finder</uicontrol>, and choose <uicontrol class="+ topic/ph ui-d/uicontrol ">Show
+              Package Contents</uicontrol>. </li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="setting-a-system-property">
+      <title class="- topic/title ">Setting a System Property</title>
+      <p class="- topic/p ">Depending on the operating system and type of installer, you can set a Java system property
+        in multiple ways:<ul class="- topic/ul " id="ul_lyb_cvh_zrb">
+          <li class="- topic/li "><b class="+ topic/ph hi-d/b ">[Windows/Linux Installer]</b> When installing the application on Windows or Linux
+            using the provided installation kit, you can create your own <xref class="- topic/xref " href="set-parameter-in-startup-script.dita#custom-startup-parameters-file" type="topic"><?ditaot usertext?>custom startup parameters file</xref> in
+            the installation folder.</li>
+          <li class="- topic/li "><b class="+ topic/ph hi-d/b ">[macOS Installer]</b> Create a file named <filepath class="+ topic/ph sw-d/filepath ">vmoptions.txt</filepath> in the
+              <filepath class="+ topic/ph sw-d/filepath ">Contents</filepath> folder within the application installation folder,
+            similarly to <xref class="- topic/xref " href="511fc75d5104c2ec8e40a9b65ba337bda4a744e9.dita#set-parameters-for-application-launchers/increasing_the_amount_of_memory_that_uses_on_os_x"><?ditaot usertext?>this procedure</xref>. Add each system property (or Java VM argument) on a separate
+            line. For
+            example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_vvz_1wh_zrb" outputclass="language-xml" xml:space="preserve">-DpropertyName1=value1
+-DpropertyName2=value2</codeblock></li>
+          <li class="- topic/li "><b class="+ topic/ph hi-d/b ">[Windows Linux/Mac Startup Scripts]</b> The application also contains startup
+            scripts in the installation folder. If you are using such scripts to start the
+            application, you can follow this procedure to set system properties for them: <xref class="- topic/xref " href="set-parameter-in-startup-script.dita#set-parameters-command-line-scripts" type="topic"><?ditaot gentext?>Setting Parameters in the Command-Line Scripts</xref>.</li>
+        </ul></p>
+      <p class="- topic/p " id="p_dls_bgk_54b">
+        <note class="- topic/note " id="note_uxf_cxh_zrb">You can also set a system property through a parameter prefixed
+          with <codeph class="+ topic/ph pr-d/codeph ">-Doxy</codeph> in the command line used to start the
+          application:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_els_bgk_54b" outputclass="language-ini" xml:space="preserve">oxygen25.1.exe "-Doxyproperty.name=value"</codeblock>but
+          this system property will be set immediately after the application starts and might not be
+          available if it is needed sooner.</note>
+      </p>
+      <p class="- topic/p ">To check the value for a system property, you can select <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Help</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">About</uicontrol>
+        </menucascade> from the main menu and look in the <uicontrol class="+ topic/ph ui-d/uicontrol ">System properties</uicontrol>
+        tab.</p>
+      <p class="- topic/p " id="p_gls_bgk_54b" product="author developer editor json">To view the list of <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> system properties, go to <xref class="- topic/xref " href="custom-system-properties.dita#custom-system-properties" type="topic"><?ditaot gentext?>Custom System Properties</xref>.</p>
+    </section>
+    <section class="- topic/section " id="disabling_dpi_scaling">
+      <title class="- topic/title ">Disabling DPI Scaling</title>
+      <p class="- topic/p " id="p_hls_bgk_54b">Some users may prefer the look of smaller icons in an HiDPI display. To
+        achieve this, display scaling needs to be disabled for high DPI settings. To disable the DPI
+        scaling, <xref class="- topic/xref " href="511fc75d5104c2ec8e40a9b65ba337bda4a744e9.dita#set-parameters-for-application-launchers/setting-a-system-property"><?ditaot usertext?>set the following
+        property</xref>:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ils_bgk_54b" outputclass="language-ini" xml:space="preserve">sun.java2d.dpiaware=false</codeblock></p>
+    </section>
+    <section class="- topic/section " id="setting-an-environmental-variable">
+      <title class="- topic/title ">Setting Environment Variables</title>
+      <p class="- topic/p ">When started, the application inherits and can access all environment variables set in the
+        operating system. All processes started by the application (for example, publishing using
+        the DITA Open Toolkit engine or starting external tools) also inherit the environment
+        variables provided to the application. Depending on the operating system, environment
+        variables can be set in various ways:<ul class="- topic/ul " id="ul_o1v_qyh_zrb">
+          <li class="- topic/li "><b class="+ topic/ph hi-d/b ">[Windows]</b> (Note: You will need Administrator permissions or to work with a
+            system administrator): <ol class="- topic/ol " id="ol_t12_5yh_zrb">
+              <li class="- topic/li ">Go to <menucascade class="+ topic/ph ui-d/menucascade ">
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Start</uicontrol>
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit the system environment variables</uicontrol>
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Environment Variables</uicontrol>
+                </menucascade>.</li>
+              <li class="- topic/li ">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> in the <uicontrol class="+ topic/ph ui-d/uicontrol ">System variables</uicontrol>
+                section.</li>
+              <li class="- topic/li ">Specify the variable name and value in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Name</uicontrol> and
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Value</uicontrol> fields.</li>
+              <li class="- topic/li ">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol>.</li>
+              <li class="- topic/li ">Restart Windows.</li>
+            </ol></li>
+          <li class="- topic/li "><b class="+ topic/ph hi-d/b ">[Linux]</b>:<ol class="- topic/ol " id="ol_bwj_hzh_zrb">
+              <li class="- topic/li " id="li_kvs_dnq_zrb">Append the following line to the
+                  <filepath class="+ topic/ph sw-d/filepath ">/etc/environment</filepath> file:<p class="- topic/p " id="p_lvs_dnq_zrb">
+                  <codeph class="+ topic/ph pr-d/codeph ">ENV_VAR_NAME=VALUE</codeph></p></li>
+              <li class="- topic/li " id="li_mvs_dnq_zrb">Reboot the computer.</li>
+            </ol></li>
+          <li class="- topic/li "><b class="+ topic/ph hi-d/b ">[macOS]</b>: There is no standard way to set an environment variable so that it is
+            inherited by the applications regardless of the way they start.</li>
+        </ul></p>
+      <p class="- topic/p ">To check the value for an environmental variable,  you can select <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Help</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">About</uicontrol>
+        </menucascade> from the main menu and look in the <uicontrol class="+ topic/ph ui-d/uicontrol ">System properties</uicontrol>
+        tab.</p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="set-parameter-in-startup-script.dita#set-parameter-in-startup-script" mapclass="- map/topicref " product="author developer editor svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Setting a Java Virtual Machine Parameter when Launching Oxygen XML Editor</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="set-parameters-command-line-scripts" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Setting Parameters in the Command-Line Scripts</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Startup parameter<indexterm class="- topic/indexterm ">Command-line script
+          parameters</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_jls_bgk_54b">If you start <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> with a command-line script (<ph class="- topic/ph " product="editor"><filepath class="+ topic/ph sw-d/filepath ">oxygen.bat</filepath>/<filepath class="+ topic/ph sw-d/filepath ">oxygen.sh</filepath></ph>
+      
+      
+      ),
+      you have to add or modify parameters in the java command at the end of the script.</p>
+    <p class="- topic/p " id="p_kls_bgk_54b">For example, to set the maximum amount of Java memory to 2 GB in
+        <b class="+ topic/ph hi-d/b ">Windows</b>, add the <b class="+ topic/ph hi-d/b ">-Xmx</b> parameter to the last line of the
+        <filepath class="+ topic/ph sw-d/filepath ">.bat</filepath> file like this: </p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_lls_bgk_54b" outputclass="language-ini" xml:space="preserve">%OXYGEN_JAVA% -Xmx2g -Dsun.java2d.noddraw=true ...</codeblock>
+    <p class="- topic/p " id="p_mls_bgk_54b" product="author developer editor svnClient json">On
+        <b class="+ topic/ph hi-d/b ">macOS</b>/<b class="+ topic/ph hi-d/b ">Linux</b>, add the <b class="+ topic/ph hi-d/b ">-Xmx</b> parameter (followed by a '\') to a new line
+      just above the <codeph class="+ topic/ph pr-d/codeph ">ro.sync.exml.Oxygen\</codeph> line (at approximately line 100) in the
+        <filepath class="+ topic/ph sw-d/filepath ">.bat</filepath> file like this: </p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_nls_bgk_54b" outputclass="language-ini" product="author developer editor svnClient json" xml:space="preserve">-cp "$CP"\
+ -Xmx2g\
+ ro.sync.exml.Oxygen\
+ ..</codeblock>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="set-parameter-in-startup-script.dita#set-parameter-in-startup-script" mapclass="- map/topicref " product="author developer editor svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Setting a Java Virtual Machine Parameter when Launching Oxygen XML Editor</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="custom-startup-parameters-file" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Creating Custom Startup Parameters File</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Startup parameter<indexterm class="- topic/indexterm ">Custom startup parameters
+          file</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_sls_bgk_54b">You can create your own custom <filepath class="+ topic/ph sw-d/filepath ">.vmoptions</filepath> file and the application and
+      the executable tools will automatically include your custom parameters at startup. The
+      following custom files are recognized by the application and the executable tools:<ul class="- topic/ul " id="ul_cqw_5xr_1s">
+        <li class="- topic/li " id="li_tls_bgk_54b"><filepath class="+ topic/ph sw-d/filepath ">custom_commons.vmoptions</filepath> - The parameters and their values of this
+          file will be included in all the startup launchers.</li>
+        <li class="- topic/li " id="li_uls_bgk_54b"><filepath class="+ topic/ph sw-d/filepath ">custom_&lt;app name&gt;.vmoptions</filepath> - The <i class="+ topic/ph hi-d/i ">&lt;app name&gt;</i> is the
+          name of the executable application or tool (for example,
+            <filepath class="+ topic/ph sw-d/filepath ">custom_diffFiles.vmoptions</filepath> for the <uicontrol class="+ topic/ph ui-d/uicontrol ">Compare
+            Files</uicontrol> tool). The parameters and their values of this file will be included
+          in the startup launcher for this particular executable.</li>
+      </ul></p>
+    <p class="- topic/p " id="p_vls_bgk_54b"><b class="+ topic/ph hi-d/b ">For example:</b> To specify a different language for all launchers you can use the custom
+        <filepath class="+ topic/ph sw-d/filepath ">vmoptions</filepath> file called <filepath class="+ topic/ph sw-d/filepath ">custom_commons.vmoptions</filepath> and
+      the content would look like this:</p>
+    <p class="- topic/p " id="p_wls_bgk_54b">
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xls_bgk_54b" outputclass="language-ini" xml:space="preserve">-Dcom.oxygenxml.language=French</codeblock>
+    </p>
+    <p class="- topic/p " id="p_yls_bgk_54b"><b class="+ topic/ph hi-d/b ">For example:</b> To increase the memory available for a specific tool,
+      such as the <uicontrol class="+ topic/ph ui-d/uicontrol ">Compare Files</uicontrol> tool (<filepath class="+ topic/ph sw-d/filepath ">diffFiles.exe</filepath>),
+      you can use a custom <filepath class="+ topic/ph sw-d/filepath ">vmoptions</filepath> file called
+        <filepath class="+ topic/ph sw-d/filepath ">custom_diffFiles.vmoptions</filepath> and the content would look like
+      this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_zls_bgk_54b" outputclass="language-ini" xml:space="preserve">-Xmx2g</codeblock></p>
+    <p class="- topic/p " id="p_ams_bgk_54b">To be recognized and included, these custom startup parameter files must be saved in the
+      installation directory of <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="set-parameter-in-startup-script.dita#set-parameter-in-startup-script" mapclass="- map/topicref " product="author developer editor svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Setting a Java Virtual Machine Parameter when Launching Oxygen XML Editor</linktext></link></linkpool></related-links></topic></topic></dita>

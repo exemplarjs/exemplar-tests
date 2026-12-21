@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="combo-box-editor" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Combo Box Form Control</title>
+  <shortdesc class="- topic/shortdesc ">The <codeph class="+ topic/ph pr-d/codeph ">oxy_combobox</codeph> built-in form control is used for providing a
+    graphical user interface object that is a drop-down menu of proposed values. This form control
+    can also be used for a combination of a drop-down menu and an editable single-line text
+    field.</shortdesc>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">CSS extensions<indexterm class="- topic/indexterm ">Form Controls<indexterm class="- topic/indexterm ">Combo
+            box</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Form Controls<indexterm class="- topic/indexterm ">Combo box</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_yqd_dgk_54b">The <codeph class="+ topic/ph pr-d/codeph ">oxy_combobox</codeph> form control supports the following properties:<ul class="- topic/ul " id="ul_zqd_dgk_54b">
+        <li class="- topic/li " id="li_ard_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">edit</uicontrol> - Lets you edit the value of an attribute,
+          the text content of an element, or Processing Instructions (PI). This property can have
+          the following values:</ph><ul class="- topic/ul " id="ul_brd_dgk_54b">
+          <li class="- topic/li " id="attr-name-li"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">@attribute_name</uicontrol> - The name of the attribute
+            whose value is being edited. If the attribute is in a namespace, the value of the
+            property must be a <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="../glossary/qname.dita" keyref="glossentry_qname" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse" type="glossentry"><?ditaot usertext?><term class="- topic/term ">QName</term></xref> and the CSS
+            must have a namespace declaration for the prefix.</li>
+          <li class="- topic/li " id="text-li"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">#text</uicontrol> - Specifies that the presented/edited value
+            is the simple text value of an element.<note class="- topic/note " id="note_ty3_bgk_54b">You can set the value
+              of the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="dg-visibility-css-extension.dita" type="topic"><?ditaot usertext?><codeph class="+ topic/ph pr-d/codeph ">visibility</codeph> property to
+                <codeph class="+ topic/ph pr-d/codeph ">-oxy-collapse-text</codeph><?ditaot genshortdesc?><desc class="- topic/desc ">Used to collapse the content of an element.</desc></xref> to render the text only in the form
+              control that the <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">oxy_editor</codeph> function specifies.</note></li>
+        </ul></li>
+        <li class="- topic/li " id="li_drd_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">columns</uicontrol> -
+          Controls the width of the form control. The unit size is the width of the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">w</uicontrol> character.</ph></li>
+        <li class="- topic/li " id="li_erd_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">width</uicontrol> -
+          Specifies the width of the content area using relative (<codeph class="+ topic/ph pr-d/codeph ">em</codeph>,
+            <codeph class="+ topic/ph pr-d/codeph ">ex</codeph>), absolute (<codeph class="+ topic/ph pr-d/codeph ">in</codeph>, <codeph class="+ topic/ph pr-d/codeph ">cm</codeph>,
+            <codeph class="+ topic/ph pr-d/codeph ">mm</codeph>, <codeph class="+ topic/ph pr-d/codeph ">pt</codeph>, <codeph class="+ topic/ph pr-d/codeph ">pc</codeph>, <codeph class="+ topic/ph pr-d/codeph ">px</codeph>), and
+          percentage (followed by the <codeph class="+ topic/ph pr-d/codeph ">%</codeph> character) length units. The
+            <codeph class="+ topic/ph pr-d/codeph ">width</codeph> property takes precedence over the <codeph class="+ topic/ph pr-d/codeph ">columns</codeph>
+          property (if the two are used together).</ph></li>
+        <li class="- topic/li " id="li_frd_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">visible</uicontrol> - Specifies
+          whether or not the form control is visible. The possible values of this property are
+            <codeph class="+ topic/ph pr-d/codeph ">true</codeph> (default value) and <codeph class="+ topic/ph pr-d/codeph ">false</codeph>.</ph></li>
+        <li class="- topic/li " id="li_grd_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">editable</uicontrol> - This property accepts the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">true</uicontrol> and <uicontrol class="+ topic/ph ui-d/uicontrol ">false</uicontrol> values. In addition to a
+          drop-down menu, the <uicontrol class="+ topic/ph ui-d/uicontrol ">true</uicontrol> value also generates an editable text
+          field box that allows you to insert other values than the proposed ones. The
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">false</uicontrol> value generates a drop-down menu that only accepts the
+          proposed values.</li>
+        <li class="- topic/li " id="li_hrd_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">tooltips</uicontrol> - Associates tooltips to each value
+          in the <codeph class="+ topic/ph pr-d/codeph ">values</codeph> property. The value of this property is a list of tooltip
+          messages separated by commas. If you want the tooltip to display a comma, use the <xref class="- topic/xref " href="editor-variables.dita#editor-variables/edVar-comma" type="li"><?ditaot usertext?><codeph class="+ topic/ph pr-d/codeph ">${comma}</codeph> variable</xref>.</ph></li>
+        <li class="- topic/li " id="li_ird_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">values</uicontrol> - Specifies the
+          values that populate the list of proposals. If these values are not specified in the CSS,
+          they are collected from the associated XML Schema.</ph>.<note class="- topic/note " id="note_jrd_dgk_54b">Typically,
+          when you use a comma in the values of a form control, the content that follows a comma is
+          considered a new value. If you want to include a comma in the values, precede the comma
+          with two backslashes. For example, <codeph class="+ topic/ph pr-d/codeph ">(values, '1\\, 2\\, 3, 4')</codeph> will
+          display a form control that has <uicontrol class="+ topic/ph ui-d/uicontrol ">1, 2, 3</uicontrol> for the first value and
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">4</uicontrol> for the second value.</note></li>
+        <li class="- topic/li " id="li_krd_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">fontInherit</uicontrol> - This value specifies
+          whether or not the form control inherits its font from its parent element. The values of
+          this property can be <codeph class="+ topic/ph pr-d/codeph ">true</codeph> or <codeph class="+ topic/ph pr-d/codeph ">false</codeph> (default value). To
+          make the form control inherit its font from its parent element, set the
+            <codeph class="+ topic/ph pr-d/codeph ">fontInherit</codeph> property to <codeph class="+ topic/ph pr-d/codeph ">true</codeph>.</ph></li>
+        <li class="- topic/li " id="li_lrd_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">labels</uicontrol> - This property must have the same
+          number of items as the <codeph class="+ topic/ph pr-d/codeph ">values</codeph> property. Each item provides a literal
+          description of the items listed in the <codeph class="+ topic/ph pr-d/codeph ">values</codeph> property. These labels can
+          be translated using the <xref class="- topic/xref " href="editor-variables.dita#editor-variables/localization" type="li"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">${i18n()}</i>
+            editor variable</xref>.</ph><note class="- topic/note " id="note_mrd_dgk_54b">This property is only available for read-only combo boxes
+            (the <codeph class="+ topic/ph pr-d/codeph ">editable</codeph> property is set to <codeph class="+ topic/ph pr-d/codeph ">false</codeph>).</note></li>
+        <li class="- topic/li " id="li_nrd_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">color</uicontrol> - Specifies the foreground color of the
+          form control. If the value of the <codeph class="+ topic/ph pr-d/codeph ">color</codeph> property is
+            <codeph class="+ topic/ph pr-d/codeph ">inherit</codeph>, the form control has the same color as the element that was
+          used to insert it.</ph></li>
+        <li class="- topic/li " id="li_ord_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">hoverPseudoclassName</uicontrol> - Allows you to change the way an element
+          is rendered when you hover over a form control. The value is the name of a CSS
+          pseudo-class. When you hover over the form control, the specified pseudo-class will be set
+          on the element that contains the form control.</ph><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_prd_dgk_54b" outputclass="language-css" xml:space="preserve">p:before {
+  content: oxy_combobox(hoverPseudoclassName, 'showBorder')
+}
+p:showBorder {
+  border: 1px solid red;
+}</codeblock></li>
+        <li class="- topic/li " id="li_qrd_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">canRemoveValue</uicontrol> - If the value is set to
+            <codeph class="+ topic/ph pr-d/codeph ">true</codeph> and the combo box is not editable, then a new
+            <codeph class="+ topic/ph pr-d/codeph ">&lt;Empty&gt;</codeph> value is added in that combo box. This clears or removes the
+          value being edited, depending on if it edits an element or attribute.</li>
+        <li class="- topic/li " id="li_rrd_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">onChange</uicontrol> - Can be used to invoke an action
+          when the value of the combo box changes. The action can be created in the CSS using the
+            <xref class="- topic/xref " href="dg-action-function.dita#dg-action-function" type="concept"><?ditaot usertext?><codeph class="+ topic/ph pr-d/codeph ">oxy_action()</codeph>
+            function<?ditaot genshortdesc?><desc class="- topic/desc ">This function allows you to define actions directly in the CSS, rather than referencing     them from the associated framework.</desc></xref> or referenced from the <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref> by its ID. After the action is executed, the cursor
+          remains in the combo box. Note that this property does not support actions defined by
+          JavaScript code.</li>
+        <li class="- topic/li " id="spell"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">spell-check</uicontrol> - Set to <uicontrol class="+ topic/ph ui-d/uicontrol ">true</uicontrol> to enable
+        automatic spell checking for text inside the component. The automatic spell checking also
+        needs to be enabled in the application. The general configured spell checker language is
+        used if an <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">xml:lang</xmlatt> attribute is not specified explicitly on an ancestor
+        element.</ph></li>
+      </ul></p>
+    <p class="- topic/p " id="p_srd_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: <term class="- topic/term ">oxy_combobox</term> Form Control</u></b></p>
+    <p class="- topic/p ">This example uses a combo box form control to edit an attribute value. Each time the value
+      changes, it triggers an action that inserts an element into the attribute's parent
+      element.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_trd_dgk_54b" outputclass="language-css" xml:space="preserve">comboBox:before {
+    content: "A combo box that edits an attribute value. 
+               The possible values are provided from CSS:"
+        oxy_combobox(           
+            edit, "@attribute",
+            editable, false,
+            values, "value1, value2, value3",
+            labels, "Value no1, Value no2, Value no3",
+            onChange, oxy_action(
+                name, 'Insert',
+                operation, 'XQueryUpdateOperation',
+                arg-script, 'insert node &lt;product&gt;{xs:string(@attribute)}&lt;/product&gt;
+                          as last into .'));
+}</codeblock></p>
+    <note class="- topic/note " id="note_urd_dgk_54b" type="tip">To insert a sample of the <codeph class="+ topic/ph pr-d/codeph ">oxy_combobox</codeph>
+      form control in a CSS file <ph class="- topic/ph " product="author developer editor">(or LESS file)</ph>, invoke
+      the <xref class="- topic/xref " href="../glossary/content-completion-assistant.dita" keyref="glossentry_content-completion-assistant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Content Completion
+          Assistant</term></xref> by pressing <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Ctrl +
+                Space</shortcut></uicontrol> and select the <image class="- topic/image " href="../img/CodeTemplates12.gif" id="image_hhy_32h_5r" placement="inline"/>
+      <codeph class="+ topic/ph pr-d/codeph ">oxy_combobox</codeph> code template.<p class="- topic/p " id="p_vrd_dgk_54b"><ph class="- topic/ph ">To see more detailed examples and more information about how form
+        controls work in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, see the sample files in the following directory:
+            <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/samples/form-controls</filepath>.</ph></p></note>
+    <section class="- topic/section " id="section_jhq_vr2_w5b">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_xpd_dgk_54b">For more information about form controls, watch our video
+        demonstration:</p>
+      <p class="- topic/p " id="p_ypd_dgk_54b"><object class="- topic/object " data="https://www.youtube.com/embed/-WY3wzkMSLM" height="250" outputclass="iframe" width="450">
+          <param class="- topic/param " name="allowfullscreen" value="true"/>
+        </object></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="form-controls.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Form Controls</linktext></link><link class="- topic/link " format="dita" href="check-box-editor.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Checkbox Form Control</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">The <codeph class="+ topic/ph pr-d/codeph ">oxy_checkbox</codeph> built-in form control is used for a graphical user     interface box that you can click to enable or disable an option. A single checkbox or multiple     checkboxes can be used to present and edit the value on an attribute or element.</desc></link><link class="- topic/link " format="dita" href="date-picker-editor.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Date Picker Form Control</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">The <codeph class="+ topic/ph pr-d/codeph ">oxy_datePicker</codeph> built-in form control is used for offering a text     field with a calendar browser that allows the user to choose a certain date in a specified     format.</desc></link></linkpool>
+      <link class="- topic/link " href="dg-oxygen-css-functions.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Custom CSS Functions</linktext></link>
+      <link class="- topic/link " href="dg-action-function.dita" type="concept"><?ditaot gentext?><linktext class="- topic/linktext ">Actions: oxy_action() Function</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This function allows you to define actions directly in the CSS, rather than referencing     them from the associated framework.</desc></link>
+      <link class="- topic/link " href="dg-visibility-css-extension.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Collapse Text: -oxy-collapse-text Property Value</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">Used to collapse the content of an element.</desc></link>
+  </related-links>
+</topic>

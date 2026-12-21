@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="use-when-sqf-condition" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Restricting Quick Fix Operations</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Schematron Quick Fixes<indexterm class="- topic/indexterm ">Restricting operations</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Schematron Quick Fixes<indexterm class="- topic/indexterm ">Use-When Condition</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">SQF<indexterm class="- topic/indexterm ">Restricting operations</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">SQF<indexterm class="- topic/indexterm ">Use-When Condition</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Restricting Schematron Quick Fix operations</indexterm>
+        <indexterm class="- topic/indexterm ">Use-When SQF Condition</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_fkh_cgk_54b">To restrict a <xref class="- topic/xref " href="../glossary/quick-fix.dita" keyref="glossentry_quick-fix" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Quick Fix</term></xref> or a specific
+      operation to only be available if certain conditions are met, the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">use-when</xmlatt>
+      attribute can be included in the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">sqf:fix</xmlelement> element or any of the SQF
+      operation elements. The condition of the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">use-when</xmlatt> attribute is an XPath
+      expression and the fix or operation will be performed only if the condition is satisfied. In
+      the following example, the <codeph class="+ topic/ph pr-d/codeph ">use-when</codeph> condition is applied to the
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">sqf:fix</xmlelement>
+      element:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_gkh_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;sqf:fix id="last" use-when="$colWidthSummarized - 100 lt $lastWidth"
+ role="replace"&gt;
+   &lt;sqf:description&gt;
+       &lt;sqf:title&gt;Subtract excessive width from the last element.&lt;/sqf:title&gt;
+   &lt;/sqf:description&gt;
+   &lt;let name="delta" value="$colWidthSummarized - 100"/&gt;
+   &lt;sqf:add match="html:col[last()]" target="width" node-type="attribute"&gt;
+    &lt;let name="newWidth" value="number(substring-before(@width,'%')) - $delta"/&gt;
+       &lt;value-of select="concat($newWidth,'%')"/&gt;
+   &lt;/sqf:add&gt;
+&lt;/sqf:fix&gt;    </codeblock></p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="customizing-sqf.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Defining Schematron Quick Fixes</linktext></link><link class="- topic/link " format="dita" href="user-entry-sqf-operation.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>User Entry SQF Operation</linktext></link><link class="- topic/link " format="dita" href="format-indent-sqf-content.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Formatting/Indenting Content Inserted by SQF Operations</linktext></link></linkpool>
+    <linklist class="- topic/linklist "><title class="- topic/title ">Related Information:</title><link class="- topic/link " href="sqf-operations.dita#sqf-operations" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Basic Schematron Quick Fix Operations</linktext></link></linklist>
+  </related-links>
+</topic>

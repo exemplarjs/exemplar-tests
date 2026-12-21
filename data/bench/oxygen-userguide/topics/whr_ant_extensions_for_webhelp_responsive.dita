@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr_ant_extensions_for_webhelp_responsive" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Ant Extensions for WebHelp Responsive</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p ">The WebHelp Responsive plugin provides extension points that allow you to implement custom
+      Ant targets to perform additional operations before and after certain processing stages. The
+      following extension points are available in WebHelp Responsive:<dl class="- topic/dl " id="dl_fd5_1bp_psb">
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">whr-init-pre</dt>
+          <dd class="- topic/dd ">Runs a custom Ant target before the <codeph class="+ topic/ph pr-d/codeph ">whr-init</codeph> processing stage.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">whr-init-post</dt>
+          <dd class="- topic/dd ">Runs a custom Ant target after the <codeph class="+ topic/ph pr-d/codeph ">whr-init</codeph> processing stage.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">whr-collect-indexterms-pre</dt>
+          <dd class="- topic/dd ">Runs a custom Ant target before the <codeph class="+ topic/ph pr-d/codeph ">whr-collect-indexterms</codeph> processing
+            stage.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">whr-collect-indexterms-post</dt>
+          <dd class="- topic/dd ">Runs a custom Ant target after the <codeph class="+ topic/ph pr-d/codeph ">whr-collect-indexterms</codeph> processing
+            stage.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">whr-toc-xml-pre</dt>
+          <dd class="- topic/dd ">Runs a custom Ant target before the <codeph class="+ topic/ph pr-d/codeph ">whr-toc-xml</codeph> processing
+            stage.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">whr-toc-xml-post</dt>
+          <dd class="- topic/dd ">Runs a custom Ant target after the <codeph class="+ topic/ph pr-d/codeph ">whr-toc-xml</codeph> processing stage.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">whr-context-help-map-pre</dt>
+          <dd class="- topic/dd ">Runs a custom Ant target before the <codeph class="+ topic/ph pr-d/codeph ">whr-context-help-map</codeph> processing
+            stage.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">whr-context-help-map-post</dt>
+          <dd class="- topic/dd ">Runs a custom Ant target after the <codeph class="+ topic/ph pr-d/codeph ">whr-context-help-map</codeph> processing
+            stage.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">whr-sitemap-pre</dt>
+          <dd class="- topic/dd ">Runs a custom Ant target before the <codeph class="+ topic/ph pr-d/codeph ">whr-sitemap</codeph> processing
+            stage.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">whr-sitemap-post</dt>
+          <dd class="- topic/dd ">Runs a custom Ant target after the <codeph class="+ topic/ph pr-d/codeph ">whr-sitemap</codeph> processing stage.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">whr-copy-resources-pre</dt>
+          <dd class="- topic/dd ">Runs a custom Ant target before the <codeph class="+ topic/ph pr-d/codeph ">whr-copy-resources</codeph> processing
+            stage.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">whr-copy-resources-post</dt>
+          <dd class="- topic/dd ">Runs a custom Ant target after the <codeph class="+ topic/ph pr-d/codeph ">whr-copy-resources</codeph> processing
+            stage.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">whr-create-topic-pages-pre</dt>
+          <dd class="- topic/dd ">Runs a custom Ant target before the <codeph class="+ topic/ph pr-d/codeph ">whr-create-topic-pages</codeph> processing
+            stage.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">whr-create-topic-pages-post</dt>
+          <dd class="- topic/dd ">Runs a custom Ant target after the <codeph class="+ topic/ph pr-d/codeph ">whr-create-topic-pages</codeph> processing
+            stage.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">whr-create-main-page-pre</dt>
+          <dd class="- topic/dd ">Runs a custom Ant target before the <codeph class="+ topic/ph pr-d/codeph ">whr-create-main-page</codeph> processing
+            stage.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">whr-create-main-page-post</dt>
+          <dd class="- topic/dd ">Runs a custom Ant target after the <codeph class="+ topic/ph pr-d/codeph ">whr-create-main-page</codeph> processing
+            stage.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">whr-create-search-page-pre</dt>
+          <dd class="- topic/dd ">Runs a custom Ant target before the <codeph class="+ topic/ph pr-d/codeph ">whr-create-search-page</codeph> processing
+            stage.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">whr-create-search-page-post</dt>
+          <dd class="- topic/dd ">Runs a custom Ant target after the <codeph class="+ topic/ph pr-d/codeph ">whr-create-search-page</codeph> processing
+            stage.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">whr-create-indexterms-page-pre</dt>
+          <dd class="- topic/dd ">Runs a custom Ant target before the <codeph class="+ topic/ph pr-d/codeph ">whr-create-indexterms-page</codeph>
+            processing stage.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">whr-create-indexterms-page-post</dt>
+          <dd class="- topic/dd ">Runs a custom Ant target after the <codeph class="+ topic/ph pr-d/codeph ">whr-create-indexterms-page</codeph>
+            processing stage.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">whr-search-index-pre</dt>
+          <dd class="- topic/dd ">Runs a custom Ant target before the <codeph class="+ topic/ph pr-d/codeph ">whr-search-index</codeph> processing
+            stage.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">whr-search-index-post</dt>
+          <dd class="- topic/dd ">Runs a custom Ant target after the <codeph class="+ topic/ph pr-d/codeph ">whr-search-index</codeph> processing
+            stage.</dd>
+        </dlentry>
+      </dl></p>
+    <p class="- topic/p ">To use Ant extension points for WebHelp Responsive, follow these steps:<ol class="- topic/ol " id="ol_rj1_cs4_psb">
+        <li class="- topic/li " id="li_un4_cgk_54b">In the <filepath class="+ topic/ph sw-d/filepath ">DITA-OT-DIR/plugins/</filepath> folder, create a
+          folder for this plugin (for example,
+            <filepath class="+ topic/ph sw-d/filepath ">com.oxygenxml.webhelp.responsive.custom.ant.extensions</filepath>).</li>
+        <li class="- topic/li " id="li_vn4_cgk_54b">Create a <b class="+ topic/ph hi-d/b ">plugin.xml</b> file (in the folder you created in step
+          1) that extends the WebHelp Responsive plugin and specifies an Ant extension point with
+          your custom Ant project file that contains the new build targets. For
+          example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_wn4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;plugin id="com.oxygenxml.webhelp.responsive.custom.ant.extensions"&gt;
+     &lt;require plugin="com.oxygenxml.webhelp.responsive"/&gt;
+    &lt;feature extension="ant.import" file="custom_build_file.xml"/&gt;    
+&lt;/plugin&gt;</codeblock></li>
+        <li class="- topic/li ">Create the <b class="+ topic/ph hi-d/b ">custom_build_file.xml</b> file (in the folder you created in step 1) that
+          contains your custom Ant project implementing one or more extension
+          points:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_v5k_yt4_psb" outputclass="language-xml" xml:space="preserve">&lt;project name="custom.ant.extensions.integrator" basedir="."&gt;
+    &lt;target name="custom-whr-init-pre" extensionOf="whr-init-pre"&gt;
+        &lt;echo&gt;Extension point that executes before whr-init&lt;/echo&gt;
+    &lt;/target&gt;
+    &lt;target name="custom-whr-init-post" extensionOf="whr-init-post"&gt;
+        &lt;echo&gt;Extension point that executes after whr-init&lt;/echo&gt;
+    &lt;/target&gt;
+&lt;/project&gt;</codeblock></li>
+        <li class="- topic/li ">Integrate the plugin into the DITA-OT. In the <filepath class="+ topic/ph sw-d/filepath ">DITA-OT-DIR/bin</filepath>
+          directory of the <xref class="- topic/xref " href="../glossary/dita-ot-gloss-entry.dita" type="glossentry"><?ditaot gentext?>DITA Open Toolkit</xref>, run one of the
+          following scripts, depending on your operating system:<ul class="- topic/ul " id="ul_lxv_dgk_54b" outputclass="wh-tabbed">
+            <li class="- topic/li " id="li_v3l_bgk_54b"><ph class="- topic/ph ">Windows</ph>: <codeph class="+ topic/ph pr-d/codeph "><abbreviated-form class="+ topic/term abbrev-d/abbreviated-form " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</abbreviated-form>/bin/dita.bat --install</codeph></li>
+            <li class="- topic/li " id="li_w3l_bgk_54b"><ph class="- topic/ph ">Linux/macOS</ph>: <codeph class="+ topic/ph pr-d/codeph ">sh <abbreviated-form class="+ topic/term abbrev-d/abbreviated-form " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</abbreviated-form>/bin/dita --install</codeph></li>
+          </ul></li>
+        <li class="- topic/li ">Execute a DITA Map to WebHelp Responsive transformation script.</li>
+      </ol></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="wh-responsive-customization-tips.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing WebHelp Responsive Output</linktext></link><link class="- topic/link " format="dita" href="webhelp-social-media-integration.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Integrating Social Media and Google Tools in the WebHelp Output</linktext></link><link class="- topic/link " format="dita" href="whr-responsive-override-xslt-processing.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XSLT Extensions for WebHelp Responsive</linktext></link></linkpool></related-links></topic>

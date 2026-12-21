@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="create-new-dita-project">
+  <title>Working with Projects in DITA</title>
+  <prolog>
+    <metadata>
+      <keywords>
+        <indexterm>New DITA project</indexterm>
+        <indexterm>DITA<indexterm>Projects</indexterm></indexterm>
+        <indexterm>DITA<indexterm>Creating new projects</indexterm></indexterm>
+      </keywords>
+    </metadata>
+  </prolog>
+  <body>
+    <p id="p_bdl_dgk_54b"><ph keyref="product"/> lets you organize DITA resources into projects,
+      just as you do with other files. Projects help you manage and organize files, perform batch
+      operations (such as validations and transformations) on multiple files, and use <xref
+        href="dita-main-files.dita">Main Files support to rename or move DITA resources</xref> while
+      updating their references. <ph product="author editor"> You can also <xref
+          href="sharing-projects.dita#sharing-projects">share your project settings and
+          transformation/validation scenarios</xref> with other users.</ph></p>
+    <p id="p_cdl_dgk_54b">To learn how to create a new project<ph product="author editor"> from a
+        template</ph>, add resources, and manage the project, see <xref
+        href="create-new-project.dita"/>.</p>
+    <p id="p_ddl_dgk_54b" product="author editor">Several DITA project templates are available to
+      help you become familiar with working with DITA projects. Access them using the
+          <uicontrol><image href="../img/NewProject16.png" id="image_qlh_123_ymb"/>New
+        Project</uicontrol> action (available, for example, from the <uicontrol>Project</uicontrol>
+      menu). They are located in the <menucascade>
+        <uicontrol>Framework templates</uicontrol>
+        <uicontrol>DITA</uicontrol>
+      </menucascade> folder of the wizard. A description is displayed when you select a
+      template.</p>
+    <section id="section_dita_project_templates" product="author editor">
+      <title>DITA Project Templates</title>
+      <p id="p_dita_starter_templates">The following templates provide starting points for your
+        documentation. They include a minimal or placeholder structure that you replace with your
+        own content:</p>
+      <table frame="all" colsep="1" rowsep="1" id="table_dita_starter_templates">
+        <title>Starter DITA Project Templates</title>
+        <tgroup cols="2">
+          <colspec colname="c1" colnum="1" colwidth="1*"/>
+          <colspec colname="c2" colnum="2" colwidth="3*"/>
+          <thead>
+            <row>
+              <entry>Project Template</entry>
+              <entry>Description</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><b>Basic DITA Project</b></entry>
+              <entry>The smallest DITA project, with one map and a single topic, ready to publish to
+                WebHelp and PDF. Use it to build your own structure.</entry>
+            </row>
+            <row>
+              <entry><b>Software Guide</b></entry>
+              <entry>A placeholder user guide for a software product (installation, configuration,
+                common tasks, troubleshooting, and FAQs). Set your product name once, then publish
+                to WebHelp and PDF.</entry>
+            </row>
+            <row>
+              <entry><b>Markdown User Guide</b></entry>
+              <entry>A user guide written in Markdown, with Markdown topics that contain YAML
+                metadata, organized in a DITA map and published to WebHelp and PDF. It starts with a
+                complete sample guide for a cloud CRM, including procedures, a reference, release
+                notes, key references, and reused notes. Set your product name once, then replace
+                the sample topics with your own.</entry>
+            </row>
+            <row>
+              <entry><b>Blog</b></entry>
+              <entry>A blog written in DITA, with one topic per post, categories defined in the map,
+                and the author and date stored in the topic prolog. It publishes to a WebHelp website
+                with a home page that lists the latest posts, category filters, and an RSS
+                feed.</entry>
+            </row>
+            <row>
+              <entry><b>AI Skills (Markdown)</b></entry>
+              <entry>AI skills written in Markdown and organized as a Claude Code plugin
+                marketplace. Each skill is a <filepath>SKILL.md</filepath> file, grouped into
+                plugins by area, and users can install the plugins directly from the repository
+                without a build step. A DITA map lists the skills so that you can edit and publish
+                them as a catalog. It starts with sample skills for release notes, terminology, and
+                support replies.</entry>
+            </row>
+            <row>
+              <entry><b>AI Skills (DITA)</b></entry>
+              <entry>AI skills written in DITA and published to Markdown as a Claude Code plugin
+                marketplace. Each skill becomes a <filepath>SKILL.md</filepath> file, grouped into
+                plugins by area. Because the skills are written in DITA, they can reuse content.
+                Product names come from keys, and instructions shared by several skills are written
+                only once. It starts with sample skills for release notes, terminology, and support
+                replies.</entry>
+            </row>
+            <row>
+              <entry><b>Style Guide</b></entry>
+              <entry>A writing style guide for your documentation team, covering voice and tone,
+                formatting, code, and terminology rules. Each rule includes the reason behind it,
+                along with examples to avoid and examples to follow. It publishes to WebHelp and
+                PDF, for writers to consult.</entry>
+            </row>
+            <row>
+              <entry><b>Translated Software Guide</b></entry>
+              <entry>The <b>Software Guide</b> template in English, German, and French, organized
+                for translation, with one folder per language, a combined multilingual map, and
+                outputs for each language.</entry>
+            </row>
+            <row>
+              <entry><b>DITA Project with Custom Setup</b></entry>
+              <entry>A DITA project that applies a custom set of options (for example, spell-check
+                settings and custom dictionaries), a custom DITA framework extension (for example,
+                custom new-file templates, custom actions, custom Schematron validation rules, and
+                custom CSS for visual editing), terminology checking rules, publishing settings, and
+                a folder structure that follows DITA project best practices. Once created, the
+                project contains a <filepath>README.md</filepath> file that explains the
+                customizations and their benefits. If you plan to create a DITA project that uses a
+                version control system (such as Git), you can use this template to customize various
+                aspects of DITA editing and share them with your team.</entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <p id="p_dita_sample_templates">The following templates create complete sample projects that
+        demonstrate various DITA features and can provide inspiration:</p>
+      <table frame="all" colsep="1" rowsep="1" id="table_dita_sample_templates">
+        <title>Sample DITA Project Templates</title>
+        <tgroup cols="2">
+          <colspec colname="c1" colnum="1" colwidth="1*"/>
+          <colspec colname="c2" colnum="2" colwidth="3*"/>
+          <thead>
+            <row>
+              <entry>Project Template</entry>
+              <entry>Description</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><b>Chat App User &amp; Admin Guide</b></entry>
+              <entry>A complete manual for a fictional chat application, published as separate User
+                and Admin guides (WebHelp and PDF) through audience filtering. It demonstrates
+                content reuse through content references, keys, and a relationship table.</entry>
+            </row>
+            <row>
+              <entry><b>REST API Developer Guide</b></entry>
+              <entry>A developer guide for a sample weather REST API, with getting started,
+                authentication, rate limits, webhooks, and release notes topics. The API reference is
+                generated from an OpenAPI 3.0 file.</entry>
+            </row>
+            <row>
+              <entry><b>Multi-Product User Manual</b></entry>
+              <entry>A user guide for two smartphone models, written once and filtered per model and
+                audience, plus a combined catalog of both models. It demonstrates keys, key scopes,
+                and variant publishing.</entry>
+            </row>
+            <row>
+              <entry><b>Plant Catalog</b></entry>
+              <entry>A small gardening guide about flowers organized by season, with care tasks and
+                a glossary, published to WebHelp with a custom look. It demonstrates faceted search,
+                built from a subject scheme map and a classification map, as well as search labels
+                that identify each plant as perennial or annual.</entry>
+            </row>
+            <row>
+              <entry><b>Translated Service Manual</b></entry>
+              <entry>A service and parts manual for an industrial hydraulic pump in English, German,
+                and French, with a clickable exploded view, specifications, maintenance procedures,
+                safety warnings, and a PDF output for each language.</entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <p id="p_dita_samples_folder">The sample projects, along with the <b>Markdown User Guide</b>,
+        are also available in the <filepath>dita</filepath> subfolder of the samples project
+          (<filepath>samples/sample.xpr</filepath>) in the <ph keyref="product"/> installation
+        directory, ready to be opened.</p>
+      <p id="p_dita_governance_template">In addition, the <b>Policies &amp; Procedures -
+          Governance</b> project template, located in the <menucascade>
+          <uicontrol>Framework templates</uicontrol>
+          <uicontrol>Governance</uicontrol>
+        </menucascade> folder, enables you to define policies and SOPs for your company. It includes
+        preconfigured publishing scenarios and AI Skills that help you create content more easily
+        while following the file template structure.</p>
+    </section>
+    <section id="section_x2n_vhh_vrb">
+      <title>Resources</title>
+      <p id="p_orm_dgk_54b">For more information about working with DITA projects, see our webinar:
+          <xref
+          href="https://www.oxygenxml.com/events/2021/webinar_working_with_dita_in_oxygen_startup_project.html"
+          format="html" scope="external">Working with DITA in Oxygen - Quick Start with the DITA
+          Startup Project</xref>.</p>
+    </section>
+  </body>
+  <related-links>
+      <link href="grouping-documents-xml-projects.dita#grouping-documents-xml-projects"/>
+  </related-links>
+</topic>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Troubleshooting//EN?><?doctype-system troubleshooting.dtd?><troubleshooting xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic troubleshooting/troubleshooting " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic troubleshooting++task) (topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="handshake-failure" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Handshake Failure Error When Accessing an HTTPS (SSL) Resource</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <troublebody class="- topic/body troubleshooting/troublebody ">
+    <condition class="- topic/section troubleshooting/condition " id="problem">
+      <title class="- topic/title ">Problem</title>
+      <p class="- topic/p " id="p_wmk_dgk_54b">When attempting to access an HTTPS (SSL) resource, I receive a <b class="+ topic/ph hi-d/b ">handshake_failure</b>
+        error.</p>
+    </condition>
+    <troubleSolution class="- topic/bodydiv troubleshooting/troubleSolution ">
+      <cause class="- topic/section troubleshooting/cause " id="cause">
+        <title class="- topic/title ">Cause</title>
+        <p class="- topic/p " id="p_xmk_dgk_54b">The issue is most likely due to the limitation of Java cryptography capabilities.</p>
+      </cause>
+      <remedy class="- topic/section troubleshooting/remedy " id="solution">
+        <title class="- topic/title ">Solution</title>
+        <steps-informal class="- topic/section task/steps-informal ">
+          <p class="- topic/p " id="p_ymk_dgk_54b">A solution might be to download and deploy <xref class="- topic/xref " format="html" href="http://www.oracle.com/technetwork/java/javase/downloads/jce8-download-2133166.html" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">Java Cryptography Extension (JCE) Unlimited Strength
+                Jurisdiction Policy Files 8 (for Java <ph class="- topic/ph " keyref="JavaProductVersion" product="author developer editor authorEclipse developerEclipse editorEclipse json">11</ph>)</i></xref>.<note class="- topic/note " id="note_zmk_dgk_54b" type="warning">It is possible that this may not be legal in your
+              country. Be advised that you bare legal responsibility for activating unlimited
+              strength Java cryptography capabilities, so you must have the legal right to use such
+              cryptography (consult your export/import control counsel or attorney to determine the
+              exact requirements for your jurisdiction).</note></p>
+          <p class="- topic/p " id="p_ank_dgk_54b">To deploy it in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, unpack the downloaded zip archive and move the
+            two jar files (<b class="+ topic/ph hi-d/b ">local_policy.jar</b> and <b class="+ topic/ph hi-d/b ">US_export_policy.jar</b>) from
+              <b class="+ topic/ph hi-d/b ">UnlimitedJCEPolicyJDK8</b> to the following directory, overwriting existing files:<ul class="- topic/ul " id="ul_bnk_dgk_54b">
+              <li class="- topic/li " id="li_cnk_dgk_54b"><b class="+ topic/ph hi-d/b ">Windows</b> - <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/jre/lib/security</filepath></li>
+              <li class="- topic/li " id="li_dnk_dgk_54b"><b class="+ topic/ph hi-d/b ">Linux</b> - <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/jre/lib/security</filepath></li>
+              <li class="- topic/li " id="li_enk_dgk_54b"><b class="+ topic/ph hi-d/b ">macOS</b> - <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/jre.bundle/Contents/Home/jre/lib/security</filepath></li>
+            </ul></p>
+        </steps-informal>
+      </remedy>
+    </troubleSolution>
+  </troublebody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="common-problems.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Misc Problems and Solutions</linktext></link><link class="- topic/link " format="dita" href="troubleshooting-format-indent.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Format and Indent Fails</linktext></link><link class="- topic/link " format="dita" href="hunspell-unusable.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Hunspell Spell Checker is Unusable on Your Platform Error</linktext></link></linkpool></related-links></troubleshooting>

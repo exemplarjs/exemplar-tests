@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dita-ot-define-transtype" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Defining the Transformation Type and Allowed Parameters in a DITA-OT Plugin</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">DITA-OT Plugins<indexterm class="- topic/indexterm ">Define transformation
+            type</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">DITA-OT Plugins<indexterm class="- topic/indexterm ">Define
+          transtype</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">DITA-OT Plugins<indexterm class="- topic/indexterm ">Define allowed
+            parameters</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_lpn_dgk_54b">Custom <b class="+ topic/ph hi-d/b ">DITA-OT</b>
+      <term class="- topic/term ">plugins</term> may contribute new transformation types (transtypes) and each transtype
+      may have a set of allowed configuration parameters. If a DITA-OT plugin declares a
+        <b class="+ topic/ph hi-d/b ">transtype</b>, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> detects that transformation type declaration and
+      presents descriptions in the <xref class="- topic/xref " href="dita-ot-transformation.dita#dita-ot-transformation" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Transformation Type</uicontrol> dialog box<?ditaot genshortdesc?><desc class="- topic/desc ">This type of transformation specifies the parameters for an Ant transformation that     executes a DITA-OT build script. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes a built-in version of Ant and a     built-in version of DITA-OT, but other versions can be set in the scenario.</desc></xref> and the contributed
+      parameters in the <xref class="- topic/xref " href="dita-map-edit-parameters.dita#dita-map-edit-parameters" type="topic"><?ditaot usertext?>transformation scenario's <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab</xref>.</p>
+    <p class="- topic/p " id="p_mpn_dgk_54b">To define a transformation type and its contributed parameters in a DITA-OT plugin, follow
+      this procedure:<ol class="- topic/ol " id="ol_npn_dgk_54b">
+        <li class="- topic/li " id="li_opn_dgk_54b">If you have not already done so, <xref class="- topic/xref " href="simple-dita-ot-plugin.dita" type="topic"><?ditaot usertext?>create a
+            DITA-OT <b class="+ topic/ph hi-d/b ">plugin.xml</b> file</xref> (you can easily create this file by using the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA-OT Plugin</uicontrol> new document template in the <xref class="- topic/xref " href="new-dialog-sa.dita#new-dialog-sa" product="author editor" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> document wizard</xref>).</li>
+        <li class="- topic/li " id="li_ppn_dgk_54b">In the <b class="+ topic/ph hi-d/b ">plugin.xml</b> file, define the transformation type details by using the
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">transtype</xmlelement> element to specify a name, description, and the
+          transtype it
+          extends.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qpn_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;transtype name="xhtml" extends="base-html" desc="HTML"&gt;</codeblock></li>
+        <li class="- topic/li " id="li_rpn_dgk_54b">Define allowed parameters by using the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">param</xmlelement> element to specify
+          the name, description, and information about the default and allowed set of values. For
+          more information, see: <xref class="- topic/xref " format="html" href="https://www.dita-ot.org/3.1/topics/plugin-configfile.html" scope="external"/>.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_spn_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;param name="args.indexshow" desc="Specifies whether to show the index" type="enum"&gt;
+  &lt;val&gt;yes&lt;/val&gt;
+  &lt;val default="true"&gt;no&lt;/val&gt;
+&lt;/param&gt;</codeblock>Depending
+          on the type declared for a parameter, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will help you pick values for
+          each parameter edited in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab of the transformation
+          scenario configuration dialog box. For example, for parameters of type <b class="+ topic/ph hi-d/b ">"enum"</b>, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will present a combo box for choosing the proper value for the
+          parameter.</li>
+        <li class="- topic/li " id="li_tpn_dgk_54b">You can also extend various extension points in your <b class="+ topic/ph hi-d/b ">plugin.xml</b>. For more
+          information, see: <xref class="- topic/xref " format="html" href="https://www.dita-ot.org/3.1/extension-points/plugin-extension-points.html" scope="external"/>.<note class="- topic/note " id="note_upn_dgk_54b" othertype="Plugin Extension Example - Promote Parameters" type="other">
+            <p class="- topic/p " id="p_vpn_dgk_54b">It is possible to promote certain transformation parameters so that they appear above
+              the table of allowed parameters and values in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol>
+              tab of the transformation scenario configuration dialog box. To do this, you could
+              create a <filepath class="+ topic/ph sw-d/filepath ">pluginExtension.xml</filepath> file in the root folder of the
+              DITA-OT plugin and use the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">promotedParams</xmlelement> element to define
+              the promoted parameters. Here is an
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_wpn_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;extensionPlugin&gt;
+    &lt;transtype name="pdf-css-html5"&gt;
+        &lt;promotedParams&gt;
+            &lt;param name="args.css" promotedName="CSS"/&gt;
+            &lt;param name="args.css.param.numbering" promotedName="Numbering"/&gt;
+            &lt;param name="args.chapter.layout" promotedName="Chapter layout"/&gt;
+        &lt;/promotedParams&gt;
+    &lt;/transtype&gt;
+&lt;/extensionPlugin&gt;</codeblock></p>
+            <p class="- topic/p " id="p_xpn_dgk_54b">The example above results in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab looking like
+              this:</p>
+            <p class="- topic/p " id="p_ypn_dgk_54b">
+              <fig class="- topic/fig " id="fig_vx1_vw3_jkb">
+                <title class="- topic/title ">Promoted Parameters</title>
+                <image class="- topic/image " href="../img/promoted-parameters.png" id="image_o3s_5x3_jkb" placement="inline"/>
+              </fig>
+            </p>
+          </note></li>
+        <li class="- topic/li " id="li_zpn_dgk_54b"><xref class="- topic/xref " href="dita-ot-install-plugin.dita" type="topic"><?ditaot usertext?>Install the plugin</xref>.<note class="- topic/note " id="note_aqn_dgk_54b">If the plugin
+            is installed using an external command line, you may need to restart <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> to properly re-detect the newly contributed transtypes and
+            parameters.</note></li>
+      </ol></p>
+    <p class="- topic/p " id="p_bqn_dgk_54b"><b class="+ topic/ph hi-d/b ">Example of a <i class="+ topic/ph hi-d/i ">plugin.xml</i>
+      File:</b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_cqn_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;plugin id="com.oxygenxml.pdf.prince"&gt;
+  &lt;!-- extensions --&gt;
+  &lt;feature extension="dita.conductor.transtype.check" value="pdf-prince" type="txt"/&gt;
+  &lt;feature extension="dita.conductor.target.relative" value="integrator.xml" 
+    type="file"/&gt;  
+  &lt;feature extension="dita.transtype.print" value="pdf-prince"/&gt;
+  &lt;transtype name="pdf-prince" extends="commons" desc="PDF (Prince XML)"&gt;
+    &lt;param name="princeExecPath" type="file" desc="Path to the Prince executable"/&gt;
+  &lt;/transtype&gt;
+&lt;/plugin&gt;</codeblock></p>
+    <section class="- topic/section " id="section_rqy_k2f_w5b">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_dqn_dgk_54b">For more information, watch this DITA-OT Day 2015 presentation:</p>
+      <p class="- topic/p " id="p_eqn_dgk_54b"><object class="- topic/object " data="https://www.youtube.com/embed/LcrR0YUFlQ4" height="250" outputclass="iframe" width="450">
+          <param class="- topic/param " name="allowfullscreen" value="true"/>
+        </object></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dita-ot-plugins-intro.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA-OT Plugins</linktext></link><link class="- topic/link " format="dita" href="dita-ot-install-plugin.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Installing a DITA-OT Plugin</linktext></link><link class="- topic/link " format="dita" href="dita-third-party-plugins.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Built-in Third-Party DITA Open Toolkit Plugins</linktext></link></linkpool></related-links></topic>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="xslt-input-view" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">XSLT Input View</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">XSLT<indexterm class="- topic/indexterm ">Input view</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_sx1_cgk_54b">The structure of the XML document associated to the edited XSLT stylesheet is displayed in a
+      tree form in a view called the <uicontrol class="+ topic/ph ui-d/uicontrol ">XSLT Input</uicontrol> view. <ph class="- topic/ph ">If the view is not displayed, it can be opened by selecting it from the <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Window</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Show View</uicontrol>
+        </menucascade> menu.</ph> The tree nodes represent the elements of the
+      documents.</p>
+    <p class="- topic/p " id="p_tx1_cgk_54b">If you click a node in the <uicontrol class="+ topic/ph ui-d/uicontrol ">XSLT Input</uicontrol> view, the corresponding template
+      from the stylesheet is highlighted. A node can be dragged from this view and dropped in the
+      editor area for quickly inserting <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:template</xmlelement>,
+      <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:for-each</xmlelement>, or other XSLT elements that have the
+        <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">match</xmlatt>,<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">select</xmlatt>, or <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">test</xmlatt> attribute already
+      completed. The value of the attribute is the correct XPath expression that refers to the
+      dragged tree node. This value is based on the current editing context of the drop spot.</p>
+    <p class="- topic/p " id="p_ux1_cgk_54b">
+      <fig class="- topic/fig " id="figure-xslt-input-view-oxygen">
+        <title class="- topic/title ">XSLT Input View</title>
+        <image class="- topic/image " href="../img/sa_xslt_input_view.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_vx1_cgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example</u>:</b></p>
+    <p class="- topic/p " id="p_wx1_cgk_54b">For the following XML
+      document:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xx1_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;personnel&gt;
+    &lt;person id="Big.Boss"&gt;
+        &lt;name&gt;
+            &lt;family&gt;Boss&lt;/family&gt;
+            &lt;given&gt;Big&lt;/given&gt;
+        &lt;/name&gt;
+        &lt;email&gt;chief@oxygenxml.com&lt;/email&gt;
+        &lt;link subordinates="one.worker"/&gt;
+    &lt;/person&gt;
+    &lt;person id="one.worker"&gt;
+        &lt;name&gt;
+            &lt;family&gt;Worker&lt;/family&gt;
+            &lt;given&gt;One&lt;/given&gt;
+        &lt;/name&gt;
+        &lt;email&gt;one@oxygenxml.com&lt;/email&gt;
+        &lt;link manager="Big.Boss"/&gt;
+    &lt;/person&gt;
+&lt;/personnel&gt;</codeblock></p>
+    <p class="- topic/p " id="p_yx1_cgk_54b">and the following XSLT
+      stylesheet:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_zx1_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" 
+        version="2.0"&gt;
+    &lt;xsl:template match="personnel"&gt;
+        &lt;xsl:for-each select="*"&gt;
+            
+        &lt;/xsl:for-each&gt;
+    &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;</codeblock></p>
+    <p class="- topic/p " id="p_ay1_cgk_54b">if you drag the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">given</xmlelement> element and drop it inside the
+      <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:for-each</xmlelement> element, the following pop-up menu is displayed:</p>
+    <p class="- topic/p " id="p_by1_cgk_54b"><image class="- topic/image " href="../img/sa_xslt_input_drag_popup_menu.png" placement="inline"/></p>
+    <p class="- topic/p " id="p_cy1_cgk_54b">if you select <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert xsl:copy-of</uicontrol> (for example), the resulting document
+      will look like this:</p>
+    <p class="- topic/p " id="p_dy1_cgk_54b"><image class="- topic/image " href="../img/ec_xslt_input_drop_result_doc.png" placement="inline"/></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="editing-xslt-stylesheets.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing XSLT Stylesheets</linktext></link><link class="- topic/link " format="dita" href="xslt-outline.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XSLT Outline View</linktext></link><link class="- topic/link " format="dita" href="xslt-hierarchy-view.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XSLT Referenced/Dependent Resources View</linktext></link></linkpool></related-links></topic>

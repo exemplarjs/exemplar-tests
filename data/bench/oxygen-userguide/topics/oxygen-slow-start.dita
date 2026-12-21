@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Troubleshooting//EN?><?doctype-system troubleshooting.dtd?><troubleshooting xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic troubleshooting/troubleshooting " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic troubleshooting++task) (topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="oxygen-slow-start" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Application Takes Several Minutes to Start</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <troublebody class="- topic/body troubleshooting/troublebody ">
+    <condition class="- topic/section troubleshooting/condition " id="problem">
+      <title class="- topic/title ">Problem</title>
+      <p class="- topic/p " id="p_ick_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> seems to take an abnormally long amount of time to start.</p>
+    </condition>
+    <troubleSolution class="- topic/bodydiv troubleshooting/troubleSolution ">
+      <cause class="- topic/section troubleshooting/cause " id="cause">
+        <title class="- topic/title ">Cause 1</title>
+        <p class="- topic/p " id="p_jck_dgk_54b">Some anti-virus software can cause Java applications, including <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, to start very slowly due to scanning compressed archives (such as
+          the <term class="- topic/term ">JAR</term> libraries that all Java applications use). During the process,
+          various files would be accessed by <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> (including installed plugins)
+          files from its installation folder, its user home folder (e.g.
+            <filepath class="+ topic/ph sw-d/filepath ">C:\Users\&lt;username&gt;\AppData\Roaming\com.oxygenxml</filepath>), its project
+          folder, or local files from the Git projects (if the Git Client is used).</p>
+      </cause>
+      <remedy class="- topic/section troubleshooting/remedy " id="solution">
+        <title class="- topic/title ">Solution</title>
+        <steps-informal class="- topic/section task/steps-informal ">
+          <p class="- topic/p " id="p_kck_dgk_54b">A possible solution is to add the aforementioned folders to the list
+            of exceptions in the anti-virus software settings.</p>
+        </steps-informal>
+      </remedy>
+    </troubleSolution>
+    <troubleSolution class="- topic/bodydiv troubleshooting/troubleSolution ">
+      <cause class="- topic/section troubleshooting/cause " id="cause2">
+        <title class="- topic/title ">Cause 2</title>
+        <p class="- topic/p " id="p_jck_dgk_54b2">If files/folders from the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> installation folder,
+          its user home folder (e.g.
+            <filepath class="+ topic/ph sw-d/filepath ">C:\Users\&lt;username&gt;\AppData\Roaming\com.oxygenxml</filepath>), its project
+          folder, or local files from the Git projects (if the Git Client is used), project, Git
+          projects) are located remotely, it sometimes slows down the process. For example, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> (or Java) may wait until these connections time out before
+          proceeding.</p>
+      </cause>
+      <remedy class="- topic/section troubleshooting/remedy " id="23425677">
+        <title class="- topic/title ">Solution 2</title>
+        <steps-informal class="- topic/section task/steps-informal ">
+          <p class="- topic/p ">Keep a copy of those files/folders locally, rather than using them from the remote
+            location.</p>
+        </steps-informal>
+      </remedy>
+    </troubleSolution>
+    <troubleSolution class="- topic/bodydiv troubleshooting/troubleSolution ">
+      <cause class="- topic/section troubleshooting/cause " id="2563436">
+        <title class="- topic/title ">Cause 3</title>
+        <p class="- topic/p ">The built-in file browser may be slow to open if it is trying to access shortcuts to
+          inaccessible network shares or drives on the Windows desktop.</p>
+      </cause>
+      <remedy class="- topic/section troubleshooting/remedy " id="23425626">
+        <title class="- topic/title ">Solution 3</title>
+        <steps-informal class="- topic/section task/steps-informal ">
+          <p class="- topic/p ">Remove the shortcuts to inaccessible network shares or drives.</p>
+        </steps-informal>
+      </remedy>
+    </troubleSolution>
+  </troublebody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="common-problems.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Misc Problems and Solutions</linktext></link><link class="- topic/link " format="dita" href="application-reports-errors-on-startup.dita" mapclass="- map/topicref " product="author developer editor json author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Application Reports Errors During Startup After Installing a New Version</linktext></link><link class="- topic/link " format="dita" href="archive-fails-to-run-mac.dita" mapclass="- map/topicref " product="author developer editor json author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Archive Distribution Fails to Run on macOS 10.12 (Sierra)</linktext></link></linkpool></related-links></troubleshooting>

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="xml-schema-diagram-simpleType-properties" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">xs:simpleType</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Design editing
+            mode<indexterm class="- topic/indexterm ">Components<indexterm class="- topic/indexterm ">xs:simpleType</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XML Schemas<indexterm class="- topic/indexterm ">Design mode
+                editing<indexterm class="- topic/indexterm ">Components<indexterm class="- topic/indexterm ">xs:simpleType</indexterm></indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_wvb_cgk_54b">
+      <fig class="- topic/fig " id="fig_xvb_cgk_54b">
+        <title class="- topic/title ">The <i class="+ topic/ph hi-d/i ">xs:simpleType</i> Component</title>
+        <image class="- topic/image " href="../img/schema_diagram_simpleType.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_yvb_cgk_54b">Defines a simple type. A simple type definition is a set of constraints on strings and
+      information about the values they encode, applicable to the normalized value of an attribute
+      information item or of an element information item with no element children. Informally, it
+      applies to the values of attributes and the text-only content of elements. See more info at
+        <xref class="- topic/xref " format="html" href="http://www.w3.org/TR/xmlschema11-1/#element-simpleType" scope="external"/>.</p>
+    <note class="- topic/note " id="note_zvb_cgk_54b" type="tip">A simple type that is a base type to another type will be rendered with yellow
+      background.</note>
+    <table class="- topic/table " colsep="1" frame="all" id="table_awb_cgk_54b" rowsep="1">
+      <title class="- topic/title "><i class="+ topic/ph hi-d/i ">xs:simpleType</i> Properties</title>
+      <tgroup class="- topic/tgroup " cols="4">
+        <colspec class="- topic/colspec " colname="col1" colnum="1"/><colspec class="- topic/colspec " colname="col2" colnum="2"/><colspec class="- topic/colspec " colname="col3" colnum="3"/><colspec class="- topic/colspec " colname="col4" colnum="4"/><thead class="- topic/thead ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="1">Name</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="1">Description</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="1">Possible Values</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="1">Scope</entry>
+          </row>
+        </thead>
+        <tbody class="- topic/tbody ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2">
+              <b class="+ topic/ph hi-d/b ">Name</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2">Simple type name. Always required.</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="2">Any NCName</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="2">Only for global simple types. If missing, will be displayed as '[simpleType]' in
+              diagram.</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="3">
+              <b class="+ topic/ph hi-d/b ">Derivation</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3">A simple type category</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="3">restriction, list, or union</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="3">For all simple types</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="4">
+              <b class="+ topic/ph hi-d/b ">Base Type</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="4">A simple type definition component. Required if derivation method is set to
+              restriction.</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="4">All global simple types and built-in simple types. In addition another 3
+              proposals are present: [anonymous restriction], [anonymous list], [anonymous union]
+              for easily create anonymous simple types. </entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="4">For global and anonymous simple types with the derivation method set to
+              restriction</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="5">
+              <b class="+ topic/ph hi-d/b ">Item Type</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="5">A simple type definition component. Required if derivation method is set to list. </entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="5">All global simple types and built-in simple types(from schema for schema). In
+              addition another 3 proposals are present: [anonymous restriction], [anonymous list],
+              [anonymous union] for easily create anonymous simple types. </entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="5">For global and anonymous simple types with the derivation method set to list.
+              Derivation by list is the process of transforming a simple datatype (named the item
+              type) into a whitespace-separated list of values from this datatype. The item type can
+              be defined inline by adding a simpleType definition as a child element of the list
+              element, or by reference, using the itemType attribute (it is an error to use
+              both).</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="6">
+              <b class="+ topic/ph hi-d/b ">Member Types</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="6">Category for grouping union members</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="6">Not editable property</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="6">For global and anonymous simple types with the derivation method set to
+              union</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="7">
+              <b class="+ topic/ph hi-d/b ">Member</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="7"> A simple type definition component. Required if derivation method is set to
+              union. </entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="7">All global simple types and built-in simple types(from schema for schema). In
+              addition another 3 proposals are present: [anonymous restriction], [anonymous list],
+              [anonymous union] for easily create anonymous simple types. </entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="7">For global and anonymous simple types with the derivation method set to union.
+              Deriving a simple datatype by union merges the lexical spaces of several simple
+              datatypes (called member types) to create a new simple datatype. The member types can
+              be defined either by reference (through the memberTypes attribute) or embedded as
+              simple datatype local definitions in the xs:union element. Both styles can be
+              mixed.</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="8">
+              <b class="+ topic/ph hi-d/b ">Final</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="8">Blocks any further derivations of this datatype (by list, union, derivation or
+              all)</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="8">#all, list, restriction, union, list restriction, list union, restriction union.
+              In addition, [Empty] proposal is present for set empty string as value.</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="8">Only for global simple types</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="9">
+              <b class="+ topic/ph hi-d/b ">ID</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="9">The component ID</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="9">Any ID</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="9">For all simple types</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="10">
+              <b class="+ topic/ph hi-d/b ">Component</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="10">The name of the edited component</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="10">Not editable property</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="10">Only for global and local simple types</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="11">
+              <b class="+ topic/ph hi-d/b ">Namespace</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="11">The component namespace</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="11">Not editable property</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="11">For global simple types</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="12">
+              <b class="+ topic/ph hi-d/b ">System ID</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="12">The component system ID</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="12">Not editable property</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="12">Not present for built-in simple types</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="xml-schema-components.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XML Schema Components</linktext></link><link class="- topic/link " format="dita" href="xml-schema-diagram-complexType-properties.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>xs:complexType</linktext></link><link class="- topic/link " format="dita" href="xml-schema-diagram-alternative-properties.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>xs:alternative</linktext></link></linkpool></related-links></topic>

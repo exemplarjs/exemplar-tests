@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="trusted-hosts-plugin-extension" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Trusted Hosts Plugin Extension</title>
+  <shortdesc class="- topic/shortdesc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> can be used by
+    developers to automatically allow or reject remote connections that <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> would
+    normally ask the user for confirmation.</shortdesc>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Plugin extensions<indexterm class="- topic/indexterm ">Trusted Hosts</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Security</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_uh2_dgk_54b">The name of the <term class="- topic/term ">plugin</term> extension is
+          <b class="+ topic/ph hi-d/b "><term class="- topic/term ">TrustedHosts</term></b>. For security reasons, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> intercepts
+      all connections to remote hosts and displays a dialog box that asks the user for confirmation.
+      By implementing this plugin extension, the application will automatically allow or deny
+      connections from websites you consider and configure as trusted or untrusted.</p>
+    <p class="- topic/p " id="p_vh2_dgk_54b">To develop an integration project, follow this steps:</p>
+    <ul class="- topic/ul " id="ul_wh2_dgk_54b">
+      <li class="- topic/li " id="li_xh2_dgk_54b">Copy the <filepath class="+ topic/ph sw-d/filepath ">oxygen.jar</filepath> file from <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/lib</filepath> to the
+          <filepath class="+ topic/ph sw-d/filepath ">lib</filepath> folder of your project.</li>
+      <li class="- topic/li " id="li_yh2_dgk_54b">Implement the
+          <term class="- topic/term ">ro.sync.exml.plugin.workspace.security.TrustedHostsProviderExtension</term>
+        extension point.</li>
+      <li class="- topic/li " id="li_zh2_dgk_54b">In the <term class="- topic/term ">plugin</term> descriptor file, define the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">extension</xmlelement>
+        element that points to the implementation of your
+        classes:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_a32_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;extension type="TrustedHosts" class="my.trusted.hosts.provider.class.qualified.name"/&gt;</codeblock></li>
+    </ul>
+    <p class="- topic/p " id="p_b32_dgk_54b">Detailed information regarding the accepted or rejected connections from plugins are logged
+      in the <xref class="- topic/xref " href="view-status-information.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Information
+        view</uicontrol></xref>.</p>
+    <p class="- topic/p " id="p_c32_dgk_54b">Example implementation:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_d32_dgk_54b" outputclass="language-java" xml:space="preserve">
+      import ro.sync.exml.plugin.workspace.security.Response;
+      import ro.sync.exml.plugin.workspace.security.TrustedHostsProviderExtension;
+
+      public class DummyTrustedHostsProviderImpl implements 
+                  TrustedHostsProviderExtension {
+        @Override
+        public Response isTrusted(String hostName) {
+          // Connections from this website will always be 
+          // considered safe and always accepted.
+          if ("trusted.website:80".equals(hostName)) {
+            return TRUSTED;
+          } else if("malicious.website:80".equals(hostName)) {
+            // Always reject connections from malicious website
+            return UNTRUSTED;
+          }
+          // All other connections are unknown, so a dialog will 
+          // appear and ask user's confirmation
+          // to allow or deny the connection to this website.
+          return UNKNOWN;
+        }
+}</codeblock>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="pluginTypes.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Types of Plugin Extensions Available with the SDK</linktext></link><link class="- topic/link " format="dita" href="workspace-access-plugin-js.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Workspace Access Plugin Extension (JavaScript-Based)</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This is a JavaScript-based <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref>     extension that allows you to contribute actions to the main menu and toolbars, create custom     views, interact with the application workspace, make modifications to opened documents, and add     listeners for various events. </desc></link><link class="- topic/link " format="dita" href="author-stylesheet-extension.dita" mapclass="- map/topicref " product="author editor author developer editor author developer editor author developer editor" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Author Stylesheet Plugin Extension</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> allows you to     add a stylesheet (CSS or LESS) that renders elements in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol>     mode.</desc></link></linkpool></related-links></topic>

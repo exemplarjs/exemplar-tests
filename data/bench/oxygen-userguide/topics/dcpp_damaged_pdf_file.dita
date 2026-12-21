@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Troubleshooting//EN?><?doctype-system troubleshooting.dtd?><troubleshooting xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic troubleshooting/troubleshooting " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic troubleshooting++task) (topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="dcpp_damaged_pdf_file" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Damaged PDF File</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Troubleshooting<indexterm class="- topic/indexterm ">PDF file is
+          damaged</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <troublebody class="- topic/body troubleshooting/troublebody ">
+    <condition class="- topic/section troubleshooting/condition " id="problem">
+      <title class="- topic/title ">Problem</title>
+      <p class="- topic/p ">It is possible to get a PDF that cannot be opened in the PDF viewer. In this case, you
+        might get an error similar
+        to:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_frq_w2q_nsb" outputclass="language-cmd" xml:space="preserve">Error: PDF file is damaged - attempting to reconstruct xref table...
+Error: Couldn't find trailer dictionary
+Error: Couldn't read xref table </codeblock></p>
+    </condition>
+    <troubleSolution class="- topic/bodydiv troubleshooting/troubleSolution ">
+      <cause class="- topic/section troubleshooting/cause " id="cause">
+        <title class="- topic/title ">Cause</title>
+        <p class="- topic/p ">This usually means that your PDF viewer does not support a PDF version greater than 1.4.
+          The main difference with newer PDF versions is that the xref table is compressed in a
+          stream and is not available as a table.</p>
+      </cause>
+      <remedy class="- topic/section troubleshooting/remedy " id="solution">
+        <title class="- topic/title ">Solution</title>
+        <steps-informal class="- topic/section task/steps-informal " id="steps-informal_nxn_ffq_nsb">
+          <p class="- topic/p " id="p_ikv_cgk_54b">You need to re-run the PDF transformation with the
+              <codeph class="+ topic/ph pr-d/codeph ">pdf.version</codeph> parameter set to <codeph class="+ topic/ph pr-d/codeph ">1.4</codeph>.</p>
+        </steps-informal>
+      </remedy>
+    </troubleSolution>
+  </troublebody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_troubleshooting.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Troubleshooting</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Information about fixing publishing issues</desc></link><link class="- topic/link " format="dita" href="dcpp_access_denied.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Access Denied</linktext></link><link class="- topic/link " format="dita" href="dcpp_glyph_not_available_in_font.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Glyph Not Available in Font</linktext></link></linkpool></related-links></troubleshooting>

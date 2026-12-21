@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="webhelp-customization-ol" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Change Ordered Lists Layout and Styles</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">Ordered
+              lists<indexterm class="- topic/indexterm ">layout</indexterm><indexterm class="- topic/indexterm ">styles</indexterm></indexterm></indexterm>
+        
+      </keywords>
+      <keywords class="- topic/keywords ">
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr_layout.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Changing the Layout and Styles</linktext></link><link class="- topic/link " format="dita" href="whr-customization-image.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Change Image Styles</linktext></link><link class="- topic/link " format="dita" href="add-syntax-highlights-codeblocks.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Add Syntax Highlights for Codeblocks in the Output</linktext></link></linkpool></related-links><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="topic_rl4_xdn_2hc" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">How to Continue Numbering in Ordered Lists</title>
+    <body class="- topic/body ">
+      <p class="- topic/p ">Ordered lists (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">ol</xmlelement>) typically begin numbering at 1 in XHTML output.
+        However, in certain situations you may need to start at a given index. You can control the
+        starting number using the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">outputclass="start-x"</xmlatt> attribute (where X is the
+        number you want the list to start with) on the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">ol</xmlelement> element. This is
+        especially useful when lists do not have the same
+        parent:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_k1s_g2n_2hc" outputclass="language-xml" xml:space="preserve">&lt;table frame="all"&gt;
+  &lt;title&gt;Table with nested order lists&lt;/title&gt;
+  &lt;tgroup cols="1"&gt;
+    &lt;tbody&gt;
+      &lt;row&gt;
+        &lt;entry&gt;
+          &lt;ol&gt;
+            &lt;li&gt;First Item&lt;/li&gt;
+            &lt;li&gt;Second Item&lt;/li&gt;
+          &lt;/ol&gt;
+        &lt;/entry&gt;
+      &lt;/row&gt;
+      &lt;row&gt;
+        &lt;entry&gt;
+          &lt;ol outputclass="start-3"&gt;
+            &lt;li&gt;Third Item&lt;/li&gt;
+            &lt;li&gt;Fourth Item&lt;/li&gt;
+          &lt;/ol&gt;
+        &lt;/entry&gt;            
+      &lt;/row&gt;
+    &lt;/tbody&gt;
+  &lt;/tgroup&gt;
+&lt;/table&gt;</codeblock></p>
+    </body>
+  </topic>
+  <topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="topic_wx4_sdn_2hc" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">How to Change Numbering Styles for Ordered Lists</title>
+    <body class="- topic/body ">
+      <p class="- topic/p " id="p_mvn_cgk_54b">Ordered lists (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">ol</xmlelement>) are usually numbered in
+        XHTML output using numerals. If you want to change the numbering to alphabetical, follow
+        these steps:<ol class="- topic/ol " id="ul_g3s_23t_p4">
+          <li class="- topic/li " id="li_nvn_cgk_54b">Define a custom <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">outputclass</xmlatt> value and set it as
+            an attribute of the ordered list, as in the following
+            example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ovn_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;ol outputclass="number-alpha"&gt;
+    &lt;li&gt;A&lt;/li&gt;
+    &lt;li&gt;B&lt;/li&gt;
+    &lt;li&gt;C&lt;/li&gt;
+&lt;/ol&gt;</codeblock></li>
+          <li class="- topic/li " id="li_pvn_cgk_54b">Add the following code snippet in a custom CSS
+            file:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qvn_cgk_54b" outputclass="language-css" xml:space="preserve">ol.number-alpha{
+    list-style-type:lower-alpha;
+}</codeblock></li>
+          <li class="- topic/li " id="li_rvn_cgk_54b">Reference the CSS file in a <term class="- topic/term ">WebHelp Responsive</term>
+            transformation using <xref class="- topic/xref " href="#topic_wx4_sdn_2hc/referencing_the_custom_css_from_a_publishing_temp" type="section"><?ditaot usertext?>an <term class="- topic/term ">Oxygen Publishing Template</term></xref> or <xref class="- topic/xref " format="dita" href="#topic_wx4_sdn_2hc/referencing_the_css_using_the_argscss_parameter" type="section"><?ditaot usertext?>the <codeph class="+ topic/ph pr-d/codeph ">args.css</codeph> parameter</xref>.</li>
+        </ol></p>
+      <section class="- topic/section " id="referencing_the_custom_css_from_a_publishing_temp">
+        <title class="- topic/title ">Referencing the Custom CSS from a Publishing Template</title>
+        <p class="- topic/p " id="p_svn_cgk_54b">
+          <ol class="- topic/ol " id="ol_tvn_cgk_54b">
+            <li class="- topic/li " id="li_uvn_cgk_54b">If you have not already created a Publishing Template, see <xref class="- topic/xref " href="ope-create-publishing-template.dita" type="topic"><?ditaot usertext?>How to Create a Publishing
+                Template</xref>.</li>
+            <li class="- topic/li " id="li_vvn_cgk_54b">Using the <uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor webhelp-responsive ope">Project</uicontrol>
+              view, copy your custom CSS in a folder inside the publishing template root folder (for
+              example, in the <filepath class="+ topic/ph sw-d/filepath ">custom_footer_template/resources</filepath> folder).</li>
+            <li class="- topic/li " id="li_wvn_cgk_54b">Open the <xref class="- topic/xref " href="whr_publishing_template_contents.dita#template_descritpor_file" type="topic"><?ditaot usertext?>template
+                descriptor file</xref> associated with your publishing template and add your custom
+              CSS in the <term class="- topic/term ">resources</term>
+              section.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xvn_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+    ...
+    &lt;webhelp&gt;
+        ...                
+        &lt;resources&gt;            
+            ...          
+            &lt;css file="resources/MyCustom.css"/&gt;</codeblock></li>
+            <li class="- topic/li " id="li_yvn_cgk_54b">Open the <term class="- topic/term ">DITA Map WebHelp Responsive</term> transformation
+              scenario.</li>
+            <li class="- topic/li " id="li_zvn_cgk_54b">Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Choose Custom Publishing
+                Template</uicontrol> link and select your template.</li>
+            <li class="- topic/li " id="li_awn_cgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to save the changes to the
+              transformation scenario.</li>
+            <li class="- topic/li " id="li_bwn_cgk_54b">Run the transformation scenario.</li>
+          </ol>
+        </p>
+        <p class="- topic/p " id="p_cwn_cgk_54b"><b class="+ topic/ph hi-d/b ">Result:</b> Your custom CSS will be applied as a final layer on top
+          of any existing CSS rules and the output will reflect the changes you made.</p>
+      </section>
+      <section class="- topic/section " id="referencing_the_css_using_the_argscss_parameter">
+        <title class="- topic/title ">Referencing the CSS Using the <i class="+ topic/ph hi-d/i ">args.css</i> Parameter</title>
+        <p class="- topic/p " id="p_dwn_cgk_54b">
+          <ol class="- topic/ol " id="ol_ewn_cgk_54b">
+            <li class="- topic/li " id="li_fwn_cgk_54b">Edit the <term class="- topic/term ">DITA Map WebHelp Responsive</term> transformation
+              scenario and open the <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab.</li>
+            <li class="- topic/li " id="li_gwn_cgk_54b">Set the <codeph class="+ topic/ph pr-d/codeph ">args.css</codeph> parameter to the path of your
+              custom CSS file.</li>
+            <li class="- topic/li " id="li_hwn_cgk_54b">Set the <codeph class="+ topic/ph pr-d/codeph ">args.copycss</codeph> parameter to
+                <codeph class="+ topic/ph pr-d/codeph ">yes</codeph> to automatically copy your custom CSS in the output folder when
+              the transformation scenario is processed.</li>
+            <li class="- topic/li " id="li_iwn_cgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to save the changes to the
+              transformation scenario.</li>
+            <li class="- topic/li " id="li_jwn_cgk_54b">Run the transformation scenario.</li>
+          </ol>
+        </p>
+        <p class="- topic/p " id="p_kwn_cgk_54b"><b class="+ topic/ph hi-d/b ">Result:</b> Your custom CSS will be applied as a final layer on top
+          of any existing CSS rules and the output will reflect the changes you made.</p>
+      </section>
+    </body>
+  </topic>
+</topic>

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="implementing-custom-form-controls" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Implementing Custom Form Controls</title>
+  <shortdesc class="- topic/shortdesc ">If the built-in form controls are not sufficient for your needs, you can implement
+    custom form controls in Java.</shortdesc>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">CSS extensions<indexterm class="- topic/indexterm ">Custom form controls</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Custom form controls</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <section class="- topic/section " id="custom_form_controls_implementation">
+      <title class="- topic/title ">Custom Form Controls Implementation</title>
+      <p class="- topic/p " id="p_oyd_dgk_54b">You can specify custom form controls using the following properties:<ul class="- topic/ul " id="ul_r3b_3wy_js">
+          <li class="- topic/li " id="li_pyd_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">rendererClassName</uicontrol> - The name of the class
+            that draws the edited value. It must be an implementation of <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/editor/InplaceRenderer.html" scope="external"><?ditaot usertext?><term class="- topic/term ">ro.sync.ecss.extensions.api.editor.InplaceRenderer</term></xref>. The
+            renderer has to be a <uicontrol class="+ topic/ph ui-d/uicontrol ">SWING</uicontrol> implementation and can be used both in
+            the standalone and Eclipse distributions.</li>
+          <li class="- topic/li " id="li_qyd_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">swingEditorClassName</uicontrol> - You can use this
+            property for the standalone (<uicontrol class="+ topic/ph ui-d/uicontrol ">Swing</uicontrol>-based) distribution to specify
+            the name of the class used for editing. It is a <uicontrol class="+ topic/ph ui-d/uicontrol ">Swing</uicontrol>
+            implementation of <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/editor/InplaceEditor.html" scope="external"><?ditaot usertext?><term class="- topic/term ">ro.sync.ecss.extensions.api.editor.InplaceEditor</term></xref>.</li>
+          <li class="- topic/li " id="li_ryd_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">swtEditorClassName</uicontrol> - You can use this
+            property for the Eclipse plugin distribution to specify the name of the class used for
+            editing. It is a <uicontrol class="+ topic/ph ui-d/uicontrol ">SWT</uicontrol> implementation of the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/editor/InplaceEditor.html" scope="external"><?ditaot usertext?><term class="- topic/term ">ro.sync.ecss.extensions.api.editor.InplaceEditor</term></xref>.<note class="- topic/note " id="note_syd_dgk_54b">If the custom form control is intended to work in the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> standalone distribution, the declaration of
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">swtEditorClassName</uicontrol> is not required. The
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">renderer</uicontrol> (the class that draws the value) has different
+              properties from the <uicontrol class="+ topic/ph ui-d/uicontrol ">editor</uicontrol> (the class that edits the value)
+              because you can present a value in one way and edit it in another.</note></li>
+          <li class="- topic/li " id="classpath"><uicontrol class="+ topic/ph ui-d/uicontrol ">classpath</uicontrol> - You can use this property to specify
+            the location of the classes used for a custom form control. The value of the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">classpath</uicontrol> property is an enumeration of URLs separated by
+            comma.</li>
+          <li class="- topic/li " id="li_tyd_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">edit</uicontrol> - If your form control edits the value of an attribute or
+            the text value of an element, you can use the <codeph class="+ topic/ph pr-d/codeph ">@attribute_name</codeph> and
+              <codeph class="+ topic/ph pr-d/codeph ">#text</codeph> predefined values and <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will perform the
+            commit logic by itself. You can use the <codeph class="+ topic/ph pr-d/codeph ">custom</codeph> value to perform the
+            commit logic yourself.</li>
+          <li class="- topic/li " id="li_uyd_dgk_54b" product="author editor">
+            <p class="- topic/p " id="p_vyd_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">saHeavyFormControlClassName</uicontrol> - This type of
+              form control is effectively present at all times at its allocated bounds. This is
+              useful if you need a form control that renders dynamic or interactive SVG documents
+              (for example, if you have an SVG document that displays tooltips when hovering over
+              certain areas). It is also helpful if you want to use JavaFX, since JavaFX-based form
+              controls are not compatible with the classic form control architecture.</p>
+            <p class="- topic/p " id="p_wyd_dgk_54b">The value of this property is a class name that must implement the
+                <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/editor/InplaceHeavyEditor.html" scope="external"><?ditaot usertext?><term class="- topic/term ">ro.sync.ecss.extensions.api.editor.InplaceHeavyEditor</term></xref> method.
+              The <xref class="- topic/xref " href="../glossary/jar.dita" keyref="glossentry_jar" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse waCustom fusion fusion-cloud chemistry json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">JAR</term></xref> that contains this
+              implementation can either be added in the <xref class="- topic/xref " href="document-type-classpath-tab.dita#document-type-classpath-tab" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Classpath</uicontrol> tab in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type
+                  Configuration</uicontrol> dialog box</xref> for your particular <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref> or specified with the
+                <xref class="- topic/xref " format="dita" href="#implementing-custom-form-controls/classpath" type="li"><?ditaot usertext?><codeph class="+ topic/ph pr-d/codeph ">classpath</codeph> property</xref>.</p>
+          </li>
+          
+        </ul></p>
+    </section>
+    <section class="- topic/section " id="example_java_code">
+      <title class="- topic/title ">Example: Java Code</title>
+      <p class="- topic/p " id="p_azd_dgk_54b">The <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_sdk/download.html" scope="external"><?ditaot usertext?>SDK</xref> contains a sample of a
+          <codeph class="+ topic/ph pr-d/codeph ">SimpleURLChooserEditor</codeph> form control implementation.</p>
+      <p class="- topic/p " id="p_czd_dgk_54b">The custom form controls can use any of the predefined properties of the <xref class="- topic/xref " href="form-controls.dita#form-controls" type="topic"><?ditaot usertext?>built-in form controls</xref>, as well as
+        specified custom properties.</p>
+    </section>
+    <section class="- topic/section " id="example_css">
+      <title class="- topic/title ">Example: CSS</title>
+      <p class="- topic/p " id="p_dzd_dgk_54b">The following is an example of how to specify a custom form control in the
+        CSS:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ezd_dgk_54b" outputclass="language-css" xml:space="preserve">myElement {
+    content: oxy_editor(
+        rendererClassName, "com.custom.editors.CustomRenderer",
+        swingEditorClassName, "com.custom.editors.SwingCustomEditor",
+        swtEditorClassName, "com.custom.editors.SwtCustomEditor",
+        edit, "@my_attr",
+        customProperty1, "customValue1",
+        customProperty2, "customValue2"
+    )
+}</codeblock></p>
+    </section>
+    <section class="- topic/section " id="how_to_implement_custom_form_controls">
+      <title class="- topic/title ">How to Implement Custom Form Controls</title>
+      <p class="- topic/p " id="p_fzd_dgk_54b">To implement a custom form control, follow these steps:<ol class="- topic/ol " id="ol_dkr_1xy_js">
+          <li class="- topic/li " id="li_gzd_dgk_54b">Download the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> SDK at: <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_sdk.html" scope="external"/>.</li>
+          <li class="- topic/li " id="li_hzd_dgk_54b">Implement the custom form control by extending <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/editor/InplaceEditorRendererAdapter.html" scope="external"><?ditaot usertext?><term class="- topic/term ">ro.sync.ecss.extensions.api.editor.InplaceEditorRendererAdapter</term></xref>.
+            You could also use <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/editor/AbstractInplaceEditor.html" scope="external"><?ditaot usertext?><term class="- topic/term ">ro.sync.ecss.extensions.api.editor.AbstractInplaceEditor</term></xref>, which
+            offers some default implementations and listeners management.</li>
+          <li class="- topic/li " id="li_izd_dgk_54b">Pack the previous implementation in a Java <xref class="- topic/xref " href="../glossary/jar.dita" keyref="glossentry_jar" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse waCustom fusion fusion-cloud chemistry json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">JAR</term></xref> library.</li>
+          <li class="- topic/li " id="li_jzd_dgk_54b">Copy the <term class="- topic/term ">JAR</term> library to the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/frameworks/[FRAMEWORK_DIR]</filepath> directory.</li>
+          <li class="- topic/li " id="li_kzd_dgk_54b">In <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph>, go to
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type Association</uicontrol>, edit the appropriate
+              <term class="- topic/term ">framework</term>, and add the <term class="- topic/term ">JAR</term> library in the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Classpath</uicontrol> tab.</li>
+          <li class="- topic/li " id="li_lzd_dgk_54b">Specify the custom form control in your CSS, as described above.</li>
+        </ol></p>
+    </section>
+    <p class="- topic/p " id="p_mzd_dgk_54b">
+      <note class="- topic/note " id="note_nzd_dgk_54b" type="tip"><ph class="- topic/ph ">To see more detailed examples and more information about how form
+        controls work in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, see the sample files in the following directory:
+            <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/samples/form-controls</filepath>.</ph></note>
+    </p>
+    <section class="- topic/section " id="section_jhq_vr2_w5b">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_xpd_dgk_54b">For more information about form controls, watch our video
+        demonstration:</p>
+      <p class="- topic/p " id="p_ypd_dgk_54b"><object class="- topic/object " data="https://www.youtube.com/embed/-WY3wzkMSLM" height="250" outputclass="iframe" width="450">
+          <param class="- topic/param " name="allowfullscreen" value="true"/>
+        </object></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="form-controls.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Form Controls</linktext></link><link class="- topic/link " format="dita" href="oxy-video-form-control.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Video Player Form Control</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">The <codeph class="+ topic/ph pr-d/codeph ">oxy_video</codeph> built-in form control is used for providing a mechanism     to play videos.</desc></link><link class="- topic/link " format="dita" href="editing-pis-using-form-controls.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing Processing Instructions Using a Form Control</linktext><?ditaot genshortdesc?><desc class="- topic/desc "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> allows you to edit <i class="+ topic/ph hi-d/i ">processing instructions</i>,       <i class="+ topic/ph hi-d/i ">comments</i>, and <i class="+ topic/ph hi-d/i ">CDATA</i> by using CSS extensions.</desc></link></linkpool></related-links></topic>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="preferences-xpath" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">XPath Preferences</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Preferences<indexterm class="- topic/indexterm ">XPath</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_s3q_bgk_54b">To configure XPath options, <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and go to <menucascade class="+ topic/ph ui-d/menucascade ">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">XML</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">XSLT-XQuery</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">XPath</uicontrol>
+      </menucascade>.</p>
+    <p class="- topic/p " id="p_t3q_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> allows you to customize the following options:<dl class="- topic/dl " id="dl_u3q_bgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_v3q_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Unescape XPath expression</uicontrol></dt>
+          <dd class="- topic/dd ">If selected, the entities of an XPath expression that you type in the <xref class="- topic/xref " href="xpath-builder-view.dita#xpath-builder-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">XPath/XQuery
+                Builder</uicontrol></xref>
+            <ph class="- topic/ph " product="author developer editor">and the <xref class="- topic/xref " format="dita" href="xpath-toolbar.dita#xpath-toolbar" type="topic"><?ditaot usertext?>XPath toolbar</xref>
+            </ph>are unescaped during their execution. For example, the
+            expression:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_w3q_bgk_54b" outputclass="language-xml" xml:space="preserve">//varlistentry[starts-with(@os,'&amp;#x73;')]</codeblock>is
+            equivalent
+            to:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_x3q_bgk_54b" outputclass="language-xml" xml:space="preserve">//varlistentry[starts-with(@os,'s')]</codeblock></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_y3q_bgk_54b" product="author developer editor">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Multiple XPath results</uicontrol></dt>
+          <dd class="- topic/dd ">Select this option to display the results of an XPath expression in separate tabs in
+            the <xref class="- topic/xref " format="dita" href="results-view.dita#results-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Results</uicontrol> view</xref>.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_z3q_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">XPath Default Namespace (only for XPath version 2.0)</uicontrol></dt>
+          <dd class="- topic/dd ">Specifies the default namespace to be used for unprefixed element names. You can
+            choose between the following four options:<ul class="- topic/ul " id="ul_ajq_bgk_54b">
+              <li class="- topic/li " id="li_bjq_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">No namespace</uicontrol> - If selected, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+                considers unprefixed element names of the evaluated XPath expressions as belonging
+                to no namespace.</li>
+              <li class="- topic/li " id="li_cjq_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Use the default namespace from the root element</uicontrol> (default
+                selection) - <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> considers unprefixed element names of the
+                evaluated XPath expressions as belonging to the default namespace declared on the
+                root element of the XML document you are querying.</li>
+              <li class="- topic/li " id="li_djq_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Use the namespace of the root</uicontrol> - If selected, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> considers unprefixed element names of the evaluated XPath
+                expressions as belonging to the same namespace as the root element of the XML
+                document you are querying.</li>
+              <li class="- topic/li " id="li_ejq_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">This namespace</uicontrol> - If selected, you can use the corresponding
+                text field to enter the namespace of the unprefixed elements.</li>
+            </ul></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_fjq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Default prefix-namespace mappings</uicontrol></dt>
+          <dd class="- topic/dd ">You can use this table to associate prefixes with namespaces. Use these mappings when
+            you want to define them globally (not for each document). Use the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> button to add mappings to the list and the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Delete</uicontrol> button to remove mappings.</dd>
+        </dlentry>
+      </dl></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="preferences-xslt-xquery.dita" mapclass="- map/topicref " product="author developer editor author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XSLT/XQuery Preferences</linktext></link><link class="- topic/link " format="dita" href="preferences-profiler.dita" mapclass="- map/topicref " product="developer editor author developer editor author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Profiler Preferences</linktext></link><link class="- topic/link " format="dita" href="preferences-custom-engines.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Custom Engines Preferences</linktext></link></linkpool></related-links></topic>

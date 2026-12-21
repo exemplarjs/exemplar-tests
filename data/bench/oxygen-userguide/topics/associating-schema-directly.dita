@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="associating-schema-directly" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Associating a Schema Directly in XML Documents</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">XML documents<indexterm class="- topic/indexterm ">Associate schema directly in XML
+          documents</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Associate schema directly in XML documents</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_mqz_bgk_54b">The schema used by the <xref class="- topic/xref " href="../glossary/content-completion-assistant.dita" keyref="glossentry_content-completion-assistant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Content
+          Completion Assistant</term></xref> and document validation engine can be directly
+      associated with the current document by using the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/AssociateSchema16.png" id="image_lgf_ng3_5r" placement="inline"/>Associate Schema</uicontrol>
+      action. For most of the schema types, it uses the <xref class="- topic/xref " format="html" href="https://www.w3.org/TR/xml-model/#the-xml-model-processing-instruction" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">xml-model</i> processing instruction</xref>, with the exceptions of:<ul class="- topic/ul " id="ul_nqz_bgk_54b">
+        <li class="- topic/li " id="li_oqz_bgk_54b"><b class="+ topic/ph hi-d/b ">W3C XML Schema</b> - The <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">xsi:schemaLocation</xmlatt> attribute or
+            <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">xsi:noNamespaceSchemaLocation</xmlatt> attribute is used.</li>
+        <li class="- topic/li " id="li_pqz_bgk_54b"><b class="+ topic/ph hi-d/b ">DTD</b> - The <codeph class="+ topic/ph pr-d/codeph ">DOCTYPE</codeph> declaration is used.</li>
+      </ul></p>
+    <p class="- topic/p " id="p_qqz_bgk_54b">The association can specify a relative file path or a URL of the schema. The advantage of
+      relative file path is that you can configure the schema at file level instead of <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref> level.</p>
+    <p class="- topic/p " id="p_rqz_bgk_54b">To associate a schema to the current document, follow these steps:<ol class="- topic/ol " id="ol_sqz_bgk_54b">
+        <li class="- topic/li " id="li_tqz_bgk_54b">
+          <p class="- topic/p " id="p_uqz_bgk_54b">Select the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/AssociateSchema16.png" id="image_f4c_lg3_5r" placement="inline"/>Associate Schema</uicontrol> action from the toolbar (or <menucascade class="+ topic/ph ui-d/menucascade ">
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Document</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Schema</uicontrol>
+            </menucascade> menu).</p>
+          <p class="- topic/p " id="p_vqz_bgk_54b"><b class="+ topic/ph hi-d/b ">Step Result:</b> The <uicontrol class="+ topic/ph ui-d/uicontrol ">Associate Schema</uicontrol> dialog box is
+            displayed:</p>
+          <p class="- topic/p " id="p_wqz_bgk_54b">
+            <fig class="- topic/fig " id="fig_xqz_bgk_54b">
+              <title class="- topic/title ">Associate Schema Dialog Box</title>
+              <image class="- topic/image " href="../img/sa_associate_schema_dialog.png" placement="inline"/>
+            </fig>
+          </p>
+          <p class="- topic/p " id="p_yqz_bgk_54b">This dialog box contains the following options:<ul class="- topic/ul " id="ul_zqz_bgk_54b">
+              <li class="- topic/li " id="li_arz_bgk_54b">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">URL</uicontrol> - Allows you to specify or select a URL for the schema.
+                It also keeps a history of the last used schemas. The URL must point to the schema
+                file that can be loaded from the local disk or from a remote server through HTTP(S)
+                or SFTP<ph class="- topic/ph " product="editor developer"> (or a <xref class="- topic/xref " format="dita" href="howto-custom-protocol-plugin.dita#howto-custom-protocol-plugin" type="task"><?ditaot usertext?>custom protocol</xref>)</ph>.</li>
+              <li class="- topic/li " id="li_brz_bgk_54b">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Use path relative to file location</uicontrol> - Select this option if
+                the XML instance document and the associated schema contain relative paths. The
+                location of the schema file is inserted in the XML instance document as a relative
+                file path. This practice allows you, for example, to share these documents with
+                other users without running into problems caused by multiple project locations on
+                physical disk.</li>
+              <li class="- topic/li " id="li_crz_bgk_54b">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Schema type</uicontrol> - Select a possible schema type from this combo
+                box that is populated based on the extension of the schema file that was entered in
+                the <uicontrol class="+ topic/ph ui-d/uicontrol ">URL</uicontrol> field. The possible schema types are: XML Schema,
+                DTD, Relax NG, Relax NG Compact, Schematron, or NVDL.</li>
+              <li class="- topic/li " id="li_drz_bgk_54b">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Add additional association for embedded Schematron rules</uicontrol> - If
+                you have selected XML Schema or Relax NG schemas with embedded Schematron rules and
+                you want to use those embedded rules, select this option.</li>
+              <li class="- topic/li " id="li_erz_bgk_54b">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Public ID</uicontrol> - Allows you to specify a public ID if you have
+                selected a DTD.</li>
+              <li class="- topic/li " id="li_frz_bgk_54b">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Keep existing schema associations</uicontrol> - Select this option to use
+                the existing schema associations of the currently edited document. </li>
+            </ul></p>
+        </li>
+        <li class="- topic/li " id="li_grz_bgk_54b">Select the schema that will be associated with the XML document and configure the rest
+          of the options according to your preferences.</li>
+        <li class="- topic/li " id="li_hrz_bgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol>.</li>
+      </ol></p>
+    <p class="- topic/p " id="p_irz_bgk_54b"><b class="+ topic/ph hi-d/b ">Result:</b> The schema association is created based upon the specified type.<ul class="- topic/ul " id="ul_jrz_bgk_54b">
+        <li class="- topic/li " id="li_krz_bgk_54b"><b class="+ topic/ph hi-d/b ">XML Schema</b> - The association with an XML Schema is added as an attribute of the
+          root element with one of the following:<ul class="- topic/ul " id="ul_lrz_bgk_54b">
+            <li class="- topic/li " id="li_mrz_bgk_54b"><xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">xsi:schemaLocation</xmlatt> attribute, if the root element of the document
+              is in the namespace.</li>
+            <li class="- topic/li " id="li_nrz_bgk_54b"><xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">xsi:noNamespaceSchemaLocation</xmlatt> attribute, if the root element is not
+              in the namespace.</li>
+          </ul></li>
+        <li class="- topic/li " id="li_orz_bgk_54b"><b class="+ topic/ph hi-d/b ">DTD</b> - The association with a DTD is added as a <codeph class="+ topic/ph pr-d/codeph ">DOCTYPE</codeph>
+          declaration.</li>
+        <li class="- topic/li " id="li_prz_bgk_54b"><b class="+ topic/ph hi-d/b ">Other</b> - The association with a Relax NG, Schematron, or NVDL schema is added as
+          an <xref class="- topic/xref " format="html" href="https://www.w3.org/TR/xml-model/#the-xml-model-processing-instruction" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">xml-model</i> processing instruction</xref>.</li>
+      </ul></p>
+    <p class="- topic/p " id="p_qrz_bgk_54b">
+      <note class="- topic/note " id="note_rrz_bgk_54b" type="tip"><ph class="- topic/ph ">To quickly open the schema used for validating the
+        current document, select the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/OpenSchema16.png" id="image_tws_d5z_tr" placement="inline"/>Open Associated Schema</uicontrol> action from the toolbar (or
+          <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor json">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Document</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Schema</uicontrol>
+        </menucascade> menu).</ph></note>
+    </p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="associate-schema-to-document.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Associating a Schema to XML Documents</linktext></link><link class="- topic/link " format="dita" href="associate-schema-framework-validation.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Associating a Schema in Validation Scenarios Defined in the Document Type</linktext></link><link class="- topic/link " format="dita" href="associate-schema-framework.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Associating a Schema in a Framework (Document Type) Configuration</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="validating-XML-documents.dita#validating-XML-documents" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Validating XML Documents</linktext></link>
+      <link class="- topic/link " href="streamline-with-content-completion.dita#streamline-with-content-completion" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Content Completion Assistant in Text Mode</linktext></link>
+      <link class="- topic/link " href="content-completion-author-mode.dita#content-completion-author-mode" product="author editor authorEclipse editorEclipse" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Content Completion Assistant in Author Mode</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

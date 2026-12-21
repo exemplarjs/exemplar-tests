@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="api_faq_highlight_content" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Add Custom Highlights to Content</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <section class="- topic/section " id="question">
+      <title class="- topic/title ">Use Case</title>
+      <p class="- topic/p " id="p_l2g_dgk_54b">You want to add custom highlights to the document content in
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode.</p>
+    </section>
+    <section class="- topic/section " id="answer">
+      <title class="- topic/title ">Solution</title>
+      <p class="- topic/p " id="p_m2g_dgk_54b">There are two types of highlights you can add:<ol class="- topic/ol " id="ol_bhv_syg_vh">
+          <li class="- topic/li " id="li_n2g_dgk_54b">
+            <p class="- topic/p " id="p_o2g_dgk_54b"><b class="+ topic/ph hi-d/b ">Non-Persistent Highlights</b> - Such highlights are removed when the document is
+              closed and then re-opened.</p>
+            <p class="- topic/p " id="p_p2g_dgk_54b">You can use the following API method:</p>
+            <p class="- topic/p " id="p_q2g_dgk_54b"><codeph class="+ topic/ph pr-d/codeph ">ro.sync.exml.workspace.api.editor.page.author.WSAuthorEditorPageBase.getHighlighter()</codeph></p>
+            <p class="- topic/p " id="p_r2g_dgk_54b">to obtain an <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/highlights/AuthorHighlighter.html" scope="external"><?ditaot usertext?>AuthorHighlighter</xref> that allows you to add a
+              highlight between certain offsets with a specified painter.</p>
+            <p class="- topic/p " id="p_s2g_dgk_54b">For example, you can use this support to implement your own spell checker with a
+              custom highlight for the unrecognized words.</p>
+          </li>
+          <li class="- topic/li " id="li_t2g_dgk_54b">
+            <p class="- topic/p " id="p_u2g_dgk_54b"><b class="+ topic/ph hi-d/b ">Persistent Highlights</b> - Such highlights are saved in the XML content as
+              processing instructions.</p>
+            <p class="- topic/p " id="p_v2g_dgk_54b">You can use the following API method:</p>
+            <p class="- topic/p " id="p_w2g_dgk_54b"><codeph class="+ topic/ph pr-d/codeph ">ro.sync.exml.workspace.api.editor.page.author.WSAuthorEditorPageBase.getPersistentHighlighter()</codeph></p>
+            <p class="- topic/p " id="p_x2g_dgk_54b">to obtain an <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/highlights/AuthorPersistentHighlighter.html" scope="external"><?ditaot usertext?>AuthorPersistentHighlighter</xref> class that allows
+              you to add a persistent highlight between certain offsets, set new properties for a
+              specific highlight, and render it with a specified painter.</p>
+            <p class="- topic/p " id="p_y2g_dgk_54b">For example, you can use this support to implement your own way of adding review
+              comments.</p>
+          </li>
+        </ol></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="api_faq_introduction.dita" mapclass="- map/topicref " product="author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>SDK Common Use Cases</linktext></link><link class="- topic/link " format="dita" href="api_faq_custom_callouts.dita" mapclass="- map/topicref " product="author editor author developer editor author developer editor" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Add Custom Callouts</linktext></link><link class="- topic/link " format="dita" href="api_faq_auto_generate_ID.dita" mapclass="- map/topicref " product="author developer editor author developer editor" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Auto-Generate an ID When a Document is Opened or Created</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="custom-persistent-highlights.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Adding Custom Persistent Highlights</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

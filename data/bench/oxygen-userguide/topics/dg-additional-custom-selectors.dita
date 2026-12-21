@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-additional-custom-selectors" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Additional CSS Selectors</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">CSS extensions<indexterm class="- topic/indexterm ">Additional CSS selectors</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_bjc_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> provides support for selecting additional types of nodes. These custom
+      selectors apply to: <i class="+ topic/ph hi-d/i ">document</i>, <i class="+ topic/ph hi-d/i ">doctype</i>, <i class="+ topic/ph hi-d/i ">processing-instruction</i>,
+        <i class="+ topic/ph hi-d/i ">comment</i>, <i class="+ topic/ph hi-d/i ">CDATA sections</i>, <i class="+ topic/ph hi-d/i ">entities</i>, and <i class="+ topic/ph hi-d/i ">reference sections</i>.
+        <i class="+ topic/ph hi-d/i ">Processing-instructions</i> are not displayed by default. To display them, <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph>, go to <menucascade class="+ topic/ph ui-d/menucascade ">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Editor</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol>
+      </menucascade>, and select <uicontrol class="+ topic/ph ui-d/uicontrol ">Show processing instructions</uicontrol>.</p>
+    <p class="- topic/p " id="p_cjc_dgk_54b">
+      <note class="- topic/note " id="note_djc_dgk_54b">The custom selectors are presented in the default CSS for <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol>
+        mode and all of their properties are marked with the <i class="+ topic/ph hi-d/i ">!important</i> flag. For this
+        reason, you have to set the <i class="+ topic/ph hi-d/i ">!important</i> flag on each property of the custom selectors
+        from your CSS to be applicable.</note>
+    </p>
+    <p class="- topic/p " id="p_ejc_dgk_54b">For the custom selectors to work in your CSS stylesheets, declare the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode extensions namespace at the beginning of the stylesheet
+      documents: </p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_fjc_dgk_54b" outputclass="language-css" xml:space="preserve">@namespace oxy url('http://www.oxygenxml.com/extensions/author');</codeblock>
+    <ul class="- topic/ul " id="ul_gh4_fyr_gd">
+      <li class="- topic/li " id="li_gjc_dgk_54b"><b class="+ topic/ph hi-d/b ">oxy|document</b> - The <codeph class="+ topic/ph pr-d/codeph ">oxy|document</codeph> selector matches the entire
+        document:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_hjc_dgk_54b" outputclass="language-css" xml:space="preserve">oxy|document {
+    display:block !important;
+}</codeblock></li>
+      <li class="- topic/li " id="li_ijc_dgk_54b"><b class="+ topic/ph hi-d/b ">oxy|doctype</b> - The following example changes the rendering of
+          <codeph class="+ topic/ph pr-d/codeph ">doctype</codeph> sections:
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jjc_dgk_54b" outputclass="language-css" xml:space="preserve">oxy|doctype {
+    display:block !important;
+    color:blue !important;
+    background-color:transparent !important;
+}</codeblock></li>
+      <li class="- topic/li " id="li_kjc_dgk_54b">
+        <p class="- topic/p " id="p_ljc_dgk_54b"><b class="+ topic/ph hi-d/b ">oxy|processing-instruction</b> - To match the processing instructions, you can use the
+            <codeph class="+ topic/ph pr-d/codeph ">oxy|processing-instruction</codeph> selector:
+          <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_mjc_dgk_54b" outputclass="language-css" xml:space="preserve">oxy|processing-instruction {
+    display:block !important;
+    color:purple !important;
+    background-color:transparent !important;
+}</codeblock></p>
+        <p class="- topic/p " id="p_njc_dgk_54b">A processing instruction usually has a target and one or more pseudo
+          attributes:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ojc_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?target_name data="b"?&gt;</codeblock></p>
+        <p class="- topic/p " id="p_pjc_dgk_54b">You can match a processing instruction with a particular target from the CSS using the
+          following
+          construct:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qjc_dgk_54b" outputclass="language-css" xml:space="preserve">oxy|processing-instruction[target_name]</codeblock></p>
+        <p class="- topic/p " id="p_rjc_dgk_54b">You can also match the processing instructions having a certain target and pseudo
+          attribute value, such
+          as:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_sjc_dgk_54b" outputclass="language-css" xml:space="preserve">oxy|processing-instruction[target_name][data="b"]</codeblock></p>
+      </li>
+      <li class="- topic/li " id="li_tjc_dgk_54b"><b class="+ topic/ph hi-d/b ">oxy|comment</b> - The XML comments displayed in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode can
+        be changed using the <codeph class="+ topic/ph pr-d/codeph ">oxy|comment</codeph> selector:
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ujc_dgk_54b" outputclass="language-css" xml:space="preserve">oxy|comment {
+    display:block !important;
+    color:green !important;
+    background-color:transparent !important;
+}</codeblock></li>
+      <li class="- topic/li " id="li_vjc_dgk_54b"><b class="+ topic/ph hi-d/b ">oxy|cdata</b> - The <codeph class="+ topic/ph pr-d/codeph ">oxy|cdata</codeph> selector matches <codeph class="+ topic/ph pr-d/codeph ">CDATA</codeph>
+        sections:
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_wjc_dgk_54b" outputclass="language-css" xml:space="preserve">oxy|cdata{
+    display:block !important;
+    color:gray !important;
+    background-color:transparent !important;
+} </codeblock></li>
+      <li class="- topic/li " id="li_xjc_dgk_54b">
+        <p class="- topic/p " id="p_yjc_dgk_54b"><b class="+ topic/ph hi-d/b ">oxy|entity</b> - The <codeph class="+ topic/ph pr-d/codeph ">oxy|entity</codeph> selector matches the entity
+          content:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_zjc_dgk_54b" outputclass="language-css" xml:space="preserve">oxy|entity {
+    display:morph !important;
+    editable:false !important;
+    color:orange !important;
+    background-color:transparent !important;
+}</codeblock></p>
+        <p class="- topic/p " id="p_akc_dgk_54b">To match particular entities, use the <codeph class="+ topic/ph pr-d/codeph ">oxy|entity</codeph> selector in expressions
+          such
+          as:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_bkc_dgk_54b" outputclass="language-css" xml:space="preserve">oxy|entity[name='amp'],
+oxy|entity[name='lt'],
+oxy|entity[name='gt'],
+oxy|entity[name='quot'],
+oxy|entity[name='apos'],
+oxy|entity[name^='#']{
+    -oxy-display-tags: none;
+}</codeblock></p>
+      </li>
+      <li class="- topic/li " id="li_ckc_dgk_54b">
+        <p class="- topic/p " id="p_dkc_dgk_54b"><b class="+ topic/ph hi-d/b ">oxy|reference</b> - The <i class="+ topic/ph hi-d/i ">references to entities</i>, <i class="+ topic/ph hi-d/i ">XInclude</i>, and DITA
+            <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt> and <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt> attributes are expanded by
+          default in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode and the referenced content is displayed. The
+          referenced resources are displayed inside the element or entity that references them.</p>
+        <p class="- topic/p " id="p_ekc_dgk_54b">You can use the <codeph class="+ topic/ph pr-d/codeph ">reference</codeph> property to customize the way these references
+          are rendered in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol>
+          mode:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_fkc_dgk_54b" outputclass="language-css" xml:space="preserve">oxy|reference {
+  border:1px solid gray !important;
+}</codeblock></p>
+        <p class="- topic/p " id="p_gkc_dgk_54b">In the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, content is highlighted when text contains
+            <xref class="- topic/xref " collection-type="sequence" href="author-change-tracking.dita" keyref="author_change-tracking" type="topic"><?ditaot usertext?>comments</xref> and changes (if <xref class="- topic/xref " collection-type="sequence" href="author-change-tracking.dita" keyref="author_change-tracking" type="topic"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">Track Changes</i></xref> was active when the content
+          was modified).</p>
+        <p class="- topic/p " id="p_hkc_dgk_54b">If this content is referenced, the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode does not display
+          the highlighted areas in the new context. If you want to mark the existence of the
+          comments and changes, you can use the <codeph class="+ topic/ph pr-d/codeph ">oxy|reference[comments]</codeph>,
+            <codeph class="+ topic/ph pr-d/codeph ">oxy|reference[changeTracking]</codeph>, and
+            <codeph class="+ topic/ph pr-d/codeph ">oxy|reference[changeTracking][comments]</codeph> selectors.<note class="- topic/note " id="note_ikc_dgk_54b">Two artificial
+            attributes (<codeph class="+ topic/ph pr-d/codeph ">comments</codeph> and <codeph class="+ topic/ph pr-d/codeph ">changeTracking</codeph>) are set on
+            the reference node, containing information about the number of comments and tracked
+            changes in the content.</note></p>
+        <p class="- topic/p " id="p_jkc_dgk_54b">
+          <ul class="- topic/ul " id="ul_udv_z3b_v3b">
+            <li class="- topic/li " id="li_kkc_dgk_54b">The following example represents the customization of the reference fragments that
+              contain
+              comments:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_lkc_dgk_54b" outputclass="language-css" xml:space="preserve">oxy|reference[comments]:before {
+  content: "Comments: " attr(comments) !important;  
+}</codeblock></li>
+            <li class="- topic/li " id="li_mkc_dgk_54b">To match reference fragments based on the fact that they contain tracked changes
+              inside, use the <codeph class="+ topic/ph pr-d/codeph ">oxy|reference[changeTracking]</codeph>
+              selector:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_nkc_dgk_54b" outputclass="language-css" xml:space="preserve">oxy|reference[changeTracking]:before {
+  content: "Change tracking: " attr(changeTracking) !important;  
+}</codeblock></li>
+            <li class="- topic/li " id="li_okc_dgk_54b">Here is an example of how you can set a custom color for the reference containing
+              both tracked changes and
+              comments:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_pkc_dgk_54b" outputclass="language-css" xml:space="preserve">oxy|reference[changeTracking][comments]:before {
+  content: "Change tracking: " attr(changeTracking) 
+           " and comments: " attr(comments) !important;  
+}</codeblock></li>
+          </ul>
+        </p>
+      </li>
+    </ul>
+    <p class="- topic/p " id="p_qkc_dgk_54b">
+      <fig class="- topic/fig " id="fig_rkc_dgk_54b">
+        <title class="- topic/title ">Example: A Document Rendered Using these Rules</title>
+        <image class="- topic/image " href="../img/dg_custom_selectors_sample.png" placement="inline"/>
+      </fig>
+    </p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-oXygen-css-extensions.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>CSS Extensions</linktext></link><link class="- topic/link " format="dita" href="builtin-css-selectors.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Built-in CSS Selectors</linktext></link><link class="- topic/link " format="dita" href="dg-css-additional-properties.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Additional CSS Properties</linktext></link></linkpool></related-links></topic>

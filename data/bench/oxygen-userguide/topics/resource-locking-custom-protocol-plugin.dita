@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Concept//EN?><?doctype-system concept.dtd?><concept xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic concept/concept " ditaarch:DITAArchVersion="1.3" domains="(topic concept) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="resource-locking-custom-protocol-plugin" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Resource Locking Custom Protocol Plugin Extension</title>
+  <shortdesc class="- topic/shortdesc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> allows you to
+    work with a custom designed protocol for retrieving and storing files and it can lock a resource
+    when opening it in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.</shortdesc>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Plugin extensions<indexterm class="- topic/indexterm ">Resource Locking</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Resource Locking plugin extension</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <conbody class="- topic/body  concept/conbody ">
+    <p class="- topic/p " id="p_vn2_dgk_54b">This type of <term class="- topic/term ">plugin</term> extends the custom protocol <term class="- topic/term ">plugin</term> type with
+      resource locking support and provides the following API:</p>
+    <p class="- topic/p " id="p_wn2_dgk_54b">
+      <dl class="- topic/dl " id="dl_xn2_dgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_yn2_dgk_54b">
+          <dt class="- topic/dt "><b class="+ topic/ph hi-d/b "><term class="- topic/term ">URLStreamHandlerWithLockPluginExtension</term> interface</b></dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_zn2_dgk_54b">The <term class="- topic/term ">plugin</term> receives callbacks following the simple protocol for resource
+              locking and unlocking imposed by <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.</p>
+            <p class="- topic/p " id="p_a42_dgk_54b">There are two additional methods that must be implemented:</p>
+            <p class="- topic/p " id="p_b42_dgk_54b">
+              <dl class="- topic/dl " id="dl_c42_dgk_54b">
+                <dlentry class="- topic/dlentry " id="dlentry_d42_dgk_54b">
+                  <dt class="- topic/dt "><b class="+ topic/ph hi-d/b ">getLockHandler()</b></dt>
+                  <dd class="- topic/dd ">Returns a <codeph class="+ topic/ph pr-d/codeph ">LockHandler</codeph> implementation class with the
+                    implementation of the lock specific methods from the <term class="- topic/term ">plugin</term>.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_e42_dgk_54b">
+                  <dt class="- topic/dt "><b class="+ topic/ph hi-d/b ">isLockingSupported(String protocol)</b></dt>
+                  <dd class="- topic/dd ">Returns a <codeph class="+ topic/ph pr-d/codeph ">boolean</codeph> that is <codeph class="+ topic/ph pr-d/codeph ">true</codeph> if the
+                      <term class="- topic/term ">plugin</term> accepts to manage locking for a certain URL protocol
+                    scheme (such as <codeph class="+ topic/ph pr-d/codeph ">sftp</codeph>, <codeph class="+ topic/ph pr-d/codeph ">http</codeph>,
+                      <codeph class="+ topic/ph pr-d/codeph ">https,</codeph> or <codeph class="+ topic/ph pr-d/codeph ">customName</codeph>).</dd>
+                </dlentry>
+              </dl>
+            </p>
+          </dd>
+        </dlentry>
+      </dl>
+    </p>
+  </conbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="pluginTypes.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Types of Plugin Extensions Available with the SDK</linktext></link><link class="- topic/link " format="dita" href="optionpagegroup-plugin.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="previous" scope="local" type="concept"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Option Page Group Plugin Extension</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin extension</term></xref>     allows you to add a group of custom <b class="+ topic/ph hi-d/b ">Preferences</b> pages from a plugin.</desc></link><link class="- topic/link " format="dita" href="stylesfilter-plugin.dita" mapclass="- map/topicref " product="author editor author developer editor author developer editor author developer editor" role="next" scope="local" type="concept"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Styles Filter Plugin Extension</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> allows you to     dynamically modify the CSS styles used to render elements in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol>     mode.</desc></link></linkpool></related-links></concept>

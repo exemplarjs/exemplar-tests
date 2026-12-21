@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="change-existing-framework" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Making Changes to an Existing Framework (Document Type)</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Framework customization<indexterm class="- topic/indexterm ">Changing existing
+          frameworks</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Changing existing frameworks</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_awz_cgk_54b">It is possible to make minor changes to an existing framework (document
+      type) configuration, instead of creating a new one.</p>
+    <p class="- topic/p " id="p_bwz_cgk_54b">The following procedure exemplifies how to achieve this for a specific
+      use-case where an existing DITA framework is being changed so that the <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert
+        Image</uicontrol> Author mode action is available inside the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">fig</xmlelement>
+        element:<ol class="- topic/ol " id="ol_cwz_cgk_54b">
+        <li class="- topic/li " id="li_dwz_cgk_54b">If you do not already know the name of the framework, open a
+          document from that framework, go to <menucascade class="+ topic/ph ui-d/menucascade ">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Window</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Show View</uicontrol>
+          </menucascade> and select <uicontrol class="+ topic/ph ui-d/uicontrol ">Properties</uicontrol>. The name of the framework is
+          listed in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type</uicontrol> entry. </li>
+        <li class="- topic/li " id="li_ewz_cgk_54b"><ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>Open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and go to the <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences-document-type-association.dita" keyref="options_document-type-associations" product="author developer editor json" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type
+            Association</uicontrol> preferences page</xref></ph>, and
+          locate your framework (for example, <b class="+ topic/ph hi-d/b ">DITA - Extension</b>).</li>
+        <li class="- topic/li " id="li_fwz_cgk_54b">
+          <p class="- topic/p " id="p_gwz_cgk_54b">If it is a built-in framework that has not already been
+            extended/edited, it is recommended to use the <uicontrol class="+ topic/ph ui-d/uicontrol ">Extend</uicontrol> button to
+            create an extension for it. If it has already been extended (for example, a document
+            type with the name <b class="+ topic/ph hi-d/b ">DITA - Extension</b> has been extended), you can use the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit</uicontrol> button.</p>
+          <p class="- topic/p " id="p_hwz_cgk_54b"><b class="+ topic/ph hi-d/b ">Step Result:</b> This opens the <xref class="- topic/xref " href="the-document-type-dialog.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type</uicontrol>
+              Configuration dialog box</xref> where you can define the set of rules and settings for
+            your custom framework.</p>
+        </li>
+        <li class="- topic/li " id="li_jwz_cgk_54b">Configure the extension using the tabs on the bottom half of the
+          dialog box. For our example of making the <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Image</uicontrol> Author mode
+          action available inside the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">fig</xmlelement> element:<ol class="- topic/ol " id="ol_dmt_g5g_rgc">
+            <li class="- topic/li " id="li_emt_g5g_rgc">Go to the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> tab and then the
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Actions</uicontrol> subtab.</li>
+            <li class="- topic/li " id="li_qp4_35g_rgc">Locate the action named <uicontrol class="+ topic/ph ui-d/uicontrol ">insert.image</uicontrol> and
+              edit it.</li>
+            <li class="- topic/li " id="li_bfr_45g_rgc">Change the <uicontrol class="+ topic/ph ui-d/uicontrol ">Activation XPath</uicontrol> field to make
+              the action available in contexts where the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">fig</xmlelement> element is
+              available:<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-bourne" xml:space="preserve">oxy:allows-child-element("", "class", " topic/image ") or oxy:allows-child-element("", "class", " topic/fig ")</codeblock></li>
+          </ol></li>
+        <li class="- topic/li " id="li_kwz_cgk_54b">
+          <p class="- topic/p " id="p_lwz_cgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to close the configuration dialog
+            box and then <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">Apply</uicontrol> to save your
+            changes.</p>
+        </li>
+      </ol></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="authoring_customization.dita" mapclass="- map/topicref bookmap/chapter " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Framework (Document Type) and Author Mode Customization</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Tutorials and details about customizing frameworks and the visual Author editing
+        mode</desc></link><link class="- topic/link " format="dita" href="author-devel-guide-intro.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating and Configuring Custom Frameworks</linktext></link><link class="- topic/link " format="dita" href="dg-simple-customization-tutorial.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Basic Framework Customization Tutorial</linktext></link></linkpool></related-links></topic>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Task//EN?><?doctype-system task.dtd?><task xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic task/task " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="configure-external-mathml-editor" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Configuring an External MathML Editor</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <taskbody class="- topic/body task/taskbody ">
+    <context class="- topic/section task/context ">
+      <p class="- topic/p " id="p_o5y_bgk_54b">You can configure <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> to use a third-party MathML editor (e.g. the free
+          <xref class="- topic/xref " format="html" href="https://www.libreoffice.org/" scope="external"><?ditaot usertext?>Libre
+          Office</xref> equation editor) by following these steps:</p>
+    </context>
+    <steps class="- topic/ol task/steps ">
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Install the third-party application (for example, <xref class="- topic/xref " format="html" href="https://www.libreoffice.org/" scope="external"><?ditaot usertext?>Libre
+          Office</xref>).</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Open <xref class="- topic/xref " href="preferences-author-mathml.dita" type="topic"><?ditaot usertext?>the <uicontrol class="+ topic/ph ui-d/uicontrol ">MathML</uicontrol>
+            preferences page</xref> and in the <menucascade class="+ topic/ph ui-d/menucascade ">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">External application</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Command line</uicontrol>
+          </menucascade> field, set the command line used to open the external application.</cmd>
+        <info class="- topic/itemgroup task/info "><p class="- topic/p ">For example, the following commands could be
+      used to edit MathML equations with a LibreOffice application (depending on the O.S.):<ul class="- topic/ul " id="ul_jtx_nwl_qlb">
+        <li class="- topic/li " id="li_tx4_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">Windows</b> - <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">"C:\Program
+          Files\LibreOffice\program\smath.exe" --nologo "${cf}"</codeph></li>
+        <li class="- topic/li " id="li_ux4_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">macOS</b> -
+          <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">/Applications/LibreOffice.app/Contents/MacOS/soffice --math --nologo
+            "${cf}"</codeph></li>
+        <li class="- topic/li " id="li_vx4_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">Linux</b> - <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">/usr/lib/libreoffice/program/smath --nologo
+          "${cf}"</codeph></li>
+      </ul></p>You can use the
+            <codeph class="+ topic/ph pr-d/codeph ">${cf}</codeph> editor variable in the command line to refer to a temporary file
+          automatically created by <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> that will contain the edited MathML
+          content.</info>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Insert a new equation or double-click an existing equation. The external application
+          starts and it should display the equation inside it. Once you save the equation and close
+          the external application, the equation rendered in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol>
+          visual editing mode will refresh its contents based on your changes. When editing and
+          saving the equation in the started external application, do not alter the path to the
+          saved file in any way as the file is specifically saved in a location from where the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> application will load it automatically.</cmd>
+      </step>
+    </steps>
+  </taskbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="author-editing-mathml.dita" mapclass="- map/topicref " product="author editor authorEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing MathML Notations</linktext></link><link class="- topic/link " format="dita" href="configure-mathtype-editor.dita" mapclass="- map/topicref " product="author editor authorEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Configuring the MathType Editor</linktext></link><link class="- topic/link " format="dita" href="configure-mathflow-editor.dita" mapclass="- map/topicref " product="author editor authorEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Configuring the MathFlow Editor (Deprecated)</linktext></link></linkpool></related-links></task>

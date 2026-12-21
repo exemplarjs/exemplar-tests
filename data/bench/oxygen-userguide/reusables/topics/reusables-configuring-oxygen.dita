@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../../?><?path2project-uri ../../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="reusables-configuring-oxygen" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Reusable Components in Configuring Chapter</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_cdj_bgk_54b">
+      <ul class="- topic/ul " id="preferences-directory-locations-ul">
+        <li class="- topic/li " id="li_ddj_bgk_54b"><b class="+ topic/ph hi-d/b ">Windows (7, 8, 10)</b> - <filepath class="+ topic/ph sw-d/filepath " id="global-options-folder-location" product="editor editorEclipse">[user_home_directory]\AppData\Roaming\com.oxygenxml</filepath></li>
+        <li class="- topic/li " id="li_edj_bgk_54b"><b class="+ topic/ph hi-d/b ">macOS</b> - <filepath class="+ topic/ph sw-d/filepath " product="editor editorEclipse">[user_home_directory]/Library/Preferences/com.oxygenxml</filepath></li>
+        <li class="- topic/li " id="li_fdj_bgk_54b"><b class="+ topic/ph hi-d/b ">Linux/Unix</b> - <filepath class="+ topic/ph sw-d/filepath " product="editor editorEclipse">[user_home_directory]/.com.oxygenxml</filepath></li>
+      </ul>
+      <note class="- topic/note " id="restart-app-note">You must restart the application for your changes to be
+        applied.</note>
+    </p>
+    <section class="- topic/section " id="components_used_in_oxygen_only_products" product="author developer editor authorEclipse developerEclipse editorEclipse json">
+      <title class="- topic/title ">Components used in Oxygen only products</title>
+      
+      <p class="- topic/p " id="p_gdj_bgk_54b">
+        <dl class="- topic/dl " id="dl_hdj_bgk_54b">
+          <dlentry class="- topic/dlentry " id="generate-optional-elements">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Generate optional elements</uicontrol></dt>
+            <dd class="- topic/dd ">When selected, all elements are generated, including the optional ones (having the
+                <codeph class="+ topic/ph pr-d/codeph ">minOccurs</codeph> attribute set to 0 in the schema).</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="generate-optional-attributes">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Generate optional attributes</uicontrol></dt>
+            <dd class="- topic/dd ">When selected, all attributes are generated, including the optional ones (having the
+                <codeph class="+ topic/ph pr-d/codeph ">use</codeph> attribute set to <codeph class="+ topic/ph pr-d/codeph ">optional</codeph> in the schema).</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="values-elements-attr">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Values of elements and attributes</uicontrol></dt>
+            <dd class="- topic/dd ">Controls the content of generated attribute and element values. The following
+              choices are available: <ul class="- topic/ul " id="ul_idj_bgk_54b">
+                <li class="- topic/li " id="li_jdj_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">None</uicontrol> - No content is inserted.</li>
+                <li class="- topic/li " id="li_kdj_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Default</uicontrol> - Inserts a default value
+                  depending on the data type descriptor of the particular element or attribute. The
+                  default value can be either the data type name or an incremental name of the
+                  attribute or element (according to the global option from the <uicontrol class="+ topic/ph ui-d/uicontrol ">Sample
+                    XML Files Generator</uicontrol> preferences page). Note that type restrictions
+                  are ignored when this option is selected. For example, if an element is of a type
+                  that restricts an <uicontrol class="+ topic/ph ui-d/uicontrol ">xs:string</uicontrol> with the
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">xs:maxLength</uicontrol> facet to allow strings with a maximum length
+                  of 3, the XML instance generator tool may generate string element values longer
+                  than 3 characters.</li>
+                <li class="- topic/li " id="li_ldj_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Random</uicontrol> - Inserts a random value
+                  depending on the data type descriptor of the particular element or attribute.<note class="- topic/note " id="note_mdj_bgk_54b" type="important">If all of the following are true, the
+                      <uicontrol class="+ topic/ph ui-d/uicontrol ">Generate Sample XML Files</uicontrol> tool outputs invalid
+                      values:<ul class="- topic/ul " id="ul_ndj_bgk_54b">
+                      <li class="- topic/li " id="li_odj_bgk_54b">At least one of the restrictions is a
+                          <codeph class="+ topic/ph pr-d/codeph ">regexp</codeph>.</li>
+                      <li class="- topic/li " id="li_pdj_bgk_54b">The value generated after applying the regexp does not
+                        match the restrictions imposed by one of the facets.</li>
+                    </ul></note></li>
+              </ul></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="preferred-number-reps">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Preferred number of repetitions</uicontrol></dt>
+            <dd class="- topic/dd ">Allows you to set the preferred number of repeating elements related to
+                <codeph class="+ topic/ph pr-d/codeph ">minOccurs</codeph> and <codeph class="+ topic/ph pr-d/codeph ">maxOccurs</codeph> facets defined in the XML
+              Schema. <ul class="- topic/ul " id="ul_qdj_bgk_54b">
+                <li class="- topic/li " id="li_rdj_bgk_54b">If the value set here is between <codeph class="+ topic/ph pr-d/codeph ">minOccurs</codeph>
+                  and <codeph class="+ topic/ph pr-d/codeph ">maxOccurs</codeph>, then that value is used.</li>
+                <li class="- topic/li " id="li_sdj_bgk_54b">If the value set here is less than
+                    <codeph class="+ topic/ph pr-d/codeph ">minOccurs</codeph>, then the <codeph class="+ topic/ph pr-d/codeph ">minOccurs</codeph> value is
+                  used.</li>
+                <li class="- topic/li " id="li_tdj_bgk_54b">If the value set here is greater than
+                    <codeph class="+ topic/ph pr-d/codeph ">maxOccurs</codeph>, then <codeph class="+ topic/ph pr-d/codeph ">maxOccurs</codeph> is used.</li>
+              </ul></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="max-recursion-level">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Maximum recursion level</uicontrol></dt>
+            <dd class="- topic/dd ">If a recursion is found, this option controls the maximum allowed depth of the same
+              element.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="type-alt-strategy">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Type alternative strategy</uicontrol></dt>
+            <dd class="- topic/dd ">Used for the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xs:alternative</xmlelement> element from XML Schema 1.1.
+              The possible strategies are:<ul class="- topic/ul " id="ul_udj_bgk_54b">
+                <li class="- topic/li " id="li_vdj_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">First</uicontrol> - The first valid alternative
+                  type is always used.</li>
+                <li class="- topic/li " id="li_wdj_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Random</uicontrol> - A random alternative type is
+                  used.</li>
+              </ul></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="choice-strategy">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Choice strategy</uicontrol></dt>
+            <dd class="- topic/dd ">Used for <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xs:choice</xmlelement> or
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">substitutionGroup</xmlelement> elements. The possible strategies are:<ul class="- topic/ul " id="ul_xdj_bgk_54b">
+                <li class="- topic/li " id="li_ydj_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">First</uicontrol> - The first branch of
+                    <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xs:choice</xmlelement> or the head element of
+                    <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">substitutionGroup</xmlelement> is always used.</li>
+                <li class="- topic/li " id="li_zdj_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Random</uicontrol> - A random branch of
+                    <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xs:choice</xmlelement> or a substitute element or the head element
+                  of a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">substitutionGroup</xmlelement> is used.</li>
+              </ul></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="generate-other-options">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Generate the other options as comments</uicontrol></dt>
+            <dd class="- topic/dd ">If selected, generates the other possible choices or substitutions (for
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xs:choice</xmlelement> and <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">substitutionGroup</xmlelement>).
+              These alternatives are generated inside comments groups so you can uncomment and use
+              them later. Use this option with care (for example, on a restricted namespace and
+              element) as it may generate large result files.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="use-incremental-names">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Use incremental attribute / element names as default</uicontrol></dt>
+            <dd class="- topic/dd ">If selected, the value of an element or attribute starts with the name of that
+              element or attribute. For example, for an <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">a</xmlelement> element the
+              generated values are: <codeph class="+ topic/ph pr-d/codeph ">a1</codeph>, <codeph class="+ topic/ph pr-d/codeph ">a2</codeph>, <codeph class="+ topic/ph pr-d/codeph ">a3</codeph>,
+              and so on. If not selected, the value is the name of the type of that element /
+              attribute (for example: <codeph class="+ topic/ph pr-d/codeph ">string</codeph>, <codeph class="+ topic/ph pr-d/codeph ">decimal</codeph>, etc.)</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="maximim-length">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Maximum length</uicontrol></dt>
+            <dd class="- topic/dd ">The maximum length of string values generated for elements and attributes.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="discard-optional-elements">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Discard optional elements after nested level</uicontrol></dt>
+            <dd class="- topic/dd ">The optional elements that exceed the specified nested level are discarded. This
+              option is useful for limiting deeply nested element definitions that can quickly
+              result in very large XML documents.</dd>
+          </dlentry>
+        </dl>
+      </p>
+      
+      <ul class="- topic/ul " id="shortcut_modifiers">
+        <li class="- topic/li " id="li_a2j_bgk_54b"><b class="+ topic/ph hi-d/b ">M1</b> represents the
+            <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Command</shortcut></uicontrol> key on macOS, and the
+              <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Ctrl</shortcut></uicontrol> key on other platforms.</li>
+        <li class="- topic/li " id="li_b2j_bgk_54b"><b class="+ topic/ph hi-d/b ">M2</b> represents the
+            <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Shift</shortcut></uicontrol> key.</li>
+        <li class="- topic/li " id="li_c2j_bgk_54b"><b class="+ topic/ph hi-d/b ">M3</b> represents the
+            <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Option</shortcut></uicontrol> key on macOS, and the
+              <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Alt</shortcut></uicontrol> key on other platforms.</li>
+        <li class="- topic/li " id="li_d2j_bgk_54b"><b class="+ topic/ph hi-d/b ">M4</b> represents the
+            <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Ctrl</shortcut></uicontrol> key on macOS, and is undefined on other
+          platforms.</li>
+      </ul>
+      
+      <ul class="- topic/ul " id="ul_e2j_bgk_54b">
+        <li class="- topic/li " id="ct_content"><uicontrol class="+ topic/ph ui-d/uicontrol ">Content</uicontrol> - Text box where you define the content
+          that is used when the code template is inserted. An <xref class="- topic/xref " format="dita" href="../../topics/editor-variables.dita#editor-variables">editor
+            variable</xref> can be inserted in the text box using the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../../img/InsertEditorVariables16.png" id="image_dy5_qxm_wr" placement="inline"/>Insert Editor
+            Variables</uicontrol> button.</li>
+        <li class="- topic/li " id="ct_shortcut_key"><uicontrol class="+ topic/ph ui-d/uicontrol ">Shortcut key</uicontrol> - [Optional] If you want to
+          assign a shortcut key that can be used to insert the code template, place the cursor in
+          the <uicontrol class="+ topic/ph ui-d/uicontrol ">Shortcut key</uicontrol> field and press the desired key combination on
+          your keyboard. Use the <uicontrol class="+ topic/ph ui-d/uicontrol ">Clear</uicontrol> button if you make a mistake. If the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Enable platform-independent shortcut keys</uicontrol> checkbox is selected,
+          the shortcut is platform-independent and the following modifiers are used:<ul class="- topic/ul " id="ul_f2j_bgk_54b">
+        <li class="- topic/li " id="d543e325"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">M1</b> represents the
+            <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Command</shortcut></uicontrol> key on macOS, and the
+              <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Ctrl</shortcut></uicontrol> key on other platforms.</li>
+        <li class="- topic/li " id="d543e338"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">M2</b> represents the
+            <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Shift</shortcut></uicontrol> key.</li>
+        <li class="- topic/li " id="d543e347"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">M3</b> represents the
+            <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Option</shortcut></uicontrol> key on macOS, and the
+              <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Alt</shortcut></uicontrol> key on other platforms.</li>
+        <li class="- topic/li " id="d543e360"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">M4</b> represents the
+            <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Ctrl</shortcut></uicontrol> key on macOS, and is undefined on other
+          platforms.</li>
+      </ul></li>
+        <li class="- topic/li " id="ct_desc"><uicontrol class="+ topic/ph ui-d/uicontrol ">Description</uicontrol> - [Optional] The description of the code
+          template that will appear in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Code Templates</uicontrol> preferences page
+          and in the tooltip message when selecting it from the <xref class="- topic/xref " href="../../glossary/content-completion-assistant.dita" keyref="glossentry_content-completion-assistant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json"><term class="- topic/term ">Content Completion
+              Assistant</term></xref>. HTML markup can be used for better rendering.</li>
+      </ul>
+      
+      <p class="- topic/p " id="p_i2j_bgk_54b">
+        <dl class="- topic/dl " id="dl_j2j_bgk_54b">
+          <dlentry class="- topic/dlentry " id="show-console-output-dlentry">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Show console output</uicontrol></dt>
+            <dd class="- topic/dd ">Allows you to specify when to display the console output log in the message panel at
+              the bottom of the editor. The following options are available:<ul class="- topic/ul " id="ul_k2j_bgk_54b">
+                <li class="- topic/li " id="li_l2j_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">When build fails</uicontrol> - Displays the
+                  console output log only if the build fails.</li>
+                <li class="- topic/li " id="li_m2j_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Always</uicontrol> - Displays the console output
+                  log, regardless of whether or not the build fails.</li>
+              </ul></dd>
+          </dlentry>
+          
+          <dlentry class="- topic/dlentry " id="name">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Name</uicontrol></dt>
+            <dd class="- topic/dd ">Specifies the name of the action. This name is displayed as a tooltip or as a menu
+                item.<note class="- topic/note " id="note_n2j_bgk_54b" type="tip">You can use the <xref class="- topic/xref " href="../../topics/editor-variables.dita#editor-variables/localization"><b class="+ topic/ph hi-d/b ">${i18n('key')}</b> editor variable</xref> to allow for multiple translations
+                of the name.</note></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="menu-access-key">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Menu access key</uicontrol></dt>
+            <dd class="- topic/dd ">In Windows, you can access menus by holding down
+                <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Alt</shortcut></uicontrol> and pressing the keyboard key that
+              corresponds to the <i class="+ topic/ph hi-d/i ">letter</i> that is underlined in the name of the menu. Then,
+              while still holding down <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Alt</shortcut></uicontrol>, you can
+              select submenus and menu action the same way by pressing subsequent corresponding
+              keys. You can use this option to specify the <i class="+ topic/ph hi-d/i ">letter</i> in the name of the action
+              that can be used to access the action.</dd>
+          </dlentry>
+        </dl>
+      </p>
+      
+      <p class="- topic/p " id="p_o2j_bgk_54b" product="author developer editor authorEclipse developerEclipse editorEclipse json"><ph class="- topic/ph " id="CSS3-with-oxygen-extensions-profile"><ph class="- topic/ph " product="author editor authorEclipse editorEclipse">The <uicontrol class="+ topic/ph ui-d/uicontrol ">CSS 3 with Oxygen
+              extensions</uicontrol> profile includes all the CSS 3 standard properties plus the
+              <xref class="- topic/xref " format="dita" href="../../topics/dg-oXygen-css-extensions.dita#dg-oXygen-css-extensions">CSS extensions specific for Oxygen</xref> that can be used in <xref class="- topic/xref " format="dita" href="../../topics/author-editor.dita#author-editor">Author
+            mode</xref>.</ph> That means all
+          <b class="+ topic/ph hi-d/b ">Oxygen</b>-specific extensions are accepted in a CSS stylesheet by <xref class="- topic/xref " format="dita" href="../../topics/validating-css-stylesheets.dita#validating-css-stylesheets">the built-in CSS validator</xref> when this profile is selected.</ph></p>
+      
+      <p class="- topic/p " id="p_p2j_bgk_54b" product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " id="ibm_db2_driver_download">Go to the <xref class="- topic/xref " format="html" href="http://www-306.ibm.com/software/data/db2/express/download.html" scope="external">IBM website</xref> and in the <i class="+ topic/ph hi-d/i ">DB2 Clients and Development Tools</i>
+          category select the <i class="+ topic/ph hi-d/i ">DB2 Driver for JDBC and SQLJ</i> download link. Fill out the
+          download form and download the zip file. Unzip the zip file and use the
+            <filepath class="+ topic/ph sw-d/filepath ">db2jcc.jar</filepath> and <filepath class="+ topic/ph sw-d/filepath ">db2jcc_license_cu.jar</filepath> files in
+            <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> for <xref class="- topic/xref " href="../../topics/configure-db2-datasource.dita">configuring a DB2 data source</xref>.</ph></p>
+    </section>
+    
+    <p class="- topic/p " id="p_q2j_bgk_54b">
+      <dl class="- topic/dl " id="dl_r2j_bgk_54b">
+        <dlentry class="- topic/dlentry " id="algorithm-strength">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Algorithm strength</uicontrol></dt>
+          <dd class="- topic/dd ">Controls the amount of resources allocated to the application to perform the
+            comparison. The algorithm stops searching more differences when reaches the maximum
+            allowed resources. A dialog box is displayed when this limit is reached and partial
+            results are displayed. Four settings are available: <uicontrol class="+ topic/ph ui-d/uicontrol ">Low</uicontrol>,
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Medium</uicontrol> (default), <uicontrol class="+ topic/ph ui-d/uicontrol ">High</uicontrol> and
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Very High</uicontrol>.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="show-pseudo-conflicts">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Show pseudo conflicts</uicontrol></dt>
+          <dd class="- topic/dd ">Specifies whether or not the file comparison displays pseudo-conflicts. A
+            pseudo-conflict occurs when two users make the same change (for example, when they both
+            add or remove the same line of code).</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="ignore-whitespaces">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Ignore Whitespaces</uicontrol></dt>
+          <dd class="- topic/dd ">If selected, before performing the comparison, the application normalizes the content
+            (collapses any sequence of whitespace characters into a single space) and trims its
+            leading and trailing whitespaces.<note class="- topic/note " id="note_s2j_bgk_54b">If the <uicontrol class="+ topic/ph ui-d/uicontrol ">Ignore Whitespaces</uicontrol>
+              checkbox is selected, comparing the <codeph class="+ topic/ph pr-d/codeph ">a b</codeph> sequence with <codeph class="+ topic/ph pr-d/codeph ">a
+                b</codeph>, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> finds no differences, because after
+              normalization, all whitespaces from the first sequence are collapsed into a single
+              space character. However, when comparing <codeph class="+ topic/ph pr-d/codeph ">a b</codeph> with <codeph class="+ topic/ph pr-d/codeph ">ab</codeph>
+              (no whitespace between <codeph class="+ topic/ph pr-d/codeph ">a</codeph> and <codeph class="+ topic/ph pr-d/codeph ">b</codeph>), <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> signals a difference.</note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="xml-diff-section">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">XML Diff</uicontrol> section</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_t2j_bgk_54b">
+              <dl class="- topic/dl " id="dl_u2j_bgk_54b">
+                <dlentry class="- topic/dlentry " id="ignore">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Ignore</uicontrol></dt>
+                  <dd class="- topic/dd ">Allows you to specify the types of XML nodes that will be ignored in the file
+                    comparison for the <uicontrol class="+ topic/ph ui-d/uicontrol ">XML Fast</uicontrol> and <uicontrol class="+ topic/ph ui-d/uicontrol ">XML
+                      Accurate</uicontrol> algorithms.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="ignore-nodes-by-xpath">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Ignore nodes by XPath</uicontrol></dt>
+                  <dd class="- topic/dd ">If selected, you can enter an <xref class="- topic/xref " href="../../topics/running-xpath-expressions.dita#running-xpath-expressions" product="author developer editor json">XPath expression</xref> to ignore certain nodes from the
+                    comparison. It will be processed as XPath version 2.0. The XPath expression
+                    specified in this option is used as the default ignore instructions <b class="+ topic/ph hi-d/b ">only</b>
+                    when the application is started. If you enter an XPath expression in the similar
+                    option on the <uicontrol class="+ topic/ph ui-d/uicontrol ">Diff Files</uicontrol> toolbar, that expression will be
+                    used instead.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="merge-adjacent">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Merge adjacent differences</uicontrol></dt>
+                  <dd class="- topic/dd ">If selected, the application considers two adjacent differences as one when
+                    the differences are painted in the side-by-side editors. If not selected, every
+                    difference is represented separately.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="merge-end-tags">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Mark end tags as different for modified elements</uicontrol></dt>
+                  <dd class="- topic/dd ">If selected, end tags of modified elements are also presented as differences.
+                    Otherwise, only the start tags are presented as differences.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="ignore-expansion">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Ignore expansion state for empty elements</uicontrol></dt>
+                  <dd class="- topic/dd ">If selected, empty elements in both expansion states are considered matched
+                    (that is <codeph class="+ topic/ph pr-d/codeph ">&lt;element/&gt;</codeph> and
+                      <codeph class="+ topic/ph pr-d/codeph ">&lt;element&gt;&lt;/element&gt;</codeph> are considered equal).</dd>
+                </dlentry>
+              </dl>
+            </p>
+          </dd>
+        </dlentry>
+      </dl>
+    </p>
+    
+    <p class="- topic/p " id="p_v2j_bgk_54b">
+      <dl class="- topic/dl " id="dl_w2j_bgk_54b">
+        <dlentry class="- topic/dlentry " id="enable-mouse-wheel-zoom">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Enable mouse-wheel zooming</uicontrol></dt>
+          <dd class="- topic/dd ">If selected, you can use <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Ctrl + MouseWheelForward (Command +
+                MouseWheelForward on macOS)</shortcut></uicontrol> to increase the editor font (zoom
+            in) or <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Ctrl + MouseWheelBackwards (Command + MouseWheelBackwards on
+                macOS)</shortcut></uicontrol> to decrease the editor font (zoom out). It is enabled
+            by default on Windows and Linux, while it is disabled by default on macOS, due to the
+            way inertia affects the mouse wheel on this operating system.</dd>
+        </dlentry>
+      </dl>
+    </p>
+    
+    <p class="- topic/p " id="p_x2j_bgk_54b"><ph class="- topic/ph " id="font-dialog-box">To change the current values, double-click the text field or click
+        the <uicontrol class="+ topic/ph ui-d/uicontrol ">Choose</uicontrol> button. This opens a dialog box where you can choose the
+        font family, font size, and whether or not to bold the text. You can enter or paste content
+        in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Sample</uicontrol> box to see a preview of how it will look in the
+        application. If you select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Show only the fonts that can render the sample
+          text</uicontrol> option and paste content in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Sample</uicontrol> box, the
+        application detects fonts that can render the particular character set and filters the fonts
+        that can be selected accordingly.</ph></p>
+  </body>
+</topic>

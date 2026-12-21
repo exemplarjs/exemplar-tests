@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-display-tags" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Display Tag Markers: -oxy-display-tags Property</title>
+  <shortdesc class="- topic/shortdesc ">Used to specify whether or not tag markers are displayed.</shortdesc>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">CSS extensions<indexterm class="- topic/indexterm ">Additional CSS properties<indexterm class="- topic/indexterm ">-oxy-display-tags
+              property</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_jlc_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> allows you to choose whether tag markers of an element should never be
+      presented or the current display mode should be respected. This is especially useful when
+      working with <codeph class="+ topic/ph pr-d/codeph ">:before</codeph> and <codeph class="+ topic/ph pr-d/codeph ">:after</codeph> pseudo-elements, in which
+      case the element range is already visually defined so the tag markers are redundant.</p>
+    <p class="- topic/p " id="p_klc_dgk_54b">The property is named <codeph class="+ topic/ph pr-d/codeph ">-oxy-display-tags</codeph>, with the following possible values:<ul class="- topic/ul " id="ul_llc_dgk_54b">
+        <li class="- topic/li " id="li_mlc_dgk_54b">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">none</uicontrol> - Tags markers will not be presented regardless of the current
+            <xref class="- topic/xref " href="author-display-markup.dita" type="topic"><?ditaot usertext?>display mode</xref>.</li>
+        <li class="- topic/li " id="li_nlc_dgk_54b">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">default</uicontrol> - The tag markers will be created depending on the current
+            <xref class="- topic/xref " href="author-display-markup.dita" type="topic"><?ditaot usertext?>display mode</xref>.</li>
+        <li class="- topic/li " id="li_olc_dgk_54b">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">inherit</uicontrol> - The value of the property is inherited from an ancestor
+          element. </li>
+      </ul><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_plc_dgk_54b" outputclass="language-css" xml:space="preserve">-oxy-display-tags
+    Value: none | default | inherit
+    Initial: default
+    Applies to: all nodes(comments, elements, CDATA, etc.)
+    Inherited: false
+    Media: all </codeblock></p>
+    <p class="- topic/p " id="p_qlc_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: <term class="- topic/term ">-oxy-display-tags</term> Property</u></b></p>
+    <p class="- topic/p " id="p_rlc_dgk_54b">In this example, the <b class="+ topic/ph hi-d/b ">para</b> element from DocBook uses a <codeph class="+ topic/ph pr-d/codeph ">:before</codeph> and
+        <codeph class="+ topic/ph pr-d/codeph ">:after</codeph> element and its tag markers will not be
+      visible.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_slc_dgk_54b" outputclass="language-css" xml:space="preserve">para:before{
+    content: "{";
+}
+
+para:after{
+    content: "}";
+}
+
+para{
+    -oxy-display-tags: none;
+    display:block;
+    margin: 0.5em 0;
+}</codeblock></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-css-additional-properties.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Additional CSS Properties</linktext></link><link class="- topic/link " format="dita" href="dg-list-style-type-css-extension.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Cyrillic Counters: -oxy-lower-cyrillic Property Values</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">Used to style lists with Cyrillic counters.</desc></link><link class="- topic/link " format="dita" href="dg-editable-css-extension.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editable: -oxy-editable Property</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">Used to inhibit editing the content of a particular element.</desc></link></linkpool></related-links></topic>

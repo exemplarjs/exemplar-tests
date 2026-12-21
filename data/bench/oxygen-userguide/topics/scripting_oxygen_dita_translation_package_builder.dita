@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="scripting_oxygen_dita_translation_package_builder" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">DITA Translation Package Builder</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <note class="- topic/note " id="note_rlx_dgk_54b" type="attention"><ph class="- topic/ph " id="ph-scripting-note">This script is
+          bundled with the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="html" href="https://www.oxygenxml.com/xml_scripting/download.html" scope="external"><?ditaot usertext?>all platforms distribution</xref> of <ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>. To run the script, you are required to purchase a special <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_scripting.html" scope="external"><?ditaot usertext?>scripting commercial license</xref>.</ph></note>
+    <p class="- topic/p " id="p_slx_dgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Translation Package Builder</uicontrol>
+        (<codeph class="+ topic/ph pr-d/codeph ">translationPackageBuilder.sh</codeph>, found in the <filepath class="+ topic/ph sw-d/filepath ">scripts</filepath>
+      subfolder inside <b class="+ topic/ph hi-d/b ">Oxygen's</b> installation directory) script helps you to build a
+      translation package for DITA files that can be sent to translators. You can also extract the
+      changed files back into your project once you receive the package back from the
+      translators.</p>
+    <p class="- topic/p " id="p_tlx_dgk_54b">This script requires the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Translation Package Builder</uicontrol> add-on to be
+      installed in the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/xml_editor/download_oxygenxml_editor.html?os=Other" scope="external"><?ditaot usertext?>all platforms distribution</xref> of <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.
+      To install it the add-on, follow these instructions:<ol class="- topic/ol " id="ol_nn2_2vb_vmb">
+        <li class="- topic/li " id="li_ulx_dgk_54b">Go on the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Translation Package Builder</uicontrol> plugin
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Releases</uicontrol> page and download the latest <xref class="- topic/xref " format="html" href="https://github.com/oxygenxml/oxygen-dita-translation-package-builder/releases/latest" scope="external"><?ditaot usertext?>translation-package-builder-{version}-plugin.jar</xref>
+          package.</li>
+        <li class="- topic/li " id="li_vlx_dgk_54b">Unzip it inside <filepath class="+ topic/ph sw-d/filepath ">{oxygenInstallDir}/plugins</filepath>.<note class="- topic/note " id="note_wlx_dgk_54b">Do not create any
+            intermediate folders. Afterwards, the file system should look like this:
+              <filepath class="+ topic/ph sw-d/filepath ">{oxygenInstallDir}/plugins/translation-package-builder-{version}/plugin.xml</filepath></note></li>
+      </ol></p>
+    <section class="- topic/section " id="section_gbd_tzb_vmb">
+      <title class="- topic/title ">Examples for the DITA Translation Package Builder Script</title>
+      <p class="- topic/p " id="p_xlx_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Generating a Milestone
+        File</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ylx_dgk_54b" outputclass="language-bourne" xml:space="preserve">sh scripts/translationPackageBuilder.sh -gm -i ditamapFile [-m milestoneFile] [-verbose]</codeblock></p>
+      <p class="- topic/p " id="p_zlx_dgk_54b">This action is the first one to use. It will generate a unique hash for
+        each documentation resource. This information will be used by the second action to detect
+        which files have been modified. A milestone file should be generated the first time you
+        install this plugin and henceforth, after each package is sent to translators.</p>
+      <p class="- topic/p " id="p_amx_dgk_54b">
+        <dl class="- topic/dl " id="dl_bmx_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_cmx_dgk_54b">
+            <dt class="- topic/dt ">-gm</dt>
+            <dd class="- topic/dd ">Requests the generation of a milestone file.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_dmx_dgk_54b">
+            <dt class="- topic/dt ">-i ditamapFile</dt>
+            <dd class="- topic/dd ">The main DITA map file.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_emx_dgk_54b">
+            <dt class="- topic/dt ">-m milestoneFile</dt>
+            <dd class="- topic/dd ">The path to the milestone file. If missing, it is assumed that the milestone will be
+              saved in the DITA map parent folder with the following name:
+                <filepath class="+ topic/ph sw-d/filepath ">{ditamapName}_translation_milestone.xml</filepath>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_fmx_dgk_54b">
+            <dt class="- topic/dt ">-verbose</dt>
+            <dd class="- topic/dd ">Generates a console log about the performed steps. It is useful for debugging.</dd>
+          </dlentry>
+        </dl>
+      </p>
+      <p class="- topic/p " id="p_gmx_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Creating a Package with the Modified Files to Send to
+        Translation</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_hmx_dgk_54b" outputclass="language-bourne" xml:space="preserve">sh scripts/translationPackageBuilder.sh  -gp -i ditamapFile [-m milestoneFile] -p package.zip [-verbose]</codeblock></p>
+      <p class="- topic/p " id="p_imx_dgk_54b">This action detects which files have been changed since the last generated milestone. These
+        files are packed inside a ZIP file that can be sent to translators. After doing this, you
+        can also generate a new milestone so that the next package will only contain new
+        changes.</p>
+      <p class="- topic/p " id="p_jmx_dgk_54b">
+        <dl class="- topic/dl " id="dl_kmx_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_lmx_dgk_54b">
+            <dt class="- topic/dt ">-gp</dt>
+            <dd class="- topic/dd ">Requests the generation of a package with the modified files.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_mmx_dgk_54b">
+            <dt class="- topic/dt ">-i ditamapFile</dt>
+            <dd class="- topic/dd ">The main DITA map file.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_nmx_dgk_54b">
+            <dt class="- topic/dt ">-m milestoneFile</dt>
+            <dd class="- topic/dd ">The path to the milestone file. If missing, it is assumed that the milestone will be
+              located in the DITA map parent folder with the following name:
+                <filepath class="+ topic/ph sw-d/filepath ">{ditamapName}_translation_milestone.xml</filepath>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_omx_dgk_54b">
+            <dt class="- topic/dt ">-p package.zip</dt>
+            <dd class="- topic/dd ">The path to the zip archive where all the modified files are collected.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_pmx_dgk_54b">
+            <dt class="- topic/dt ">-verbose</dt>
+            <dd class="- topic/dd ">Generates a console log about the performed steps. It is useful for debugging.</dd>
+          </dlentry>
+        </dl>
+      </p>
+      <p class="- topic/p " id="p_qmx_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Applying a Translation Package Over a DITA
+        Map</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rmx_dgk_54b" outputclass="language-bourne" xml:space="preserve">sh scripts/translationPackageBuilder.sh -ap -i ditamapFile -p package.zip [-verbose]</codeblock></p>
+      <p class="- topic/p " id="p_smx_dgk_54b">When the translated files arrive from the translator, you should open the DITA map that
+        corresponds to the received language (e.g. open
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">dita-map-french.ditamap</uicontrol> if the package contains the french
+        translation). Invoking this action will extract the changed files inside the map's
+        directory.</p>
+      <p class="- topic/p " id="p_tmx_dgk_54b">
+        <dl class="- topic/dl " id="dl_umx_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_vmx_dgk_54b">
+            <dt class="- topic/dt ">-ap</dt>
+            <dd class="- topic/dd ">Requests the application of a translation package over a DITA map.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_wmx_dgk_54b">
+            <dt class="- topic/dt ">-i ditamapFile</dt>
+            <dd class="- topic/dd ">The main DITA map file that matches the received package language. For example, if
+              the package contains topics translated into French, then this map is the French
+              version of your DITA map.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_xmx_dgk_54b">
+            <dt class="- topic/dt ">-p package.zip</dt>
+            <dd class="- topic/dd ">The path to the archive with all the translated files.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_ymx_dgk_54b">
+            <dt class="- topic/dt ">-verbose</dt>
+            <dd class="- topic/dd ">Generates a console log about the performed steps. It is useful for debugging.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="scripting_oxygen.dita" mapclass="- map/topicref bookmap/chapter " product="author developer editor authorEclipse developerEclipse editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Scripting Oxygen</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Details about the scripting possibilities that are available with <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></desc></link><link class="- topic/link " format="dita" href="scripting_oxygen_xml_refactoring.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XML Refactoring</linktext></link><link class="- topic/link " format="dita" href="scripting_oxygen_batch_converter.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Batch Converter</linktext></link></linkpool></related-links></topic>

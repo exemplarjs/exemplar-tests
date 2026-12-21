@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="configure-elements-attr-cc-individually" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Configuring the Proposals for Elements and Attributes</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Framework customization<indexterm class="- topic/indexterm ">Configuring content completion
+            proposals</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Configuring content completion proposals</indexterm>
+        <indexterm class="- topic/indexterm ">Content completion configuration file (cc_config.xml)</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_vt1_dgk_54b">There are many cases where elements have a relaxed content model and can accept a large
+      number of child elements. For example, the DITA list item element (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">li</xmlelement>)
+      accepts more than 60 child elements. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes support to allow the
+      content architect to put some constraints on the possible elements or attributes, or to impose
+      some best practices in the way content is edited.</p>
+    <p class="- topic/p " id="p_wt1_dgk_54b">For an example of a specific use-case, suppose that you want to restrict DITA list item
+      elements (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">li</xmlelement>) to only accept paragraph elements (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">p</xmlelement>). In this
+      case, the <xref class="- topic/xref " href="../glossary/content-completion-assistant.dita" keyref="glossentry_content-completion-assistant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Content Completion
+          Assistant</term></xref> should not offer any element other than a paragraph
+      (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">p</xmlelement>) when a list item (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">li</xmlelement>) is inserted into a document. It
+      would also be helpful if the required child element (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">p</xmlelement>) was automatically
+      inserted whenever a list item (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">li</xmlelement>) is inserted.</p>
+    <p class="- topic/p " id="p_xt1_dgk_54b">One method of changing the content model is to alter the element
+      definition in the associated schema (XML Schema, DTD, RelaxNG), but this may be complicated in
+      some cases. Fortunately, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> offers a simple, alternative method of using a
+      configuration file to customize the content completion proposals for each element. For more
+      details about the configuration file, see <xref class="- topic/xref " href="customize-content-completion.dita#customize-content-completion/d2e47" type="section"><?ditaot usertext?>Setting up the
+        Content Completion Configuration File</xref>.</p>
+    <section class="- topic/section " id="configuration_file">
+      <title class="- topic/title ">Configuring Elements or Attributes that are Proposed for Each Element</title>
+      <p class="- topic/p " id="p_yt1_dgk_54b">For the purposes of customizing the elements or attributes that are
+        proposed for each individual element, the <xref class="- topic/xref " href="customize-content-completion.dita#customize-content-completion/d2e47" type="section"><?ditaot usertext?>configuration
+          file (<filepath class="+ topic/ph sw-d/filepath ">cc_config.xml</filepath>)</xref> uses
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">elementProposals</xmlelement> elements. This element allows you to customize
+        or filter the child elements and attributes for an element.<note class="- topic/note " id="note_zt1_dgk_54b" type="warning"> Note that you can only choose elements or attributes that are
+          already allowed by the schema in a particular context. For example, you cannot specify an
+          element that is not allowed by the schema as a child of a particular node.</note></p>
+      <p class="- topic/p " id="p_a51_dgk_54b"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Elements:</b></u></p>
+      <p class="- topic/p " id="p_b51_dgk_54b">To control the <b class="+ topic/ph hi-d/b ">elements</b> that are proposed for an element, you can use the following
+        attributes for the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">elementProposals</xmlelement> element:<ul class="- topic/ul " id="ul_ghd_c55_kr">
+          <li class="- topic/li " id="li_c51_dgk_54b">
+            <p class="- topic/p " id="p_d51_dgk_54b"><b class="+ topic/ph hi-d/b ">path</b> - A path within the document that matches the element
+              that will have its content completion proposals changed. For example,
+                <codeph class="+ topic/ph pr-d/codeph ">"title"</codeph> matches all the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">title</xmlelement> elements in
+              the document, while <codeph class="+ topic/ph pr-d/codeph ">"chapter/title"</codeph> matches only the
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">title</xmlelement> elements that are direct children of the
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">chapter</xmlelement> element. You can use simplified forms of XPath in
+              this attribute.</p>
+            <p class="- topic/p " id="p_mfw_1yc_dpb">The XPath expressions can accept multiple attribute conditions and
+      inside each condition you can use <i class="+ topic/ph hi-d/i ">AND/OR</i> boolean operators and parentheses to override
+      the priority.</p>
+            <p class="- topic/p " id="p_qmh_byc_dpb">You can use one or more of the following attribute conditions (default
+      attribute values are not taken into account):<ul class="- topic/ul " id="ul_g51_dgk_54b">
+        <li class="- topic/li " id="li_h51_dgk_54b"><i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">element[@attr]</i> - Matches all instances of the specified
+          element that include the specified attribute.</li>
+        <li class="- topic/li " id="li_i51_dgk_54b"><i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">element[not(@attr)]</i> - Matches all instances of the specified
+          element that do not include the specified attribute.</li>
+        <li class="- topic/li " id="li_j51_dgk_54b"><i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">element[@attr = "value"]</i> - Matches all instances of the
+          specified element that include the specified attribute with the given value.</li>
+        <li class="- topic/li " id="li_k51_dgk_54b"><i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">element[@attr != "value"]</i> - Matches all instances of the
+          specified element that include the specified attribute and its value is different than the
+          one given.</li>
+      </ul></p>
+            <p class="- topic/p " id="p_gxs_byc_dpb"><uicontrol class="+ topic/ph ui-d/uicontrol ">Example:</uicontrol> The following are examples of how you
+      could use multiple boolean operators and parentheses inside an attribute
+      condition:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_m51_dgk_54b" outputclass="language-ini" xml:space="preserve">*[@a and @b or @c and @d]
+*[@a and (@b or @c) and @d]</codeblock></p>
+            <p class="- topic/p " id="p_pdh_cyc_dpb">The following are just examples of how simplified XPath expressions
+      might look like:<ul class="- topic/ul " id="ul_o51_dgk_54b">
+        <li class="- topic/li " id="li_p51_dgk_54b"><i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">elementName</i></li>
+        <li class="- topic/li " id="li_q51_dgk_54b"><i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">//elementName</i></li>
+        <li class="- topic/li " id="li_r51_dgk_54b"><i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">/elementName1/elementName2/elementName3</i></li>
+        <li class="- topic/li " id="li_s51_dgk_54b"><i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">//xs:localName</i></li>
+        <li class="- topic/li " id="li_u51_dgk_54b"><i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">//xs:documentation[@lang="en"]</i></li>
+      </ul><note class="- topic/note " id="note_gb3_myc_dpb">Using a namespace prefix requires that you declare it on the
+          <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">elementProposals</xmlelement> element or on an ancestor element. For
+        example:<codeblock xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;elementProposals xmlns:db5="http://docbook.org/ns/docbook"
+  path="db5:listitem" insertElements="db5:para" /&gt;</codeblock></note></p>
+            <p class="- topic/p " id="p_v51_dgk_54b">
+              <note class="- topic/note " id="note_w51_dgk_54b" othertype="Other Important Notes" type="other">
+                <ul class="- topic/ul " id="ul_up5_pbq_sqb">
+                  <li class="- topic/li " id="li_vp5_pbq_sqb">If the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">path</xmlatt> attribute is missing, the
+                    customization will apply to the proposals for all elements. You can
+                    intentionally omit this attribute and use <xref class="- topic/xref " format="dita" href="#configure-elements-attr-cc-individually/possible-elements" type="li"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">possibleElements</i></xref> or <xref class="- topic/xref " format="dita" href="#configure-elements-attr-cc-individually/reject-elements" type="li"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">rejectElements</i></xref> to specify or restrict particular elements for
+                    a <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref>.<p class="- topic/p " id="p_x51_dgk_54b">For example, suppose that in your DITA documents, you want
+                      to restrict your users from using <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">image</xmlelement> and
+                        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">fig</xmlelement> elements because you do not want images to be
+                      included in your output. The configuration file should look like
+                      this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_y51_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;elementProposals rejectElements="image fig" /&gt;</codeblock></p><p class="- topic/p " id="p_z51_dgk_54b">Since the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">path</xmlatt> attribute is missing, the
+                      specified element will be filtered out from the proposals for the entire
+                        <term class="- topic/term ">framework</term>.</p></li>
+                  <li class="- topic/li " id="li_iwq_qbq_sqb">If the particular document type has name namespaces, the
+                      <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">path</xmlatt> should contain the qualified name. For example, in TEI
+                    documents, if you want to set a list of possible attributes for the
+                      <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">span</xmlelement> element, you need to use a qualified name like
+                    this (notice the declaration of the namespace prefix "<term class="- topic/term ">t</term>" and its
+                    usage):<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.oxygenxml.com/ns/ccfilter/config 
+     http://www.oxygenxml.com/ns/ccfilter/config/ccConfigSchemaFilter.xsd"
+    xmlns="http://www.oxygenxml.com/ns/ccfilter/config"
+    xmlns:t="http://www.tei-c.org/ns/1.0"&gt;
+   
+    &lt;elementProposals path="t:span" possibleAttributes="type"/&gt;</codeblock>
+                  </li>
+                </ul>
+              </note>
+            </p>
+          </li>
+          <li class="- topic/li " id="li_av1_dgk_54b"><b class="+ topic/ph hi-d/b ">insertElements</b> - A space-separated sequence of child element names. Each time
+            the element specified in the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">path</xmlatt> attribute is inserted into the
+            document, these child elements will also be inserted in the order that they are listed.
+            For example, <codeph class="+ topic/ph pr-d/codeph ">insertElements="b i"</codeph> will insert exactly one
+              <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">b</xmlelement> element, followed by an <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">i</xmlelement> element.
+            An empty value (<codeph class="+ topic/ph pr-d/codeph ">""</codeph>) means that no child elements should be
+              inserted.<note class="- topic/note " id="note_bv1_dgk_54b">If this attribute is missing, the default required child elements will
+              be inserted, as specified in the associated schema for the document.</note></li>
+          <li class="- topic/li " id="possible-elements">
+            <p class="- topic/p " id="p_cv1_dgk_54b"><b class="+ topic/ph hi-d/b ">possibleElements</b> - A space-separated list of element names that will be shown
+              in the content completion list when invoked inside an element that is specified in the
+                <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">path</xmlatt> attribute. For example, <codeph class="+ topic/ph pr-d/codeph ">"b i codeph ph"</codeph> means
+              that the <term class="- topic/term ">Content Completion Assistant</term> will contain these four elements
+              when invoked on the element specified in the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">path</xmlatt> attribute. The
+              following other possible values are also supported:<ul class="- topic/ul " id="ul_khb_nl3_t3b">
+                <li class="- topic/li " id="li_dv1_dgk_54b"><b class="+ topic/ph hi-d/b "><i class="+ topic/ph hi-d/i ">NONE</i></b> - There will be no proposals in the content completion
+                  list.</li>
+                <li class="- topic/li " id="li_ev1_dgk_54b"><b class="+ topic/ph hi-d/b "><i class="+ topic/ph hi-d/i ">ALL</i></b> - All the possible elements specified in the associated schema
+                  will be presented in the content completion list. This is also the default
+                  behavior if this attribute is missing.</li>
+                <li class="- topic/li " id="li_fv1_dgk_54b"><b class="+ topic/ph hi-d/b "><i class="+ topic/ph hi-d/i ">INSERTED</i></b> - The proposals will be the same list of elements that
+                  are defined in the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">insertElements</xmlatt> attribute.</li>
+              </ul></p>
+            <p class="- topic/p " id="p_gv1_dgk_54b">When using this attribute to specify multiple elements, only use one entry with the
+              element names separated by a
+              space:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_hv1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;elementProposals possibleElements="b i codeph ph" /&gt;</codeblock></p>
+          </li>
+          <li class="- topic/li " id="reject-elements">
+            <p class="- topic/p " id="p_iv1_dgk_54b"><b class="+ topic/ph hi-d/b ">rejectElements</b> - A space-separated list of element names that will be filtered
+              out from the list of proposals that are presented in the content completion list. Each
+              time the element specified in the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">path</xmlatt> attribute is inserted into the
+              document, the list of proposals in the <term class="- topic/term ">Content Completion Assistant</term> will
+              include the entries that are defined in the associated schema, minus the elements
+              specified in this attribute.</p>
+            <p class="- topic/p " id="p_jv1_dgk_54b">
+              <note class="- topic/note " id="note_kv1_dgk_54b">
+                <p class="- topic/p " id="p_lv1_dgk_54b">This setting makes the application behave as if the rejected elements were not
+                  allowed by the schema in that location. Most of the toolbar actions take the
+                  schema into account when inserting content. If the inserted content is not allowed
+                  by the schema in that particular location, the application tries to find another
+                  location within close proximity where the content is allowed.</p>
+                <p class="- topic/p " id="p_mv1_dgk_54b">For example, suppose you reject the insertions of images in paragraphs. If a user
+                  has the cursor inside a paragraph and uses the toolbar action that inserts an
+                  image, the image will be inserted after the current paragraph rather than at the
+                  current location.</p>
+                <p class="- topic/p " id="p_nv1_dgk_54b">If you want to avoid having users insert an element directly
+                  from the content completion mechanism and want them to use a toolbar action
+                  instead, it is better to use the <xref class="- topic/xref " href="the-content-completion-tab.dita" type="topic"><?ditaot usertext?>Document Type Configuration</xref> dialog box to remove the element.</p>
+              </note>
+            </p>
+            <p class="- topic/p " id="p_ov1_dgk_54b">When using this attribute to specify multiple elements, only use one entry with the
+              element names separated by a
+              space:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_pv1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;elementProposals rejectElements="image fig imagemap foreign" /&gt;</codeblock></p>
+          </li>
+          <li class="- topic/li " id="li_nn3_lsw_jvb">
+            <p class="- topic/p " id="p_on3_lsw_jvb"><b class="+ topic/ph hi-d/b ">contentType</b> - Forces an element to have an imposed content
+              type. The possible values are: <codeph class="+ topic/ph pr-d/codeph ">elementOnly</codeph>, <codeph class="+ topic/ph pr-d/codeph ">mixed</codeph>,
+              or
+              <codeph class="+ topic/ph pr-d/codeph ">empty</codeph>.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_tsn_ww1_kvb" outputclass="language-xml" xml:space="preserve">&lt;elementProposals path="section" insertElements="title p" contentType="elementOnly"/&gt;</codeblock></p>
+          </li>
+          <li class="- topic/li " id="li_tr5_lhb_5yb"><b class="+ topic/ph hi-d/b ">merge</b> - By default, if there are multiple element proposal
+            rules that match the current element context, then only the rule that has the most
+            specific path is used. By setting the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">merge</xmlatt> attribute to
+              <codeph class="+ topic/ph pr-d/codeph ">true</codeph> on the proposal rules that might match the same element context,
+            all the rules will be applied.
+            Example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_whd_shb_5yb" outputclass="language-xml" xml:space="preserve">    &lt;elementProposals
+      path="/*[not(@xml:lang='ja')]//*"
+      rejectElements="japaneseTag"
+      merge="true"/&gt;
+
+    &lt;elementProposals
+      path="/*[@xml:lang!='he']//*"
+      rejectElements="hebrewTag"
+      merge="true"
+    /&gt;</codeblock></li>
+        </ul></p>
+      <p class="- topic/p " id="p_qv1_dgk_54b"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Attributes:</b></u></p>
+      <p class="- topic/p " id="p_rv1_dgk_54b">To control the <b class="+ topic/ph hi-d/b ">attributes</b> that are proposed for an element, you can use the
+        following attributes for the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">elementProposals</xmlelement> element:<ul class="- topic/ul " id="ul_sv1_dgk_54b">
+          <li class="- topic/li " id="li_tv1_dgk_54b"><b class="+ topic/ph hi-d/b ">path</b> - A path within the document that matches the element that will have its
+            attribute proposals changed. For example, <codeph class="+ topic/ph pr-d/codeph ">"title"</codeph> matches all the
+              <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">title</xmlelement> elements in the document, while
+              <codeph class="+ topic/ph pr-d/codeph ">"chapter/title"</codeph> matches only the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">title</xmlelement>
+            elements that are direct children of the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">chapter</xmlelement> element. You
+            can use simplified forms of XPath in this attribute. For examples of such forms of XPath
+            expressions, see the <xref class="- topic/xref " href="preferences-editor-format-xml.dita#preferences-editor-format-xml/simplified-XPath" type="p"><?ditaot usertext?>note in XML Preferences</xref>.<note class="- topic/note " id="note_uv1_dgk_54b">
+              <p class="- topic/p " id="p_vv1_dgk_54b">If this attribute is missing, the customization will apply to the proposals for all
+                elements. You can intentionally omit this attribute and use <xref class="- topic/xref " format="dita" href="#configure-elements-attr-cc-individually/possible-attributes" type="li"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">possibleAttributes</i></xref> or <xref class="- topic/xref " format="dita" href="#configure-elements-attr-cc-individually/reject-attributes" type="li"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">rejectAttributes</i></xref> to specify or restrict attributes for an entire
+                  <term class="- topic/term ">framework</term>.</p>
+              <p class="- topic/p " id="p_wv1_dgk_54b">For example, suppose that you only want to allow a limited set of attributes in a
+                customized <term class="- topic/term ">framework</term>. The configuration file should look like this:</p>
+              <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xv1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;elementProposals possibleAttributes="
+               id domains href scope format type conref 
+               props keyref class"/&gt;</codeblock>
+              <p class="- topic/p " id="p_yv1_dgk_54b">Since the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">path</xmlatt> attribute is missing, this applies to the entire
+                  <term class="- topic/term ">framework</term> and only the specified attributes will be proposed.</p>
+            </note></li>
+          <li class="- topic/li " id="li_zv1_dgk_54b"><b class="+ topic/ph hi-d/b ">insertAttributes</b> - A space-separated sequence of attribute names that will be
+            inserted along with the
+            element.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_aw1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;elementProposals path="ol/li" insertAttributes="product platform"/&gt;</codeblock></li>
+          <li class="- topic/li " id="li_bw1_dgk_54b"><b class="+ topic/ph hi-d/b ">insertAttribute</b> - This is similar to the preceding attribute, but this one also
+            allows you to specify a value for the attribute that will be inserted. This attribute
+            should be used like
+            this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_cw1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;elementProposals path="ol/li"&gt;
+    &lt;insertAttribute name="platform" value="test"/&gt;
+&lt;/elementProposals&gt;</codeblock></li>
+          <li class="- topic/li " id="possible-attributes">
+            <p class="- topic/p " id="p_dw1_dgk_54b"><b class="+ topic/ph hi-d/b ">possibleAttributes</b> - A space-separated list of attribute names that will be
+              shown in the content completion list when invoked inside an element that is specified
+              in the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">path</xmlatt> attribute.</p>
+            <p class="- topic/p " id="p_ew1_dgk_54b">When using this attribute to specify multiple attributes, only use
+              one entry with the attribute names separated by a
+              space:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_fw1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;elementProposals possibleAttributes="scope format type"/&gt;</codeblock></p>
+          </li>
+          <li class="- topic/li " id="reject-attributes">
+            <p class="- topic/p " id="p_gw1_dgk_54b"><b class="+ topic/ph hi-d/b ">rejectAttributes</b> - A space-separated list of attribute names that will be
+              filtered out from the list of proposals that are presented in the content completion
+              list. Each time the element specified in the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">path</xmlatt> attribute is
+              inserted into the document, the list of proposals in the <term class="- topic/term ">Content Completion
+                Assistant</term> will include the entries that are defined in the associated schema,
+              minus the attributes specified in this attribute.</p>
+            <p class="- topic/p " id="p_hw1_dgk_54b">When using this attribute to specify multiple attributes, only use
+              one entry with the attribute names separated by a
+              space:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_iw1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;elementProposals rejectAttributes="importance platform product"/&gt;</codeblock></p>
+          </li>
+        </ul></p>
+    </section>
+    <section class="- topic/section " id="other_important_notes">
+      <title class="- topic/title ">Other Important Notes About the Configuration File</title>
+      <note class="- topic/note " id="note_jw1_dgk_54b" type="important">
+        <ul class="- topic/ul " id="ul_kw1_dgk_54b">
+          <li class="- topic/li " id="li_lw1_dgk_54b">By default, the element names that do not have a namespace prefix are considered from
+              <i class="+ topic/ph hi-d/i ">no-namespace</i>. Consider declaring the namespace mapping on the root of the
+            configuration file and prefixing the element names from the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">elementPath</xmlatt>
+            and <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">model</xmlatt> attributes.</li>
+          <li class="- topic/li " id="li_mw1_dgk_54b">This configuration file only affects the content completion assistance. It has no
+            effect on validation or operations invoked from other areas in the interface (such as
+            the toolbar or menus).</li>
+          <li class="- topic/li " id="li_nw1_dgk_54b">To test the effects of your changes, you should restart the application, although in
+            some cases, you can simply use the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Reload16.png" placement="inline"/>Reload
+                (<shortcut class="+ topic/keyword ui-d/shortcut ">F5</shortcut>)</uicontrol> action to test your customizations.</li>
+          <li class="- topic/li " id="li_ow1_dgk_54b">When an XML element from the document is matched against a list of configured
+              <codeph class="+ topic/ph pr-d/codeph ">elementProposals</codeph>, the first one in sequence takes precedence.
+            Therefore, make sure you place the more specific <codeph class="+ topic/ph pr-d/codeph ">elementProposals</codeph>
+            (those with a longer path) first in your configuration file.</li>
+          <li class="- topic/li " id="li_pw1_dgk_54b">Simple wildcard patterns can be used in the following attributes:
+              <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">possibleElements</xmlatt>, <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">rejectElements</xmlatt>,
+              <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">possibleAttributes</xmlatt>, and <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">rejectAttributes</xmlatt>. For
+            example, <codeph class="+ topic/ph pr-d/codeph ">code*</codeph>, <codeph class="+ topic/ph pr-d/codeph ">*block</codeph>, <codeph class="+ topic/ph pr-d/codeph ">con*ref</codeph>,
+              <codeph class="+ topic/ph pr-d/codeph ">_*</codeph>.</li>
+          <li class="- topic/li "><xref class="- topic/xref " href="editor-variables.dita#editor-variables" type="topic"><?ditaot usertext?>Editor variables</xref> can be
+            used in the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">value</xmlatt> attribute of the
+              <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">insertAttribute</xmlelement> element. For
+            example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_lnp_hvv_gpb" outputclass="language-xml" xml:space="preserve">&lt;elementProposals path="prolog/critdates/created"&gt;
+    &lt;insertAttribute name="date" value="${date(yyyy-MM-dd)}"/&gt;
+&lt;/elementProposals&gt;</codeblock></li>
+          <li class="- topic/li " id="li_qw1_dgk_54b">Only simple recursion cases are detected and avoided by the editor, and logged to the
+            console. Therefore, if complex <codeph class="+ topic/ph pr-d/codeph ">elementProposals</codeph> patterns are defined,
+            you should avoid <i class="+ topic/ph hi-d/i ">infinite recursions</i>.</li>
+        </ul>
+      </note>
+    </section>
+    <section class="- topic/section " id="examples_configuring_elements">
+      <title class="- topic/title ">Examples: Configuring the Element Proposals </title>
+      <p class="- topic/p " id="p_rw1_dgk_54b">
+        <ul class="- topic/ul " id="ul_sw1_dgk_54b">
+          <li class="- topic/li " id="li_tw1_dgk_54b">
+            <p class="- topic/p " id="p_uw1_dgk_54b"><b class="+ topic/ph hi-d/b ">Example 1: Automatically Insert Elements</b></p>
+            <p class="- topic/p " id="p_vw1_dgk_54b">Suppose that you want to automatically insert a paragraph element
+                (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">p</xmlelement>) whenever a DITA ordered list item element
+                (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">ol/li</xmlelement>) is inserted, and also to not allow any other
+              element besides a paragraph inside the ordered list items.</p>
+            <p class="- topic/p " id="p_ww1_dgk_54b">To achieve this, the configuration file should include the
+                following:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xw1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;elementProposals path="ol/li" insertElements="p"  
+       possibleElements="_INSERTED_"/&gt;</codeblock><note class="- topic/note " id="note_yw1_dgk_54b" type="tip">This particular example modifies an action that inserts a list in a DITA
+                document. There are several ways to invoke this action in the interface. For
+                example, there is a toolbar button and an action in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol>
+                menu that inserts a list. However, since the configuration file only affects the
+                  <term class="- topic/term ">Content Completion Assistant</term>, this modification will have no effect
+                on the behavior of the toolbar or menu action. Those actions would need to be
+                configured separately if you want the result to be the same as the content
+                completion proposal. For more information, see <xref class="- topic/xref " href="dg-configuring-author-from-framework.dita" type="topic"><?ditaot gentext?>Customizing the Author Mode Editing Experience for a Framework</xref>.</note></p>
+          </li>
+          <li class="- topic/li " id="li_zw1_dgk_54b">
+            <p class="- topic/p " id="p_ax1_dgk_54b"><b class="+ topic/ph hi-d/b ">Example 2: Insert Complex Element Structure</b></p>
+            <p class="- topic/p " id="p_bx1_dgk_54b">For a more complex example, suppose that you want to insert a complex structure
+              whenever a DITA <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">prolog</xmlelement> element is inserted. </p>
+            <p class="- topic/p " id="p_cx1_dgk_54b">For instance, if you want to insert the following structure inside
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">prolog</xmlelement>
+              elements:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_dx1_dgk_54b" outputclass="language-xml" xml:space="preserve">    &lt;prolog&gt;
+      &lt;author&gt;&lt;/author&gt;
+      &lt;metadata&gt;
+          &lt;keywords&gt;
+              &lt;keyword&gt;&lt;/keyword&gt;
+              &lt;keyword&gt;&lt;/keyword&gt;
+          &lt;/keywords&gt;
+      &lt;/metadata&gt;
+    &lt;/prolog&gt;</codeblock></p>
+            <p class="- topic/p " id="p_ex1_dgk_54b">the configuration file should include the
+              following:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_fx1_dgk_54b" outputclass="language-xml" xml:space="preserve">    &lt;elementProposals path="prolog" insertElements="author metadata"/&gt;
+    &lt;elementProposals path="prolog/metadata" insertElements="keywords"/&gt;
+    &lt;elementProposals path="prolog/metadata/keywords" 
+           insertElements="keyword, keyword"/&gt;</codeblock></p>
+          </li>
+          <li class="- topic/li " id="li_gx1_dgk_54b">
+            <p class="- topic/p " id="p_hx1_dgk_54b"><b class="+ topic/ph hi-d/b ">Example 3: Limit Possible Elements</b></p>
+            <p class="- topic/p " id="p_ix1_dgk_54b">Suppose that you also want to limit the proposals for the
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">keywords</xmlelement> element to only allow the user to insert
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">audience</xmlelement> or <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">keyword</xmlelement> elements. The
+              configuration file should include the
+              following:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jx1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;elementProposals path="prolog/metadata" insertElements="keywords" 
+           possibleElements="audience keywords"/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_kx1_dgk_54b">Suppose that you want to simply restrict your users from inserting
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">image</xmlelement> elements inside DITA list item elements
+                (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">li</xmlelement>), but still propose all the other elements that are
+              defined in the associated schema. The configuration file should look like
+              this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_lx1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;elementProposals path="li" rejectElements="image" /&gt;</codeblock></p>
+          </li>
+        </ul>
+      </p>
+    </section>
+    <section class="- topic/section " id="examples_configuring_the_attributes">
+      <title class="- topic/title ">Examples: Configuring the Attributes Proposals</title>
+      <p class="- topic/p " id="p_mx1_dgk_54b">
+        <ul class="- topic/ul " id="ul_nx1_dgk_54b">
+          <li class="- topic/li " id="li_ox1_dgk_54b">
+            <p class="- topic/p " id="p_px1_dgk_54b"><b class="+ topic/ph hi-d/b ">Example 1: Automatically Insert Attributes</b></p>
+            <p class="- topic/p " id="p_qx1_dgk_54b">Suppose that you want to insert an <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">id</xmlatt> attribute (with an empty
+              value) whenever a DITA list item element (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">li</xmlelement>) is inserted.
+              The configuration file should include the
+              following:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rx1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;elementProposals path="li" insertAttributes="id"/&gt;</codeblock></p>
+          </li>
+          <li class="- topic/li " id="li_sx1_dgk_54b">
+            <p class="- topic/p " id="p_tx1_dgk_54b"><b class="+ topic/ph hi-d/b ">Example 2: Limit Possible Attributes</b></p>
+            <p class="- topic/p " id="p_ux1_dgk_54b">Suppose that you also want to limit the number of choices for attributes that are
+              presented to the user whenever a DITA list item element (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">li</xmlelement>)
+              is inserted. The configuration file should look like
+              this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_vx1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;elementProposals path="li" insertAttributes="id" 
+          possibleAttributes="id product platform audience"/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_wx1_dgk_54b">Suppose that you want to simply restrict your users from inserting
+                <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt> attributes inside DITA topics
+                (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topic</xmlelement> element), but still propose all the other attributes
+              that are defined in the associated schema. The configuration file should look like
+              this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xx1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;elementProposals path="topic" rejectAttributes="conref" /&gt;</codeblock></p>
+          </li>
+        </ul>
+      </p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="customize-content-completion.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing the Content Completion Assistant Using a Configuration File</linktext></link><link class="- topic/link " format="dita" href="configuring-content-completion-proposals.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Configuring the Proposals for Attribute and Element Values</linktext></link></linkpool>
+    <link class="- topic/link " href="customize-content-completion.dita#customize-content-completion/d2e47" type="section"><?ditaot usertext?><linktext class="- topic/linktext ">Setting up the Content Completion Configuration File</linktext></link>
+      <link class="- topic/link " href="configuring-content-completion-proposals.dita#configuring-content-completion-proposals" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Configuring the Proposals for Attribute and Element Values</linktext></link>
+      <link class="- topic/link " href="rendering-elements-cc-author.dita#rendering-elements-cc-author" product="author editor authorEclipse editorEclipse" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Customizing the Rendering of Elements</linktext></link>
+  </related-links>
+</topic>

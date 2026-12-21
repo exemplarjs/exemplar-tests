@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE troubleshooting PUBLIC "-//OASIS//DTD DITA Troubleshooting//EN" "troubleshooting.dtd">
+<troubleshooting id="wa-entity-not-resolved-1001">
+  <title>XML External Entity is Ignored (Error Code 1001)</title>
+  <prolog>
+    <metadata>
+      <keywords>
+        <indexterm>XML external entities</indexterm>
+        <indexterm>External entity resolution</indexterm>
+        <indexterm>Error code 1001</indexterm>
+      </keywords>
+    </metadata>
+  </prolog>
+  <troublebody>
+    <condition id="problem">
+      <title>Problem</title>
+      <p id="p_usr_dgk_54b">When the target of an XML external entity is on the local file system
+        but not inside one of the framework folders or in the DITA-OT folder, <ph keyref="product"/>
+        shows a validation warning: <b>The external entity &amp;name; is ignored. (error code:
+          1001)</b> and does not resolve the entity.</p>
+    </condition>
+    <troubleSolution>
+      <remedy id="solution">
+        <title>Solution</title>
+        <steps-informal>
+          <p id="p_vsr_dgk_54b">To solve this problem, do one of the following:<ul>
+              <li>Move the external entity to a framework folder or the DITA-OT folder.</li>
+              <li>Configure the <xref
+                  href="customizing-options.dita#customizing-options/oxygen_standalone_options_supported_by_web_author"
+                    ><codeph>additional.frameworks.directories</codeph> option</xref> to include the
+                folder where the target of the entity is located.</li>
+              <li>Set the <xref
+                  href="customizing-options.dita#customizing-options/oxygen_standalone_options_supported_by_web_author"
+                    ><codeph>ignore.extenal.entities.outside.frameworks</codeph> option</xref> to
+                  <codeph>false</codeph>.</li>
+            </ul></p>
+        </steps-informal>
+      </remedy>
+    </troubleSolution></troublebody>
+</troubleshooting>

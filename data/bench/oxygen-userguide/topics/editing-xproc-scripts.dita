@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="editing-xproc-scripts" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Editing XProc Scripts</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">XProc Scripts<indexterm class="- topic/indexterm ">Editing features</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_lrg_cgk_54b">XProc is an XML pipeline language that can be used to script
+      transformations. An XProc script is edited as an XML document that is validated against a
+      RELAX NG schema, or if the script has an associated validation scenario, then the XProc engine
+      selected in the scenario is used as the validating engine (if the XProc engine supports
+      validation). The default engine for XProc scenarios is a version of the <term class="- topic/term ">XML Calabash
+        3.X</term> engine that comes bundled with <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> version <ph class="- topic/ph " keyref="minorVersion" product="author developer editor authorEclipse developerEclipse editorEclipse chemistry pdf-css webhelp-responsive ope license-server json">29.0</ph>. The default engine offers content completion, validation, and
+      transformation support for XProc 1.0, 3.0, and 3.1 files.<note class="- topic/note " id="note_ar1_yfz_r1c">If a
+        custom engine is used, the validation support for XProc version 3.x depends on whether it is
+        available for the particular custom engine.</note></p>
+    <p class="- topic/p " id="p_zlb_42s_12c">
+      <note class="- topic/note " id="note_kqf_42s_12c" type="notice"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> supports running XSLT
+        stylesheets that contain AI functions. For information about the supported AI functions, see
+          <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/doc/ug-positron-desktop/ai/creating_custom_ai_actions.html#creating_custom_ai_actions__section_lqv_qnt_vbc" scope="external"><?ditaot usertext?>Oxygen AI Positron: Tool Calls</xref>.</note>
+    </p>
+    <section class="- topic/section " id="xproc_content_completion">
+      <title class="- topic/title ">XProc Content Completion</title>
+      <p class="- topic/p " id="p_mrg_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> helps you edit a XProc scripts through the <xref class="- topic/xref " href="../glossary/content-completion-assistant.dita" keyref="glossentry_content-completion-assistant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Content Completion
+          Assistant</term></xref>, offering proposals that are valid at the cursor position. It can
+        be manually activated with the <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Ctrl +
+                Space</shortcut></uicontrol> shortcut.<note class="- topic/note " id="note_qjk_nx2_yfc">Variable names are offered after the
+              <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">$</shortcut></uicontrol> character inside XPath attributes,
+          depending on context.</note></p>
+      <p class="- topic/p " id="p_nrg_cgk_54b">The content completion inside the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">input/inline</xmlelement> element from the
+        XProc namespace <i class="+ topic/ph hi-d/i ">http://www.w3.org/ns/xproc</i> offers elements from the following schemas
+        depending both on the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">port</xmlatt> attribute and the parent of the
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">input</xmlelement> element. When invoking the content completion inside the
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">inline</xmlelement> XProc element, the list of content completion proposals is
+        populated as follows:</p>
+      <ul class="- topic/ul " id="ul_org_cgk_54b">
+        <li class="- topic/li " id="li_prg_cgk_54b">If the value of the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">port</xmlatt> attribute is <codeph class="+ topic/ph pr-d/codeph ">stylesheet</codeph> and
+          the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xslt</xmlelement> element is the parent of the
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">input</xmlelement> elements, the <term class="- topic/term ">Content Completion Assistant</term>
+          offers XSLT elements.</li>
+        <li class="- topic/li " id="li_qrg_cgk_54b">If the value of the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">port</xmlatt> attribute is <codeph class="+ topic/ph pr-d/codeph ">schema</codeph> and the
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">validate-with-relax-ng</xmlelement> element is the parent of the
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">input</xmlelement> element, the <term class="- topic/term ">Content Completion Assistant</term>
+          offers RELAX NG schema elements.</li>
+        <li class="- topic/li " id="li_rrg_cgk_54b">If the value of the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">port</xmlatt> attribute is <codeph class="+ topic/ph pr-d/codeph ">schema</codeph> and the
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">validate-with-xml-schema</xmlelement> element is the parent of the
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">input</xmlelement> element, the <term class="- topic/term ">Content Completion Assistant</term>
+          offers XML Schema schema elements.</li>
+        <li class="- topic/li " id="li_srg_cgk_54b">If the value of the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">port</xmlatt> attribute is <codeph class="+ topic/ph pr-d/codeph ">schema</codeph> and the
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">validate-with-schematron</xmlelement> element is the parent of the
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">input</xmlelement> element , the <term class="- topic/term ">Content Completion Assistant</term>
+          offers either ISO Schematron elements or Schematron 1.5 schema elements.</li>
+        <li class="- topic/li " id="li_trg_cgk_54b">If the above cases do not apply, then the <term class="- topic/term ">Content Completion Assistant</term>
+          offers elements from all the schemas from the above cases.</li>
+      </ul>
+      <note class="- topic/note " type="tip">XPath 3.0 functions are also available in the <term class="- topic/term ">Content Completion
+          Assistant</term> for XProc 3.0 documents.</note>
+      <p class="- topic/p " id="p_urg_cgk_54b">
+        <fig class="- topic/fig " id="figure-xproc-content-completion-oxygen" product="editor developer">
+          <title class="- topic/title ">XProc Content Completion</title>
+          <image class="- topic/image " href="../img/sa_xproc_content_completion.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_vrg_cgk_54b">
+        
+      </p>
+    </section>
+    <section class="- topic/section " id="xproc_syntax_highlighting">
+      <title class="- topic/title ">XProc Syntax Highlighting</title>
+      <p class="- topic/p " id="p_wrg_cgk_54b">The XProc editor assists you in writing XPath expressions by offering dedicated coloring
+        schemes for syntax highlighting.</p>
+      <p class="- topic/p " id="p_xrg_cgk_54b">To customize the colors or styles used for the syntax highlighting colors for XProc, follow
+        these steps:<ol class="- topic/ol " id="ol_yrg_cgk_54b">
+          <li class="- topic/li " id="li_zrg_cgk_54b"><ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>Open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph>.</li>
+          <li class="- topic/li " id="li_asg_cgk_54b">Go to <xref class="- topic/xref " href="preferences-colors-sh.dita#preferences-colors-sh" type="topic"><?ditaot usertext?><menucascade class="+ topic/ph ui-d/menucascade ">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Editor</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Syntax Highlight</uicontrol>
+              </menucascade></xref>.</li>
+          <li class="- topic/li " id="li_bsg_cgk_54b">Select and expand the <uicontrol class="+ topic/ph ui-d/uicontrol ">XML</uicontrol> section in the top pane.</li>
+          <li class="- topic/li " id="li_csg_cgk_54b">Select the component you want to change and customize the colors or styles using the
+            selectors to the right of the pane.</li>
+          <li class="- topic/li " id="li_dsg_cgk_54b">Select the <uicontrol class="+ topic/ph ui-d/uicontrol ">XML</uicontrol> tab in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Preview</uicontrol> pane
+            to see the effects of your changes.</li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="enabling_extensions_in_calabash">
+      <title class="- topic/title ">Enabling Extensions in Calabash</title>
+      <p class="- topic/p " id="p_fsg_cgk_54b">To configure an extension:<ol class="- topic/ol " id="ol_gsg_cgk_54b">
+          <li class="- topic/li " id="li_hsg_cgk_54b">Edit the following file:
+              <filepath class="+ topic/ph sw-d/filepath ">OXYGEN_INSTALL_DIR/lib/xproc/calabash/engine.xml</filepath>.</li>
+          <li class="- topic/li " id="li_isg_cgk_54b">Add the extension and its value as a <codeph class="+ topic/ph pr-d/codeph ">system-property</codeph>, as in the
+            following
+            example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jsg_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;system-property name="com.xmlcalabash.allow-text-results" value="true"/&gt;</codeblock></li>
+        </ol></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="editing-documents.dita" mapclass="- map/topicref bookmap/chapter " product="author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing Supported Document Types</linktext><?ditaot usershortdesc?><desc class="- topic/desc "> Details about the various types of supported documents and their unique editing
+        features</desc></link><link class="- topic/link " format="dita" href="editing-JavaScript.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing JavaScript Documents</linktext></link><link class="- topic/link " format="dita" href="editing-schematron.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing Schematron Schemas</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="xproc-transformation-scenario.dita#xproc-transformation-scenario" type="topic"><?ditaot usertext?><linktext class="- topic/linktext ">Creating an XProc Transformation Scenario</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of transformation specifies the parameters and location of an XProc     script.</desc></link>
+      <link class="- topic/link " href="xproc-API-external-engine.dita#xproc-API-external-engine" type="task"><?ditaot gentext?><linktext class="- topic/linktext ">Integrating an External XProc Engine</linktext></link>
+      <link class="- topic/link " href="preferences-xproc-engines.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">XProc Preferences</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

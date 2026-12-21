@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="debug-trace-view" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Trace View</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Debugging XSLT<indexterm class="- topic/indexterm ">Information views<indexterm class="- topic/indexterm ">Trace
+            view</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XSLT Debugger perspective<indexterm class="- topic/indexterm ">Information views<indexterm class="- topic/indexterm ">Trace
+              view</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Debugging XQuery<indexterm class="- topic/indexterm ">Information views<indexterm class="- topic/indexterm ">Trace
+            view</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XQuery Debugger perspective<indexterm class="- topic/indexterm ">Information views<indexterm class="- topic/indexterm ">Trace
+              view</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_rjz_cgk_54b">Usually, the XSLT/XQuery processors signal the following events during transformation:</p>
+    <ul class="- topic/ul " id="ul_sjz_cgk_54b">
+      <li class="- topic/li " id="li_tjz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/EnteringXml12.png" id="image_nmc_hym_wr" placement="inline"/></uicontrol> -
+        Entering a source (XML) node.</li>
+      <li class="- topic/li " id="li_ujz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/LeavingXml12.png" id="image_wz2_jbn_wr" placement="inline"/></uicontrol> -
+        Leaving a source (XML) node.</li>
+      <li class="- topic/li " id="li_vjz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/EnteringXsl12.png" id="image_qnq_hym_wr" placement="inline"/></uicontrol> -
+        Entering an XSLT/XQuery node.</li>
+      <li class="- topic/li " id="li_wjz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/LeavingXsl12.png" id="image_vyn_jbn_wr" placement="inline"/></uicontrol> -
+        Leaving an XSLT/XQuery node.</li>
+    </ul>
+    <p class="- topic/p " id="p_xjz_cgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Trace</uicontrol> view catches all of these events, so you can see how the
+      process evolved. <ph class="- topic/ph ">If the view is not displayed, it can be opened by selecting it from the <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Window</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Show View</uicontrol>
+        </menucascade> menu.</ph></p>
+    <p class="- topic/p " id="p_yjz_cgk_54b">The red icon lines denote source nodes while the green icon lines denote XSLT/XQuery nodes.
+      It is possible to save the element trace in a structured XML document (using the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Export to XML</uicontrol> action in the contextual menu). Thus, you have the
+      possibility of comparing the trace results from multiple debug sessions.</p>
+    <p class="- topic/p " id="p_zjz_cgk_54b">
+      <fig class="- topic/fig " id="the-trace-history-view-oxygen" product="editor developer">
+        <title class="- topic/title ">Trace History View</title>
+        <image class="- topic/image " href="../img/sa_trace_view.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_akz_cgk_54b">
+      
+    </p>
+    <p class="- topic/p " id="p_bkz_cgk_54b">The contextual menu contains the following actions: <dl class="- topic/dl " id="dl_ckz_cgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_dkz_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Go to</uicontrol></dt>
+          <dd class="- topic/dd ">Moves the selection in the editor panel to the line containing the XSLT element or XML
+            element that is displayed on the selected line from the view;</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_ekz_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Export to XML</uicontrol></dt>
+          <dd class="- topic/dd ">Saves the entire trace list in XML format.</dd>
+        </dlentry>
+      </dl></p>
+    <table class="- topic/table " colsep="1" frame="all" id="table_fkz_cgk_54b" rowsep="1">
+      <title class="- topic/title ">Trace History Columns</title>
+      <tgroup class="- topic/tgroup " cols="2">
+        <colspec class="- topic/colspec " colname="col1" colnum="1" colwidth="1.*"/>
+        <colspec class="- topic/colspec " colname="col2" colnum="2" colwidth="3*"/>
+        <thead class="- topic/thead ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="1">Column</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="1">Description</entry>
+          </row>
+        </thead>
+        <tbody class="- topic/tbody ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2">Depth</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2">Shows you how deep the node is nested in the XML or stylesheet structure. The
+              bigger the number, the more nested the node is. A depth 0 node is the document
+              root.</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="3">XML/XSLT/XQuery Node</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3">Represents the node from the processed source or stylesheet document. One
+              particular node is the document root, noted as <i class="+ topic/ph hi-d/i ">#document</i>. Every node is
+              preceded by an arrow that represents what action was performed on it (entering or
+              leaving the node).</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="4">Attributes</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="4">Attributes of the node (a list of <i class="+ topic/ph hi-d/i ">id="value"</i> pairs).</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="5">Resource</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="5">Resource file where the node is located. <ph class="- topic/ph " product="editor developer">The
+                complete path of the resource file is provided as tooltip.</ph></entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+    <note class="- topic/note " id="note_gkz_cgk_54b" type="important">Remarks:<ul class="- topic/ul " id="ul_hkz_cgk_54b">
+        <li class="- topic/li " id="li_ikz_cgk_54b">Clicking a record highlights that node's location inside the resource.</li>
+        <li class="- topic/li " id="li_jkz_cgk_54b">Only the Saxon processor shows the element attributes.</li>
+        <li class="- topic/li " id="li_kkz_cgk_54b">The Xalan processor shows also the built-in rules.</li>
+      </ul></note>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="debug-info-view.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Debugging Information Views</linktext></link><link class="- topic/link " format="dita" href="debug-output-mapping-stack-view.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Output Mapping Stack View</linktext></link><link class="- topic/link " format="dita" href="debug-templates-view.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Templates View</linktext></link></linkpool></related-links></topic>

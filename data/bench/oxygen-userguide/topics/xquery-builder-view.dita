@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="xquery-builder-view" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">XQuery Builder View</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">XQuery<indexterm class="- topic/indexterm ">XQuery Builder view</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_tld_cgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">XPath/XQuery Builder</uicontrol> view allows you to compose
+      complex XQuery expressions and execute them over the currently edited XML or JSON document.
+      You can use the <codeph class="+ topic/ph pr-d/codeph ">doc()</codeph> function to specify the source file that will have the
+      expressions executed. When you connect to a database, the expressions are executed over that
+      database. If you are using the <uicontrol class="+ topic/ph ui-d/uicontrol ">XPath/XQuery Builder</uicontrol> view and the
+      current file is an XSLT document, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> executes the expressions over the XML
+      document in the associated scenario.</p>
+    <p class="- topic/p " id="p_uld_cgk_54b"><ph class="- topic/ph ">If the view is not displayed, it can be opened by selecting it from the <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Window</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Show View</uicontrol>
+        </menucascade> menu.</ph></p>
+    <p class="- topic/p " id="p_vld_cgk_54b">The upper part of the view contains the following actions:<dl class="- topic/dl " id="dl_wld_cgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_xld_cgk_54b">
+          <dt class="- topic/dt ">XPath version chooser drop-down menu</dt>
+          <dd class="- topic/dd ">A drop-down menu that allows you to select the type of the expression you want to
+            execute. You can choose between:<ul class="- topic/ul " id="ul_yld_cgk_54b">
+              <li class="- topic/li " id="li_zld_cgk_54b">XPath 1.0 (Xerces-driven)</li>
+              <li class="- topic/li " id="li_amd_cgk_54b">XPath 2.0, XPath 2.0 SA, XPath 3.1, XPath 3.1 SA, Saxon-HE XQuery, Saxon-PE
+                XQuery, or Saxon-EE XQuery (all of them are Saxon-driven)</li>
+              <li class="- topic/li " id="li_bmd_cgk_54b">Custom connection to XML databases that can execute XQuery expressions<note class="- topic/note " id="note_cmd_cgk_54b">The
+                  results returned by XPath 2.0 SA and XPath 3.1 SA have a location limited to the
+                  line number of the start element (there are no column information and no end
+                  specified).</note><note class="- topic/note " id="note_dmd_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> uses Saxon to execute XPath 3.1
+                    expressions. Since Saxon implements a part of the 3.1 functions, when using a
+                    function that is not implemented, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> returns a compilation
+                    error. </note></li>
+            </ul></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_emd_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ApplyStyleSheet16.png" placement="inline"/>Execute XPath</uicontrol>
+            button</dt>
+          <dd class="- topic/dd ">Use this button to start the execution of the XPath or XQuery expression you are
+            editing. The result of the execution is displayed in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Results</uicontrol>
+            view at the bottom of the application.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_fmd_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/XPathAdd2Favorites16.png" placement="inline"/>Favorites</uicontrol>
+            button</dt>
+          <dd class="- topic/dd ">Allows you to save certain expressions that you can later reuse. To add an expression
+            as a favorite, click this button and enter a name for it. The star turns yellow to
+            confirm that the expression was saved. Expand the drop-down menu next to the star button
+            to see all your favorites. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> automatically groups favorites in
+            folders named after the method of execution.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_gmd_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/XPathHistory16.png" placement="inline"/>History</uicontrol> drop-down
+            menu</dt>
+          <dd class="- topic/dd ">Keeps a list of the last 15 executed XPath or XQuery expressions. Use the
+            <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/RemoveAll16.gif" id="image_iyy_kbp_5r" placement="inline"/> Clear
+              history</uicontrol> action from the bottom of the list to remove them.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_hmd_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Settings16.png" placement="inline"/>Settings</uicontrol> drop-down
+            menu</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_imd_cgk_54b">Contains the following three options:</p>
+            <p class="- topic/p " id="p_jmd_cgk_54b">
+              <dl class="- topic/dl " id="dl_kmd_cgk_54b">
+                <dlentry class="- topic/dlentry " id="dlentry_lmd_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/CaretUpdateOff16.png" placement="inline"/>Update on cursor
+              move</uicontrol></dt>
+          <dd class="- topic/dd ">When selected and you navigate through a document, the XPath expression corresponding
+            to the XML node at the current cursor position is displayed. For JSON documents, it
+            displays the XPath expression for the current property.</dd>
+        </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_mmd_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/XPathEvaluate16.png" placement="inline"/>Evaluate as you
+              type</uicontrol></dt>
+          <dd class="- topic/dd ">When you select this option, the XPath expression you are composing is evaluated in
+            real time.<note class="- topic/note " id="note_o4k_bgk_54b">This option and the automatic validation are
+              disabled <ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " product="author developer editor json">when you edit <xref class="- topic/xref " href="editing-large-documents.dita#editing-large-documents" type="topic"><?ditaot usertext?>huge
+                  documents</xref> or </ph>when the scope is other than <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Current
+                file</uicontrol>.</note></dd>
+        </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_nmd_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Options16.png" placement="inline"/>Options</uicontrol></dt>
+          <dd class="- topic/dd ">Opens the Preferences page of the currently selected processing engine.</dd>
+        </dlentry>
+              </dl>
+            </p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_omd_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">XPath scope</uicontrol> menu</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_ynk_bgk_54b"><ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></ph> allows you to define a scope for the XPath operation
+              to be executed. You can choose where the XPath expression will be executed:<ul class="- topic/ul " id="ul_rxh_hx1_1jb">
+                <li class="- topic/li " id="li_znk_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/xpathScopeCurrentFile16.png" id="image_sxh_hx1_1jb" placement="inline"/>Current file</uicontrol> - Currently selected file
+                  only.</li>
+                <li class="- topic/li " id="li_a4k_bgk_54b" product="author developer editor json"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/xpathScopeProject16.png" id="image_txh_hx1_1jb" placement="inline"/>Project</uicontrol> - All the files in the project.</li>
+                
+                <li class="- topic/li " id="li_c4k_bgk_54b" product="author developer editor json"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/xpathScopeProjectSelection16.png" id="image_vxh_hx1_1jb" placement="inline"/>Selected project resources</uicontrol> - The files selected in the
+                  project.</li>
+                
+                <li class="- topic/li " id="li_e4k_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/xpathScopeOpenedFiles16.png" id="image_xxh_hx1_1jb" placement="inline"/>All opened files</uicontrol> - All files that are
+                  opened in the application.</li>
+                <li class="- topic/li " id="li_f4k_bgk_54b" product="author editor authorEclipse editorEclipse"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/xpathScopeDitaMap16.png" id="image_yxh_hx1_1jb" placement="inline"/>Current DITA
+                    Map hierarchy</uicontrol> - All resources referenced in the currently selected
+                    <term xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/term ">DITA map</term> that is open in the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA
+                      Maps Manager</uicontrol> view</xref>.</li>
+                <li class="- topic/li " id="li_g4k_bgk_54b" product="author developer editor authorEclipse developerEclipse editorEclipse json"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/xpathScopeArchive16.png" id="image_zxh_hx1_1jb" placement="inline"/>Opened archive</uicontrol> - Files that are opened in
+                  the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="dita" href="archive-browser-view.dita#archive-browser-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Archive Browser</uicontrol> view</xref>.</li>
+                <li class="- topic/li " id="li_h4k_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/xpathScopeWorkingSets16.png" id="image_ayh_hx1_1jb" placement="inline"/>Working sets</uicontrol> - The selected <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="../glossary/working-set.dita" keyref="glossentry_working-set" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">working sets</term></xref>.</li>
+              </ul></p>
+            <p class="- topic/p " id="p_i4k_bgk_54b">At the bottom of the scope menu the following scope configuration actions are available:<ul class="- topic/ul " id="ul_j4k_bgk_54b">
+                <li class="- topic/li " id="li_k4k_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ConfigureSearchScope16.png" placement="inline"/>Configure XPath
+                    working sets</uicontrol> - Allows you to configure and manage collections of
+                  files and folders, encapsulated in logical containers called <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="../glossary/working-set.dita" keyref="glossentry_working-set" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">working sets</term></xref>.</li>
+                <li class="- topic/li " id="li_l4k_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Filters16.png" placement="inline"/>XPath file
+                    filter</uicontrol> - You can filter the files from the selected scope that will
+                  have the XPath expression executed. By default, the XPath expression will be
+                  executed only on XML or JSON files, but you can also define a set of patterns that
+                  will filter out files from the current scope.<ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " product="author developer editor json"> If you select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Include
+                      archive</uicontrol> option, the XPath expression will be also executed on the
+                    files in any archive (including EPUB and DocX) found at the current
+                  scope.</ph></li>
+              </ul></p>
+          </dd>
+        </dlentry>
+    </dl></p>
+    <p class="- topic/p " id="p_pmd_cgk_54b">
+      <fig class="- topic/fig " id="fig_qmd_cgk_54b" product="developer editor">
+        <title class="- topic/title ">XPath/XQuery Builder View</title>
+        <image class="- topic/image " href="../img/sa_xpath_builder_view.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_rmd_cgk_54b">
+      
+    </p>
+    
+    <p class="- topic/p " id="p_umd_cgk_54b">While you edit an XPath or XQuery expression, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> assists you with the
+      following features:<ul class="- topic/ul " id="ul_vmd_cgk_54b">
+        <li class="- topic/li " id="li_wmd_cgk_54b"><xref class="- topic/xref " href="../glossary/content-completion-assistant.dita" keyref="glossentry_content-completion-assistant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Content Completion
+              Assistant</term></xref> - It offers context-dependent proposals and takes into account
+          the cursor position in the document you are editing. The set of functions proposed by the
+          <term class="- topic/term ">Content Completion Assistant</term> also depends on the engine version. Select the
+          engine version from the drop-down menu available in the toolbar.</li>
+        <li class="- topic/li " id="li_xmd_cgk_54b">Syntax Highlighting - Allows you to identify the components of an
+          expression. To customize the colors of the components of the expression, <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and go to <xref class="- topic/xref " href="preferences-colors-sh.dita#preferences-colors-sh" type="topic"><?ditaot usertext?><menucascade class="+ topic/ph ui-d/menucascade ">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Editor</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Syntax Highlight</uicontrol>
+              </menucascade></xref>.</li>
+        <li class="- topic/li " id="li_ymd_cgk_54b">Automatic validation of the expression as you type.<note class="- topic/note " id="note_zmd_cgk_54b">When you type invalid syntax, a
+            red serrated line underlines the invalid fragments.</note></li>
+        <li class="- topic/li " id="li_and_cgk_54b">Function signature and documentation balloon, when the cursor is located inside a
+          function. </li>
+      </ul></p>
+    <p class="- topic/p " id="p_bnd_cgk_54b" product="developer editor">The usual edit actions (<uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/RemoveSelected16.gif" placement="inline"/>Cut</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Copy16.png" id="image_fhv_5w4_5r" placement="inline"/>Copy</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Paste16.png" id="image_mtg_gqt_tr" placement="inline"/>Paste</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Select
+                    All</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Undo16.png" placement="inline"/>Undo</uicontrol>,
+      <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Redo16.png" placement="inline"/>Redo</uicontrol>) are available in the
+      contextual menu of the top editable part of the view.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="editing-xquery-documents.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing XQuery Documents</linktext></link><link class="- topic/link " format="dita" href="xquery-outline.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XQuery Outline View</linktext></link><link class="- topic/link " format="dita" href="xquery-input-view.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XQuery Input View</linktext></link></linkpool></related-links></topic>

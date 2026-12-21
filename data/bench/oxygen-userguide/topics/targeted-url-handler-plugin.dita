@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Concept//EN?><?doctype-system concept.dtd?><concept xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic concept/concept " ditaarch:DITAArchVersion="1.3" domains="(topic concept) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="targeted-url-handler-plugin" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Targeted URL Stream Handler Plugin Extension</title>
+  <shortdesc class="- topic/shortdesc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> can be used
+    when it is necessary to impose custom URL stream handlers for specific URLs. </shortdesc>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Plugin extensions<indexterm class="- topic/indexterm ">URL Stream Handler</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">URL Stream Handler plugin extension</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <conbody class="- topic/body  concept/conbody ">
+    <p class="- topic/p " id="p_v42_dgk_54b">This <term class="- topic/term ">plugin</term> extension can handle the following protocols:
+        <codeph class="+ topic/ph pr-d/codeph ">http</codeph>, <codeph class="+ topic/ph pr-d/codeph ">https</codeph>, or <codeph class="+ topic/ph pr-d/codeph ">sftp</codeph>. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> usually provides specific fixed URL stream handlers. If it is set to
+      handle connections for a specific protocol, this extension prompts for the URL stream handler
+      for each open connection of a URL that has that protocol. </p>
+    <p class="- topic/p " id="p_w42_dgk_54b">To use this type of <term class="- topic/term ">plugin</term>, you have to implement the
+        <term class="- topic/term ">ro.sync.exml.plugin.urlstreamhandler.TargetedURLStreamHandlerPluginExtension</term>
+      interface that provides the following methods:</p>
+    <p class="- topic/p " id="p_x42_dgk_54b"><dl class="- topic/dl " id="dl_y42_dgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_z42_dgk_54b">
+          <dt class="- topic/dt "><b class="+ topic/ph hi-d/b "><term class="- topic/term ">boolean canHandleProtocol(String protocol)</term></b></dt>
+          <dd class="- topic/dd ">This method checks if the <term class="- topic/term ">plugin</term> can handle a specific protocol. If this
+            method returns <codeph class="+ topic/ph pr-d/codeph ">true</codeph> for a specific protocol, the
+              <term class="- topic/term ">getURLStreamHandler(URL)</term> method will be called for each open connection
+            of a URL having this protocol.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_ap2_dgk_54b">
+          <dt class="- topic/dt "><b class="+ topic/ph hi-d/b "><term class="- topic/term ">URLStreamHandler getURLStreamHandler(URL url)</term></b></dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_bp2_dgk_54b">This method provides the URL handler for the specified URL and it
+              is called for each open connection of a URL with a protocol that has the
+                <term class="- topic/term ">canHandleProtocol(String)</term> method return <codeph class="+ topic/ph pr-d/codeph ">true</codeph>.</p>
+            <p class="- topic/p " id="p_cp2_dgk_54b">If this method returns <codeph class="+ topic/ph pr-d/codeph ">null</codeph>, the default <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+              <term class="- topic/term ">URLStreamHandler</term> is used.</p>
+          </dd>
+        </dlentry>
+      </dl>To use this type of extension in your <term class="- topic/term ">plugin</term>, create an extension of
+        <term class="- topic/term ">TargetedURLHandler</term> type in your <codeph class="+ topic/ph pr-d/codeph ">plugin.xml</codeph> file and specify
+      the class that implements
+      <term class="- topic/term ">TargetedURLStreamHandlerPluginExtension</term>:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_dp2_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE plugin SYSTEM "../plugin.dtd"&gt;
+&lt;plugin name="CustomTargetedURLStreamHandlerPlugin" ..............&gt;
+ &lt;runtime&gt;
+  ........
+ &lt;/runtime&gt;
+ 
+ &lt;extension type="TargetedURLHandler" 
+          class="CustomTargetedURLStreamHandlerPluginExtension"/&gt;
+ ...............
+  
+&lt;/plugin&gt;
+</codeblock></p>
+    <p class="- topic/p " id="p_ep2_dgk_54b">This extension can be useful in situations when connections opened from a
+      specific host must be handled in a particular way. For example, the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+      <term class="- topic/term ">HTTP URLStreamHandler</term> may not be compatible for sending and receiving SOAP using
+      the SUN Web Services implementation. In this case, you can override the stream handler (set by
+        <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>) to use the default SUN <term class="- topic/term ">URLStreamHandler</term>, since it is
+      more compatible with sending and receiving SOAP requests.</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_fp2_dgk_54b" outputclass="language-java" xml:space="preserve">public class CustomTargetedURLStreamHandlerPluginExtension 
+  implements TargetedURLStreamHandlerPluginExtension {
+
+  @Override
+  public boolean canHandleProtocol(String protocol) {
+    boolean handleProtocol = false;
+    if ("http".equals(protocol) || "https".equals(protocol)) {
+      // This extension handles both HTTP and HTTPS protocols
+      handleProtocol = true;
+    }
+    return handleProtocol;
+  }
+
+  @Override
+  public URLStreamHandler getURLStreamHandler(URL url) {
+    // This method is called only for the URLs with a protocol 
+    // where canHandleProtocol(String) method returns true (HTTP and HTTPS)
+
+    URLStreamHandler handler = null;
+      
+    String host = url.getHost();
+    String protocol = url.getProtocol();
+    if ("some_host".equals(host)) {
+      // When there are connections opened from some_host, the SUN HTTP(S) 
+      // handlers are used
+      if ("http".equals(protocol)) {
+        handler = (URLStreamHandler) Class.forName("sun.net.www.protocol.http.Handler")
+.getConstructor(new Class[0]).newInstance(new Object[0]);
+      } else {
+        handler = (URLStreamHandler) Class.forName("sun.net.www.protocol.https.Handler")
+.getConstructor(new Class[0]).newInstance(new Object[0]);
+      }
+    }
+    return handler;
+  }
+}
+</codeblock>
+  </conbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="pluginTypes.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Types of Plugin Extensions Available with the SDK</linktext></link><link class="- topic/link " format="dita" href="stylesfilter-plugin.dita" mapclass="- map/topicref " product="author editor author developer editor author developer editor author developer editor" role="previous" scope="local" type="concept"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Styles Filter Plugin Extension</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> allows you to     dynamically modify the CSS styles used to render elements in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol>     mode.</desc></link><link class="- topic/link " format="dita" href="refactoring-plugin-extension.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="next" scope="local" type="concept"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XML Refactoring Operations Plugin Extension</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> allows you to     specify one or more directories where the XML Refactoring operation resources are     loaded.</desc></link></linkpool></related-links></concept>

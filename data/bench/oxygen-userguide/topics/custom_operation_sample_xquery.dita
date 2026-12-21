@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="custom_operation_sample_xquery" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">XQuery Update Script for Creating a Custom Operation</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_m31_cgk_54b">To demonstrate creating a custom operation, suppose that you have a task where you need to
+      convert an attribute into an element and insert it inside another element. A specific example
+      would be if you have a project with a variety of <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">image</xmlelement> elements where a
+      deprecated <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">alt</xmlatt> attribute was used for the description and you want to convert
+      all instances of that attribute into an element with the same name and insert it as the first
+      child of the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">image</xmlelement> element. </p>
+    <p class="- topic/p " id="p_n31_cgk_54b">Thus, the task is to convert this attribute into an element with the same name and insert it
+      as the first child of the image element. </p>
+    <p class="- topic/p " id="p_o31_cgk_54b">
+      <fig class="- topic/fig " id="fig_p31_cgk_54b">
+        <title class="- topic/title ">Example: Custom XML Refactoring Operation</title>
+        <image class="- topic/image " href="../img/xml_refactor3.png" id="image_xwx_yww_gr" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_q31_cgk_54b">An XQuery Update script can be used to implement the new custom XML refactoring operation.
+      The second requirement is an <xref class="- topic/xref " format="dita" href="#custom_operation_sample_xquery/descriptor-example-section" type="section"><?ditaot usertext?>XML
+        Refactoring operation descriptor file</xref> that contains the path to the XQuery Update
+      script.</p>
+    <note class="- topic/note " id="note_r31_cgk_54b" type="restriction">There is a limitation to using an XQuery script in that <i class="+ topic/ph hi-d/i ">comments</i>
+      or <i class="+ topic/ph hi-d/i ">processing instructions</i> that are in any node before or after the root element cannot
+      be modified by an XML Refactoring operation. In other words, XML Refactoring operations can
+      only be performed on <i class="+ topic/ph hi-d/i ">comments</i> or <i class="+ topic/ph hi-d/i ">processing instructions</i> that are inside the
+      root element. However, as a work around to this limitation, you can use <xref class="- topic/xref " href="custom_operation_sample.dita#custom_operation_sample/using_saxon_extension_functions_to_allow_custom_r" type="section"><?ditaot usertext?>Saxon extension functions and the XSLT stylesheet method</xref> to implement the new custom
+      XML refactoring operation.</note>
+    <section class="- topic/section " id="xquery-example-section">
+      <title class="- topic/title ">Example of an XQuery Update Script for Creating a Custom Operation to <i class="+ topic/ph hi-d/i ">Convert an
+          Attribute to an Element</i>
+      </title>
+      <p class="- topic/p " id="p_s31_cgk_54b">The XQuery Update script does the following:<ul class="- topic/ul " id="ul_rhp_bsn_kr">
+          <li class="- topic/li " id="li_t31_cgk_54b">Iterates over all elements from the document that have the specified local name and
+            namespace.</li>
+          <li class="- topic/li " id="li_u31_cgk_54b">Finds the attribute that will be converted to an element. </li>
+          <li class="- topic/li " id="li_v31_cgk_54b">Computes the <xref class="- topic/xref " href="../glossary/qname.dita" keyref="glossentry_qname" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse" type="glossentry"><?ditaot usertext?><term class="- topic/term ">QName</term></xref> of the new
+            element to be inserted and inserts it as the first child of the parent element.</li>
+        </ul><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_w31_cgk_54b" outputclass="language-xml" xml:space="preserve">(: 
+    XQuery document used to implement 'Convert attribute to element'
+      operation from XML Refactoring tool.
+:)
+
+declare namespace output = "http://www.w3.org/2010/xslt-xquery-serialization";
+declare option output:method   "xml";
+declare option output:indent   "no"; 
+
+(: Local name of the attribute's parent element. :)
+declare variable $element_localName as xs:string external;
+
+(: Namespace of the attribute's parent element. :)
+declare variable $element_namespace as xs:string external;
+
+(: The local name of the attribute to be converted :)
+declare variable $attribute_localName as xs:string external;
+
+(: The namespace of the attribute to be converted :)
+declare variable $attribute_namespace as xs:string external;
+
+(: Local name of the new element. :)
+declare variable $new_element_localName as xs:string external;
+
+(: Namespace of the new element. :)
+declare variable $new_element_namespace as xs:string external;
+
+(: Convert attribute to element:)
+for $node in //*
+(: Find the attribute to convert :)
+let $attribute := 
+    $node/@*[local-name() = $attribute_localName and
+    ($attribute_namespace = '&lt;ANY&gt;' or $attribute_namespace = namespace-uri())]
+    
+(: Compute the prefix for the new element to insert :)
+let $prefix := 
+    for $p in in-scope-prefixes($node)
+      where $new_element_namespace = namespace-uri-for-prefix($p, $node)
+return $p
+
+(: Compute the qname for the new element to insert :)    
+let $new_element_qName :=
+    if (empty($prefix) or $prefix[1] = '') then $new_element_localName
+    else $prefix[1] || ':' || $new_element_localName
+    
+ where ('&lt;ANY&gt;' = $element_localName or local-name($node) = $element_localName)
+   and 
+ ($element_namespace = '&lt;ANY&gt;' or $element_namespace = namespace-uri($node))
+        
+  return 
+    if (exists($attribute)) then
+      (insert node element {QName($new_element_namespace, $new_element_qName)} 
+      {string($attribute)} as first into $node,
+      delete node $attribute)
+      else ()</codeblock></p>
+    </section>
+    <section class="- topic/section " id="descriptor-example-section">
+      <title class="- topic/title ">Example of an Operation Descriptor File That References the XQuery Script for Creating
+        a Custom Operation to <i class="+ topic/ph hi-d/i ">Convert an Attribute to an Element</i></title>
+      <p class="- topic/p " id="p_x31_cgk_54b">After you have developed the XQuery script (for example, named
+          <filepath class="+ topic/ph sw-d/filepath ">convert-attribute-to-element.xq</filepath>), you have to create an XML
+        Refactoring operation descriptor (for example, named
+          <filepath class="+ topic/ph sw-d/filepath ">convert-attribute-to-element.xml</filepath>) that references the stylesheet and
+        provides descriptions and possible values for its parameters. This descriptor is used by the
+        application to load the operation details such as name, description, or parameters.</p>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_y31_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+
+&lt;refactoringOperationDescriptor 
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xmlns="http://www.oxygenxml.com/ns/xmlRefactoring" 
+ id="convert-attribute-to-element" 
+ name="Convert attribute to element"&gt;
+ &lt;description&gt;Converts the specified attribute to an element. 
+           The new element will be inserted as first child of the attribute's
+           parent element.&lt;/description&gt;    
+ &lt;script type="XQUERY_UPDATE" href="convert-attribute-to-element.xq"/&gt;
+  &lt;parameters&gt;
+   &lt;description&gt;Specify the attribute to be converted to element.&lt;/description&gt;
+    &lt;section label="Parent element"&gt;
+     &lt;elementParameter id="elemID"&gt;
+      &lt;localName label="Name" name="element_localName" allowsAny="true"&gt;
+       &lt;description&gt;Local name of the parent element.&lt;/description&gt;            
+        &lt;/localName&gt;
+       &lt;namespace label="Namespace" name="element_namespace" allowsAny="true"&gt;
+         &lt;description&gt;Local name of the parent element&lt;/description&gt;            
+       &lt;/namespace&gt;        
+     &lt;/elementParameter&gt;
+    &lt;/section&gt;
+    &lt;section label="Attribute"&gt;
+     &lt;attributeParameter dependsOn="elemID"&gt;
+      &lt;localName label="Name" name="attribute_localName"&gt;
+       &lt;description&gt;Name of the attribute to be converted.&lt;/description&gt;
+      &lt;/localName&gt;
+     &lt;namespace label="Namespace" name="attribute_namespace" allowsAny="true"&gt;
+       &lt;description&gt;Namespace of the attribute to be converted.&lt;/description&gt;
+     &lt;/namespace&gt;        
+     &lt;/attributeParameter&gt;
+    &lt;/section&gt;
+    &lt;section label="New element"&gt;
+        &lt;elementParameter&gt;
+           &lt;localName label="Name" name="new_element_localName"&gt;
+               &lt;description&gt;The name of the new element.&lt;/description&gt;
+           &lt;/localName&gt;
+           &lt;namespace label="Namespace" name="new_element_namespace"&gt;
+               &lt;description&gt;The namespace of the new element.&lt;/description&gt;
+           &lt;/namespace&gt;        
+        &lt;/elementParameter&gt;
+    &lt;/section&gt;
+  &lt;/parameters&gt;
+&lt;/refactoringOperationDescriptor&gt;</codeblock>
+    </section>
+    <section class="- topic/section " id="results">
+      <title class="- topic/title ">Results</title>
+      <p class="- topic/p " id="p_z31_cgk_54b">After you have created these files, copy them into a folder <xref class="- topic/xref " href="sharing-custom-refactoring-operations.dita" type="topic"><?ditaot usertext?>scanned by <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> when
+          it loads the custom operation</xref>. When the XML Refactoring tool is started again, you
+        will see the created operation.</p>
+      <p class="- topic/p " id="p_aj1_cgk_54b">Since various parameters can be specified, this custom operation can also be used for other
+        similar tasks. The following image shows the parameters that can be specified in the example
+        of the custom operation to convert an attribute to an element:</p>
+      <p class="- topic/p " id="p_bj1_cgk_54b">
+        <fig class="- topic/fig " id="fig_vsr_3fd_jr">
+          <title class="- topic/title ">Example: XML Refactoring Wizard for a Custom Operation</title>
+          <image class="- topic/image " href="../img/custom_refactoring_operation.png" id="image_tsb_lfd_jr" placement="inline"/>
+        </fig>
+      </p>
+    </section>
+    <section class="- topic/section " id="section_s14_tp4_nwb">
+      <title class="- topic/title ">Debugging XQuery Refactoring Operations</title>
+      <p class="- topic/p ">You can use the XQuery <xref class="- topic/xref " format="html" href="https://www.saxonica.com/html/documentation12/functions/fn/trace.html" scope="external"><?ditaot usertext?>trace()</xref> function to generate debugging information messages in the
+        application's <xref class="- topic/xref " href="results-view.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Results</uicontrol> view</xref>.</p>
+      <p class="- topic/p ">The Saxon processor used for XQuery update processing also supports the <xref class="- topic/xref " format="html" href="http://expath.org/spec/file#fn.write" scope="external"><?ditaot usertext?>EXPath</xref>
+        extensions, which also allow you to write debugging information to an output file.</p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="custom-refactoring-operations.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Custom Refactoring Operations</linktext></link><link class="- topic/link " format="dita" href="xml-refactoring-operation-descriptor.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Custom Refactoring Operation Descriptor File</linktext></link><link class="- topic/link " format="dita" href="custom_operation_sample.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XSLT Stylesheet for Creating a Custom Operation</linktext></link></linkpool></related-links></topic>

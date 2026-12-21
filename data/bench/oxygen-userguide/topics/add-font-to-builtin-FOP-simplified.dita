@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Task//EN?><?doctype-system task.dtd?><task xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic task/task " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="add-font-to-builtin-FOP-simplified" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Add a Font to the Built-in FO Processor - Simple Version</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Add fonts to built-in FO processor</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <taskbody class="- topic/body task/taskbody ">
+    <context class="- topic/section task/context ">
+      <p class="- topic/p " id="p_iyl_cgk_54b">If the font that must be set to Apache FOP is one of the fonts that are installed in the
+        operating system you should follow the next steps for creating and setting a FOP
+        configuration file that looks for the font that it needs in the system fonts. It is a
+        simplified version of <xref class="- topic/xref " format="dita" href="add-font-to-builtin-FOP.dita#add-font-to-builtin-FOP" type="task"><?ditaot usertext?>the procedure for setting a custom font in Apache FOP</xref>.</p>
+    </context>
+    <steps class="- topic/ol task/steps ">
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Register the font in FOP configuration. (This is not necessary for DITA PDF
+          transformations, skip to the next step)</cmd>
+        <substeps class="- topic/ol task/substeps ">
+          <substep class="- topic/li task/substep ">
+            <cmd class="- topic/ph task/cmd ">Create a FOP configuration file that specifies that FOP should look for fonts in
+              the installed fonts of the operating system.</cmd>
+            <info class="- topic/itemgroup task/info ">
+              <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jyl_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;fop version="1.0"&gt;
+  &lt;renderers&gt;
+    &lt;renderer mime="application/pdf"&gt;
+      &lt;fonts&gt;
+        &lt;auto-detect/&gt;
+      &lt;/fonts&gt;
+    &lt;/renderer&gt;
+  &lt;/renderers&gt;
+&lt;/fop&gt;                       </codeblock>
+            </info>
+          </substep>
+          <substep class="- topic/li task/substep ">
+            <cmd class="- topic/ph task/cmd "><ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>Open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph>, go to <menucascade class="+ topic/ph ui-d/menucascade ">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">XML</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">PDF Output</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">FO Processors</uicontrol>
+              </menucascade>, and enter the path of the FOP configuration file in the
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Configuration file</uicontrol> text field.</cmd>
+          </substep>
+        </substeps>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Set the font on the document content.</cmd>
+        <info class="- topic/itemgroup task/info ">This is done usually with XSLT stylesheet parameters and depends on the document type
+          processed by the stylesheet.</info>
+        <choices class="- topic/ul task/choices ">
+          <choice class="- topic/li task/choice ">For DocBook documents you can start with the built-in scenario called <b class="+ topic/ph hi-d/b ">DocBook
+              PDF</b>, <xref class="- topic/xref " format="dita" href="xml-transformation-with-xslt.dita#xml-transformation-with-xslt" type="topic"><?ditaot usertext?>edit the XSLT parameters<?ditaot genshortdesc?><desc class="- topic/desc ">This type of transformation specifies the transformation parameters and location of an     XSLT stylesheet that is applied to the edited XML document. This scenario is useful when you     develop an XML document and the XSLT document is in its final form.</desc></xref> and set the font name (for example,
+              <b class="+ topic/ph hi-d/b ">Arial Unicode MS</b>) to the <codeph class="+ topic/ph pr-d/codeph ">body.font.family</codeph> and
+              <codeph class="+ topic/ph pr-d/codeph ">title.font.family</codeph> parameters.</choice>
+          <choice class="- topic/li task/choice ">For TEI documents you can start with the built-in scenario called <b class="+ topic/ph hi-d/b ">TEI PDF</b>,
+              <xref class="- topic/xref " format="dita" href="xml-transformation-with-xslt.dita#xml-transformation-with-xslt" type="topic"><?ditaot usertext?>edit the XSLT parameters<?ditaot genshortdesc?><desc class="- topic/desc ">This type of transformation specifies the transformation parameters and location of an     XSLT stylesheet that is applied to the edited XML document. This scenario is useful when you     develop an XML document and the XSLT document is in its final form.</desc></xref> and set the font name (for example,
+              <b class="+ topic/ph hi-d/b ">Arial Unicode MS</b>) to the <codeph class="+ topic/ph pr-d/codeph ">bodyFont</codeph> and
+              <codeph class="+ topic/ph pr-d/codeph ">sansFont</codeph> parameters.</choice>
+          <choice class="- topic/li task/choice ">For DITA transformations to PDF using DITA-OT you should modify the following two files:<ul class="- topic/ul " id="ul_kyl_cgk_54b">
+              <li class="- topic/li " id="li_lyl_cgk_54b"><filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>/plugins/org.dita.pdf2/cfg/fo/font-mappings.xml</filepath> - The
+                  <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">font-face</xmlelement> element included in each
+                  <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">physical-font</xmlelement> element that has the
+                  <codeph class="+ topic/ph pr-d/codeph ">char-set="default"</codeph> attribute must contain the name of the font
+                (for example, <b class="+ topic/ph hi-d/b ">Arial Unicode MS</b>)</li>
+              <li class="- topic/li " id="li_myl_cgk_54b"><filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>/plugins/org.dita.pdf2.fop/fop/conf/fop.xconf</filepath> - An
+                  <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">auto-detect</xmlelement> element must be inserted in the
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">fonts</xmlelement> element, which is inside the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">renderer</xmlelement>
+                element that has the <codeph class="+ topic/ph pr-d/codeph ">mime="application/pdf"</codeph>
+                attribute:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_nyl_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;renderer mime="application/pdf"&gt;
+  . . .
+   &lt;fonts&gt;
+       &lt;auto-detect/&gt;
+   &lt;/fonts&gt;
+  . . .
+&lt;/renderer&gt;</codeblock></li>
+            </ul></choice>
+        </choices>
+      </step>
+    </steps>
+  </taskbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="xsl-fo-processors.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XSL-FO (Apache FOP) Processor for Generating PDF Output</linktext></link><link class="- topic/link " format="dita" href="add-font-to-builtin-FOP.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Add a Font to the Built-in FO Processor - Advanced Version</linktext></link></linkpool></related-links></task>

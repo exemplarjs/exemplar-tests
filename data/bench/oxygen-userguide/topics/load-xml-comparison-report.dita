@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="load-xml-comparison-report" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Load XML Comparison Report</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Compare Directories tool<indexterm class="- topic/indexterm ">Load XML Report</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XML comparison report</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p ">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Load XML Report</uicontrol> action loads a saved XML comparison report into
+      the <uicontrol class="+ topic/ph ui-d/uicontrol ">Compare Directories</uicontrol> tool and reconstructs the full comparison
+      result without running the comparison again. This action is particularly useful when the
+      report was created on another machine or when comparing the directories again would take a
+      long time.</p>
+    <p class="- topic/p ">The report must be saved in the <codeph class="+ topic/ph pr-d/codeph ">xml/flo</codeph> format, either by using the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Save Results as XML Report</uicontrol> action in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Compare
+        Directories</uicontrol> tool<ph class="- topic/ph " product="author developer editor"> or the <xref class="- topic/xref " href="scripting-compare-directories.dita#scripting-compare-directories/section_gbd_tzb_vmb" type="section"><?ditaot usertext?><codeph class="+ topic/ph pr-d/codeph ">-out xml/flo</codeph> option of the Compare Directories
+        script</xref></ph>.<note class="- topic/note " id="note_ymm_wqp_rkc">The <codeph class="+ topic/ph pr-d/codeph ">flo</codeph> qualifier means
+        "Formatted for Loading in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.</note></p>
+    <p class="- topic/p ">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Load XML Report</uicontrol> action is available from the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">File</uicontrol> menu in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Compare Directories</uicontrol> tool. The
+      action opens the <uicontrol class="+ topic/ph ui-d/uicontrol ">Load XML Report</uicontrol> dialog box.</p>
+    <p class="- topic/p " id="p_ybj_srp_rkc">
+      <fig class="- topic/fig " id="fig_rkl_srp_rkc">
+        <title class="- topic/title ">Load XML Report Dialog Box</title>
+        <image class="- topic/image " href="../img/load-xml-report.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_ikj_fsp_rkc">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Load XML Report</uicontrol> dialog box contains the
+      following options:</p>
+    <p class="- topic/p ">
+      <dl class="- topic/dl ">
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">XML comparison report file</dt>
+          <dd class="- topic/dd ">Specifies the path to the XML report file to load. Use the browse button to locate the
+            file.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">Left directory (local mapping)</dt>
+          <dd class="- topic/dd ">After specifying the path to a valid XML report, this field is automatically populated
+            with the value of the <codeph class="+ topic/ph pr-d/codeph ">mappedLeftDir</codeph> attribute saved in the report.
+            Initially, this value is the same as the <codeph class="+ topic/ph pr-d/codeph ">leftDir</codeph> attribute in the
+            report, which stores the original path of the left directory. Change this path to map it
+            to the actual local path of the left directory if the report was created on another
+            machine or if the original directory was moved or renamed.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">Right directory (local mapping)</dt>
+          <dd class="- topic/dd ">After specifying the path to a valid XML report, this field is automatically populated
+            with the value of the <codeph class="+ topic/ph pr-d/codeph ">mappedRightDir</codeph> attribute saved in the report.
+            Initially, this value is the same as the <codeph class="+ topic/ph pr-d/codeph ">rightDir</codeph> attribute in the
+            report, which stores the original path of the right directory. Change this path to map
+            it to the actual local path of the right directory if the report was created on another
+            machine or if the original directory was moved or renamed.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt ">Save the mapping into the report file</dt>
+          <dd class="- topic/dd ">Updates the <codeph class="+ topic/ph pr-d/codeph ">mappedLeftDir</codeph> and <codeph class="+ topic/ph pr-d/codeph ">mappedRightDir</codeph>
+            attributes in the report with the paths currently specified for the left and right
+            directories. The next time you load the report, the directory fields are filled with the
+            saved paths.</dd>
+        </dlentry>
+      </dl>
+    </p>
+    <p class="- topic/p ">Loading a report activates report mode. In this mode, the tool uses the saved comparison
+      result rather than comparing the directories again. The following table summarizes the
+      behavior in report mode:</p>
+    <table class="- topic/table " colsep="1" frame="all" rowsep="1">
+      <tgroup class="- topic/tgroup " cols="2">
+        <colspec class="- topic/colspec " colname="col1" colnum="1" colwidth="1*"/>
+        <colspec class="- topic/colspec " colname="col2" colnum="2" colwidth="2*"/>
+        <thead class="- topic/thead ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="1">Aspect</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="1">Behavior in report mode</entry>
+          </row>
+        </thead>
+        <tbody class="- topic/tbody ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2">Directory path fields</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2">Both the left and right fields are empty. The displayed result comes from the
+              report, not from a live comparison.</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="3"><uicontrol class="+ topic/ph ui-d/uicontrol ">Perform Directories Differencing</uicontrol> button</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3">Disabled. The corresponding <uicontrol class="+ topic/ph ui-d/uicontrol ">Compare</uicontrol> menu item is also
+              disabled.</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="4">All diff options (<uicontrol class="+ topic/ph ui-d/uicontrol ">Diff Files Preferences</uicontrol> page, comparison
+              algorithm, include/exclude filters)</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="4">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Diff Preferences</uicontrol> page shows the report settings. The
+              diff options available on the toolbars also use the report settings.</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="5">File-pair comparison (double-click a result row or click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Perform
+                Files Differencing</uicontrol> toolbar button)</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="5">Opens the file pair with the report diff options. Each file pair opened from the
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Compare Directories</uicontrol> table resets the diff options to the
+              report values. Any temporary changes made since the previous file-pair comparison are
+              discarded.</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="6">Modifying diff options between file-pair comparisons</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="6">Allowed. Changes appear in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Diff Preferences</uicontrol> page and
+              apply if you force a re-comparison in the same Compare Files session. The next file
+              pair opened from the Compare Directories table resets the options to the report
+              values.</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="7">Exiting report mode</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="7">Enter new directory paths in the left and right fields and start a new
+              comparison. All diff options revert to the values that were in effect before you
+              loaded the report. The same behavior occurs when you close the <uicontrol class="+ topic/ph ui-d/uicontrol ">Compare
+                Directories</uicontrol> dialog box.</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+    <note class="- topic/note " type="tip">Open the XML report file in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> to inspect the <codeph class="+ topic/ph pr-d/codeph ">comparisonOptions</codeph> metadata section. This section lists the diff options used when the report was created in a readable format.</note>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="directories-comparison.dita" mapclass="- map/topicref " product="author developer editor json author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Compare Directories Tool</linktext></link><link class="- topic/link " format="dita" href="compare-images.dita" mapclass="- map/topicref " product="author developer editor json author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Compare Images</linktext></link></linkpool>
+    <link class="- topic/link " href="directories-comparison.dita#directories-comparison" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Compare Directories Tool</linktext></link>
+    <link class="- topic/link " href="scripting-compare-directories.dita#scripting-compare-directories" product="author developer editor" type="topic"><?ditaot usertext?><linktext class="- topic/linktext ">Compare Directories Scripting</linktext></link>
+  </related-links>
+</topic>

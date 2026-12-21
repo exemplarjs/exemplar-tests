@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Concept//EN?><?doctype-system concept.dtd?><concept xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic concept/concept " ditaarch:DITAArchVersion="1.3" domains="(topic concept) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-getsometext-function" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Get Text: oxy_getSomeText(text, length) Function</title>
+  <shortdesc class="- topic/shortdesc ">This function allows you to truncate a long string and to set a maximum number of
+    displayed characters.</shortdesc>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">CSS extensions<indexterm class="- topic/indexterm ">Custom
+            functions<indexterm class="- topic/indexterm ">oxy_getSomeText</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <conbody class="- topic/body  concept/conbody ">
+    <p class="- topic/p " id="p_ayc_dgk_54b">
+      <dl class="- topic/dl " id="dl_byc_dgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_cyc_dgk_54b">
+          <dt class="- topic/dt ">Syntax:</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_dyc_dgk_54b">
+              <syntaxdiagram class="+ topic/fig pr-d/syntaxdiagram ">
+                <groupseq class="+ topic/figgroup pr-d/groupseq ">
+                  <kwd class="+ topic/keyword pr-d/kwd ">oxy_getSomeText</kwd>
+                  <sep class="+ topic/ph pr-d/sep ">(</sep>
+                  <kwd class="+ topic/keyword pr-d/kwd ">text</kwd>
+                  <sep class="+ topic/ph pr-d/sep ">,</sep>
+                  <kwd class="+ topic/keyword pr-d/kwd ">length</kwd>
+                  <sep class="+ topic/ph pr-d/sep ">,</sep>
+                  <kwd class="+ topic/keyword pr-d/kwd ">endsWithPoints</kwd>
+                  <sep class="+ topic/ph pr-d/sep ">)</sep>
+                </groupseq>
+              </syntaxdiagram>
+            </p>
+            <p class="- topic/p " id="p_eyc_dgk_54b">
+              <dl class="- topic/dl " id="dl_fyc_dgk_54b">
+                <dlentry class="- topic/dlentry " id="dlentry_gyc_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">text</uicontrol></dt>
+                  <dd class="- topic/dd ">Displays the actual text.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_hyc_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">length</uicontrol></dt>
+                  <dd class="- topic/dd ">Sets the maximum number of characters that are displayed.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_iyc_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">endsWithPoints</uicontrol></dt>
+                  <dd class="- topic/dd ">Specifies if the truncated text ends with ellipsis.</dd>
+                </dlentry>
+              </dl>
+            </p>
+          </dd>
+        </dlentry>
+      </dl>
+    </p>
+    <p class="- topic/p " id="p_jyc_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: <term class="- topic/term ">oxy_getSomeText</term> Function</u></b></p>
+    <p class="- topic/p " id="p_kyc_dgk_54b">If an attribute value is very large, you can trim its content before it is displayed as
+      static
+      content:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_lyc_dgk_54b" outputclass="language-css" xml:space="preserve">*[longdesc]:before{
+  content: oxy_getSomeText(attr(longdesc), 200);
+}</codeblock></p>
+  </conbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-oxygen-css-functions.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Custom CSS Functions</linktext></link><link class="- topic/link " format="dita" href="dg-concat-function.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="concept"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Concatenation: oxy_concat() Function</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This function concatenates the received string arguments.</desc></link><link class="- topic/link " format="dita" href="dg-index-of-function.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="concept"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Indexing: oxy_indexof() Function</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This function is used to define searches.</desc></link></linkpool></related-links></concept>

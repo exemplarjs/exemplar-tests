@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="api_faq_control_component_indentation" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Control XML Serialization in the <ph class="- topic/ph " keyref="authorComponent" product="author editor authorEclipse editorEclipse">Oxygen XML Author Component</ph></title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <section class="- topic/section " id="question">
+      <title class="- topic/title ">Use Case</title>
+      <p class="- topic/p " id="p_qgg_dgk_54b">You want to force the <ph class="- topic/ph " keyref="authorComponent" product="author editor authorEclipse editorEclipse">Oxygen XML Author Component</ph> to save the XML
+        with zero indent size and not to break the line inside <xref class="- topic/xref " href="../glossary/block-element.dita" keyref="glossentry_block-element" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">block elements</term></xref>.</p>
+    </section>
+    <section class="- topic/section " id="answer">
+      <title class="- topic/title ">Solution</title>
+      <p class="- topic/p " id="p_rgg_dgk_54b">Usually, in a standalone version of <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, the <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Editor </uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Format</uicontrol>
+        </menucascade> and <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Editor</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Format</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">XML</uicontrol>
+        </menucascade> preferences pages allow you to control the way the XML is saved on the disk
+        after you edit it in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode.</p>
+      <p class="- topic/p " id="p_sgg_dgk_54b">Also, the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/exml/options/APIAccessibleOptionTags.html" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">APIAccessibleOptionTags</i> interface</xref> contains a
+        list of all accessible keys that can be read or set from the options.</p>
+      <p class="- topic/p " id="p_tgg_dgk_54b">In the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> application, you can either bundle a <xref class="- topic/xref " href="default-options.dita" type="topic"><?ditaot usertext?>default set of options</xref> or use the
+          <codeph class="+ topic/ph pr-d/codeph ">PluginWorkspace.setGlobalObjectProperty(String, Object)</codeph>
+        API:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ugg_dgk_54b" outputclass="language-java" xml:space="preserve">//For not breaking the line
+//Long line
+pluginWorkspace.setObjectProperty
+  (APIAccessibleOptionTags.EDITOR_LINE_WIDTH, new Integer(100000));
+//Do not break before inline elements
+pluginWorkspace.setObjectProperty
+  (APIAccessibleOptionTags.EDITOR_FORMAT_INDENT_INLINE_ELEMENTS, false);
+//For forcing zero indent
+//Force indent settings to be controlled by us
+pluginWorkspace.setObjectProperty
+  (APIAccessibleOptionTags.EDITOR_DETECT_INDENT_ON_OPEN, false);
+//Zero indent size
+pluginWorkspace.setObjectProperty
+  (APIAccessibleOptionTags.EDITOR_INDENT_SIZE, 0);</codeblock></p>
+      <p class="- topic/p " id="p_vgg_dgk_54b">In the <ph class="- topic/ph " keyref="authorComponent" product="author editor authorEclipse editorEclipse">Oxygen XML Author Component</ph>, you can either bundle a <xref class="- topic/xref " href="api_faq_enable_change_tracking_at_startup.dita" type="topic"><?ditaot usertext?>fixed set of options</xref>, or use
+        the <i class="+ topic/ph hi-d/i ">Java API</i> to set properties that overwrite the default
+        options.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_wgg_dgk_54b" outputclass="language-java" xml:space="preserve">    //For not breaking the line
+    //Long line
+    AuthorComponentFactory.getInstance().setObjectProperty
+(APIAccessibleOptionTags.EDITOR_LINE_WIDTH, new Integer(100000));
+    //Do not break before inline elements
+    AuthorComponentFactory.getInstance().setObjectProperty
+(APIAccessibleOptionTags.EDITOR_FORMAT_INDENT_INLINE_ELEMENTS, false);
+    //For forcing zero indent
+    //Force indent settings to be controlled by us
+    AuthorComponentFactory.getInstance().setObjectProperty
+(APIAccessibleOptionTags.EDITOR_DETECT_INDENT_ON_OPEN, false);
+    //Zero indent size
+    AuthorComponentFactory.getInstance().setObjectProperty
+(APIAccessibleOptionTags.EDITOR_INDENT_SIZE, 0);</codeblock></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="api_faq_introduction.dita" mapclass="- map/topicref " product="author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>SDK Common Use Cases</linktext></link><link class="- topic/link " format="dita" href="api_faq_change_doctype.dita" mapclass="- map/topicref " product="author editor author developer editor author developer editor" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Change the DOCTYPE of an Open XML Document</linktext></link><link class="- topic/link " format="dita" href="api_faq_simplified_text_outline.dita" mapclass="- map/topicref " product="author developer editor author developer editor" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customize the Outline View in Text Mode</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/exml/options/APIAccessibleOptionTags.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">API Interface Documentation: <i class="+ topic/ph hi-d/i ">APIAccessibleOptionTags</i></linktext></link>
+    </linklist>
+  </related-links>
+</topic>

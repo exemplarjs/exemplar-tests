@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="installing-license-server-all-platforms" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Installing the License Server All-Platform Distribution</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Installing license server all-platform distribution</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_r2n_bgk_54b">
+      <ol class="- topic/ol " id="ol_s2n_bgk_54b">
+        <li class="- topic/li " id="li_t2n_bgk_54b"><b class="+ topic/ph hi-d/b ">[Prerequisite]</b> Java 17 or later must be installed.</li>
+        <li class="- topic/li " id="li_u2n_bgk_54b">Download the HTTP all-platform distribution from the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/license_server.html" scope="external"><?ditaot usertext?>Oxygen License Server website</xref>.</li>
+        <li class="- topic/li " id="li_v2n_bgk_54b">Unpack the archive.</li>
+        <li class="- topic/li " id="li_w2n_bgk_54b">Run the license server scripts for your operating system
+            (<filepath class="+ topic/ph sw-d/filepath ">licenseServer.bat</filepath> for Windows or
+            <filepath class="+ topic/ph sw-d/filepath ">licenseServer.sh</filepath> for Linux and macOS).<note class="- topic/note " id="note_x2n_bgk_54b">To specify a port other than the default 8080, you can pass the port number as an
+            argument to the scripts (for example, <filepath class="+ topic/ph sw-d/filepath ">licenseServer.bat 8082</filepath>). You
+            can also change the port by editing the <i class="+ topic/ph hi-d/i ">vmoptions</i> file located at
+              <filepath class="+ topic/ph sw-d/filepath ">oXygen HTTP License Server\Windows
+              Service\oXygenHTTPLicenseServer.vmoptions</filepath>.</note></li>
+        <li class="- topic/li " id="li_y2n_bgk_54b">On the first run, you are prompted to set two sets of
+            credentials:<ol class="- topic/ol " id="ol_z2n_bgk_54b">
+            <li class="- topic/li " id="li_afn_bgk_54b"><b class="+ topic/ph hi-d/b ">Administrator credentials</b> - Used to access the
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Oxygen</uicontrol> license server administrative interface.</li>
+            <li class="- topic/li " id="li_bfn_bgk_54b"><b class="+ topic/ph hi-d/b ">Standard user credentials</b> - Used by an
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Oxygen</uicontrol> application to connect to the license server.<note class="- topic/note " id="note_dfn_bgk_54b" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom license-server" type="tip">If you want to manually install, start, stop, or uninstall the server as a Windows service,
+      run the following scripts from a command line as an Administrator:<ul class="- topic/ul " id="ul_j3f_gp3_5q">
+        <li class="- topic/li " id="li_rwk_bgk_54b"><filepath xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph sw-d/filepath ">installWindowsService.bat [serviceName]</filepath> -
+          Installs the server as a Windows service with the name <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">serviceName</i>. The parameters
+          for the license key folder and the server port can be set in the
+            <filepath xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph sw-d/filepath ">oXygenLicenseServer.vmoptions</filepath> file. </li>
+        <li class="- topic/li " id="li_swk_bgk_54b"><filepath xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph sw-d/filepath ">startWindowsService.bat [serviceName]</filepath> - Starts
+          the Windows service.</li>
+        <li class="- topic/li " id="li_twk_bgk_54b"><filepath xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph sw-d/filepath ">stopWindowsService.bat [serviceName]</filepath> - Stops
+          the Windows service.</li>
+        <li class="- topic/li " id="li_uwk_bgk_54b"><filepath xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph sw-d/filepath ">uninstallWindowsService.bat [serviceName]</filepath> -
+          Uninstalls the Windows service.</li>
+      </ul><p class="- topic/p " id="p_vwk_bgk_54b">If you do not provide the <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">serviceName</codeph> argument,
+        the default name <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">oXygenLicenseServer</i> is used.</p><p class="- topic/p " id="p_wwk_bgk_54b">If the license
+        server is installed as a Windows service, the error messages are redirected to the
+          <filepath xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph sw-d/filepath ">errLicenseServer.log</filepath> file in <filepath xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph sw-d/filepath ">oXygen HTTP License
+          Server\work\Windows Service</filepath> folder.</p></note></li>
+          </ol></li>
+      </ol>
+    </p>
+    <section class="- topic/section " id="section_f34_mzg_rgc">
+      <title class="- topic/title ">HTTPS Support</title>
+      <p class="- topic/p " id="p_g34_mzg_rgc">The All-Platform Distribution of the license server does not provide a
+        way to use HTTPS (TLS). If you need HTTPS, you should install the <xref class="- topic/xref " href="installing-license-server-WAR.dita" type="topic"><?ditaot usertext?>License Server WAR Distribution</xref> on Tomcat
+        (10.x required). See the <xref class="- topic/xref " href="installing-license-server-WAR.dita#installing-license-server-WAR/section_f34_mzg_rgc" type="section"><?ditaot usertext?>WAR Distribution HTTPS Support</xref> section for details.</p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="floating-license-servlet-setup.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Installing License Servers</linktext></link><link class="- topic/link " format="dita" href="installing-license-server-windows.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Installing the License Server Distribution for Windows</linktext></link><link class="- topic/link " format="dita" href="installing-license-server-WAR.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Installing the License Server WAR Distribution</linktext></link></linkpool>
+    <link class="- topic/link " href="upgrade-license-servlet.dita#upgrade-license-servlet/section_upgrade_all_platforms" type="section"><?ditaot usertext?><linktext class="- topic/linktext ">Upgrading the All Platforms Distribution</linktext></link>
+  </related-links>
+</topic>

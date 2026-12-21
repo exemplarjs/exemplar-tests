@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="class-loading-issues" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Class Loading Issues</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Class Loader issues</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_vv2_dgk_54b">It is possible that the Java libraries you have specified in the <term class="- topic/term ">plugin</term>
+      libraries list conflict with the ones already loaded by <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>. To instruct
+      the <term class="- topic/term ">plugin</term> to prefer its libraries over the ones used by <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>,
+      you can add the following attribute on the <codeph class="+ topic/ph pr-d/codeph ">&lt;plugin&gt;</codeph> root element:
+        <codeph class="+ topic/ph pr-d/codeph ">classLoaderType="preferReferencedResources"</codeph> from the
+        <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath> descriptor file.</p>
+    <p class="- topic/p " id="p_wv2_dgk_54b">A <b class="+ topic/ph hi-d/b ">Late Delegation Class Loader</b> (the main class loader in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>) is a
+        <codeph class="+ topic/ph pr-d/codeph ">java.net.URLClassLoader</codeph> extension that prefers to search classes in its own
+      libraries list and only if a class is not found there to delegate to the parent class loader. </p>
+    <p class="- topic/p " id="p_xv2_dgk_54b">The main <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> Class Loader uses as libraries all <term class="- topic/term ">JARS</term>
+      specified in the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>\lib</filepath> directory. Its parent class loader is the default JVM Class loader. For
+      each <term class="- topic/term ">plugin</term> instance, a separate class loader is created having as parent the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> Class Loader.</p>
+    <p class="- topic/p " id="p_yv2_dgk_54b">The <term class="- topic/term ">plugin</term> class loader can be either a standard
+        <codeph class="+ topic/ph pr-d/codeph ">java.net.URLClassLoader</codeph> or a <codeph class="+ topic/ph pr-d/codeph ">LateDelegationClassLoader</codeph>
+      (depending on the attribute <codeph class="+ topic/ph pr-d/codeph ">classLoaderType</codeph> in the
+        <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath>). Its parent class loader is always the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+      <codeph class="+ topic/ph pr-d/codeph ">LateDelegationClassLoader</codeph>.</p>
+    <p class="- topic/p " id="p_zv2_dgk_54b">If you experience additional problems, such
+      as:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_aw2_dgk_54b" outputclass="language-java" xml:space="preserve">java.lang.LinkageError: ClassCastException: 
+attempting to cast 
+jar:file:/C:/jdk1.6.0_06/jre/lib/rt.jar!/
+javax/xml/ws/spi/Provider.class
+tojar:file:/D:/Program
+ Files/Oxygen XML Editor
+ 12/plugins/wspcaccess/../../xdocs/lib/jaxws/
+jaxws-api.jar!/javax/xml/ws/spi/Provider.class
+ at javax.xml.ws.spi.Provider.provider(
+Provider.java:94) at
+ javax.xml.ws.Service.&lt;init&gt;(Service.java:56)
+.............................................
+</codeblock>The
+      cause could be the fact that some classes are instantiated using the context class loader of
+      the current thread. The most straightforward fix is to write your code in a <i class="+ topic/ph hi-d/i ">try/finally</i>
+      statement:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_bw2_dgk_54b" outputclass="language-javascript" xml:space="preserve">ClassLoader oldClassLoader = 
+    Thread.currentThread().getContextClassLoader();
+try {
+  //This is the implementation of the 
+  //WorkspaceAccessPluginExtension plugin interface.
+  Thread.currentThread().setContextClassLoader(
+    CustomWorkspaceAccessPluginExtension.
+      this.getClass().getClassLoader());
+  //WRITE YOUR CODE HERE
+} finally {
+  Thread.currentThread().
+   setContextClassLoader(oldClassLoader);
+}</codeblock></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="howto-cms-plugin.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Write a CMS Integration Plugin</linktext></link></linkpool></related-links></topic>

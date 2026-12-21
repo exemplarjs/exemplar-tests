@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="eppo-tables" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Adding Tables in DITA Topics</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Author editing
+          mode<indexterm class="- topic/indexterm ">Tables<indexterm class="- topic/indexterm ">DITA</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XML documents<indexterm class="- topic/indexterm ">Author Mode
+                editing<indexterm class="- topic/indexterm ">Tables<indexterm class="- topic/indexterm ">DITA</indexterm></indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">DITA tables in Author Mode</indexterm>
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Topics<indexterm class="- topic/indexterm ">Tables</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_zzx_bgk_54b">You can use the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Table16.png" placement="inline"/>Insert Table</uicontrol> action
+      on the toolbar or from the contextual menu to add a table in a DITA topic. By default, DITA
+      supports four types of tables:<ul class="- topic/ul " id="ul_zs1_vhs_yq">
+        <li class="- topic/li " id="li_a1y_bgk_54b"><xref class="- topic/xref " format="dita" href="eppo-tables.dita#eppo-tables/simple-table-model" type="section"><?ditaot usertext?>DITA
+              <term class="- topic/term ">Simple</term> table model</xref> - This is the most commonly used model for
+          basic tables.</li>
+        <li class="- topic/li " id="li_b1y_bgk_54b"><xref class="- topic/xref " format="dita" href="eppo-tables.dita#eppo-tables/cals-table-model" type="section"><?ditaot usertext?>CALS table
+            model (OASIS Exchange Table Model)</xref> - This is used for more advanced
+          functionality.</li>
+        <li class="- topic/li " id="li_c1y_bgk_54b"><xref class="- topic/xref " format="dita" href="eppo-tables.dita#eppo-tables/choice-table-model" type="section"><?ditaot usertext?>DITA
+          <term class="- topic/term ">Choice</term> table model</xref> - This is used within a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">step</xmlelement>
+          element in a DITA Task document to describe a series of optional choices that a user must
+          make before proceeding.</li>
+        <li class="- topic/li " id="li_d1y_bgk_54b"><xref class="- topic/xref " format="dita" href="eppo-tables.dita#eppo-tables/inserting_a_properties_table_model" type="section"><?ditaot usertext?>DITA <term class="- topic/term ">Properties</term> table model</xref> - This is used in DITA
+          Reference documents to describe a property (for example, its type, value, and
+          description).</li>
+      </ul>If you are using a specialized DITA vocabulary, it may contain specialized versions of
+      these table models. </p>
+    <p class="- topic/p " id="p_e1y_bgk_54b">Since DITA is a structured format, you can only insert a table in places in the structure of
+      a topic where tables are allowed. The <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> toolbar provides support for
+      entering and editing tables. It also helps to indicate where you are allowed to insert a table
+      or its components by disabling the appropriate buttons.</p>
+    <section class="- topic/section " id="simple-table-model">
+      <title class="- topic/title ">Inserting a Simple Table Model</title>
+      <p class="- topic/p " id="p_f1y_bgk_54b">To insert a <b class="+ topic/ph hi-d/b ">Simple</b> DITA table, select the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Table16.png" placement="inline"/>Insert Table</uicontrol> action on the toolbar or from the
+        contextual menu (or the <uicontrol class="+ topic/ph ui-d/uicontrol ">Table</uicontrol> submenu from the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol> menu). The <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Table</uicontrol> dialog box
+        appears. Select <uicontrol class="+ topic/ph ui-d/uicontrol ">Simple</uicontrol> for the table
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Model</uicontrol>.</p>
+      <p class="- topic/p " id="p_g1y_bgk_54b">
+        <fig class="- topic/fig " id="fig_h1y_bgk_54b">
+          <title class="- topic/title ">Insert Table Dialog Box - Simple Model</title>
+          <image class="- topic/image " href="../img/dita_insert_table_simple.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_i1y_bgk_54b">The dialog box allows you to configure the following options when you select the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Simple</uicontrol> table model:<dl class="- topic/dl " id="dl_j1y_bgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_k1y_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Title</uicontrol></dt>
+          <dd class="- topic/dd ">If this checkbox is selected, you can specify a title for your table in the adjacent
+            text box.</dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_l1y_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Generate table header</uicontrol></dt>
+          <dd class="- topic/dd ">If selected, an extra row will be inserted at the top of the table to be used as the
+            table header.</dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_m1y_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Column widths</uicontrol></dt>
+          <dd class="- topic/dd ">Allows you to specify the type of properties for column widths
+              (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">colwidth</xmlatt> attribute). You can choose one of the following properties
+            for the column width:<ul class="- topic/ul " id="ul_drj_bgk_54b">
+              <li class="- topic/li " id="li_erj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">proportional</uicontrol> - The width is specified in proportional
+                (relative) units of measure. The proportion of the column is specified in a
+                  <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">relcolwidth</xmlatt> attribute with the values listed as the number of
+                shares followed by an asterisk. The value of the shares is totaled and rendered as a
+                percent. For example, <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">relcolwidth="1* 2* 3*"</codeph> causes widths of
+                16.7%, 33.3%, and 66.7%. When entering content into a cell in one column, the width
+                proportions of the other columns are maintained. If you change the width by dragging
+                a column in <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, the values of the
+                  <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">relcolwidth</xmlatt> attribute are automatically changed accordingly. By
+                default, when you insert, drag and drop, or copy/paste a column, the value of the
+                  <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">relcolwidth</xmlatt> attribute is <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">1*</codeph>.</li>
+              <li class="- topic/li " id="li_frj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">dynamic</uicontrol> - If you choose this option, the columns are
+                created without a specified width. Entering content into a cell changes the rendered
+                width dynamically. If you change the width by dragging a column in
+                  <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, a dialog box will be displayed that asks you
+                if you want to switch to proportional or fixed column widths.</li>
+            </ul></dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_n1y_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Frame</uicontrol></dt>
+          <dd class="- topic/dd ">Allows you to specify a value for the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">frame</xmlatt> attribute. It is used to
+            specify where a border should appear in the table. The allowed values are as follows:<ul class="- topic/ul " id="table-frame-ul">
+              <li class="- topic/li " id="li_qpj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">none</uicontrol> - No border will be added.</li>
+              <li class="- topic/li " id="li_rpj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">all</uicontrol> - A border will be added to all frames.</li>
+              <li class="- topic/li " id="li_spj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">top</uicontrol> - A border will be added to the top frame.</li>
+              <li class="- topic/li " id="li_tpj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">topbot</uicontrol> - A border will be added to the top and bottom
+                frames.</li>
+              <li class="- topic/li " id="li_upj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">bottom</uicontrol> - A border will be added to the bottom frame.</li>
+              <li class="- topic/li " id="li_vpj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">sides</uicontrol> - A border will be added to the side frames.</li>
+              <li class="- topic/li " id="li_wpj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">-dita-use-conref-target</uicontrol> - Normally, when using a
+                  <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt>, the values of attributes specified locally are preserved.
+                You can choose this option to override this behavior and pull the value of this
+                particular attribute from the <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt> target. For more information,
+                see <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="html" href="https://www.oxygenxml.com/dita/1.3/specs/langRef/attributes/ditauseconreftarget.html" scope="external"/>.</li>
+            </ul></dd>
+        </dlentry>
+        </dl><note class="- topic/note " id="note_o1y_bgk_54b">The options in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Table</uicontrol> dialog box for DITA
+          documents are persistent, so changes made in one session will carry over to
+          another.</note></p>
+      <p class="- topic/p " id="p_p1y_bgk_54b">When you click <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert</uicontrol>, a simple table is inserted into your document
+        at the current cursor position.</p>
+    </section>
+    <section class="- topic/section " id="cals-table-model">
+      <title class="- topic/title ">Inserting a CALS Table Model (OASIS Exchange Table)</title>
+      <p class="- topic/p " id="p_q1y_bgk_54b">To insert an OASIS Exchange Table (<b class="+ topic/ph hi-d/b ">CALS</b>), select the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Table16.png" placement="inline"/>Insert Table</uicontrol> action on the toolbar or from the
+        contextual menu (or the <uicontrol class="+ topic/ph ui-d/uicontrol ">Table</uicontrol> submenu from the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol> menu). The <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Table</uicontrol> dialog box
+        appears. Select <uicontrol class="+ topic/ph ui-d/uicontrol ">CALS</uicontrol> for the table <uicontrol class="+ topic/ph ui-d/uicontrol ">Model</uicontrol>. This
+        model allows you to configure more properties than the <i class="+ topic/ph hi-d/i ">Simple</i> model.</p>
+      <p class="- topic/p " id="p_r1y_bgk_54b">
+        <fig class="- topic/fig " id="fig_s1y_bgk_54b">
+          <title class="- topic/title ">Insert Table Dialog Box - CALS Model</title>
+          <image class="- topic/image " href="../img/dita_insert_table_cals.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_t1y_bgk_54b">The dialog box allows you to configure the following options when you select the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">CALS</uicontrol> table model:<dl class="- topic/dl " id="dl_u1y_bgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_v1y_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Title</uicontrol></dt>
+          <dd class="- topic/dd ">If this checkbox is selected, you can specify a title for your table in the adjacent
+            text box.</dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_w1y_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Table Size</uicontrol></dt>
+          <dd class="- topic/dd ">Allows you to choose the number of <uicontrol class="+ topic/ph ui-d/uicontrol ">Rows</uicontrol> and
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Columns</uicontrol> for the table.</dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_x1y_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Generate table header</uicontrol></dt>
+          <dd class="- topic/dd ">If selected, an extra row will be inserted at the top of the table to be used as the
+            table header.</dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_y1y_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Column widths</uicontrol></dt>
+          <dd class="- topic/dd ">Allows you to specify the type of properties for column widths
+              (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">colwidth</xmlatt> attribute). You can choose one of the following properties
+            for the column width:<ul class="- topic/ul " id="ul_vqj_bgk_54b">
+              <li class="- topic/li " id="li_wqj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">proportional</uicontrol> - The width is specified in proportional
+                (relative) units of measure. The proportion of the column is specified in a
+                  <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">colwidth</xmlatt> attribute with the values listed as the number of shares
+                followed by an asterisk. The value of the shares is totaled and rendered as a
+                percent. For example, <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">colwidth="1* 2* 3*"</codeph> causes widths of 16.7%,
+                33.3%, and 66.7%. When entering content into a cell in one column, the width
+                proportions of the other columns are maintained. If you change the width by dragging
+                a column in <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, the values of the
+                  <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">colwidth</xmlatt> attribute are automatically changed accordingly. By
+                default, when you insert, drag and drop, or copy/paste a column, the value of the
+                  <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">colwidth</xmlatt> attribute is <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">1*</codeph>.</li>
+              <li class="- topic/li " id="li_xqj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">dynamic</uicontrol> - If you choose this option, the columns are
+                created without a specified width (<xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">colwidth</xmlatt> attribute). Entering
+                content into a cell changes the rendered width dynamically. If you change the width
+                by dragging a column in <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, a dialog box will be
+                displayed that asks you if you want to switch to proportional or fixed column
+                widths.</li>
+              <li class="- topic/li " id="li_yqj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">fixed</uicontrol> - The width is specified in fixed units. By default,
+                the <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">pt</codeph> unit is inserted, but you can change the units in the
+                  <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">colspecs</uicontrol> (column specifications) section above the table or
+                in <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> mode. The following units are allowed:
+                  <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">pt</codeph> (points), <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">cm</codeph> (centimeters),
+                  <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">mm</codeph> (millimeters), <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">pi</codeph> (picas),
+                  <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">in</codeph> (inches).</li>
+            </ul></dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_z1y_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Frame</uicontrol></dt>
+          <dd class="- topic/dd ">Allows you to specify a value for the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">frame</xmlatt> attribute. It is used to
+            specify where a border should appear in the table. The allowed values are as follows:<ul class="- topic/ul " id="d519e2975">
+              <li class="- topic/li " id="d519e2977"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">none</uicontrol> - No border will be added.</li>
+              <li class="- topic/li " id="d519e2982"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">all</uicontrol> - A border will be added to all frames.</li>
+              <li class="- topic/li " id="d519e2987"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">top</uicontrol> - A border will be added to the top frame.</li>
+              <li class="- topic/li " id="d519e2992"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">topbot</uicontrol> - A border will be added to the top and bottom
+                frames.</li>
+              <li class="- topic/li " id="d519e2997"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">bottom</uicontrol> - A border will be added to the bottom frame.</li>
+              <li class="- topic/li " id="d519e3003"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">sides</uicontrol> - A border will be added to the side frames.</li>
+              <li class="- topic/li " id="d519e3008"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">-dita-use-conref-target</uicontrol> - Normally, when using a
+                  <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt>, the values of attributes specified locally are preserved.
+                You can choose this option to override this behavior and pull the value of this
+                particular attribute from the <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt> target. For more information,
+                see <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="html" href="https://www.oxygenxml.com/dita/1.3/specs/langRef/attributes/ditauseconreftarget.html" scope="external"/>.</li>
+            </ul></dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_aby_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Row separator</uicontrol></dt>
+          <dd class="- topic/dd ">Specifies whether or not to include row separators (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">rowsep</xmlatt>
+            attribute). The allowed values are: <codeph class="+ topic/ph pr-d/codeph ">0</codeph> (no separator) and
+              <codeph class="+ topic/ph pr-d/codeph ">1</codeph> (include separators).</dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_bby_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Column separator</uicontrol></dt>
+          <dd class="- topic/dd ">Specifies whether or not to include column separators (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">colsep</xmlatt>
+            attribute). The allowed values are: <codeph class="+ topic/ph pr-d/codeph ">0</codeph> (no separator) and
+              <codeph class="+ topic/ph pr-d/codeph ">1</codeph> (include separators).</dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_cby_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Alignment</uicontrol></dt>
+          <dd class="- topic/dd ">Specifies the alignment of the text within the table (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">align</xmlatt>
+            attribute). The allowed values are:<ul class="- topic/ul " id="table-align-ul">
+              <li class="- topic/li " id="li_xpj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">left</uicontrol> - Aligns the text to a left position.</li>
+              <li class="- topic/li " id="li_ypj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">right</uicontrol> - Aligns the text to a right position.</li>
+              <li class="- topic/li " id="li_zpj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">center</uicontrol> - Aligns the text to a centered position.</li>
+              <li class="- topic/li " id="li_aqj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">justify</uicontrol> - Stretches the line of text so that it has equal
+                  width.<note class="- topic/note " id="note_bqj_bgk_54b">The <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">justify</codeph> value cannot be rendered in
+                    <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, so you will only see it in the
+                  output.</note></li>
+              <li class="- topic/li " id="li_cqj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">char</uicontrol> - Aligns text to the leftmost occurrence of the value
+                specified on the <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">char</xmlatt> attribute for alignment.</li>
+              <li class="- topic/li " id="li_dqj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">-dita-use-conref-target</uicontrol> - Normally, when using a
+                  <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt>, the values of attributes specified locally are preserved.
+                You can choose this option to override this behavior and pull the value of this
+                particular attribute from the <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt> target. For more information,
+                see <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="html" href="https://www.oxygenxml.com/dita/1.3/specs/langRef/attributes/ditauseconreftarget.html" scope="external"/>.</li>
+            </ul></dd>
+        </dlentry>
+        </dl><note class="- topic/note " id="note_dby_bgk_54b">The options in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Table</uicontrol> dialog box for DITA
+          documents are persistent, so changes made in one session will carry over to
+          another.</note></p>
+      <p class="- topic/p " id="p_eby_bgk_54b">When you click <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert</uicontrol>, a CALS table is inserted into your document
+        at the current cursor position.</p>
+      <p class="- topic/p " id="p_fby_bgk_54b">When you insert a CALS table, you see a link for setting the <i class="+ topic/ph hi-d/i ">colspecs</i>
+        (column specifications) of your table. Click the link to open the controls that allow you to
+        adjust various column properties. Although they appear as part of the <xref class="- topic/xref " href="author-editor.dita#author-editor" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode</xref>, the
+          <i class="+ topic/ph hi-d/i ">colspecs</i> link and its controls will not appear in your output. They are
+        just there to make it easier to adjust how the columns of your table are formatted.</p>
+      <p class="- topic/p " id="p_gby_bgk_54b">
+        <fig class="- topic/fig " id="fig_hby_bgk_54b">
+          <title class="- topic/title ">CALS Table in DITA</title>
+          <image class="- topic/image " href="../img/dita_cals_table_fixed.png" placement="inline"/>
+        </fig>
+      </p>
+    </section>
+    <section class="- topic/section " id="choice-table-model">
+      <title class="- topic/title ">Inserting a Choice Table Model</title>
+      <p class="- topic/p " id="p_iby_bgk_54b">To insert a <b class="+ topic/ph hi-d/b ">Choice</b> table within a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">step</xmlelement> element in a DITA Task
+        document, select the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Table16.png" placement="inline"/>Insert Table</uicontrol>
+        action on the toolbar or in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert</uicontrol> submenu from the contextual
+        menu (or the <uicontrol class="+ topic/ph ui-d/uicontrol ">Table</uicontrol> submenu from the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol>
+        menu), or select <b class="+ topic/ph hi-d/b ">choicetable</b> from the <xref class="- topic/xref " href="../glossary/content-completion-assistant.dita" keyref="glossentry_content-completion-assistant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Content Completion
+          Assistant</term></xref>. The <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Table</uicontrol> dialog box appears.
+        Select <uicontrol class="+ topic/ph ui-d/uicontrol ">Simple</uicontrol> for the table <uicontrol class="+ topic/ph ui-d/uicontrol ">Model</uicontrol>.</p>
+      <p class="- topic/p " id="p_jby_bgk_54b">
+        <fig class="- topic/fig " id="fig_kby_bgk_54b">
+          <title class="- topic/title ">Insert Table Dialog Box - Choice Model</title>
+          <image class="- topic/image " href="../img/dita_insert_table_choice.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_lby_bgk_54b">The dialog box allows you to configure the following options when you insert a
+          <i class="+ topic/ph hi-d/i ">Choice</i> table model within a DITA Task:<dl class="- topic/dl " id="dl_mby_bgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_nby_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Table Size</uicontrol></dt>
+          <dd class="- topic/dd ">Allows you to choose the number of <uicontrol class="+ topic/ph ui-d/uicontrol ">Rows</uicontrol> and
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Columns</uicontrol> for the table.</dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_oby_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Generate table header</uicontrol></dt>
+          <dd class="- topic/dd ">If selected, an extra row will be inserted at the top of the table to be used as the
+            table header.</dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_pby_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Column widths</uicontrol></dt>
+          <dd class="- topic/dd ">Allows you to specify the type of properties for column widths
+              (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">colwidth</xmlatt> attribute). You can choose one of the following properties
+            for the column width:<ul class="- topic/ul " id="d519e3581">
+              <li class="- topic/li " id="d519e3583"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">proportional</uicontrol> - The width is specified in proportional
+                (relative) units of measure. The proportion of the column is specified in a
+                  <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">relcolwidth</xmlatt> attribute with the values listed as the number of
+                shares followed by an asterisk. The value of the shares is totaled and rendered as a
+                percent. For example, <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">relcolwidth="1* 2* 3*"</codeph> causes widths of
+                16.7%, 33.3%, and 66.7%. When entering content into a cell in one column, the width
+                proportions of the other columns are maintained. If you change the width by dragging
+                a column in <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, the values of the
+                  <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">relcolwidth</xmlatt> attribute are automatically changed accordingly. By
+                default, when you insert, drag and drop, or copy/paste a column, the value of the
+                  <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">relcolwidth</xmlatt> attribute is <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">1*</codeph>.</li>
+              <li class="- topic/li " id="d519e3607"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">dynamic</uicontrol> - If you choose this option, the columns are
+                created without a specified width. Entering content into a cell changes the rendered
+                width dynamically. If you change the width by dragging a column in
+                  <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, a dialog box will be displayed that asks you
+                if you want to switch to proportional or fixed column widths.</li>
+            </ul></dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_qby_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Frame</uicontrol></dt>
+          <dd class="- topic/dd ">Allows you to specify a value for the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">frame</xmlatt> attribute. It is used to
+            specify where a border should appear in the table. The allowed values are as follows:<ul class="- topic/ul " id="d519e2975">
+              <li class="- topic/li " id="d519e2977"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">none</uicontrol> - No border will be added.</li>
+              <li class="- topic/li " id="d519e2982"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">all</uicontrol> - A border will be added to all frames.</li>
+              <li class="- topic/li " id="d519e2987"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">top</uicontrol> - A border will be added to the top frame.</li>
+              <li class="- topic/li " id="d519e2992"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">topbot</uicontrol> - A border will be added to the top and bottom
+                frames.</li>
+              <li class="- topic/li " id="d519e2997"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">bottom</uicontrol> - A border will be added to the bottom frame.</li>
+              <li class="- topic/li " id="d519e3003"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">sides</uicontrol> - A border will be added to the side frames.</li>
+              <li class="- topic/li " id="d519e3008"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">-dita-use-conref-target</uicontrol> - Normally, when using a
+                  <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt>, the values of attributes specified locally are preserved.
+                You can choose this option to override this behavior and pull the value of this
+                particular attribute from the <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt> target. For more information,
+                see <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="html" href="https://www.oxygenxml.com/dita/1.3/specs/langRef/attributes/ditauseconreftarget.html" scope="external"/>.</li>
+            </ul></dd>
+        </dlentry>
+        </dl></p>
+      <p class="- topic/p " id="p_rby_bgk_54b">When you click <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert</uicontrol>, a <i class="+ topic/ph hi-d/i ">Choice</i> table is inserted into your
+        DITA Task document at the current cursor position (within a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">step</xmlelement>
+        element).</p>
+    </section>
+    <section class="- topic/section " id="inserting_a_properties_table_model">
+      <title class="- topic/title ">Inserting a Properties Table Model</title>
+      <p class="- topic/p " id="p_sby_bgk_54b">To insert a <b class="+ topic/ph hi-d/b ">Properties</b> table within a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">refbody</xmlelement> element in a DITA
+        Reference document, select the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Table16.png" placement="inline"/>Insert
+          Table</uicontrol> action on the toolbar or in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert</uicontrol> submenu
+        from the contextual menu (or the <uicontrol class="+ topic/ph ui-d/uicontrol ">Table</uicontrol> submenu from the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol> menu), or select <b class="+ topic/ph hi-d/b ">properties(wizard)</b> from the <xref class="- topic/xref " href="../glossary/content-completion-assistant.dita" keyref="glossentry_content-completion-assistant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Content Completion
+          Assistant</term></xref>. The <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Table</uicontrol> dialog box appears.
+        Select <uicontrol class="+ topic/ph ui-d/uicontrol ">Properties</uicontrol> for the table <uicontrol class="+ topic/ph ui-d/uicontrol ">Model</uicontrol>.</p>
+      <p class="- topic/p " id="p_tby_bgk_54b">
+        <fig class="- topic/fig " id="fig_uby_bgk_54b">
+          <title class="- topic/title ">Insert Table Dialog Box - Properties Model</title>
+          <image class="- topic/image " href="../img/dita_insert_table_properties.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_vby_bgk_54b">The dialog box allows you to configure the following options when you insert a
+          <i class="+ topic/ph hi-d/i ">Properties</i> table model within a DITA Reference:<dl class="- topic/dl " id="dl_wby_bgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_xby_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Table Size</uicontrol></dt>
+          <dd class="- topic/dd ">Allows you to choose the number of <uicontrol class="+ topic/ph ui-d/uicontrol ">Rows</uicontrol> and
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Columns</uicontrol> for the table.</dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_yby_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Generate table header</uicontrol></dt>
+          <dd class="- topic/dd ">If selected, an extra row will be inserted at the top of the table to be used as the
+            table header.</dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_zby_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Frame</uicontrol></dt>
+          <dd class="- topic/dd ">Allows you to specify a value for the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">frame</xmlatt> attribute. It is used to
+            specify where a border should appear in the table. The allowed values are as follows:<ul class="- topic/ul " id="d519e2975">
+              <li class="- topic/li " id="d519e2977"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">none</uicontrol> - No border will be added.</li>
+              <li class="- topic/li " id="d519e2982"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">all</uicontrol> - A border will be added to all frames.</li>
+              <li class="- topic/li " id="d519e2987"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">top</uicontrol> - A border will be added to the top frame.</li>
+              <li class="- topic/li " id="d519e2992"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">topbot</uicontrol> - A border will be added to the top and bottom
+                frames.</li>
+              <li class="- topic/li " id="d519e2997"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">bottom</uicontrol> - A border will be added to the bottom frame.</li>
+              <li class="- topic/li " id="d519e3003"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">sides</uicontrol> - A border will be added to the side frames.</li>
+              <li class="- topic/li " id="d519e3008"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">-dita-use-conref-target</uicontrol> - Normally, when using a
+                  <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt>, the values of attributes specified locally are preserved.
+                You can choose this option to override this behavior and pull the value of this
+                particular attribute from the <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt> target. For more information,
+                see <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="html" href="https://www.oxygenxml.com/dita/1.3/specs/langRef/attributes/ditauseconreftarget.html" scope="external"/>.</li>
+            </ul></dd>
+        </dlentry>
+        </dl></p>
+      <p class="- topic/p " id="p_acy_bgk_54b">When you click <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert</uicontrol>, a <i class="+ topic/ph hi-d/i ">Properties</i> table is inserted into
+        your DITA Reference document at the current cursor position (within a
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">refbody</xmlelement> element).</p>
+    </section>
+    <section class="- topic/section " id="editing_an_existing_table">
+      <title class="- topic/title ">Editing an Existing Table</title>
+      <p class="- topic/p " id="p_bcy_bgk_54b">You can edit the structure of an existing table using the table buttons on the toolbar (or
+        in the contextual menu) to add or remove cells, rows, or columns, and to set basic table
+        properties. Additional attributes can be used to fine-tune the formatting of your tables by
+        using the <xref class="- topic/xref " href="author-attributes-view.dita#author-attributes-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Attributes</uicontrol> view</xref> (<menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Window</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Show View</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Attributes</uicontrol>
+        </menucascade>). See the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/dita/1.3/specs/langRef/containers/table-elements.html" scope="external"><?ditaot usertext?>DITA documentation</xref> for a full explanation of these
+        attributes.</p>
+      <p class="- topic/p " id="p_ccy_bgk_54b">You can also use the <xref class="- topic/xref " href="dita-table-properties.dita#dita-table-properties" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/TableProperties16.png" placement="inline"/>Table Properties (<shortcut class="+ topic/keyword ui-d/shortcut ">Ctrl + T (Command + T on
+                    macOS)</shortcut>)</uicontrol></xref>
+        action from the toolbar or contextual menu (or <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol> menu) to <xref class="- topic/xref " href="dita-table-properties.dita#dita-table-properties" type="topic"><?ditaot usertext?>modify many of the properties of
+          the table</xref>.</p>
+      <p class="- topic/p " id="p_dcy_bgk_54b">Also, remember that underneath the visual representation, both table models are really just
+        XML. If necessary, you can edit the XML directly by switching to <xref class="- topic/xref " href="text-mode-editor.dita#text-mode-editor" type="topic"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Text</b> mode</xref>.</p>
+      <p class="- topic/p " id="p_ecy_bgk_54b">You can use normal copy/paste shortcuts to move content between cells. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes a <xref class="- topic/xref " href="smart-paste-support.dita" type="topic"><?ditaot usertext?><term class="- topic/term ">Smart Paste</term> feature</xref>
+        that preserves certain style and structure information when pasting content.</p>
+      <note class="- topic/note " id="note_fcy_bgk_54b" type="tip">When copying a multiple selection of table cells and pasting them outside the
+        table, a new table will be created. When pasting into space-preserved elements, the cell
+        content will be pasted as plain text.</note>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="eppo-pathfinder-structure.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working with DITA Topics</linktext></link><link class="- topic/link " format="dita" href="image-map-dita.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working with Image Maps in DITA</linktext></link><link class="- topic/link " format="dita" href="working-with-mathml.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Adding MathML Equations in DITA Topics</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="author-editing-tables-dita.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA Table Layouts</linktext></link></linkpool></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="author-editing-tables.dita#author-editing-tables" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Editing Tables in Author Mode</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

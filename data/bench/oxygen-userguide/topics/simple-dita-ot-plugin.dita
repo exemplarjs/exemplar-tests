@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><dita xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" ditaarch:DITAArchVersion="2.0"><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="simple-dita-ot-plugin" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Creating a DITA-OT Plugin</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">DITA-OT Plugins<indexterm class="- topic/indexterm ">Create customization
+            plugin</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_jnn_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> provides the ability to <xref class="- topic/xref " href="dita-ot-install-plugin.dita#dita-ot-install-plugin" type="topic"><?ditaot usertext?>install additional <b class="+ topic/ph hi-d/b ">DITA Open
+          Toolkit</b>
+        <term class="- topic/term ">plugins</term></xref> that can be found from various sources (for example, <xref class="- topic/xref " format="html" href="https://github.com/search?q=topic%3Adita-ot-plugin+org%3Aoxygenxml&amp;type=Repositories" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">Oxygen's</i> public GitHub repository includes some
+        DITA-OT plugins</xref>). It is also possible to create your own <term class="- topic/term ">plugin</term>.</p>
+    <note class="- topic/note " id="note_njq_b4z_ctb" type="caution"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> support
+      engineers do not officially offer support and troubleshooting assistance for custom DITA-OT
+      distributions or custom installed DITA-OT plugins. If you discover any issues or inconsistent
+      behavior while using a custom DITA-OT or a DITA-OT that contains custom DITA-OT plugins, you
+      should revert to the default built-in DITA-OT.</note>
+    <p class="- topic/p " id="p_knn_dgk_54b">To create a DITA-OT <term class="- topic/term ">plugin</term>, follow these steps:</p>
+    <p class="- topic/p " id="p_lnn_dgk_54b">
+      <ol class="- topic/ol " id="ol_icd_rdt_pm">
+        <li class="- topic/li " id="li_mnn_dgk_54b">Create a new folder in the <b class="+ topic/ph hi-d/b ">plugins</b> folder located in your DITA-OT directory (for
+          example, if you are using DITA <ph class="- topic/ph " keyref="DITAOTVersion" product="author developer editor authorEclipse developerEclipse editorEclipse webhelp-responsive">4.4.1</ph>, the path would look like
+          this: <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/frameworks/dita/<term class="- topic/term ">DITA-OT</term>/plugins/MyNewPlugin</filepath>).</li>
+        <li class="- topic/li " id="li_nnn_dgk_54b">Create a <b class="+ topic/ph hi-d/b ">plugin.xml</b> file in that same folder. This file will contain the
+          extension points for the <term class="- topic/term ">plugin</term>. For example, references to the XSLT
+          stylesheets that will be used to style the output.<note class="- topic/note " id="note_onn_dgk_54b">You can easily create this file by
+            using the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA-OT Plugin</uicontrol> new document template that is included
+            in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> (from the <xref class="- topic/xref " href="new-dialog-sa.dita#new-dialog-sa" product="author editor" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> document wizard</xref> you can find this template in <menucascade class="+ topic/ph ui-d/menucascade ">
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Framework templates</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">plugin</uicontrol>
+            </menucascade>.</note>
+          <b class="+ topic/ph hi-d/b ">Example:</b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_pnn_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;plugin id="org.metadita.specialization.music"&gt;
+  &lt;feature extension="dita.specialization.catalog.relative" 
+           file="catalog-dita.xml"/&gt;
+  &lt;feature extension="dita.xsl.xhtml" file="xsl/music2xhtml.xsl"/&gt;
+  &lt;feature extension="dita.xsl.html5" file="xsl/music2xhtml.xsl"/&gt;
+&lt;/plugin&gt;</codeblock><note class="- topic/note " id="note_qnn_dgk_54b" type="tip">
+            <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes special editing support when adding extension points in
+            the <b class="+ topic/ph hi-d/b ">plugin.xml</b> file. If you place the cursor in the value of the
+              <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">extension</xmlatt> attribute and press
+                <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Ctrl+Space</shortcut></uicontrol>, a list of possible extension
+            points is presented with links to the DITA-OT documentation. For more information about
+            extension points that are available to use in the <i class="+ topic/ph hi-d/i ">plugin.xml</i> file, see: <xref class="- topic/xref " format="html" href="http://www.dita-ot.org/dev/extension-points/extension-points-by-plugin.html" scope="external"/>.</note></li>
+        <li class="- topic/li " id="li_rnn_dgk_54b"><xref class="- topic/xref " href="dita-ot-install-plugin.dita#dita-ot-install-plugin" type="topic"><?ditaot usertext?>Install the newly created DITA-OT <term class="- topic/term ">plugin</term></xref> by running the built-in
+          transformation scenario called <xref class="- topic/xref " href="ditamap-run-dita-ot-integrator.dita#ditamap-run-dita-ot-integrator" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Integrate/Install DITA-OT Plugins</uicontrol></xref> from the <xref class="- topic/xref " href="builtin-transformation-scenarios.dita#builtin-transformation-scenarios" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ApplyStyleSheet16.png" id="image_qwt_3ts_yq" placement="inline"/>Apply
+              Transformation Scenario(s)</uicontrol></xref> or <xref class="- topic/xref " href="configure-transformation-dialog.dita#configure-transformation-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/TransformConfig16.png" placement="inline"/>Configure Transformation
+              Scenario(s)</uicontrol> dialog box</xref>.<note class="- topic/note " id="note_snn_dgk_54b">If the
+              <term class="- topic/term ">integrator</term> is not visible, select the <b class="+ topic/ph hi-d/b ">Show all scenarios</b> option in
+            the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Settings16.png" id="image_km5_xrs_yq" placement="inline"/>Settings</uicontrol> drop-down menu.</note></li>
+      </ol>
+    </p>
+    <p class="- topic/p " id="p_tnn_dgk_54b">You can share your new plugin with other users who have the same DITA-OT distribution by
+      sending them your newly created folder along with the <xref class="- topic/xref " href="dita-ot-install-plugin.dita#dita-ot-install-plugin" type="topic"><?ditaot usertext?>installation
+      instructions</xref>.</p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dita-ot-plugins-intro.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA-OT Plugins</linktext></link><link class="- topic/link " format="dita" href="dita-ot-install-plugin.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Installing a DITA-OT Plugin</linktext></link><linkpool class="- topic/linkpool "><link class="- topic/link " format="dita" href="simple-dita-ot-plugin.dita#example-custom-dita-ot-plugin" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Example: Creating a DITA-OT Plugin for Embedding Video Resources</linktext></link></linkpool></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " format="html" href="http://www.dita-ot.org/" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">DITA Open Toolkit Documentation</linktext></link>
+      <link class="- topic/link " href="dita-ot-define-transtype.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Defining the Transformation Type and Allowed Parameters in a DITA-OT Plugin</linktext></link>
+    </linklist>
+  </related-links>
+<topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="example-custom-dita-ot-plugin" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Example: Creating a DITA-OT Plugin for Embedding Video Resources</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_unn_dgk_54b">To offer a detailed example of the steps required to create a new <b class="+ topic/ph hi-d/b ">DITA Open Toolkit</b>
+      <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref>, this topic uses an example of
+      creating an <b class="+ topic/ph hi-d/b ">XSLT</b> customization <term class="- topic/term ">plugin</term> that provides support for
+      referencing video and audio content using the DITA <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">object</xmlelement> element and then
+      publishing to <b class="+ topic/ph hi-d/b ">HTML</b> and <b class="+ topic/ph hi-d/b ">PDF</b> output formats. This <term class="- topic/term ">plugin</term>
+        (<b class="+ topic/ph hi-d/b ">com.oxygenxml.media</b>) is available in the <b class="+ topic/ph hi-d/b ">DITA Open Toolkit</b> distribution that
+      comes bundled with the latest version of <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, but these instructions show
+      you how you could create it if it were not included.</p>
+    <p class="- topic/p " id="p_vnn_dgk_54b">The following procedure is meant to help you with creating the <term class="- topic/term ">plugin</term>:</p>
+    <p class="- topic/p " id="p_wnn_dgk_54b">
+      <ol class="- topic/ol " id="ol_icd_rdt_pm">
+        <li class="- topic/li " id="li_xnn_dgk_54b">Create a folder for your <term class="- topic/term ">plugin</term> in the DITA-OT <b class="+ topic/ph hi-d/b ">plugins</b> folder
+              (<filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>/plugins/</filepath>).</li>
+        <li class="- topic/li " id="li_ynn_dgk_54b">
+          <p class="- topic/p " id="p_znn_dgk_54b">Create a <b class="+ topic/ph hi-d/b ">plugin.xml</b> file (in the same <term class="- topic/term ">plugin</term> folder) that contains
+            the extension points of the <term class="- topic/term ">plugin</term>.<note class="- topic/note " id="note_a4n_dgk_54b">You can easily create this file by
+              using the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA-OT Plugin</uicontrol> template that is included in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> (from the <xref class="- topic/xref " href="new-dialog-sa.dita#new-dialog-sa" product="author editor" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> document wizard</xref> you can find this template in <menucascade class="+ topic/ph ui-d/menucascade ">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Framework templates</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">plugin</uicontrol>
+              </menucascade>).</note></p>
+          <p class="- topic/p " id="p_b4n_dgk_54b"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Example: Media Plugin
+            File</b></u><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_c4n_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;plugin id="com.oxygenxml.media"&gt;
+  &lt;feature extension="package.support.name" value="Oxygen XML Editor Support"/&gt;
+  &lt;feature extension="package.support.email" value="support@oxygenxml.com"/&gt;
+  &lt;feature extension="package.version" value="21.0"/&gt;
+  &lt;feature extension="dita.xsl.xhtml" value="xhtmlMedia.xsl" type="file"/&gt;
+  &lt;feature extension="dita.xsl.xslfo" value="pdfMedia.xsl" type="file"/&gt;
+&lt;/plugin&gt;</codeblock></p>
+          <p class="- topic/p " id="p_d4n_dgk_54b">The most important extensions in it are the references to the XSLT stylesheets that
+            will be used to style the HTML and PDF outputs. </p>
+          <p class="- topic/p " id="p_e4n_dgk_54b">You can find other <b class="+ topic/ph hi-d/b ">DITA-OT</b>
+            <term class="- topic/term ">plugin</term> extension points here: <xref class="- topic/xref " format="html" href="http://www.dita-ot.org/dev/extension-points/extension-points-by-plugin.html" scope="external"/>.</p>
+        </li>
+        <li class="- topic/li " id="li_f4n_dgk_54b">
+          <p class="- topic/p " id="p_g4n_dgk_54b">Create an XSLT stylesheet to customize the output types. In this example, to customize
+            the HTML output, it is necessary to create an XSLT stylesheet called
+              <b class="+ topic/ph hi-d/b ">xhtmlMedia.xsl</b> (in the same <term class="- topic/term ">plugin</term> folder).<note class="- topic/note " id="note_h4n_dgk_54b" type="tip">You
+              can <ph class="- topic/ph " product="author editor">use the <xref class="- topic/xref " href="find-and-replace-text-in-files.dita#find-and-replace-text-in-files" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Find/Replace in Files</uicontrol> action</xref> to </ph>find an XSLT
+              stylesheet with content that is similar to the desired output and use it as a template
+              to overwrite parts of your stylesheet. For example, suppose you want to overwrite HTML
+              content produced from a DITA <b class="+ topic/ph hi-d/b ">codeblock</b> element. Since a DITA
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">object</xmlelement> element has the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">class</xmlatt> attribute
+              value <codeph class="+ topic/ph pr-d/codeph ">- topic/object </codeph>, you can take part of the class attribute value
+                (<b class="+ topic/ph hi-d/b ">topic/object</b>) and search the <b class="+ topic/ph hi-d/b ">DITA-OT</b> resources for a similar
+              stylesheet. The search might find the XSLT stylesheet <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>/plugins/org.dita.xhtml/xsl/xslhtml/xsl/xslhtml/dita2htmlImpl.xsl</filepath>.</note></p>
+          <p class="- topic/p " id="p_i4n_dgk_54b">You can use it as a starting point to overwrite the <b class="+ topic/ph hi-d/b ">xhtmlMedia.xsl</b> stylesheet.
+            For example, the results might
+            be:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_j4n_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xsl:template 
+   match="*[contains(@class, ' topic/object ')][contains(@outputclass, 'video')]"&gt;
+ &lt;video class="embed-responsive-item"&gt;
+   &lt;xsl:call-template name="commonattributes"/&gt;
+   &lt;xsl:call-template name="setidaname"/&gt;
+   &lt;xsl:call-template name="copySource"/&gt;
+ &lt;/video&gt;
+&lt;/xsl:template&gt;</codeblock></p>
+        </li>
+        <li class="- topic/li " id="li_k4n_dgk_54b">
+          <p class="- topic/p " id="p_l4n_dgk_54b">Create additional XSLT stylesheets to customize all other desired output types. In this
+            example, to customize the PDF output it is necessary to create an XSLT stylesheet called
+              <b class="+ topic/ph hi-d/b ">pdfMedia.xsl</b> (in the same <term class="- topic/term ">plugin</term> folder).</p>
+          <p class="- topic/p " id="p_m4n_dgk_54b">In this case, you might find an appropriate XSLT stylesheet called <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>/plugins/org.dita.pdf2/xsl/fo/topic.xsl</filepath>
+            to use as a starting point to overwrite the <b class="+ topic/ph hi-d/b ">pdfMedia.xsl</b> stylesheet, with results
+            looking something like
+            this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_n4n_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;!--Treat video, audio or iframe objects as links--&gt;
+&lt;xsl:template 
+           match="*[contains(@class,' topic/object ')][@outputclass = 'video']"&gt;
+    &lt;xsl:variable name="target" select="@data"/&gt;
+    &lt;xsl:variable name="baseDir"&gt;
+      &lt;xsl:call-template name="substring-before-last"&gt;
+       &lt;xsl:with-param name="text" select="@xtrf"/&gt;
+       &lt;xsl:with-param name="delim" select="'/'"/&gt;
+      &lt;/xsl:call-template&gt;
+    &lt;/xsl:variable&gt;
+  
+     &lt;fo:inline xsl:use-attribute-sets="object"&gt;
+       &lt;xsl:call-template name="commonattributes"/&gt;
+        &lt;xsl:if test="exists($target)"&gt;
+           &lt;fo:basic-link external-destination="url({$target})" 
+                                      xsl:use-attribute-sets="xref"&gt;
+              &lt;xsl:value-of select="$target"/&gt;
+           &lt;/fo:basic-link&gt;                        
+        &lt;/xsl:if&gt;
+     &lt;/fo:inline&gt;
+&lt;/xsl:template&gt;</codeblock></p>
+        </li>
+        <li class="- topic/li " id="li_o4n_dgk_54b">
+          <p class="- topic/p " id="p_p4n_dgk_54b">To install the created <term class="- topic/term ">plugin</term> in the <b class="+ topic/ph hi-d/b ">DITA-OT</b>,
+            run the built-in transformation scenario called <xref class="- topic/xref " href="ditamap-run-dita-ot-integrator.dita#ditamap-run-dita-ot-integrator" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Integrate/Install DITA-OT Plugins</uicontrol></xref> by executing it
+            from the <xref class="- topic/xref " href="builtin-transformation-scenarios.dita#builtin-transformation-scenarios" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ApplyStyleSheet16.png" id="image_qwt_3ts_yq" placement="inline"/>Apply Transformation Scenario(s)</uicontrol> dialog box</xref>. If the integrator
+            is not visible, select the <b class="+ topic/ph hi-d/b ">Show all scenarios</b> option that is available in the
+                <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Settings16.png" id="image_km5_xrs_yq" placement="inline"/>Settings</uicontrol> drop-down menu. For more information, see <xref class="- topic/xref " href="dita-ot-install-plugin.dita" type="topic"><?ditaot gentext?>Installing a DITA-OT Plugin</xref>.</p>
+          <p class="- topic/p " id="p_q4n_dgk_54b"><b class="+ topic/ph hi-d/b ">Results of running the integrator using the media plugin example:</b></p>
+          <p class="- topic/p " id="p_r4n_dgk_54b">XSLT content is applied with priority when publishing to both HTML and PDF outputs.<ol class="- topic/ol " id="ol_vnx_h2t_pm">
+              <li class="- topic/li " id="li_s4n_dgk_54b">
+                <p class="- topic/p " id="p_t4n_dgk_54b">For the HTML output, in the XSLT stylesheet <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>/plugins/org.dita.xhtml/xsl/dita2html-base.xsl</filepath>, a new import
+                  automatically
+                  appeared:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_u4n_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xsl:import href="../plugins/com.oxygenxml.media/xhtmlMedia.xsl"/&gt;</codeblock></p>
+                <p class="- topic/p " id="p_v4n_dgk_54b">This import is placed after all base imports and thus has a higher priority. For
+                  more information about imported template precedence, see: <xref class="- topic/xref " format="html" href="http://www.w3.org/TR/xslt#import" scope="external"/>.</p>
+              </li>
+              <li class="- topic/li " id="li_w4n_dgk_54b">Likewise, for the PDF output, in the top-level stylesheet <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>/plugins/org.dita.pdf2/xsl/fo/topic2fo_shell_fop.xsl</filepath>, a new import
+                statement
+                appeared:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_x4n_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xsl:import href="../../../com.oxygenxml.media/pdfMedia.xsl"/&gt;</codeblock></li>
+            </ol></p>
+        </li>
+      </ol>
+    </p>
+    <p class="- topic/p " id="p_y4n_dgk_54b">Now, you can distribute your <term class="- topic/term ">plugin</term> folder to anyone that has a DITA-OT
+      installation along with some simple installation notes. Your customization will work provided
+      the templates you are overwriting have not changed from one DITA-OT distribution to the other.
+    </p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="simple-dita-ot-plugin.dita#simple-dita-ot-plugin" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating a DITA-OT Plugin</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " format="html" href="http://www.dita-ot.org/" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">DITA Open Toolkit Documentation</linktext></link>
+    </linklist>
+  </related-links>
+</topic></topic></dita>

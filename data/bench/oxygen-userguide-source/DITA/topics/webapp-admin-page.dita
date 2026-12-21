@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="webapp-admin-page">
+  <title>Administration Page</title>
+  <prolog>
+    <metadata>
+      <keywords>
+        <indexterm>Administration page in Web Author</indexterm>
+      </keywords>
+    </metadata>
+  </prolog>
+  <body>
+    <p id="p_l5q_dgk_54b"><ph keyref="webappProduct"/> includes a user-friendly
+        <uicontrol>Administration Page</uicontrol> that helps you configure your instance of <ph
+        keyref="webappProduct"/>. You can use this page to configure a variety of settings.</p>
+    <section id="enabling_the_administration_page">
+      <title>Administration Page Credentials</title>
+      <p id="p_m5q_dgk_54b">If you used the <xref href="https://www.oxygenxml.com/webauthor/#download" format="html"
+          scope="external"><uicontrol>Linux</uicontrol>, <uicontrol>Windows</uicontrol>, or
+            <uicontrol>All Platforms</uicontrol> installation kits</xref>, the administration
+        credentials are the ones configured during the initial setup.</p>
+      <p id="p_n5q_dgk_54b">If you used the <uicontrol>Web Application Archive</uicontrol> version, you need to
+        configure the <uicontrol>Administration Page</uicontrol> credentials.<ol id="ol_o5q_dgk_54b">
+          <li id="li_p5q_dgk_54b">In a browser, open the <xref
+              href="webapp-create-open-docs.dita#webapp-create-open-docs" product="webauthor"
+                ><uicontrol>Dashboard</uicontrol></xref><xref
+              href="https://www.oxygenxml.com/doc/ug-webauthor/topics/webapp-create-open-docs.html"
+              format="html" scope="external" product="waCustom"
+              ><uicontrol>Dashboard</uicontrol></xref> page. You will be redirected to an admin
+            credentials configuration page.</li>
+          <li id="li_vdq_32v_ldc">You need an initial password to set up the administrator account.
+            You can define it before starting the server by adding the
+              <codeph>OXYGEN_ADMIN_SETUP_PASSWORD</codeph> environment variable or by passing the
+              <codeph>oxygen.admin.setup.password</codeph> system property. Otherwise, a password is
+            generated randomly and can be found in the server logs.</li>
+          <li id="li_q5q_dgk_54b">Enter the initial password and the credentials that will be used
+            to access the <uicontrol>Administration Page</uicontrol>.</li>
+        </ol></p>
+      <p id="p_r5q_dgk_54b">
+        <note id="note_s5q_dgk_54b">The credentials are stored in the <filepath>shiro-users.ini</filepath> file located in
+          the <xref href="wa-oxygen-data-dir.dita"><i>Oxygen Data Directory</i></xref>. The password
+          is stored encrypted. For information about resetting the admin credentials, see <xref
+            href="wa-reset-admin-credentials.dita#wa-reset-admin-credentials"/>.</note>
+      </p>
+    </section>
+    <section id="accessing_the_administration_page">
+      <title>Accessing the Administration Page</title>
+      <p id="p_t5q_dgk_54b">To access the <uicontrol>Administration Page</uicontrol>, go to the following URL:
+        <codeblock outputclass="language-ini" id="codeblock_u5q_dgk_54b">http://example.com:8080/oxygen-xml-web-author/app/admin.html</codeblock></p>
+      <p id="p_v5q_dgk_54b">You can also access it from a link on the <xref
+          href="webapp-create-open-docs.dita#webapp-create-open-docs" product="webauthor"
+            ><uicontrol>Dashboard</uicontrol></xref><xref
+          href="https://www.oxygenxml.com/doc/ug-webauthor/topics/webapp-create-open-docs.html"
+          format="html" scope="external" product="waCustom"><uicontrol>Dashboard</uicontrol></xref>
+        page, but this method is mainly for the initial setup.</p>
+      <p id="p_w5q_dgk_54b">
+        <fig id="fig_x5q_dgk_54b">
+          <title>Administration Page Link</title>
+          <image href="../img/admin_page_link.png"/>
+        </fig>
+      </p>
+    </section>
+    <section id="how_to_hide_the_administration_page_link">
+      <title>How to Hide the Administration Page Link</title>
+      <p id="p_y5q_dgk_54b">You can hide the <uicontrol>Administration Page</uicontrol> link from regular users by
+        deselecting the <uicontrol>Show a link to the Administration Page</uicontrol> option that is
+        available in the <uicontrol>Settings</uicontrol> section of the <uicontrol>Administration
+          Page</uicontrol>.</p>
+    </section>
+    <section id="types_of_settings_in_the_administration_page">
+      <title>Administration Page Settings</title>
+      <p id="p_z5q_dgk_54b">You can click any listed setting type to access its configurable
+        options. The <uicontrol>Administration Page</uicontrol> lets you configure or view the
+        following settings:<dl id="dl_avq_dgk_54b">
+          <dlentry id="dlentry_bvq_dgk_54b">
+            <dt>General</dt>
+            <dd>
+              <p id="p_cvq_dgk_54b">
+                <dl id="dl_dvq_dgk_54b">
+                  <dlentry id="dlentry_evq_dgk_54b">
+                    <dt>Change tracking initial state</dt>
+                    <dd>Lets you choose the initial state of the <xref
+                        keyref="glossentry_track-changes"><i>Change Tracking</i> feature</xref>. You
+                      can choose between <uicontrol>Stored in document</uicontrol>,
+                        <uicontrol>Always On</uicontrol>, and <uicontrol>Always
+                      Off</uicontrol>.</dd>
+                  </dlentry>
+                  <dlentry id="dlentry_fvq_dgk_54b">
+                    <dt>Show content completion list when pressing Enter</dt>
+                    <dd>This option is selected by default. When a user presses the
+                          <uicontrol><shortcut>Enter</shortcut></uicontrol> key, the content
+                      completion popup window opens. If this option is not selected, the
+                          <uicontrol><shortcut>Enter</shortcut></uicontrol> key works like it does
+                      in a typical word processor, but the user can still open the content
+                      completion list by pressing
+                        <uicontrol><shortcut>CTRL+Enter</shortcut></uicontrol>.</dd>
+                  </dlentry>
+                  <dlentry id="dlentry_gvq_dgk_54b">
+                    <dt>Show all possible elements in content completion list</dt>
+                    <dd>When selected, the <xref keyref="glossentry_content-completion-assistant"
+                          ><term>Content Completion Assistant</term></xref> includes all possible
+                      elements, including those that are invalid at the current location. Invalid
+                      proposals appear after the valid proposals and are shown in a lighter shade of
+                      gray and in italics.</dd>
+                  </dlentry>
+                  <dlentry id="change-editors-without-reload">
+                    <dt>Change editors without page reload</dt>
+                    <dd>When enabled, documents can be loaded in the main editing area without
+                      refreshing the entire web page. If you have customized Web Author through
+                      plugins, some custom behavior might not work as intended without a page
+                      refresh. In that case, disabling this option can provide a temporary solution
+                      until the plugin is updated to account for changes in Web Author
+                      functionality. <ph product="waCustom">For more information, along with best
+                        practice advice for plugin developers, see <xref
+                          href="wa-plugin-best-practices.dita"/>.</ph><ph product="webauthor">For
+                        more information, along with best practice advice, plugin developers should
+                        see <xref
+                          href="https://www.oxygenxml.com/doc/ug-waCustom/topics/wa-plugin-best-practices.html"
+                          format="html" scope="external">Best Practices for Plugin
+                        Developers</xref>.</ph></dd>
+                  </dlentry>
+                  <dlentry id="logging">
+                    <dt>Logging</dt>
+                    <dd>This section displays the location of the <b>Log file</b> or <b>Config
+                        file</b> that <ph keyref="webappProduct"/> uses for logging.</dd>
+                  </dlentry>
+                  <dlentry id="dlentry_hvq_dgk_54b">
+                    <dt>Options</dt>
+                    <dd>This section displays the location of the <b>Options file</b> that <ph
+                        keyref="webappProduct"/> uses for various default settings.</dd>
+                  </dlentry>
+                </dl>
+              </p>
+            </dd>
+          </dlentry>
+          <dlentry id="dlentry_ivq_dgk_54b">
+            <dt>License</dt>
+            <dd>Displays licensing information and allows you to <xref
+                href="webapp-configure-license-server.dita#webapp-configure-license-server"
+                >configure a license server connection</xref>. You can also configure a backup
+              license server. To make changes to the main or backup license server configuration,
+              click the <uicontrol>Configure</uicontrol> button and enter the new server information
+                (<uicontrol>URL</uicontrol>, <uicontrol>User</uicontrol>,
+                <uicontrol>Password</uicontrol>) on the subsequent page.</dd>
+          </dlentry>
+          <dlentry id="dlentry_jvq_dgk_54b">
+            <dt>Plugins</dt>
+            <dd>Displays the various <xref keyref="glossentry_plugin"><term>plugins</term></xref>
+              for your <ph keyref="webappProduct"/> and allows you to <xref
+                href="webapp-configure-plugins.dita#webapp-configure-plugins">add and configure
+                them</xref>. It also includes an <uicontrol>Upload plugin</uicontrol> button for
+              adding new ones to the list. You can also click the <uicontrol>Discover More
+                Plugins</uicontrol> link to open a webpage with a list of supported plugins.</dd>
+          </dlentry>
+          <dlentry id="dlentry_kvq_dgk_54b">
+            <dt>Frameworks</dt>
+            <dd>Displays the various <xref keyref="glossentry_framework"
+                ><term>frameworks</term></xref> for your <ph keyref="webappProduct"/> and allows you
+              to <xref href="webapp-add-framework.dita#webapp-add-framework">add and configure
+                them</xref>. It also includes an <uicontrol>Upload framework</uicontrol> button for
+              adding new ones to the list.</dd>
+          </dlentry>
+          <dlentry id="dlentry_lvq_dgk_54b">
+            <dt>Connection</dt>
+            <dd>Allows you to <xref href="webapp-proxy-settings.dita#webapp-proxy-settings"
+                >configure the proxy settings</xref> for <ph keyref="webappProduct"/>.</dd>
+          </dlentry>
+          <dlentry id="dlentry_mvq_dgk_54b">
+            <dt>Security</dt>
+            <dd>
+              <p id="p_nvq_dgk_54b">Provides options for handling security-related features:</p>
+              <p id="p_ovq_dgk_54b">
+                <dl id="dl_k2d_fqk_vyb">
+                  <dlentry conkeyref="reusables-sdk-webauthor/dlentry_umn_j4k_vyb"
+                    id="dlentry_t5g_xqk_vyb">
+                    <dt/>
+                    <dd/>
+                  </dlentry>
+                  <dlentry id="dlentry_sk5_fnk_vyb">
+                    <dt>Trusted Code</dt>
+                    <dd>
+                      <p id="p_jhy_gnk_vyb">
+                        <dl id="dl_tk4_mnk_vyb">
+                          <dlentry id="trusted-code">
+                            <dt>Trusted code locations</dt>
+                            <dd>By default, Web Author does not load code (such as CSS or
+                              Schematron) referenced directly in documents unless it comes from the
+                              framework (document type association) or a plugin. However, you can
+                              specify code locations to be considered trusted by adding them (one
+                              per line) in the text area in this option.</dd>
+                          </dlentry>
+                        </dl>
+                      </p>
+                    </dd>
+                  </dlentry>
+                  <dlentry id="dlentry_qvq_dgk_54b">
+                    <dt>Firewall</dt>
+                    <dd>
+                      <p id="p_rvq_dgk_54b">
+                        <dl id="dl_svq_dgk_54b">
+                          <dlentry id="dlentry_tvq_dgk_54b">
+                            <dt>Allow All Connections</dt>
+                            <dd>If selected, Web Author allows connections to all hosts. You can
+                              select the <uicontrol>Log each connection</uicontrol> option to have
+                              Web Author add information about each connection to the <xref
+                                href="webapp-admin-page.dita#webapp-admin-page/logging">log
+                                file</xref>. If logging is enabled, after some time you can analyze
+                              the <xref href="webapp-admin-page.dita#webapp-admin-page/logging">log
+                                file</xref>, compile a list of trusted hosts, and then limit Web
+                              Author connectivity to only the hosts that you trust.</dd>
+                          </dlentry>
+                          <dlentry id="only-allow-connections">
+                            <dt>Only allow connections to these trusted hosts</dt>
+                            <dd>If selected, only connections to trusted hosts are allowed. You can
+                              specify trusted hosts by adding them, one per line, in the text area
+                              for this option.</dd>
+                          </dlentry>
+                        </dl>
+                      </p>
+                    </dd>
+                  </dlentry>
+                  <dlentry id="dlentry_oy5_s5m_cbc">
+                    <dt>Content Security Policy (CSP)</dt>
+                    <dd>
+                      <p id="p_z5l_w5m_cbc">
+                        <dl id="dl_c4p_w5m_cbc">
+                          <dlentry id="dlentry_d4p_w5m_cbc">
+                            <dt>Use CSP</dt>
+                            <dd>If selected, the <i>Content Security Policy (CSP)</i> header is
+                              enabled. The Content Security Policy provides a standard HTTP header
+                              that allows website owners to declare approved sources of content that
+                              browsers should be allowed to load on that page. It helps to prevent
+                              cross-site scripting (XSS) and related attacks. If scripts or
+                              resources are detected in the user's browser that are blocked by the
+                              CSP, a security warning dialog box will be displayed with details that
+                              can be passed along to an administrator. For more information about
+                              the Content Security Policy, see: <xref
+                                href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP"
+                                format="html" scope="external"/>.</dd>
+                          </dlentry>
+                          <dlentry id="dlentry_lt3_1vm_cbc">
+                            <dt>Use a Custom Policy</dt>
+                            <dd>If selected, additional fields are revealed where you can configure
+                              your own custom security policy.</dd>
+                          </dlentry>
+                        </dl>
+                      </p>
+                    </dd>
+                  </dlentry>
+                </dl>
+                <note id="note_ah4_qqk_vyb" type="tip">For more security-related details, see <xref
+                    href="webauthor-security-configuration.dita"/>.</note>
+              </p>
+            </dd>
+          </dlentry>
+        </dl></p>
+    </section>
+  </body>
+</topic>

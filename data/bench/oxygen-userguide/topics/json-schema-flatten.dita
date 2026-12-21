@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="json-schema-flatten" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Flatten JSON Schema</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">JSON documents<indexterm class="- topic/indexterm ">Flatten schema</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_yxl_5dy_qwb"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes a <uicontrol class="+ topic/ph ui-d/uicontrol ">Flatten Schema</uicontrol>
+      action that is available in the contextual menu when editing in <xref class="- topic/xref " href="json-schema-design-mode.dita" type="topic"><?ditaot usertext?>JSON Schema <uicontrol class="+ topic/ph ui-d/uicontrol ">Design</uicontrol> mode</xref>
+      and in the Text mode. It allows you to flatten an entire hierarchy of JSON schemas. Starting
+      with the main JSON schema, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> calculates its hierarchy by processing the
+        <codeph class="+ topic/ph pr-d/codeph ">$ref</codeph> keys and determining all the other referenced schema files. This means
+      that the flattened JSON schema is obtained by recursively adding the components of all
+      referenced schemas into the main one, and by updating all the <codeph class="+ topic/ph pr-d/codeph ">$ref</codeph> keys to
+      point to the components from the resulting schema.</p>
+    <p class="- topic/p " id="p_zxl_5dy_qwb">Resolving schema references is done through <ph class="- topic/ph " href="../glossary/xml-catalog.dita" keyref="glossentry_xml-catalog" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?>XML Catalogs</ph>. That means that the sub-schemas
+      referenced through URIs and not mapped accordingly cannot not be parsed for integration into
+      the resulting flattened schema, affecting its logic.</p>
+    <p class="- topic/p " id="p_hnl_d2y_qwb">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Flatten Schema</uicontrol> action opens a small dialog box
+      that allows you to configure the operation by choosing the resulting schema name and the
+      directory to save it, and opting whether to open the resulting schema in the editing area
+      after the operation completes.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="editing-JSON-schema.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing JSON Schema Documents</linktext></link><link class="- topic/link " format="dita" href="syntax-highlight-in-JSON-schema.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Syntax Highlighting in JSON Schema Documents</linktext></link></linkpool></related-links></topic>

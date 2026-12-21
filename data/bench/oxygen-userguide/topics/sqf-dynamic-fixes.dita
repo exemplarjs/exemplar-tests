@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="sqf-dynamic-fixes" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Generate Multiple Similar Quick Fixes</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Schematron Quick Fixes<indexterm class="- topic/indexterm ">Multiple similar quick
+          fixes</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">SQF<indexterm class="- topic/indexterm ">Multiple similar quick fixes</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">SQF attribute: use-for-each</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_gmh_cgk_54b">You can generate the same Schematron <xref class="- topic/xref " href="../glossary/quick-fix.dita" keyref="glossentry_quick-fix" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Quick
+          Fix</term></xref> for multiple matches. To do this, you can add the
+        <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">use-for-each</xmlatt> attribute inside the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">sqf:fix</xmlelement> element
+      and for each match of the XPath expression in the value of the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">use-for-each</xmlatt>
+      attribute, a Quick Fix will be presented to the user. The XPath expression does not change the
+      context of the Quick Fix. If you want to access the current match from the XPath expression,
+      you can use the <codeph class="+ topic/ph pr-d/codeph ">$sqf:current</codeph> variable.</p>
+    <p class="- topic/p " id="p_hmh_cgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example:</u></b></p>
+    <p class="- topic/p " id="p_imh_cgk_54b">Suppose you want to restrict the user from entering more than 4 list items in a list. The
+      following example presents an error on any list that has more than 4 list items and offers a
+      Quick Fix with multiple proposals where the user would specify which list item to remove.</p>
+    <p class="- topic/p " id="p_jmh_cgk_54b">
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_kmh_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;sch:rule context="ul"&gt;
+    &lt;sch:report test="count(li) gt 4" sqf:fix="removeAnyItem"&gt;
+        The list cannot contain more than 4 entries.
+    &lt;/sch:report&gt;
+    &lt;sqf:fix id="removeAnyItem" use-for-each="1 to count(li)"&gt;
+        &lt;sqf:description&gt;
+            &lt;sqf:title&gt;Remove item #&lt;sch:value-of select="$sqf:current"/&gt;&lt;/sqf:title&gt;
+        &lt;/sqf:description&gt;
+        &lt;sqf:delete match="li[$sqf:current]"/&gt;
+    &lt;/sqf:fix&gt;
+&lt;/sch:rule&gt;</codeblock>
+    </p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="customizing-sqf.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Defining Schematron Quick Fixes</linktext></link><link class="- topic/link " format="dita" href="executing-sqf-in-other-docs.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Executing Schematron Quick Fixes in Other Documents</linktext></link><link class="- topic/link " format="dita" href="localizing-sqf-messages.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Localizing SQF Messages</linktext></link></linkpool></related-links></topic>

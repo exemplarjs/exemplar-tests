@@ -1,55 +1,52 @@
 /** The benchmark harness: workloads, datasets, interleaved rounds and reports. */
 import { parseArgs } from 'node:util';
-import type { Workload } from '@exemplarjs/adapters';
-import { type Difference, compare } from './correctness.ts';
+import { WORKLOADS, type Workload, XSLT_WORKLOADS } from '@exemplarjs/adapters';
+import { commandArguments } from '@exemplarjs/test-common';
+import { type Difference, checkLibraries } from './correctness.ts';
 import { type Dataset, datasetNames, ensureDataset } from './datasets.ts';
-import { type Summary, measure } from './harness.ts';
-import { LIBRARIES, library } from './libraries.ts';
-import { type DatasetEntry, conformanceColumns, datasetEntry, environment, writeBenchReports } from './report.ts';
-import { isSmall } from './worker.ts';
+import { DEFAULT_ROUNDS, type Summary, type Timing, measureLibraries } from './harness.ts';
+import { LIBRARIES, getAdapter } from './libraries.ts';
+import { type DatasetEntry, datasetEntry, environment, writeBenchReports } from './report.ts';
+import { DEFAULT_WARMUPS, isSmall } from './worker.ts';
 
-const WORKLOADS: readonly Workload[] = [
-  'walk',
-  'read',
-  'tree',
-  'xdm',
-  'xpath',
-  'axes',
-  'compile',
-  'stream',
-  'small',
-  'write',
-  'dtd',
-];
+/** The opt-in workloads, which run only on the datasets that name them. */
+const OPT_IN_WORKLOADS: ReadonlySet<Workload> = new Set(['dtd', 'compile', 'axes']);
 
-/** The workloads a dataset runs unless it names its own: all but `dtd`, `compile` and `axes`, which only some datasets name. */
-const DEFAULT_WORKLOADS = WORKLOADS.filter((workload) => !['dtd', 'compile', 'axes'].includes(workload));
+/** Whether a dataset runs a workload: one of its own or the default ones, or an XSLT workload when it has a stylesheet. */
+function runsWorkload(dataset: Dataset, workload: Workload): boolean {
+  if (XSLT_WORKLOADS.has(workload)) return dataset.xslt !== undefined;
+  return dataset.workloads?.includes(workload) ?? !OPT_IN_WORKLOADS.has(workload);
+}
 
 /** Runs the workloads on one dataset after checking each library's output, and returns the summaries. */
 async function runDataset(
   dataset: Dataset,
   libraries: readonly string[],
   workloads: readonly Workload[],
-  rounds: number
-): Promise<{ summaries: Summary[]; differences: Difference[] }> {
-  const runs = workloads.filter((workload) => (dataset.workloads ?? DEFAULT_WORKLOADS).includes(workload));
-  if (runs.length === 0) console.log(`${dataset.name}: runs none of ${workloads.join(', ')}`);
+  timing: Timing
+): Promise<{ summaries: Summary[]; differences: readonly Difference[] }> {
+  const workloadsToRun = workloads.filter((workload) => runsWorkload(dataset, workload));
+  if (workloadsToRun.length === 0) console.log(`${dataset.name}: runs none of ${workloads.join(', ')}`);
   // A dataset with workloads of its own is compared only in the libraries that have one of them.
-  const compared =
-    dataset.workloads === undefined
-      ? libraries
-      : libraries.filter((name) => runs.some((workload) => library(name).workloads.includes(workload)));
-  const inMemory = runs.some((workload) => workload !== 'stream');
-  const checked = inMemory ? await compare(compared, dataset) : undefined;
+  const compared = libraries.filter(
+    (name) =>
+      dataset.workloads === undefined ||
+      workloadsToRun.some((workload) => getAdapter(name).workloads.includes(workload))
+  );
+  // A library that reads as another is judged by that one's output.
+  const judged = [...new Set(compared.map((name) => getAdapter(name).parsesAs ?? name))];
+  const inMemory = workloadsToRun.some((workload) => workload !== 'stream');
+  const correctness = inMemory ? await checkLibraries(judged, dataset) : undefined;
   const summaries: Summary[] = [];
-  for (const workload of runs) {
+  for (const workload of workloadsToRun) {
     if (workload === 'small' && !dataset.documents.some((file) => isSmall(file))) continue;
-    const able = libraries.filter((name) => library(name).workloads.includes(workload));
-    if (able.length === 0) continue;
-    console.log(`${dataset.name} ${workload}: ${able.join(', ')}`);
-    summaries.push(...(await measure(able, workload, dataset, rounds, checked?.events, checked?.correctness)));
+    const librariesWithWorkload = libraries.filter((name) => getAdapter(name).workloads.includes(workload));
+    if (librariesWithWorkload.length === 0) continue;
+    console.log(`${dataset.name} ${workload}: ${librariesWithWorkload.join(', ')}`);
+    // eslint-disable-next-line no-await-in-loop -- each measurement is timed alone
+    summaries.push(...(await measureLibraries(librariesWithWorkload, workload, dataset, timing, correctness)));
   }
-  return { summaries, differences: checked?.differences ?? [] };
+  return { summaries, differences: correctness?.differences ?? [] };
 }
 
 /** Runs datasets and workloads for the libraries, then writes the reports. */
@@ -57,51 +54,68 @@ async function run(
   names: readonly string[],
   libraries: readonly string[],
   workloads: readonly Workload[],
-  rounds: number
+  timing: Timing
 ): Promise<void> {
-  const started = environment();
+  const runEnvironment = environment();
   const datasets: DatasetEntry[] = [];
   const differences: Record<string, readonly Difference[]> = {};
   const summaries: Summary[] = [];
   for (const name of names) {
+    // eslint-disable-next-line no-await-in-loop -- datasets are fetched and timed one at a time
     const dataset = await ensureDataset(name);
     if (dataset.documents.length === 0) continue;
-    const results = await runDataset(dataset, libraries, workloads, rounds);
+    // eslint-disable-next-line no-await-in-loop -- each measurement is timed alone
+    const results = await runDataset(dataset, libraries, workloads, timing);
     datasets.push(datasetEntry(dataset));
     differences[name] = results.differences;
     summaries.push(...results.summaries);
   }
-  await writeBenchReports({ ...started, datasets, differences, summaries, conformance: conformanceColumns() });
-  for (const s of summaries) {
-    console.log(`${s.dataset} ${s.workload} ${s.library}: best ${s.bestMs.toFixed(0)} ms, ${s.errors} errors`);
+  await writeBenchReports({ ...runEnvironment, warmups: timing.warmups, datasets, differences, summaries });
+  for (const summary of summaries) {
+    console.log(
+      `${summary.dataset} ${summary.workload} ${summary.library}: best ${summary.bestMs.toFixed(0)} ms, ${summary.errors} errors`
+    );
   }
 }
 
-const { positionals, values } = parseArgs({
-  allowPositionals: true,
-  options: {
-    datasets: { type: 'string' },
-    workloads: { type: 'string' },
-    libraries: { type: 'string' },
-    rounds: { type: 'string', default: '3' },
-  },
-});
-const [command = 'quick', ...rest] = positionals;
-const named = values.datasets?.split(',');
-const libraries = values.libraries?.split(',') ?? Object.keys(LIBRARIES);
-const rounds = Number(values.rounds);
-if (command === 'quick') {
-  // Datasets read in full that run long enough to time.
-  await run(named ?? ['openstack-manuals', 'xmark'], libraries, ['walk', 'read'], rounds);
-} else if (command === 'full') {
-  await run(datasetNames(), libraries, WORKLOADS, rounds);
-} else if (command === 'run') {
-  await run(named ?? [], libraries, (values.workloads?.split(',') ?? ['read']) as Workload[], rounds);
-} else if (command === 'fetch' || command === 'pin') {
-  for (const name of rest) {
-    const dataset = await ensureDataset(name, command === 'pin');
-    console.log(`${name}: ${dataset.documents.length} documents in ${dataset.directory}, ${dataset.leftOut} left out`);
+/** Runs the command line's arguments: a quick or full run, a run of what is named, or fetching or pinning datasets. */
+export async function main(args: readonly string[]): Promise<void> {
+  const { positionals, values } = parseArgs({
+    args: [...args],
+    allowPositionals: true,
+    options: {
+      datasets: { type: 'string' },
+      workloads: { type: 'string' },
+      libraries: { type: 'string' },
+      rounds: { type: 'string', default: `${DEFAULT_ROUNDS}` },
+      warmups: { type: 'string', default: `${DEFAULT_WARMUPS}` },
+    },
+  });
+  const [command = 'quick', ...rest] = positionals;
+  const named = values.datasets?.split(',');
+  const libraries = values.libraries?.split(',') ?? Object.keys(LIBRARIES);
+  const timing: Timing = { rounds: Number(values.rounds), warmups: Number(values.warmups) };
+  if (!Number.isInteger(timing.warmups) || timing.warmups < 0) {
+    throw new Error(`--warmups takes a whole number from 0, not ${values.warmups}`);
   }
-} else {
-  throw new Error(`Unknown command ${command}; use quick, full, run, fetch or pin`);
+  if (command === 'quick') {
+    // Datasets read in full that run long enough to time.
+    await run(named ?? ['openstack-manuals', 'xmark'], libraries, ['read'], timing);
+  } else if (command === 'full') {
+    await run(datasetNames(), libraries, WORKLOADS, timing);
+  } else if (command === 'run') {
+    await run(named ?? [], libraries, (values.workloads?.split(',') ?? ['read']) as Workload[], timing);
+  } else if (command === 'fetch' || command === 'pin') {
+    for (const name of rest) {
+      // eslint-disable-next-line no-await-in-loop -- one download at a time, sparing the servers
+      const dataset = await ensureDataset(name, command === 'pin');
+      console.log(
+        `${name}: ${dataset.documents.length} documents in ${dataset.directory}, ${dataset.leftOut} left out`
+      );
+    }
+  } else {
+    throw new Error(`Unknown command ${command}; use quick, full, run, fetch or pin`);
+  }
 }
+
+if (import.meta.main) await main(commandArguments());

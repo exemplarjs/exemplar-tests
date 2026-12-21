@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="scripting-compare-files" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Compare Files</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <note class="- topic/note " id="note_zmx_dgk_54b" type="attention"><ph class="- topic/ph " id="ph-scripting-note">This script is
+          bundled with the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="html" href="https://www.oxygenxml.com/xml_scripting/download.html" scope="external"><?ditaot usertext?>all platforms distribution</xref> of <ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>. To run the script, you are required to purchase a special <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_scripting.html" scope="external"><?ditaot usertext?>scripting commercial license</xref>.</ph></note>
+    <p class="- topic/p " id="p_anx_dgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Compare Files</uicontrol> script
+        (<codeph class="+ topic/ph pr-d/codeph ">compareFiles.sh</codeph>/<codeph class="+ topic/ph pr-d/codeph ">compareFiles.bat</codeph>, found in the
+        <filepath class="+ topic/ph sw-d/filepath ">scripts</filepath> subfolder inside <b class="+ topic/ph hi-d/b ">Oxygen's</b> installation directory) can be
+      used to compare files and get the comparison results in various formats. </p>
+    <section class="- topic/section " id="section_gbd_tzb_vmb">
+      <title class="- topic/title ">Arguments for the Compare Files Script</title>
+      <p class="- topic/p " id="p_eyg_pcr_l3c">There are 2 ways that the script's arguments/options can be retrieved
+        (with slightly different command-line syntax), depending on whether or not a configuration
+        file is specified for retrieving the arguments.</p>
+      <p class="- topic/p " id="p_fyg_pcr_l3c"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Syntax 1 (Using the Command Line to Specify Arguments)</b></u></p>
+      <p class="- topic/p " id="p_tnx_dgk_54b">
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_unx_dgk_54b" outputclass="language-bourne" xml:space="preserve">sh scripts/compareFiles.sh firstFilePath secondFilePath [[baseFilePath] [-ct contentType] [-alg comparisonAlg] [-als algStrength] [-iws ignoreWS] [-ipi ignorePI] [-icm ignoreComments] [-icd ignoreCDATA] [-idt ignoreDocType] [-itn ignoreText] [-ins ignoreNS] [-ind ignoreNSDecl] [-inp ignorePrefixes] [-iao ignoreAttrOrder] [-iee ignoreExpStateForEmptyElems] [-enx XPathExprToExcludeNodes] [-out outputFormat]] [-help | --help | -h | --h]</codeblock>
+      </p>
+      <p class="- topic/p " id="p_jgs_rcr_l3c">
+        <dl class="- topic/dl ">
+          <dlentry class="- topic/dlentry " id="dlentry_xnx_dgk_54b">
+            <dt class="- topic/dt ">firstFilePath</dt>
+            <dd class="- topic/dd ">Mandatory argument that specifies the first file path (it can also be provided as a
+              URL).</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_l2b_gpl_54b">
+            <dt class="- topic/dt ">secondFilePath</dt>
+            <dd class="- topic/dd ">Mandatory argument that specifies the second file path (it can also be provided as a
+              URL).</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_x2j_5ck_dpb">
+            <dt class="- topic/dt ">baseFilePath</dt>
+            <dd class="- topic/dd ">Optional argument that specifies the path of the base file that the other two files
+              will be compared against in a 3-way comparison (it can also be provided as a
+              URL).</dd>
+          </dlentry>
+        </dl>
+      </p>
+      <p class="- topic/p " id="p_wdr_vcr_l3c"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Syntax 2 (Using a Configuration File to Provide
+        Arguments)</b></u></p>
+      <p class="- topic/p " id="p_tnx_dgk_82392">
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_unx_dgk_238" outputclass="language-bourne" xml:space="preserve">sh scripts/compareFiles.sh -argsFile argsFilePath [[-fp firstFilePath] [-sp secondFilePath] [-bp baseFilePath] [-ct contentType] [-alg comparisonAlg] [-als algStrength] [-iws ignoreWS] [-ipi ignorePI] [-icm ignoreComments] [-icd ignoreCDATA] [-idt ignoreDocType] [-itn ignoreText] [-ins ignoreNS] [-ind ignoreNSDecl] [-inp ignorePrefixes] [-iao ignoreAttrOrder] [-iee ignoreExpStateForEmptyElems] [-enx XPathExprToExcludeNodes] [-out outputFormat] [-outfile outputFile] [-merge mergeOperation] [-mergeout outputDirPathForMerge]] [-help | --help | -h | --h]</codeblock>
+      </p>
+      <p class="- topic/p " id="p_xdr_vcr_l3c">
+        <dl class="- topic/dl ">
+          <dlentry class="- topic/dlentry " id="dlentry_enn_zcr_l3c">
+            <dt class="- topic/dt ">-argsFile argsFilePath</dt>
+            <dd class="- topic/dd ">Mandatory argument (it must be the first one provided) that specifies the path of
+              the file to retrieve the script arguments from. The file path can also be provided as
+              a URL.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_fnn_zcr_l3c">
+            <dt class="- topic/dt ">-fp firstFilePath</dt>
+            <dd class="- topic/dd ">Optional argument that specifies the first file path (it can also be provided as a
+              URL).</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_hnn_zcr_l3c">
+            <dt class="- topic/dt ">-sp secondFilePath</dt>
+            <dd class="- topic/dd ">Optional argument that specifies the second file path (it can also be provided as a
+              URL).</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_rsn_kdr_l3c">
+            <dt class="- topic/dt ">-bp baseFilePath</dt>
+            <dd class="- topic/dd ">Optional argument that specifies the path of the base file that the other two files
+              will be compared against in a 3-way comparison (it can also be provided as a
+              URL).</dd>
+          </dlentry>
+        </dl>
+      </p>
+      <p class="- topic/p " id="p_i1y_ndr_l3c"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Common Arguments for Both Syntaxes</b></u></p>
+      <p class="- topic/p " id="p_vnx_dgk_54b">
+        <dl class="- topic/dl " id="dl_wnx_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_zcl_bgk_dpb">
+            <dt class="- topic/dt ">-ct contentType</dt>
+            <dd class="- topic/dd ">Specifies the content type of the files to be compared. Possible values (based on
+              known extensions of some of the most common file types): <filepath class="+ topic/ph sw-d/filepath ">.xml</filepath>,
+                <filepath class="+ topic/ph sw-d/filepath ">.dtd</filepath>, <filepath class="+ topic/ph sw-d/filepath ">.css</filepath>, <filepath class="+ topic/ph sw-d/filepath ">.rnc</filepath>,
+                <filepath class="+ topic/ph sw-d/filepath ">.xquery</filepath>, <filepath class="+ topic/ph sw-d/filepath ">.json</filepath>,
+              <filepath class="+ topic/ph sw-d/filepath ">.yaml</filepath>, <filepath class="+ topic/ph sw-d/filepath ">.java</filepath>, <filepath class="+ topic/ph sw-d/filepath ">.js</filepath>,
+                <filepath class="+ topic/ph sw-d/filepath ">.c</filepath>, <filepath class="+ topic/ph sw-d/filepath ">.cpp</filepath>, <filepath class="+ topic/ph sw-d/filepath ">.pl</filepath>,
+                <filepath class="+ topic/ph sw-d/filepath ">.py</filepath>, <filepath class="+ topic/ph sw-d/filepath ">.php</filepath>, <filepath class="+ topic/ph sw-d/filepath ">.sql</filepath>,
+                <filepath class="+ topic/ph sw-d/filepath ">.bat</filepath>, <filepath class="+ topic/ph sw-d/filepath ">.sh</filepath>,
+                <filepath class="+ topic/ph sw-d/filepath ">.properties</filepath>, <filepath class="+ topic/ph sw-d/filepath ">.txt</filepath>. The option is used to
+              force the file handling to the specific type of file. Otherwise, the file extension is
+              auto-detected.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_eyc_kql_54b">
+            <dt class="- topic/dt ">-alg comparisonAlg</dt>
+            <dd class="- topic/dd ">Specifies the algorithm to be used for the comparison. Possible values:
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">auto</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">chars</uicontrol>,
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">words</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">lines</uicontrol>,
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">syntax_aware</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">xml_fast</uicontrol>, and
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">xml_accurate</uicontrol>. Default value =
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">auto</uicontrol>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_oj4_sql_54b">
+            <dt class="- topic/dt ">-als algStrength</dt>
+            <dd class="- topic/dd ">Specifies the strength of the algorithm to be used for the comparison. Possible
+              values: <uicontrol class="+ topic/ph ui-d/uicontrol ">low</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">medium</uicontrol>,
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">high</uicontrol>, and <uicontrol class="+ topic/ph ui-d/uicontrol ">very_high</uicontrol>. Default value =
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">medium</uicontrol>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_gpn_zql_54b">
+            <dt class="- topic/dt ">-iws ignoreWS</dt>
+            <dd class="- topic/dd ">If set to <uicontrol class="+ topic/ph ui-d/uicontrol ">true</uicontrol>, whitespaces are ignored if differences
+              consist only of whitespaces. Default value = <uicontrol class="+ topic/ph ui-d/uicontrol ">false</uicontrol>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_xjp_2rl_54b">
+            <dt class="- topic/dt ">-ipi ignorePI (only for the XML-aware algorithms)</dt>
+            <dd class="- topic/dd ">If set to <uicontrol class="+ topic/ph ui-d/uicontrol ">true</uicontrol>, processing instructions are ignored in the
+              comparison. Default value = <uicontrol class="+ topic/ph ui-d/uicontrol ">false</uicontrol>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_k3v_lrl_54b">
+            <dt class="- topic/dt ">-icm ignoreComments (only for the XML-aware algorithms)</dt>
+            <dd class="- topic/dd ">If set to <uicontrol class="+ topic/ph ui-d/uicontrol ">true</uicontrol>, comments are ignored in the comparison.
+              Default value = <uicontrol class="+ topic/ph ui-d/uicontrol ">false</uicontrol>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_d4g_bnn_3jc">
+            <dt class="- topic/dt ">-icd ignoreCDATA (only for the XML-aware algorithms)</dt>
+            <dd class="- topic/dd ">If set to <uicontrol class="+ topic/ph ui-d/uicontrol ">true</uicontrol>, CDATA sections are ignored in the comparison.
+              Default value = <uicontrol class="+ topic/ph ui-d/uicontrol ">false</uicontrol>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_rly_4rl_54b">
+            <dt class="- topic/dt ">-idt ignoreDocType (only for the XML-aware algorithms)</dt>
+            <dd class="- topic/dd ">If set to <uicontrol class="+ topic/ph ui-d/uicontrol ">true</uicontrol>, DOCTYPE sections are ignored in the
+              comparison. Default value = <uicontrol class="+ topic/ph ui-d/uicontrol ">false</uicontrol>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_tsr_qrl_54b">
+            <dt class="- topic/dt ">-itn ignoreText (only for the XML-aware algorithms)</dt>
+            <dd class="- topic/dd ">If set to <uicontrol class="+ topic/ph ui-d/uicontrol ">true</uicontrol>, text content is ignored in the comparison.
+              Default value = <uicontrol class="+ topic/ph ui-d/uicontrol ">false</uicontrol>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_fyv_srl_54b">
+            <dt class="- topic/dt ">-ins ignoreNS (only for the XML-aware algorithms)</dt>
+            <dd class="- topic/dd ">If set to <uicontrol class="+ topic/ph ui-d/uicontrol ">true</uicontrol>, namespaces are ignored in the comparison.
+              Default value = <uicontrol class="+ topic/ph ui-d/uicontrol ">false</uicontrol>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_zlq_wrl_54b">
+            <dt class="- topic/dt ">-ind ignoreNSDecl (only for the XML-aware algorithms)</dt>
+            <dd class="- topic/dd ">If set to <uicontrol class="+ topic/ph ui-d/uicontrol ">true</uicontrol>, namespace declarations are ignored in the
+              comparison. Default value = <uicontrol class="+ topic/ph ui-d/uicontrol ">false</uicontrol>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_owd_zrl_54b">
+            <dt class="- topic/dt ">-inp ignorePrefixes (only for the XML-aware algorithms)</dt>
+            <dd class="- topic/dd ">If set to <uicontrol class="+ topic/ph ui-d/uicontrol ">true</uicontrol>, prefixes are ignored in the comparison.
+              Default value = <uicontrol class="+ topic/ph ui-d/uicontrol ">false</uicontrol>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_i2g_bsl_54b">
+            <dt class="- topic/dt ">-iao ignoreAttrOrder (only for the XML-aware algorithms)</dt>
+            <dd class="- topic/dd ">If set to <uicontrol class="+ topic/ph ui-d/uicontrol ">true</uicontrol>, the order of attributes is ignored in the
+              comparison. Default value = <uicontrol class="+ topic/ph ui-d/uicontrol ">false</uicontrol>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_upv_dsl_54b">
+            <dt class="- topic/dt ">-iee ignoreExpStateForEmptyElems (only for the XML-aware algorithms)</dt>
+            <dd class="- topic/dd ">If set to <uicontrol class="+ topic/ph ui-d/uicontrol ">true</uicontrol>, the expansion state for empty elements is
+              ignored in the comparison. Default value = <uicontrol class="+ topic/ph ui-d/uicontrol ">false</uicontrol>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_jvt_m5l_54b">
+            <dt class="- topic/dt ">-enx XPathExprToExcludeNodes</dt>
+            <dd class="- topic/dd ">Specifies an XPath expression to exclude certain nodes from the comparison.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_mqp_bdj_tpb">
+            <dt class="- topic/dt ">-merge mergeOperation</dt>
+            <dd class="- topic/dd ">If set to <uicontrol class="+ topic/ph ui-d/uicontrol ">true</uicontrol>, a merge operation is invoked after the
+              comparison. Default value = <uicontrol class="+ topic/ph ui-d/uicontrol ">false</uicontrol>.<note class="- topic/note " id="note_pwx_ldj_tpb" othertype="Notes" type="other">
+                <ul class="- topic/ul " id="ul_nsc_ndj_tpb">
+                  <li class="- topic/li " id="li_osc_ndj_tpb">This argument is considered only for 3-way comparisons
+                    (i.e. only if the <codeph class="+ topic/ph pr-d/codeph ">baseFilePath</codeph> argument is provided).</li>
+                  <li class="- topic/li " id="li_jlc_5dj_tpb">The merge operation is similar to the same process in any
+                    versioning system. Following the comparison between the first and second files
+                    (relative to the base file), all the differences of the type
+                      <uicontrol class="+ topic/ph ui-d/uicontrol ">incoming</uicontrol> are considered and the content of the first
+                    file is updated accordingly.</li>
+                  <li class="- topic/li " id="li_mfs_c2j_tpb">If conflicting changes are detected, the merge operation
+                    is aborted and the first file remains unchanged.</li>
+                  <li class="- topic/li " id="li_lqg_p2j_tpb">After the comparison and merge, a report is created that
+                    provides some details about the changes that were made.</li>
+                </ul>
+              </note></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_sdw_sz3_tpb">
+            <dt class="- topic/dt ">-mergeout outputDirPathForMerge</dt>
+            <dd class="- topic/dd ">Invokes a merge operation after the comparison and also allows you to specify the
+              output directory path for the merged file. Instead of directly affecting the first
+              compared file (which is what happens when using only the <codeph class="+ topic/ph pr-d/codeph ">-merge</codeph>
+              argument), a new file is created with the same name as the first file and it is saved
+              in the specified directory. The path of the output directory can also be provided as a
+              URL. This argument and the <codeph class="+ topic/ph pr-d/codeph ">-merge</codeph> argument are not dependent on each
+              other.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_a4x_dgk_54c">
+            <dt class="- topic/dt ">-out outputFormat</dt>
+            <dd class="- topic/dd ">Specifies the format of the output. Possible values: <uicontrol class="+ topic/ph ui-d/uicontrol ">yaml</uicontrol>,
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">json</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">xml</uicontrol>,
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">html</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">htm</uicontrol>,
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">html/inlineCSS</uicontrol>, or <uicontrol class="+ topic/ph ui-d/uicontrol ">htm/inlineCSS</uicontrol>.
+              Default value = <uicontrol class="+ topic/ph ui-d/uicontrol ">yaml</uicontrol>.<note class="- topic/note " id="note_jdt_qsl_54c" othertype="Notes" type="other">
+                <ul class="- topic/ul " id="ul_ps3_plj_lpb">
+                  <li class="- topic/li " id="li_qs3_plj_lpb">If you choose to save/redirect the console output to a
+                    file, this argument establishes the type of the output file and its content is
+                    formatted accordingly.</li>
+                  <li class="- topic/li " id="li_dr2_qlj_lpb">If you choose any of the <uicontrol class="+ topic/ph ui-d/uicontrol ">html</uicontrol>,
+                      <uicontrol class="+ topic/ph ui-d/uicontrol ">html/inlineCSS</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">htm</uicontrol>, or
+                      <uicontrol class="+ topic/ph ui-d/uicontrol ">htm/inlineCSS</uicontrol> output formats, it is recommended that
+                    you also choose to save/redirect the console to the specified HTML file to view
+                    the comparison result in your preferred browser.</li>
+                  <li class="- topic/li " id="li_zcp_px2_cqb">The <uicontrol class="+ topic/ph ui-d/uicontrol ">inlineCSS</uicontrol> qualifier for the
+                      <uicontrol class="+ topic/ph ui-d/uicontrol ">html</uicontrol> and <uicontrol class="+ topic/ph ui-d/uicontrol ">htm</uicontrol> values implies that
+                    the CSS-based generated HTML code is more suitable to be directly inserted in
+                    emails (as most email clients only accept inline CSS styling for HTML
+                    emails.</li>
+                  <li class="- topic/li " id="li_pnz_kfj_tpb">The <uicontrol class="+ topic/ph ui-d/uicontrol ">html</uicontrol> and
+                      <uicontrol class="+ topic/ph ui-d/uicontrol ">htm</uicontrol> values (with or without the
+                      <uicontrol class="+ topic/ph ui-d/uicontrol ">inlineCSS</uicontrol> qualifier) are not considered if the
+                      <codeph class="+ topic/ph pr-d/codeph ">-merge</codeph> argument is present.</li>
+                </ul>
+              </note></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_frs_ty3_tpb">
+            <dt class="- topic/dt ">-outfile outputFile</dt>
+            <dd class="- topic/dd ">Specifies the path for an output file to save the comparison results, instead of
+              presenting them in the console. The content of the output file is formatted according
+              to the <codeph class="+ topic/ph pr-d/codeph ">-out</codeph> argument. The output file path can also be provided as a
+              URL.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_c4x_dgk_54b">
+            <dt class="- topic/dt ">-help | --help | -h | --h</dt>
+            <dd class="- topic/dd ">Displays help text.</dd>
+          </dlentry>
+        </dl>
+      </p>
+      <note class="- topic/note " id="note_p2r_k4l_54b">For boolean arguments, it is not necessary to provide the "true"
+        value. Their presence in the argument list is equivalent to setting their value to "true"
+        (and their absence from the argument list is equivalent to setting their value to "false").
+        However, constructs of the form <codeph class="+ topic/ph pr-d/codeph ">bool_option true|false</codeph> are accepted and
+        interpreted accordingly.</note>
+      <note class="- topic/note " id="note_wdp_qdr_l3c" type="tip">When using a configuration file, the only mandatory
+        argument is <b class="+ topic/ph hi-d/b ">-argsFile argsFilePath</b>. All others are optional, but if used on the
+        command line, they will take precedence and will overwrite the corresponding values in the
+        config file. The arguments required to run the script can therefore be specified as a
+        combination of what is provided in the config file and what is provided on the command line.
+        For any missing options (not specified either in the file or on the command line) default
+        values are used. However, at least 2 valid paths must always be provided in one way or
+        another, otherwise the script execution will be aborted. For details about the structure of
+        the configuration file (XML, JSON, or YAML), see: <xref class="- topic/xref " href="scripting-arguments-comparison-scripts.dita" type="topic"><?ditaot gentext?>Providing Arguments to Comparison Scripts via a Configuration File</xref>.</note>
+    </section>
+    <section class="- topic/section " id="section_pnz_pnl_54b">
+      <title class="- topic/title ">Examples of Compare Files Script</title>
+      <p class="- topic/p " id="p_idr_zxn_wqb">
+        <dl class="- topic/dl " id="dl_whv_zxn_wqb">
+          <dlentry class="- topic/dlentry " id="dlentry_xhv_zxn_wqb">
+            <dt class="- topic/dt ">Example 1: Compare Files and View Results in XML Format</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_fwp_dyn_wqb">The following command compares the files (ignoring the
+                namespaces and prefixes) and redirects the console output to the
+                  <filepath class="+ topic/ph sw-d/filepath ">results.xml</filepath> file
+                (XML-formatted):<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-bourne" xml:space="preserve">sh scripts/compareFiles file1 file2 -ins -inp -ind -out xml &gt; results.xml</codeblock></p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_vtg_3yn_wqb">
+            <dt class="- topic/dt ">Example 2: Compare Files with Line by Line Algorithm</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_h42_lyn_wqb">The following command compares the files using the
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">lines</uicontrol> algorithm and ignores
+                whitespaces:<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-bourne" xml:space="preserve">sh scripts/compareFiles.sh file1 file2 -alg lines -iws</codeblock></p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_rfg_nyn_wqb">
+            <dt class="- topic/dt ">Example 3: Compare Files and Generate Comparison Report</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_hmz_bzn_wqb">It is possible to generate a report in the form of an HTML file
+                that contains the results of the comparison. The following command compares the
+                files and redirects the console to the specified HTML file to view the comparison
+                results:<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-bourne" xml:space="preserve">sh scripts/compareFiles.sh file1 file2 -out html -outfile outFileName.html</codeblock></p>
+              <p class="- topic/p " id="p_kzh_l3g_kqb">
+                <fig class="- topic/fig " id="fig_sw1_jfg_kqb">
+                  <title class="- topic/title ">Example of File Comparison Report in HTML Format</title>
+                  <image class="- topic/image " href="../img/html-report-results-files-script.png" placement="inline"/>
+                </fig>
+              </p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_bmc_f2r_l3c">
+            <dt class="- topic/dt ">Example 4: Compare Files by Getting Arguments from a Configuration File </dt>
+            <dd class="- topic/dd ">The arguments are read from the <b class="+ topic/ph hi-d/b ">config.xml</b> file, including the mandatory
+                <b class="+ topic/ph hi-d/b ">file path</b> arguments. However, the values that correspond to the arguments
+              with the IDs <b class="+ topic/ph hi-d/b ">-out</b> and <b class="+ topic/ph hi-d/b ">-outfile</b> are overwritten by the <b class="+ topic/ph hi-d/b ">yaml</b> and
+                <b class="+ topic/ph hi-d/b ">anotherResults.yaml</b> values provided on the command line (even if specified in
+              the <b class="+ topic/ph hi-d/b ">config.xml</b>
+              file).<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-bourne" xml:space="preserve">sh scripts/compareFiles.sh -argsFile config.xml -out yaml -outfile anotherResults.yaml</codeblock></dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="section_v54_rr5_ypb">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_w54_rr5_ypb">For more information about the file comparison script and how to
+        generate comparison reports in various formats, see the following resources:<ul class="- topic/ul " id="ul_bzc_455_ypb">
+          <li class="- topic/li " id="li_czc_455_ypb">Webinar: <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/events/2021/webinar_the_new_oxygen_compare_and_merge_scripts.html" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">The New Oxygen Compare and Merge
+            Scripts</b></xref>.</li>
+          <li class="- topic/li " id="li_ljr_r55_ypb">Video: <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/demo/generating_file_comparison_reports_using_command_line.html" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Generating File Comparison Reports Using
+                Command-Line Scripts</b></xref>.</li>
+        </ul></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="scripting_oxygen.dita" mapclass="- map/topicref bookmap/chapter " product="author developer editor authorEclipse developerEclipse editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Scripting Oxygen</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Details about the scripting possibilities that are available with <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></desc></link><link class="- topic/link " format="dita" href="scripting-generate-hash-report-for-directory.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Generate Hash Report for Directory</linktext></link><link class="- topic/link " format="dita" href="scripting-arguments-comparison-scripts.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Providing Arguments to Comparison Scripts via a Configuration File</linktext></link></linkpool>
+    <link class="- topic/link " href="scripting-compare-directories.dita" type="topic"><?ditaot usertext?><linktext class="- topic/linktext ">Compare Directories Script</linktext></link>
+  </related-links>
+</topic>

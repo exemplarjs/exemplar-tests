@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="handling-css-imports" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Handling CSS Imports</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">CSS Imports</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_xzb_dgk_54b">When a CSS document contains imports to other CSS documents, the references are also passed
+      through the <xref class="- topic/xref " href="../glossary/xml-catalog.dita" keyref="glossentry_xml-catalog" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">XML Catalog</term></xref> URI mappings
+      to determine an indirect CSS referenced location.</p>
+    <p class="- topic/p " id="p_yzb_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: CSS Import</u></b></p>
+    <p class="- topic/p " id="p_zzb_dgk_54b">For example, if you can have a CSS import, such
+      as:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_a1c_dgk_54b" outputclass="language-css" xml:space="preserve">@import "http://host/path/to/location/custom.css";</codeblock></p>
+    <p class="- topic/p " id="p_b1c_dgk_54b">and then add your own <xref class="- topic/xref " href="../glossary/xml-catalog.dita" keyref="glossentry_xml-catalog" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">XML Catalog</term></xref>
+      file that maps the location to a custom CSS in the <xref class="- topic/xref " href="preferences-xml-catalog.dita#preferences-xml-catalog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">XML
+          Catalog</uicontrol> preferences
+      page</xref>:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_c1c_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;uri name="http://host/path/to/location/custom.css" 
+      uri="path/to/custom.css"/&gt;</codeblock></p>
+    <section class="- topic/section " id="add_custom_default_css">
+      <title class="- topic/title ">Adding a Custom Default CSS for Every XML Document</title>
+      <p class="- topic/p " id="p_d1c_dgk_54b">To add a custom CSS that is applied to every XML document, add a mapping in your <xref class="- topic/xref " href="../glossary/xml-catalog.dita" keyref="glossentry_xml-catalog" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">XML Catalog</term></xref> file that looks like
+        this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_e1c_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;uri name="http://www.oxygenxml.com/extensions/author/css/userCustom.css"
+      uri="path/to/custom.css"/&gt;</codeblock></p>
+      <p class="- topic/p " id="p_f1c_dgk_54b">This extra mapped CSS location will be parsed every time the application processes the CSS
+        stylesheets used to render the opened XML document in the visual
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> editing mode. This allows your custom CSS to be used without
+        the need to modify all other CSS stylesheets contributed in the document type
+        configuration.</p>
+    </section>
+    <section class="- topic/section " id="editor_variables_in_css_imports">
+      <title class="- topic/title ">Editor Variables in CSS Imports</title>
+      <p class="- topic/p " id="p_g1c_dgk_54b">You can use various <xref class="- topic/xref " href="editor-variables.dita#editor-variables" type="topic"><?ditaot usertext?>editor
+          variables</xref> in CSS imports. When editing an XML document with an associated CSS in
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, the editor variables will be expanded and
+        resolved.</p>
+      <p class="- topic/p " id="p_h1c_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Editor Variable in a CSS Import</u></b></p>
+      <p class="- topic/p " id="p_i1c_dgk_54b">For example, the following editor
+        variable:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_j1c_dgk_54b" outputclass="language-css" xml:space="preserve">@import "${framework(DITA)}/custom.css";</codeblock></p>
+      <p class="- topic/p " id="p_k1c_dgk_54b">is resolved in the DITA <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref>
+        folder where the <filepath class="+ topic/ph sw-d/filepath ">custom.css</filepath> is placed. In the <xref class="- topic/xref " href="preferences-document-type-association.dita" type="topic"><?ditaot usertext?>Document Type Association preferences
+          page</xref>, you can see a list of document type. The name for your particular document
+        type needs to be passed as a parameter to the <codeph class="+ topic/ph pr-d/codeph ">framework()</codeph> function.</p>
+      <note class="- topic/note " id="note_l1c_dgk_54b">If you use editor variables like <codeph class="+ topic/ph pr-d/codeph ">${cfdu}</codeph> (Current File Directory URL),
+        it will be expanded to the URL of the current CSS document that contains the imports rather
+        than the XML document that references the CSS.</note>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-css-support-in-author.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>CSS Support in Author Mode</linktext></link><link class="- topic/link " format="dita" href="dg-css-stylesheet.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="concept"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Associating a CSS with an XML Document</linktext></link><link class="- topic/link " format="dita" href="show-external-pis.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Displaying Processing Instructions from Other XML Editors</linktext></link></linkpool></related-links></topic>

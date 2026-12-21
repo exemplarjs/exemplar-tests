@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="including-document-parts-with-XInclude" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Combining XML Documents and Fragments Using XInclude</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">XML documents<indexterm class="- topic/indexterm ">XInclude</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XInclude</indexterm>
+        <indexterm class="- topic/indexterm ">XInclude 1.1 features</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_xvz_bgk_54b"><b class="+ topic/ph hi-d/b ">XInclude</b> is a standard for assembling XML instances into another
+      XML document through inclusion. A <xref class="- topic/xref " href="../glossary/main-file.dita" keyref="glossentry_main-file" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse" type="glossentry"><?ditaot usertext?><term class="- topic/term ">main
+        file</term></xref> can be dynamically created from smaller XML documents without having to
+      physically duplicate the content of the smaller files. The advantage of using XInclude instead
+      of the <xref class="- topic/xref " href="large-documents-DTD-entities.dita#large-documents-DTD-entities" type="topic"><?ditaot usertext?>DTD
+        Entities method</xref> is that each of the assembled documents is permitted to contain a
+      Document Type Declaration (DOCTYPE). This means that each file is a valid XML instance and can
+      be independently validated. It also means that the main document, which includes smaller
+      instances, can be validated without having to remove or comment out the DOCTYPE (as is the
+      case with External Entities).</p>
+    <section class="- topic/section " id="enabling_xinclude_support_in">
+      <title class="- topic/title ">Enabling XInclude Support in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></title>
+      <p class="- topic/p " id="p_yvz_bgk_54b">The XInclude support in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> is enabled by default. It is controlled
+        by the <xref class="- topic/xref " href="preferences-xml-parser.dita#preferences-xml-parser/enable-xinclude" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Enable XInclude processing</uicontrol> option</xref> in the <xref class="- topic/xref " href="preferences-xml-parser.dita#preferences-xml-parser" type="topic"><?ditaot usertext?><menucascade class="+ topic/ph ui-d/menucascade ">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">XML</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">XML Parser</uicontrol>
+          </menucascade> preferences page</xref>. When enabled, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will be
+        able to validate and transform documents comprised of parts added using XInclude.</p>
+    </section>
+    <section class="- topic/section " id="example_using_xinclude_to_combine_chapters_in_an_">
+      <title class="- topic/title ">Example: Using XInclude to Combine Files</title>
+      <p class="- topic/p " id="p_zvz_bgk_54b">A chapter file (<filepath class="+ topic/ph sw-d/filepath ">introduction.xml</filepath>) looks like
+        this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_awz_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0"?&gt;
+&lt;!DOCTYPE chapter PUBLIC "-//OASIS//DTD DocBook XML V4.3//EN"
+"http://www.oasis-open.org/docbook/xml/4.3/docbookx.dtd"&gt;
+&lt;chapter&gt;
+    &lt;title&gt;Getting started&lt;/title&gt;
+    &lt;section&gt;
+        &lt;title&gt;Section title&lt;/title&gt;
+        &lt;para&gt;Para text&lt;/para&gt;
+    &lt;/section&gt;
+&lt;/chapter&gt;</codeblock></p>
+      <p class="- topic/p " id="p_bwz_bgk_54b">The main article (<term class="- topic/term ">main file</term>) looks like
+        this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_cwz_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0"?&gt;
+&lt;!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.3//EN"
+"http://www.docbook.org/xml/4.3/docbookx.dtd"
+[ &lt;!ENTITY % xinclude SYSTEM "../frameworks/docbook/dtd/xinclude.mod"&gt;
+%xinclude;
+]&gt;
+&lt;article&gt;
+    &lt;title&gt;Install guide&lt;/title&gt;
+    &lt;para&gt;This is the install guide.&lt;/para&gt;
+    &lt;xi:include xmlns:xi="http://www.w3.org/2001/XInclude" 
+                    href="introduction.xml"&gt;
+      &lt;xi:fallback&gt;
+        &lt;para&gt;
+          &lt;emphasis&gt;FIXME: MISSING XINCLUDE CONTENT&lt;/emphasis&gt;
+        &lt;/para&gt;
+      &lt;/xi:fallback&gt;
+    &lt;/xi:include&gt;
+&lt;/article&gt;</codeblock></p>
+      <p class="- topic/p " id="p_dwz_bgk_54b">In this example, note the following:<ul class="- topic/ul " id="ul_ewz_bgk_54b">
+          <li class="- topic/li " id="li_fwz_bgk_54b">The DOCTYPE declaration defines an entity that references a file containing the
+            information to add the <i class="+ topic/ph hi-d/i ">xi</i> namespace to certain elements defined by the DocBook
+            DTD.</li>
+          <li class="- topic/li " id="li_gwz_bgk_54b">The href attribute of the <i class="+ topic/ph hi-d/i ">xi:include</i> element specifies that the
+              <filepath class="+ topic/ph sw-d/filepath ">introduction.xml</filepath> file will replace the <i class="+ topic/ph hi-d/i ">xi:include</i> element
+            when the document is parsed.</li>
+          <li class="- topic/li " id="li_hwz_bgk_54b">If the <filepath class="+ topic/ph sw-d/filepath ">introduction.xml</filepath> file cannot be found, the parser will use
+            the value of the <i class="+ topic/ph hi-d/i ">xi:fallback</i> element - a <i class="+ topic/ph hi-d/i ">FIXME</i> message.</li>
+        </ul></p>
+    </section>
+    <section class="- topic/section " id="example_using_xinclude_to_combine_fragments_of_fi">
+      <title class="- topic/title ">Example: Using XInclude to Combine Fragments of Files</title>
+      <p class="- topic/p " id="p_iwz_bgk_54b">If you want to include only a fragment of a file in the <xref class="- topic/xref " href="../glossary/main-file.dita" keyref="glossentry_main-file" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse" type="glossentry"><?ditaot usertext?><term class="- topic/term ">main file</term></xref>, the fragment must be
+        contained in a tag having an <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">xml:id</xmlatt> attribute and you must use an XPointer
+        expression pointing to the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">xml:id</xmlatt> value.<note class="- topic/note " id="note_jwz_bgk_54b" type="notice"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> supports the <xref class="- topic/xref " format="html" href="http://www.w3.org/TR/2003/REC-xptr-framework-20030325/" scope="external"><?ditaot usertext?>XPointer <term class="- topic/term ">Framework</term></xref> and the <xref class="- topic/xref " format="html" href="http://www.w3.org/TR/2003/REC-xptr-element-20030325/" scope="external"><?ditaot usertext?>XPointer element() Scheme</xref>, but it does NOT support the <xref class="- topic/xref " format="html" href="https://www.w3.org/TR/xptr-xpointer/" scope="external"><?ditaot usertext?>XPointer
+            xpointer() Scheme</xref>.</note></p>
+      <p class="- topic/p " id="p_kwz_bgk_54b">For example, if the <term class="- topic/term ">main file</term>
+        is:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_lwz_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;?xml-model href="test.rng" type="application/xml" 
+        schematypens="http://relaxng.org/ns/structure/1.0"?&gt;
+&lt;test&gt;
+    &lt;xi:include href="a.xml" xpointer="a1"
+        xmlns:xi="http://www.w3.org/2001/XInclude"/&gt;
+&lt;/test&gt;        </codeblock></p>
+      <p class="- topic/p " id="p_mwz_bgk_54b">and the file (<filepath class="+ topic/ph sw-d/filepath ">a.xml</filepath>)
+        is:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_nwz_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;test&gt;
+    &lt;a xml:id="a1"&gt;test&lt;/a&gt;
+&lt;/test&gt;        </codeblock></p>
+      <p class="- topic/p " id="p_owz_bgk_54b">after resolving the XPointer reference, the document
+        is:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_pwz_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;?xml-model href="test.rng" type="application/xml" 
+          schematypens="http://relaxng.org/ns/structure/1.0"?&gt;
+&lt;test&gt;
+    &lt;a xml:id="a1" xml:base="a.xml"&gt;test&lt;/a&gt;
+&lt;/test&gt;</codeblock></p>
+    </section>
+    <section class="- topic/section " id="d1299e178">
+      <title class="- topic/title ">Viewing the Expanded Content in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></title>
+      <p class="- topic/p " id="p_mxj_bgk_54b">When a transformation scenario is applied on the <term xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/term ">main file</term>, an intermediary
+        file combines all the referenced content and it will be expanded in the final output. If you
+        want to see how the referenced content will be expanded before applying the
+          transformation<ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " product="author editor authorEclipse editorEclipse">, you can do one of
+          the following:</ph><ul class="- topic/ul " id="ul_oxj_bgk_54b" product="author editor authorEclipse editorEclipse">
+          <li class="- topic/li " id="li_pxj_bgk_54b">Simply switch to <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode.</li>
+          <li class="- topic/li " id="li_qxj_bgk_54b">Create a minimal XSLT stylesheet that simply copies the XML content, then create a new
+            XSLT transformation scenario that applies the stylesheet over the XML. The XSLT
+            stylesheet would look like
+            this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rxj_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:math="http://www.w3.org/2005/xpath-functions/math"
+    exclude-result-prefixes="xs math"
+    version="3.0"&gt;
+    &lt;xsl:template match="node() | @*"&gt;
+        &lt;xsl:copy&gt;
+            &lt;xsl:apply-templates select="node() | @*"/&gt;
+        &lt;/xsl:copy&gt;
+    &lt;/xsl:template&gt;
+    
+&lt;/xsl:stylesheet&gt;</codeblock></li>
+        </ul></p>
+    </section>
+    <section class="- topic/section " id="xinclude_11_features">
+      <title class="- topic/title ">XInclude 1.1 Features</title>
+      <p class="- topic/p " id="p_qwz_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> offers partial support for XInclude 1.1 features. This includes
+        support for fragment identifiers and attribute copying.</p>
+      <p class="- topic/p " id="p_rwz_bgk_54b">
+        <ul class="- topic/ul " id="ul_swz_bgk_54b">
+          <li class="- topic/li " id="li_twz_bgk_54b">
+            <p class="- topic/p " id="p_uwz_bgk_54b"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Fragment Identifiers</b></u></p>
+            <p class="- topic/p " id="p_vwz_bgk_54b">You can use <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xi:include</xmlelement> to reference a text file and specify
+              the <codeph class="+ topic/ph pr-d/codeph ">@fragid</codeph> value so that you only get part of that text file in the
+              main document. For some examples and to see how the
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xi:include</xmlelement> gets expanded when the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">fragid</xmlatt>
+              specifies a line range or character range, see <xref class="- topic/xref " format="html" href="https://www.w3.org/TR/xinclude-11/#text-example-2" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Textual Inclusion Examples with RFC5147 Fragment
+                Identifiers</b></xref>.</p>
+          </li>
+          <li class="- topic/li " id="li_wwz_bgk_54b">
+            <p class="- topic/p " id="p_xwz_bgk_54b"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Attribute Copying</b></u></p>
+            <p class="- topic/p " id="p_ywz_bgk_54b">Any <term class="- topic/term ">namespaced</term> attribute defined on the
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xi:include</xmlelement> element will be passed to the root element of
+              the included content.</p>
+            <p class="- topic/p " id="p_zwz_bgk_54b">For example, if you have
+              this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_axz_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xi:include href="section2.xml" xmlns:xi="http://www.w3.org/2001/XInclude" 
+  set-xml-id="sectInner1"/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_bxz_bgk_54b">and <filepath class="+ topic/ph sw-d/filepath ">section2.xml</filepath> looks like
+              this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_cxz_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;sect2 xmlns="http://docbook.org/ns/docbook" version="5.0"
+    xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="section2"&gt;
+    &lt;title&gt;FS2&lt;/title&gt;
+    &lt;para&gt;P2&lt;/para&gt;
+&lt;/sect2&gt;</codeblock></p>
+            <p class="- topic/p " id="p_dxz_bgk_54b">then the final processed result will have the original
+                <codeph class="+ topic/ph pr-d/codeph ">xml:id="section2"</codeph> replaced with the value specified in the
+                <i class="+ topic/ph hi-d/i ">xi:included</i> section.</p>
+            <p class="- topic/p " id="p_exz_bgk_54b">For more information, see <xref class="- topic/xref " format="html" href="https://www.w3.org/TR/xinclude-11/#attribute-copying" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Attribute Copying when Processing XML</b></xref>. Also, to see
+              more examples, see <xref class="- topic/xref " format="html" href="https://www.w3.org/TR/xinclude-11/#att-copy-example" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Attribute Copying Examples</b></xref>.</p>
+          </li>
+        </ul>
+      </p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="large-documents.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Combining XML Content Using DTD Entities and XInclude</linktext></link><link class="- topic/link " format="dita" href="large-documents-DTD-entities.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Combining XML Document Content Using DTD Entities</linktext></link></linkpool>
+      <link class="- topic/link " format="html" href="https://www.w3.org/TR/xinclude-11/" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">W3C Specifications: XML Inclusions (XInclude) Version 1.1</linktext></link>
+  </related-links>
+</topic>

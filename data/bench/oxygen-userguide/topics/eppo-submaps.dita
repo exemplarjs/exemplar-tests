@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="eppo-submaps" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Creating DITA Submaps</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Maps<indexterm class="- topic/indexterm ">Create submap</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_qkl_dgk_54b">You can break up a large <xref class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA map</term></xref> into
+      more manageable pieces by creating submaps. A submap is simply a <term class="- topic/term ">DITA map</term> that is
+      included by another <term class="- topic/term ">DITA map</term>. There is no separate markup for a submap. </p>
+    <p class="- topic/p " id="p_rkl_dgk_54b">For example, if you are creating a book, you might use one submap for each chapter of the
+      book. If you are reusing a set of topics in multiple publications, you might collect them into
+      a map and reuse the map as a submap in multiple other maps, rather than referencing the topics
+      individually from the new maps. </p>
+    <p class="- topic/p " id="p_skl_dgk_54b">You add a submap to a map the same way that you would <xref class="- topic/xref " href="eppo-add-topic-to-map.dita" keyref="dita_add-topic-to-map" type="topic"><?ditaot usertext?>add a new topic or insert an existing topic into a map</xref>, except you choose a map
+      rather than a topic to create or add. When adding a submap to a map make sure that you use a
+      <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">mapref</xmlelement> element or a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement> element with the
+        <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">format</xmlatt> attribute set to <codeph class="+ topic/ph pr-d/codeph ">ditamap</codeph>. In most cases, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> takes care of this for you. </p>
+    <section class="- topic/section " id="adding_a_submap_to_a_map">
+      <title class="- topic/title ">Adding a Submap to a Map</title>
+      <p class="- topic/p " id="p_tkl_dgk_54b">To add a submap to a map:</p>
+      <ol class="- topic/ol " id="ol_xtr_d3g_1q">
+        <li class="- topic/li " id="li_ukl_dgk_54b">Right-click the place in the current map where you want to add the new submap.</li>
+        <li class="- topic/li " id="li_vkl_dgk_54b">
+          <p class="- topic/p " id="p_wkl_dgk_54b">To insert the submap as a child of the selected node, select <menucascade class="+ topic/ph ui-d/menucascade ">
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Append Child</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol>
+            </menucascade>. To insert the submap as a sibling to the current node, select <menucascade class="+ topic/ph ui-d/menucascade ">
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert After</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol>
+            </menucascade> or <menucascade class="+ topic/ph ui-d/menucascade ">
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Before</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol>
+            </menucascade>.</p>
+          <p class="- topic/p " id="p_xkl_dgk_54b"><b class="+ topic/ph hi-d/b ">Step Result:</b> This opens a <xref class="- topic/xref " href="create-topic-in-map.dita#create-topic-in-map" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> DITA
+              file dialog box</xref> that allows you to select the type of document and assists you
+            with naming it.</p>
+        </li>
+        <li class="- topic/li " id="li_ykl_dgk_54b">Select the type of map in one of the folders inside the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Map</uicontrol>
+          folder and give it a name (the file should have a <filepath class="+ topic/ph sw-d/filepath ">.ditamap</filepath> file
+          extension).</li>
+        <li class="- topic/li " id="li_zkl_dgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">Create</uicontrol> to insert the submap.</li>
+      </ol>
+    </section>
+    <p class="- topic/p " id="p_all_dgk_54b">You can manage and move submaps the same as you would with topics. They can also be expanded
+      and you can navigate their content in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol> when the
+      root (main) DITA map is open, but the references within those submaps are not editable, by
+      default, unless you open the submap separately in its own tab.<note class="- topic/note " id="note_bll_dgk_54b" type="tip">
+        <ph class="- topic/ph " id="ph-allow-submaps-editing">If you want to be able to edit submaps when the main (root/parent) map is open in the
+            <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>, go to <menucascade xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/menucascade ">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Maps</uicontrol>
+          </menucascade> and select the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="preferences-dita-maps.dita#preferences-dita-maps/allow-submaps-editing" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Allow referenced submaps to be edited</uicontrol> option</xref>.</ph>
+      </note></p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="creating-dita-map.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating a Map</linktext></link><link class="- topic/link " format="dita" href="root-map.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Selecting a Root Map</linktext></link><link class="- topic/link " format="dita" href="eppo-create-book-map.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating a Bookmap in DITA</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="eppo-manage-map.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Managing DITA Maps</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><dita xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" ditaarch:DITAArchVersion="2.0"><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_localization___transformation_based_on_html5___css" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Localization</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph><indexterm class="- topic/indexterm ">Localization</indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph><indexterm class="- topic/indexterm ">i18n</indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph><indexterm class="- topic/indexterm ">Translation</indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="single-topic-pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css ope">DITA PDF - based on HTML5 &amp; CSS</ph><indexterm class="- topic/indexterm ">Localization</indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="single-topic-pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css ope">DITA PDF - based on HTML5 &amp; CSS</ph><indexterm class="- topic/indexterm ">i18n</indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="single-topic-pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css ope">DITA PDF - based on HTML5 &amp; CSS</ph><indexterm class="- topic/indexterm ">Translation</indexterm></indexterm>
+        
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_qrt_cgk_54b">DITA-OT supports more than 40 languages. The full list of supported
+      languages (and their codes) is available here: <xref class="- topic/xref " format="html" href="https://www.dita-ot.org/dev/topics/globalization-languages" scope="external"/>.</p>
+    <p class="- topic/p ">There are two ways to switch the labels to a specific language:<ul class="- topic/ul " id="ul_sdf_x4y_khb">
+        <li class="- topic/li " id="li_kst_cgk_54b">Set the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">xml:lang</xmlatt> attribute on the DITA maps and/or
+          topics root element with one of the supported values (e.g. <codeph class="+ topic/ph pr-d/codeph ">de</codeph>,
+            <codeph class="+ topic/ph pr-d/codeph ">fr-FR</codeph>, <codeph class="+ topic/ph pr-d/codeph ">ru</codeph>, <codeph class="+ topic/ph pr-d/codeph ">zh-CN</codeph>).</li>
+        <li class="- topic/li " id="li_lst_cgk_54b">Set the <codeph class="+ topic/ph pr-d/codeph ">default.language</codeph> parameter in the
+          transformation dialog box to the desired language code.</li>
+      </ul></p>
+    <p class="- topic/p " id="p_htt_cgk_54b">You can create language-dependent CSS rules in your <xref class="- topic/xref " href="dcpp_the_customization_css.dita" type="topic"><?ditaot usertext?>customization CSS</xref> by adding rules using the
+        <codeph class="+ topic/ph pr-d/codeph ">:lang</codeph> pseudo-class (see <xref class="- topic/xref " format="html" href="https://developer.mozilla.org/en-US/docs/Web/CSS/:lang" scope="external"/>).</p>
+    <note class="- topic/note " id="note_tnn_lkf_mrb" type="tip">It is recommended that you do this customization on a
+      DITA-OT distribution deployed outside of the <b class="+ topic/ph hi-d/b ">Oxygen</b> installation. Otherwise, you will
+      lose the customization when upgrading <b class="+ topic/ph hi-d/b ">Oxygen</b>. You can <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/contact.html" scope="external"><?ditaot usertext?>contact the
+          <i class="+ topic/ph hi-d/i ">Oxygen support team</i></xref> to ask for the <b class="+ topic/ph hi-d/b ">Oxygen Publishing Engine</b>
+      package.</note>
+    <p class="- topic/p " id="p_ett_cgk_54b">If the label you want to modify is not available from the CSS, you need to
+      modify the XML strings. The default XML strings are available at the following three
+        locations:<ul class="- topic/ul " id="ul_csf_hmf_mrb">
+        <li class="- topic/li "><filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>/plugins/org.dita.base/xsl/common</filepath></li>
+        <li class="- topic/li "><filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>/plugins/org.dita.pdf2/cfg/common/vars</filepath></li>
+        <li class="- topic/li "><filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>/plugins/com.oxygenxml.pdf.css/resources/localization</filepath></li>
+      </ul></p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="pdf-css-customization.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>CSS-based DITA to PDF Customization</linktext></link><link class="- topic/link " format="dita" href="dcpp-dita-ot-extensions.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA-OT Extension Points</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Information about expanding the functionality through DITA-OT
+        Extensions</desc></link><link class="- topic/link " format="dita" href="dcpp_security.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Security</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Details about how to set security permissions to protect PDF files</desc></link><linkpool class="- topic/linkpool "><link class="- topic/link " format="dita" href="dcpp_localization___transformation_based_on_html5___css.dita#dcpp_how_to_customize_css_strings" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Customize CSS Strings</linktext></link><link class="- topic/link " format="dita" href="dcpp_localization___transformation_based_on_html5___css.dita#dcpp_how_to_modify_existing_strings" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Modify Existing Strings</linktext></link><link class="- topic/link " format="dita" href="dcpp_localization___transformation_based_on_html5___css.dita#dcpp_how_to_modify_add_new_strings" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Add New Strings</linktext></link></linkpool></linkpool>
+    <link class="- topic/link " format="html" href="https://www.oxygenxml.com/events/2023/webinar_transforming_dita_documents_to_pdf_using_css_part_4.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext "><b class="+ topic/ph hi-d/b ">Webinar: Transforming DITA documents to PDF using CSS, Part 4 –
+        Advanced CSS Rules</b></linktext></link>
+  </related-links>
+<topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_customize_css_strings" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Customize CSS Strings</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph><indexterm class="- topic/indexterm ">Customize<indexterm class="- topic/indexterm ">Strings</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="single-topic-pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css ope">DITA PDF - based on HTML5 &amp; CSS</ph><indexterm class="- topic/indexterm ">Customize<indexterm class="- topic/indexterm ">Strings</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p ">Some of the labels come from CSS files located in the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>/plugins/com.oxygenxml.pdf.css/css/print/i18n</filepath>
+      directory. These strings can be overridden directly from a custom CSS stylesheet. Simply
+      identify (by debugging the CSS) and copy the rules that apply on your content and change their
+      values. For
+      example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ykj_bts_vvb" outputclass="language-css" xml:space="preserve">*[class ~= "toc/title"][empty]:before {
+  content: "Agenda";
+}</codeblock><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_wk3_gl3_srb" outputclass="language-css" xml:space="preserve">/* Title of the TOC page */
+*[class ~= "toc/title"][empty]:lang(es):before {
+  content: "Contenidos";
+}</codeblock></p>
+    <note class="- topic/note " id="note_frj_bm3_srb">If you want to use a language without a corresponding
+        <codeph class="+ topic/ph pr-d/codeph ">p-i18n-xx.css</codeph> stylesheet, follow these instructions:<ol class="- topic/ol " id="ol_vsr_km3_srb">
+        <li class="- topic/li ">Copy one of the available stylesheets (located in the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>/plugins/com.oxygenxml.pdf.css/css/print/i18n</filepath> directory) into your CSS
+          customization (other than the English one because it does not have the
+            <codeph class="+ topic/ph pr-d/codeph ">:lang</codeph> pseudo-class since it is the default language).</li>
+        <li class="- topic/li ">For each rules, replace the <codeph class="+ topic/ph pr-d/codeph ">:lang(xx)</codeph> pseudo-class with your expected
+          language code, then replace each property value with the expected label.</li>
+      </ol></note>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_localization___transformation_based_on_html5___css.dita#dcpp_localization___transformation_based_on_html5___css" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Localization</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Information about configuring the language for PDF output</desc></link></linkpool>
+      <link class="- topic/link " href="dcpp_debugging_the_css.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Debugging the CSS</linktext></link>
+  </related-links>
+</topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_modify_existing_strings" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Modify Existing Strings</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph><indexterm class="- topic/indexterm ">Modify<indexterm class="- topic/indexterm ">Strings</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="single-topic-pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css ope">DITA PDF - based on HTML5 &amp; CSS</ph><indexterm class="- topic/indexterm ">Modify<indexterm class="- topic/indexterm ">Strings</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_mg4_cgk_54b">To modify the generated text, you need to create a DITA-OT extension
+      plugin that uses the <term class="- topic/term ">dita.xsl.strings</term> extension point. The following example uses
+      English, but you can adapt it for any language:</p>
+    <ol class="- topic/ol " id="ol_ng4_cgk_54b">
+      <li class="- topic/li " id="li_hfq_cgk_54b">In the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>\plugins\</filepath> folder, create a folder for this plugin (for example,
+          <filepath class="+ topic/ph sw-d/filepath ">com.oxygenxml.pdf.css.localization</filepath>).</li>
+      <li class="- topic/li " id="li_ifq_cgk_54b">Create a <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath> file (in the folder you
+        created in step 1) that specifies the extension points, your parameter file, and your
+        customization stylesheet. For
+        example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jfq_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;plugin id="com.oxygenxml.pdf.css.localization"&gt;
+  &lt;require plugin="com.oxygenxml.pdf.css"/&gt;
+
+  &lt;feature extension="dita.xsl.strings" file="pdf-extension-strings.xml"/&gt;
+&lt;/plugin&gt;</codeblock></li>
+      <li class="- topic/li " id="li_rg4_cgk_54b">Create a <filepath class="+ topic/ph sw-d/filepath ">pdf-extension-strings.xml</filepath> file with the
+        following content: <itemgroup class="- topic/itemgroup ">
+          <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_sg4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;langlist&gt;
+  &lt;lang xml:lang="en"     filename="strings-en-us.xml"/&gt;
+  &lt;lang xml:lang="en-us"  filename="strings-en-us.xml"/&gt;
+&lt;/langlist&gt;</codeblock>
+        </itemgroup></li>
+      <li class="- topic/li ">Create an empty <filepath class="+ topic/ph sw-d/filepath ">strings-en-us.xml</filepath> file and copy the strings you want
+        to change from the default files into it. Make sure you leave the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">id</xmlatt>
+        attribute unchanged because this is the key used to look up the string. Then replace their
+        values: <itemgroup class="- topic/itemgroup ">
+          <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ug4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;variables&gt;
+  &lt;variable id="Figure"&gt;Fig&lt;/variable&gt;
+  &lt;variable id="Table"&gt;Array&lt;/variable&gt;
+&lt;/variables&gt;</codeblock>
+        </itemgroup></li>
+      <li class="- topic/li " id="li_mfq_cgk_54b">Use the <xref class="- topic/xref " href="ditamap-run-dita-ot-integrator-2.dita" keyref="ditamap-run-dita-ot-integrator" product="author developer editor authorEclipse developerEclipse editorEclipse" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Integrate/Install DITA-OT Plugins</uicontrol> transformation
+          scenario</xref> found in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA
+          Map</uicontrol> section in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Configure Transformation Scenario(s)</uicontrol>
+        dialog box.</li>
+      <li class="- topic/li " id="li_nfq_cgk_54b"> Run the <b class="+ topic/ph hi-d/b "><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph></b> transformation
+        scenario.</li>
+    </ol>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_localization___transformation_based_on_html5___css.dita#dcpp_localization___transformation_based_on_html5___css" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Localization</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Information about configuring the language for PDF output</desc></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_modify_add_new_strings" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Add New Strings</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph><indexterm class="- topic/indexterm ">Add<indexterm class="- topic/indexterm ">Strings</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="single-topic-pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css ope">DITA PDF - based on HTML5 &amp; CSS</ph><indexterm class="- topic/indexterm ">Add<indexterm class="- topic/indexterm ">Strings</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_mg4_cgk_54b">Some strings are not translated in all languages. In this case, they will
+      appear in English. To add a new language for a given string, you need to create a DITA-OT
+      extension plugin that uses the <term class="- topic/term ">dita.xsl.strings</term> extension point. The following
+      example uses Polish, but you can adapt it for any language:</p>
+    <ol class="- topic/ol " id="ol_ng4_cgk_54b">
+      <li class="- topic/li " id="li_hfq_cgk_54b">In the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>\plugins\</filepath> folder, create a folder for this plugin (for example,
+          <filepath class="+ topic/ph sw-d/filepath ">com.oxygenxml.pdf.css.localization</filepath>).</li>
+      <li class="- topic/li " id="li_ifq_cgk_54b">Create a <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath> file (in the folder you
+        created in step 1) that specifies the extension points, your parameter file, and your
+        customization stylesheet. For
+        example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jfq_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;plugin id="com.oxygenxml.pdf.css.localization"&gt;
+  &lt;require plugin="com.oxygenxml.pdf.css"/&gt;
+
+  &lt;feature extension="dita.xsl.strings" file="pdf-extension-strings.xml"/&gt;
+&lt;/plugin&gt;</codeblock></li>
+      <li class="- topic/li " id="li_rg4_cgk_54b">Create a <filepath class="+ topic/ph sw-d/filepath ">pdf-extension-strings.xml</filepath> file with the
+        following content: <itemgroup class="- topic/itemgroup ">
+          <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_sg4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;langlist&gt;
+  &lt;lang xml:lang="pl"     filename="strings-pl-pl.xml"/&gt;
+  &lt;lang xml:lang="pl-pl"  filename="strings-pl-pl.xml"/&gt;
+&lt;/langlist&gt;</codeblock>
+        </itemgroup></li>
+      <li class="- topic/li " id="li_fh4_cgk_54b">Copy the PDF strings file (<filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>\plugins\org.dita.pdf2\cfg\common\vars\en.xml</filepath>) to your plugin directory and
+        rename it as <filepath class="+ topic/ph sw-d/filepath ">strings-pl-pl.xml</filepath>.</li>
+      <li class="- topic/li ">Copy the common DITA-OT strings defined in the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>\plugins\org.dita.base\xsl\common\strings-en-us.xml</filepath> file into the file
+        created at step 4.</li>
+      <li class="- topic/li ">Copy the PDF-CSS-HTML5 strings defined in the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>\plugins\com.oxygenxml.pdf.css\resources\localization\strings-en-us.xml</filepath> file
+        into the file created in step 4. Translate the content of each
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">variable</xmlelement> element (make sure to leave the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">id</xmlatt>
+        attribute unchanged).<itemgroup class="- topic/itemgroup ">
+          <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ug4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;variables&gt;
+  &lt;variable id="Figure"&gt;Polish word for 'Figure'&lt;/variable&gt;
+  &lt;variable id="Table"&gt;Polish word for 'Table'&lt;/variable&gt;
+  ...
+  &lt;variable id="Table of Contents"&gt;Polish word for 'Table of Contents'&lt;/variable&gt;
+  ...
+  &lt;variable id="Continued"&gt;(ciąg dalszy)&lt;/variable&gt;
+&lt;/variables&gt;</codeblock>
+        </itemgroup></li>
+      <li class="- topic/li " id="li_mfq_cgk_54b">Use the <xref class="- topic/xref " href="ditamap-run-dita-ot-integrator-2.dita" keyref="ditamap-run-dita-ot-integrator" product="author developer editor authorEclipse developerEclipse editorEclipse" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Integrate/Install DITA-OT Plugins</uicontrol> transformation
+          scenario</xref> found in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA
+          Map</uicontrol> section in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Configure Transformation Scenario(s)</uicontrol>
+        dialog box.</li>
+      <li class="- topic/li " id="li_nfq_cgk_54b"> Run the <b class="+ topic/ph hi-d/b "><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph></b> transformation
+        scenario.</li>
+    </ol>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_localization___transformation_based_on_html5___css.dita#dcpp_localization___transformation_based_on_html5___css" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Localization</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Information about configuring the language for PDF output</desc></link></linkpool></related-links></topic></topic></dita>

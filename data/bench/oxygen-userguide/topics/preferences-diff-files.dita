@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="preferences-diff-files" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Files Comparison Preferences</title>
+    <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords "><indexterm class="- topic/indexterm ">Preferences<indexterm class="- topic/indexterm ">Files Comparison</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">File comparison preferences</indexterm></keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+        <p class="- topic/p " id="p_izq_bgk_54b">To configure the <uicontrol class="+ topic/ph ui-d/uicontrol ">Files Comparison</uicontrol> options, <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and go to <menucascade class="+ topic/ph ui-d/menucascade ">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Diff</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Files Comparison</uicontrol>
+      </menucascade>.</p>
+    <p class="- topic/p " id="p_jzq_bgk_54b">This preferences page allows you to configure the following options:<dl class="- topic/dl " id="dl_kzq_bgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_afdk_3423_33j">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Open comparisons in the editor area</uicontrol></dt>
+          <dd class="- topic/dd ">If selected (the default), file comparisons (regardless of how they are triggered) are
+            opened in a tab in the editing area rather than in a separate window, which is the
+            behavior when this option is disabled. The editor tab displays the names of both
+            compared files. Otherwise, the tab functions like any other editor tab, while the
+            side-by-side comparison panes and all actions and functions of the file comparison tool
+            remain the same. The comparison editor is synchronized with side views (Outline, Model,
+            Elements, Attributes, etc.) and search functionality can be done in the find-related
+            side views. Automatic and manual validation is also available in editable panes.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="enable-author-mode">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Enable file comparison in Author mode</uicontrol></dt>
+          <dd class="- topic/dd ">If selected (default), a visual <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode is available in the
+            file comparison tool. It displays the files in a visual mode similar to the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> editing mode in <term class="- topic/term ">Oxygen XML Editor/Author</term>.
+            This visual mode is available when both compared files are detected as being XML and
+            from a recognized document type.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_lzq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Ignore Whitespaces</uicontrol><ph class="- topic/ph " product="author editor json"> (Not
+              applicable for the visual Author comparison mode)</ph></dt>
+          <dd class="- topic/dd ">If selected, before performing the comparison, the application normalizes the content
+            (collapses any sequence of whitespace characters into a single space) and trims its
+            leading and trailing whitespaces.<note class="- topic/note " id="note_mzq_bgk_54b">If the <uicontrol class="+ topic/ph ui-d/uicontrol ">Ignore Whitespaces</uicontrol>
+              checkbox is selected, comparing the <codeph class="+ topic/ph pr-d/codeph ">a b</codeph> sequence with <codeph class="+ topic/ph pr-d/codeph ">a
+                b</codeph>, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> finds no differences, because after
+              normalization, all whitespaces from the first sequence are collapsed into a single
+              space character. However, when comparing <codeph class="+ topic/ph pr-d/codeph ">a b</codeph> with <codeph class="+ topic/ph pr-d/codeph ">ab</codeph>
+              (no whitespace between <codeph class="+ topic/ph pr-d/codeph ">a</codeph> and <codeph class="+ topic/ph pr-d/codeph ">b</codeph>), <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> signals a difference.</note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_nzq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Two-Way Diff</uicontrol> section</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_ozq_bgk_54b">
+              <dl class="- topic/dl " id="dl_pzq_bgk_54b">
+                <dlentry class="- topic/dlentry " id="diff-algorithm">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Default algorithm</uicontrol></dt>
+                  <dd class="- topic/dd ">The default algorithm used for comparing two files. The following options are
+                      available:<ul class="- topic/ul " id="ul_qzq_bgk_54b">
+      <li class="- topic/li " id="auto">
+        <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Auto</uicontrol> - Selects the most appropriate algorithm, based on the compared
+        content and its size (selected by default).</li>
+      <li class="- topic/li " id="characters">
+        <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Characters</uicontrol> - Computes the differences at character level, meaning
+        that it compares two files or fragments looking for identical characters.<ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " product="author editor json"> This algorithm is not available when the file comparison is
+          in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> comparison mode.</ph></li>
+      <li class="- topic/li " id="words">
+        <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Words</uicontrol> - Computes the differences at word level, meaning that it
+        compares two files or fragments looking for identical words.<ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " product="author editor json"> This algorithm is not available when the file comparison is in
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> comparison mode.</ph></li>
+      <li class="- topic/li " id="lines">
+        <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Lines</uicontrol> - Computes the differences at line level, meaning that it
+        compares two files or fragments looking for identical lines of text.<ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " product="author editor json"> This algorithm is not available when the file comparison is
+          in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> comparison mode.</ph></li>
+      <li class="- topic/li " id="syntax-aware">
+        <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Syntax Aware</uicontrol> - Computes differences for the file types or fragments
+        known by <ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, taking the syntax (the specific types of tokens) into
+          consideration.<ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " product="author editor json"> This algorithm is not available when the
+          file comparison is in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> comparison mode.</ph></li>
+      <li class="- topic/li " id="xml-fast">
+        <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">XML Fast</uicontrol> - Comparison that works well on large files or fragments,
+        but it is less precise than <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">XML Accurate</uicontrol>.</li>
+      <li class="- topic/li " id="xml-accurate">
+        <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">XML Accurate</uicontrol> - Comparison that is more precise than <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">XML
+          Fast</uicontrol>, at the expense of speed. It compares two XML files or fragments looking
+        for identical XML nodes. </li>
+    </ul></dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_szq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Algorithm strength</uicontrol></dt>
+          <dd class="- topic/dd ">Controls the amount of resources allocated to the application to perform the
+            comparison. The algorithm stops searching more differences when reaches the maximum
+            allowed resources. A dialog box is displayed when this limit is reached and partial
+            results are displayed. Four settings are available: <uicontrol class="+ topic/ph ui-d/uicontrol ">Low</uicontrol>,
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Medium</uicontrol> (default), <uicontrol class="+ topic/ph ui-d/uicontrol ">High</uicontrol> and
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Very High</uicontrol>.</dd>
+        </dlentry>
+              </dl>
+            </p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_tzq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Three-Way Diff</uicontrol> section</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_uzq_bgk_54b">
+              <dl class="- topic/dl " id="dl_vzq_bgk_54b">
+                <dlentry class="- topic/dlentry " id="dlentry_wzq_bgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Default algorithm</uicontrol></dt>
+                  <dd class="- topic/dd ">The default algorithm used for performing a three-way comparison. The
+                    following options are available:<ul class="- topic/ul " id="ul_xzq_bgk_54b">
+                      <li class="- topic/li " id="li_yzq_bgk_54b">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Auto</uicontrol> - Selects the most appropriate algorithm, based on the compared
+        content and its size (selected by default).</li>
+                      <li class="- topic/li " id="li_zzq_bgk_54b">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Lines</uicontrol> - Computes the differences at line level, meaning that it
+        compares two files or fragments looking for identical lines of text.<ph class="- topic/ph " product="author editor json"> This algorithm is not available when the file comparison is
+          in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> comparison mode.</ph></li>
+                      <li class="- topic/li " id="li_a1r_bgk_54b">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">XML Fast</uicontrol> - Comparison that works well on large files or fragments,
+        but it is less precise than <uicontrol class="+ topic/ph ui-d/uicontrol ">XML Accurate</uicontrol>.</li>
+                      <li class="- topic/li " id="li_b1r_bgk_54b">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">XML Accurate</uicontrol> - Comparison that is more precise than <uicontrol class="+ topic/ph ui-d/uicontrol ">XML
+          Fast</uicontrol>, at the expense of speed. It compares two XML files or fragments looking
+        for identical XML nodes. </li>
+                    </ul></dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_c1r_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Algorithm strength</uicontrol></dt>
+          <dd class="- topic/dd ">Controls the amount of resources allocated to the application to perform the
+            comparison. The algorithm stops searching more differences when reaches the maximum
+            allowed resources. A dialog box is displayed when this limit is reached and partial
+            results are displayed. Four settings are available: <uicontrol class="+ topic/ph ui-d/uicontrol ">Low</uicontrol>,
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Medium</uicontrol> (default), <uicontrol class="+ topic/ph ui-d/uicontrol ">High</uicontrol> and
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Very High</uicontrol>.</dd>
+        </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_d1r_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Show pseudo conflicts</uicontrol></dt>
+          <dd class="- topic/dd ">Specifies whether or not the file comparison displays pseudo-conflicts. A
+            pseudo-conflict occurs when two users make the same change (for example, when they both
+            add or remove the same line of code).</dd>
+        </dlentry>
+              </dl>
+            </p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="xml-diff-section">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">XML Diff</uicontrol> section</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_e1r_bgk_54b">
+              <dl class="- topic/dl " id="dl_f1r_bgk_54b">
+                <dlentry class="- topic/dlentry " id="ignore">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Ignore</uicontrol><ph class="- topic/ph " product="author editor json"> (Not applicable
+                      for the visual Author comparison mode)</ph></dt>
+                  <dd class="- topic/dd ">Allows you to specify the types of XML nodes that will be ignored in the file
+                    comparison for the <uicontrol class="+ topic/ph ui-d/uicontrol ">XML Fast</uicontrol> and <uicontrol class="+ topic/ph ui-d/uicontrol ">XML
+                      Accurate</uicontrol> algorithms. You can choose to ignore <i class="+ topic/ph hi-d/i ">Processing
+                      Instructions</i>, <i class="+ topic/ph hi-d/i ">Comments</i>, <i class="+ topic/ph hi-d/i ">CDATA</i>, <i class="+ topic/ph hi-d/i ">DOCTYPE</i>, <i class="+ topic/ph hi-d/i ">Text</i>,
+                      <i class="+ topic/ph hi-d/i ">Namespaces</i>, <i class="+ topic/ph hi-d/i ">Prefixes</i>, <i class="+ topic/ph hi-d/i ">Namespace declarations</i>, and
+                      <i class="+ topic/ph hi-d/i ">Attribute order</i>. </dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="ignore-nodes-by-xpath">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Ignore nodes by XPath</uicontrol><ph class="- topic/ph " product="author editor json">
+                      (Not applicable for the visual Author comparison mode)</ph></dt>
+                  <dd class="- topic/dd ">If selected, you can enter an <xref class="- topic/xref " href="running-xpath-expressions.dita#running-xpath-expressions" product="author developer editor json" type="topic"><?ditaot usertext?>XPath expression</xref> to ignore certain nodes from the
+                    comparison. It will be processed as XPath version 2.0. The XPath expression
+                    specified in this option is used as the default ignore instructions <b class="+ topic/ph hi-d/b ">only</b>
+                    when the application is started. If you enter an XPath expression in the similar
+                    option on the <uicontrol class="+ topic/ph ui-d/uicontrol ">Diff Files</uicontrol> toolbar, that expression will be
+                    used instead.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="merge-adjacent">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Merge adjacent differences</uicontrol><ph class="- topic/ph " product="author editor json"> (Not applicable for the visual Author comparison
+                      mode)</ph></dt>
+                  <dd class="- topic/dd ">If selected, the application considers two adjacent differences as one when
+                    the differences are painted in the side-by-side editors. If not selected, every
+                    difference is represented separately.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="merge-end-tags">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Mark end tags as different for modified elements</uicontrol><ph class="- topic/ph " product="author editor json"> (Not applicable for the visual Author comparison
+                      mode)</ph></dt>
+                  <dd class="- topic/dd ">If selected, end tags of modified elements are also presented as differences.
+                    Otherwise, only the start tags are presented as differences.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="ignore-expansion">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Ignore expansion state for empty elements</uicontrol><ph class="- topic/ph " product="author editor json"> (Not applicable for the visual Author comparison
+                      mode)</ph></dt>
+                  <dd class="- topic/dd ">If selected, empty elements in both expansion states are considered matched
+                    (that is <codeph class="+ topic/ph pr-d/codeph ">&lt;element/&gt;</codeph> and
+                      <codeph class="+ topic/ph pr-d/codeph ">&lt;element&gt;&lt;/element&gt;</codeph> are considered equal).</dd>
+                </dlentry>
+              </dl>
+            </p>
+          </dd>
+        </dlentry>
+      </dl></p>
+    <p class="- topic/p " id="p_w1b_3fx_vcc">
+      <note class="- topic/note " id="note_gkf_3fx_vcc">The File Comparison preferences are also accessible through the
+          <xref class="- topic/xref " href="directories-comparison.dita" type="topic"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Directory Compare Tool</b></xref> and are
+        taken into account when directory comparisons are invoked.</note>
+    </p>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="diff-preferences.dita" mapclass="- map/topicref " product="author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Diff Preferences</linktext></link><link class="- topic/link " format="dita" href="preferences-diff-dirs.dita" mapclass="- map/topicref " product="author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Directories Comparison Preferences</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="preferences-diff-appearance.dita" mapclass="- map/topicref " product="author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Appearance Preferences</linktext></link></linkpool></linkpool></related-links></topic>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="preferences-xproc-engines" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">XProc Preferences</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Preferences<indexterm class="- topic/indexterm ">XProc</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_lzp_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes a bundled version of the <i class="+ topic/ph hi-d/i ">Calabash</i> XProc engine that
+      can be used for XProc transformations and validation, but you also have several ways to
+      integrate other external XProc engines.</p>
+    <p class="- topic/p " id="p_mzp_bgk_54b">If the external engine is Java-based, or it has validation support, or it can receive
+      parameters or ports passed from the transformation, you need to <xref class="- topic/xref " href="xproc-API-external-engine.dita#xproc-API-external-engine" type="task"><?ditaot usertext?>integrate the external XProc
+        engine using a plugin extension procedure</xref>.</p>
+    <p class="- topic/p " id="p_nzp_bgk_54b">If you do not need the engine to be used for automatic validation or pass parameters/ports
+      and it is not Java-based, you can add an external XProc engine by using the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">XProc</uicontrol> preferences page. <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>Open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and go to <menucascade class="+ topic/ph ui-d/menucascade ">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">XML</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">XProc</uicontrol>
+      </menucascade>.</p>
+    <p class="- topic/p " id="p_ozp_bgk_54b">To add an external engine, click the <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> button. To configure an
+      existing engine, click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit</uicontrol> button. This opens the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Custom Engine</uicontrol> dialog box that allows you to configure an external
+      engine.</p>
+    <p class="- topic/p " id="p_pzp_bgk_54b">
+      <fig class="- topic/fig " id="figure-xproc-command-line-oxygen" product="editor author developer">
+        <title class="- topic/title ">Creating an XProc external engine</title>
+        <image class="- topic/image " href="../img/sa_xproc_command_line.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_qzp_bgk_54b">
+      
+    </p>
+    <p class="- topic/p " id="p_rzp_bgk_54b">The following options can be configure in this custom engine configuration dialog box:<ul class="- topic/ul " id="ul_u5h_xgg_ps">
+        <li class="- topic/li " id="li_szp_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Name</uicontrol> - The value of this field will be displayed in the XProc
+          transformation scenario and in the command line that will start it.</li>
+        <li class="- topic/li " id="li_tzp_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Description</uicontrol> - A textual description that will appear as a tooltip
+          where the XProc engine will be used.</li>
+        <li class="- topic/li " id="li_uzp_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Working directory</uicontrol> - The working directory for resolving relative
+          paths. <ph class="- topic/ph " product="author developer editor authorEclipse developerEclipse editorEclipse json">You can
+        specify the path by using the text field, the <xref class="- topic/xref " href="editor-variables.dita#editor-variables" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/InsertEditorVariables16.png" placement="inline"/>Insert Editor
+          Variables</uicontrol></xref> button, or the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Open16.png" placement="inline"/>Browse</uicontrol> button.</ph></li>
+        <li class="- topic/li " id="li_vzp_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Command line</uicontrol> - The command line that will run the XProc engine as
+          an external process. <ph class="- topic/ph " product="author developer editor authorEclipse developerEclipse editorEclipse json">You can
+        specify the path by using the text field, the <xref class="- topic/xref " href="editor-variables.dita#editor-variables" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/InsertEditorVariables16.png" placement="inline"/>Insert Editor
+          Variables</uicontrol></xref> button, or the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Open16.png" placement="inline"/>Browse</uicontrol> button.</ph></li>
+        <li class="- topic/li " id="li_wzp_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Output encoding</uicontrol> - The encoding for the output stream of the XProc
+          engine, used for reading and displaying the output messages.</li>
+        <li class="- topic/li " id="li_xzp_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Error encoding</uicontrol> - The encoding for the error stream of the XProc
+          engine, used for reading and displaying the messages from the error stream.</li>
+      </ul></p>
+    <p class="- topic/p " id="p_yzp_bgk_54b">
+      <note class="- topic/note " id="note_zzp_bgk_54b"> You can configure the built-in Calabash processor by using the
+          <filepath class="+ topic/ph sw-d/filepath ">calabash.config</filepath> file. This file is located in <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>\lib\xproc\calabash\lib</filepath>. If
+        that file does not exist, you have to create it.</note>
+    </p>
+    <p class="- topic/p " id="p_a1q_bgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Show XProc messages</uicontrol> option at the bottom of the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">XProc</uicontrol> preferences page can be selected if you want all messages
+      emitted by the XProc processor during a transformation to be presented in dedicated XProc
+        <xref class="- topic/xref " href="results-view.dita#results-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Results</uicontrol> view</xref>.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="preferences-xml.dita" mapclass="- map/topicref " product="author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XML Preferences</linktext></link><link class="- topic/link " format="dita" href="preferences-xml-instances-generator.dita" mapclass="- map/topicref " product="developer editor author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Sample XML Files Generator Preferences</linktext></link><link class="- topic/link " format="dita" href="preferences-xslt-xquery.dita" mapclass="- map/topicref " product="author developer editor author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XSLT/XQuery Preferences</linktext></link></linkpool></related-links></topic>

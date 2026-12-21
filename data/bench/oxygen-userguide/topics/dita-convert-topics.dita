@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dita-convert-topics" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Converting DITA Topics to Another Type</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Topics<indexterm class="- topic/indexterm ">Convert topic
+          types</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_dcm_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes a feature that allows you to convert an existing DITA
+      document to a different topic type. For example, if you want to convert a DITA Task to a DITA
+      Topic, or vice versa. There are several ways to access these refactoring actions and you can
+      choose a scope for the operation and some filtering options.</p>
+    <section class="- topic/section " id="refactoring_operations_for_dita">
+      <title class="- topic/title ">DITA Conversion Refactoring Operations for <i class="+ topic/ph hi-d/i ">DITA</i></title>
+      <p class="- topic/p " id="p_ecm_dgk_54b">The following conversion operations are available:<dl class="- topic/dl " id="dl_fcm_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_gcm_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert Nested Topics to New Topics</uicontrol><ph class="- topic/ph " product="author editor authorEclipse editorEclipse"> (Available from the
+                      contextual menu of editable maps/nodes in the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA
+                          Maps Manager</uicontrol></xref>)</ph></dt>
+                  <dd class="- topic/dd ">Use this operation on topics that contain nested
+                      <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topic</xmlelement> elements to convert each nested topic to a new
+                      topic.<ph class="- topic/ph " product="author editor authorEclipse editorEclipse"> Also, the new
+                      topics are added in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol> as the first
+                      child topics of the original topic.</ph></dd>
+                </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_hcm_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert Sections to New Topics</uicontrol><ph class="- topic/ph " product="author editor authorEclipse editorEclipse"> (Available from the
+                      contextual menu of editable maps/nodes in the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA
+                          Maps Manager</uicontrol></xref>)</ph></dt>
+                  <dd class="- topic/dd ">Use this operation on topics that contain multiple sections to convert each
+                    section to a new topic.<ph class="- topic/ph " product="author editor authorEclipse editorEclipse">
+                      Also, the new topics are added in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>
+                      as the first child topics of the original topic.</ph><note class="- topic/note " id="note_am2_35x_c1c">As long as the DITA topic is of the type <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">topic</i>,
+                        <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">concept</i>, or <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">reference</i>, the new topics that will be created
+                      from the inner sections will retain the same topic type as the original
+                      topic.</note></dd>
+                </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_icm_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert to Concept</uicontrol></dt>
+            <dd class="- topic/dd ">Use this operation to convert a DITA topic (of any type) to a DITA Concept topic
+              type (for example, Topic to Concept).</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_jcm_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert to General Task</uicontrol></dt>
+            <dd class="- topic/dd ">Use this operation to convert a DITA topic (of any type) to a DITA General Task
+              topic type (for example, Task to General Task). A DITA <term class="- topic/term ">General Task</term> is a
+              less restrictive alternative to the <term class="- topic/term ">Strict Task</term> information type.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_kcm_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert to Reference</uicontrol></dt>
+            <dd class="- topic/dd ">Use this operation to convert a DITA topic (of any type) to a DITA Reference topic
+              type (for example, Topic to Reference).</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_lcm_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert to Task</uicontrol></dt>
+            <dd class="- topic/dd ">Use this operation to convert a DITA topic (of any type) to a DITA Task topic type
+              (for example, Topic to Task).</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_mcm_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert to Topic</uicontrol></dt>
+            <dd class="- topic/dd ">Use this operation to convert a DITA topic (of any type) to a DITA Topic (for
+              example, Task to Topic).</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_ncm_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert to Troubleshooting</uicontrol></dt>
+            <dd class="- topic/dd ">Use this operation to convert a DITA topic (of any type) to a DITA Troubleshooting
+              topic type (for example, Topic to Troubleshooting).</dd>
+          </dlentry>
+        </dl></p>
+    </section>
+    <section class="- topic/section " id="methods_for_accessing_the_dita_conversion_refacto">
+      <title class="- topic/title ">Methods for Accessing the DITA Conversion Refactoring Operations</title>
+      <p class="- topic/p " id="p_ocm_dgk_54b">To access the conversion operations, use one of the following methods:</p>
+      <p class="- topic/p " id="p_pcm_dgk_54b">
+        <dl class="- topic/dl " id="dl_qcm_dgk_54b">
+          <dlentry class="- topic/dlentry " id="single-document">
+            <dt class="- topic/dt ">Single Document Method</dt>
+            <dd class="- topic/dd ">With the document opened in the editor, right-click anywhere in the main editing
+              pane (or right-click the topic reference in the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+                  Manager</uicontrol></xref>), go to the <uicontrol class="+ topic/ph ui-d/uicontrol ">Refactoring</uicontrol> submenu,
+              and choose whichever operation is appropriate for your needs.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="multiple-documents">
+            <dt class="- topic/dt ">Multiple Documents At Once Method</dt>
+            <dd class="- topic/dd ">Select <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/XMLRefactoring16.png" id="image_mv4_ptt_kr" placement="inline"/>XML Refactoring</uicontrol> from the <uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor">Tools</uicontrol> menu (or from
+              the <uicontrol class="+ topic/ph ui-d/uicontrol ">Refactoring</uicontrol> submenu when you right-click one or more
+              documents in the <xref class="- topic/xref " href="using-the-project-view.dita#using-the-project-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor">Project</uicontrol>
+                view</xref>or the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol> view</xref>). Then select whichever
+              operation is appropriate for your needs.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="refactoring_wizard_dialog_box">
+      <title class="- topic/title ">XML Refactoring Wizard Dialog Box</title>
+      <p class="- topic/p " id="p_rcm_dgk_54b">When you select any of the operations, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> proceeds to the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">XML Refactoring Wizard</uicontrol>. If you used the <xref class="- topic/xref " format="dita" href="#dita-convert-topics/multiple-documents" type="dlentry"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Multiple Documents At Once
+            Method</b></xref>, the wizard page allows you to choose a scope for the operation and
+        some filtering options:<ul class="- topic/ul " id="ul_scm_dgk_54b">
+          <li class="- topic/li " id="li_tcm_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Scope</uicontrol> - Select from a variety of options to define the scope
+            that will have resources affected by the operation. For example, you can choose to
+            affect all resources in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Project</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">All opened
+              files</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Entire DITA map hierarchy</uicontrol>,
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Selected references</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Selected DITA map references</uicontrol>, and others depending on the context.</li>
+          <li class="- topic/li " id="li_ucm_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Filters</uicontrol> section<ul class="- topic/ul " id="ul_vcm_dgk_54b">
+              <li class="- topic/li " id="li_wcm_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Include files</uicontrol> - Specifies files to be excluded from the
+                operation. You can specify multiple files by separating them with commas and the
+                patterns can include wildcards (such as <b class="+ topic/ph hi-d/b ">*</b> or <b class="+ topic/ph hi-d/b ">?</b>).</li>
+              <li class="- topic/li " id="li_xcm_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Restrict to known XML file types only</uicontrol> - Excludes non-XML
+                file types from the operation.</li>
+              <li class="- topic/li " id="li_ycm_dgk_54b" product="author developer editor"><uicontrol class="+ topic/ph ui-d/uicontrol ">Look inside archives</uicontrol> - If
+                this option is selected, the scope of the operation will include files inside
+                archives.</li>
+            </ul></li>
+        </ul></p>
+      <p class="- topic/p " id="p_zcm_dgk_54b">If you used the <xref class="- topic/xref " format="dita" href="#dita-convert-topics/single-document" type="dlentry"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Single
+            Document Method</b></xref>, the scope will be the current file so the scope and
+        filtering options are not displayed. </p>
+      <p class="- topic/p " id="p_adm_dgk_54b">You can then use one of the following buttons to proceed with the operation: <dl class="- topic/dl " id="dl_bdm_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_cdm_dgk_54b">
+            <dt class="- topic/dt ">Preview</dt>
+            <dd class="- topic/dd ">You can use the <uicontrol class="+ topic/ph ui-d/uicontrol ">Preview</uicontrol> button to open a comparison panel
+              where you can review all the changes that will be made by the refactoring operation
+              before applying the changes.<note class="- topic/note " id="note_ddm_dgk_54b" type="warning">It is always recommended to use the
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Preview</uicontrol> button to make sure the operation is not going to
+                do something unexpected and after you click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Finish</uicontrol>
+                button, any <uicontrol class="+ topic/ph ui-d/uicontrol ">Undo</uicontrol> action will only revert changes on the
+                current document.</note></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_edm_dgk_54b">
+            <dt class="- topic/dt ">Finish</dt>
+            <dd class="- topic/dd ">When you use the <uicontrol class="+ topic/ph ui-d/uicontrol ">Finish</uicontrol> button, behind the scenes <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> maps the structure of the previous DITA document type to a
+              structure that fits the new type. In some cases, especially when the previous
+              structure was very complex, the conversion might result in an invalid structure and
+              some manual adjustments might be required.</dd>
+          </dlentry>
+        </dl></p>
+    </section>
+    <section class="- topic/section " id="handling_special_characters">
+      <title class="- topic/title ">Handling Special Characters When Generating New File Names</title>
+      <p class="- topic/p " id="p_fdm_dgk_54b">For refactoring operations that generate a new file, if special characters are detected in
+        an element that will be used to generate the new file name, the special characters will
+        automatically be replaced with their ASCII equivalents (for example, <b class="+ topic/ph hi-d/b ">Ä</b> is changed to
+          <b class="+ topic/ph hi-d/b ">AE</b>). If an ASCII equivalent does not exist, it will be replaced with an underline
+        character ( _ ). The purpose of this functionality is to avoid generating invalid file
+        names.</p>
+      <p class="- topic/p " id="p_gdm_dgk_54b">It is possible to customize the list of replaceable symbols by editing the following XSLT
+        character map file:</p>
+      <p class="- topic/p " id="p_hdm_dgk_54b"><filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/frameworks/dita/refactoring/utils/character-map.xsl</filepath>.</p>
+    </section>
+    <section class="- topic/section " id="converting_to_and_from_dita_specialization_docume">
+      <title class="- topic/title ">Converting To and From DITA Specialization Document Types</title>
+      <p class="- topic/p " id="p_idm_dgk_54b">If you use your own <xref class="- topic/xref " href="dita-specialization-support.dita#dita-specialization-support" type="topic"><?ditaot usertext?>DITA specialization
+          document type</xref>, you can modify mappings for the predefined conversion operations to
+        work with your specialization.</p>
+      <p class="- topic/p " id="p_jdm_dgk_54b">To use the conversion operations with your DITA specialization, follow these steps:<ol class="- topic/ol " id="ol_kdm_dgk_54b">
+          <li class="- topic/li " id="li_ldm_dgk_54b">Locate the conversion stylesheets in the following directory (and its subdirectories):
+                <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/frameworks/dita/refactoring/</filepath>.<note class="- topic/note " id="note_mdm_dgk_54b">The stylesheets for converting entire
+              files (from one type to another) are located in the
+                <filepath class="+ topic/ph sw-d/filepath ">dita-files-conversion-stylesheets</filepath> folder. Each of these
+              conversion operations has a stylesheet with the word <b class="+ topic/ph hi-d/b ">entrypoint</b> at the end of
+              its name. Edit the appropriate <filepath class="+ topic/ph sw-d/filepath ">*-entrypoint.xsl</filepath> file (for
+              example, to modify the <b class="+ topic/ph hi-d/b ">Convert to Task</b> operation, edit the
+                <filepath class="+ topic/ph sw-d/filepath ">convert-resource-to-task-entrypoint.xsl</filepath> file).</note></li>
+          <li class="- topic/li " id="li_ndm_dgk_54b">Depending on whether you use a DTD, XML Schema, or Relax NG-based specialization, you can:<ol class="- topic/ol " id="ol_odm_dgk_54b">
+              <li class="- topic/li " id="li_pdm_dgk_54b">Modify the values of the declared <b class="+ topic/ph hi-d/b ">root-element</b>,
+                  <b class="+ topic/ph hi-d/b ">public-literal-target</b>, and <b class="+ topic/ph hi-d/b ">system-literal-target</b> variables to match
+                your specialization's DTD information.</li>
+              <li class="- topic/li " id="li_qdm_dgk_54b">Modify the value of the declared <b class="+ topic/ph hi-d/b ">schema-location</b> variable to match the
+                location of your specialization's XML schema.</li>
+              <li class="- topic/li " id="li_rdm_dgk_54b">Modify the value of the declared <b class="+ topic/ph hi-d/b ">xml-model-location</b> variable to match your
+                Relax NG specialization.</li>
+            </ol></li>
+          <li class="- topic/li " id="li_sdm_dgk_54b">For the <uicontrol class="+ topic/ph ui-d/uicontrol ">Convert Nested Topics to New Topics</uicontrol> and
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Convert Sections to New Topics</uicontrol> operations, if your DITA
+            specialization uses your own custom URN or DOCTYPE, you can replace the default mappings
+            in the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/frameworks/dita/refactoring/utils/dita-formats.xsl</filepath> stylesheet with your
+            own values for the <codeph class="+ topic/ph pr-d/codeph ">DOCTYPE</codeph> or <codeph class="+ topic/ph pr-d/codeph ">xml-model</codeph>.</li>
+          <li class="- topic/li " id="li_tdm_dgk_54b">If you want to change the name of the operation that will be displayed in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, follow these substeps:<ol class="- topic/ol " id="ol_udm_dgk_54b">
+              <li class="- topic/li " id="li_vdm_dgk_54b">Locate the resource XML file for the same conversion operation in the following
+                directory: <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/frameworks/dita/refactoring/</filepath> (for example, for the <b class="+ topic/ph hi-d/b ">Convert to
+                  Task</b> operation, it is <filepath class="+ topic/ph sw-d/filepath ">convertResource2Task.xml</filepath>).</li>
+              <li class="- topic/li " id="li_wdm_dgk_54b">Edit that XML file and change the <b class="+ topic/ph hi-d/b ">name</b> attribute to match whatever you want
+                to be displayed for that operation (for example, <codeph class="+ topic/ph pr-d/codeph ">name="Convert to My
+                  DocType"</codeph>).</li>
+            </ol></li>
+          <li class="- topic/li " id="li_xdm_dgk_54b">Save your changes to all modified files.</li>
+          <li class="- topic/li " id="li_ydm_dgk_54b">Restart <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></li>
+        </ol></p>
+      <p class="- topic/p " id="p_zdm_dgk_54b"><b class="+ topic/ph hi-d/b ">Result:</b> You should now see your changes when <xref class="- topic/xref " format="dita" href="#dita-convert-topics/methods_for_accessing_the_dita_conversion_refacto" type="section"><?ditaot usertext?>accessing the conversion operations</xref>.</p>
+    </section>
+    <p class="- topic/p " id="p_a2m_dgk_54b" product="developer editor developerEclipse editorEclipse">
+      <note class="- topic/note " id="note_b2m_dgk_54b" type="tip">You can also create your own customized refactoring operations. For more
+        information, see <xref class="- topic/xref " href="custom-refactoring-operations.dita#custom-refactoring-operations" type="topic"><?ditaot gentext?>Custom Refactoring Operations</xref>.</note>
+    </p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="eppo-pathfinder-structure.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working with DITA Topics</linktext></link><link class="- topic/link " format="dita" href="eppo-edit-topics.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing DITA Topics</linktext></link><link class="- topic/link " format="dita" href="dita-css-styles.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Changing the Look of DITA Documents in Author Mode Using the Styles Menu</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="eppo-edit-topics.dita#eppo-edit-topics" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Editing DITA Topics</linktext></link>
+      <link class="- topic/link " href="refactoring-xml-documents.dita#refactoring-xml-documents" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Refactoring XML Documents</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

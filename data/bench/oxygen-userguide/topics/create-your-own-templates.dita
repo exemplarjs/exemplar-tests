@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="create-your-own-templates" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Creating New Document Templates</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">New from Templates Wizard</indexterm>
+        <indexterm class="- topic/indexterm ">New document from templates</indexterm>
+        <indexterm class="- topic/indexterm ">Document templates<indexterm class="- topic/indexterm ">Creating</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_q1t_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> allows you to create your own custom document templates and they will
+      appear in the <xref class="- topic/xref " href="new-dialog-sa.dita#new-dialog-sa" product="author developer editor" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> document wizard</xref>.</p>
+    <section class="- topic/section " id="creating_a_new_document_template">
+      <title class="- topic/title ">Creating a New Document Template</title>
+      <p class="- topic/p " id="p_r1t_bgk_54b">To create your own custom document template and have it appear in the new document wizard,
+        follow these steps:<ol class="- topic/ol " id="ol_s1t_bgk_54b">
+          <li class="- topic/li " id="li_t1t_bgk_54b">Create a new file (whatever type of document you need) and customize it to become a
+            starting point for creating new files of this type.<note class="- topic/note " id="note_u1t_bgk_54b" type="tip">You can use <xref class="- topic/xref " href="editor-variables.dita" type="topic"><?ditaot usertext?>editor variables</xref> in the template file
+      content and they will be expanded when the files are opened. Also, see <xref class="- topic/xref " href="customizing-templates.dita" type="topic"><?ditaot gentext?>Customizing Document Templates</xref> for other template customization tips (for
+      example, you could <xref class="- topic/xref " href="customizing-templates.dita#customizing-templates/adding_placeholders_or_hints_in_a_document_templa" type="section"><?ditaot usertext?>add placeholders or hints</xref> to assist authors).</note></li>
+          <li class="- topic/li " id="step2">Save the new document template and reference that location in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>. There are several options for doing this:<ul class="- topic/ul " id="ul_v1t_bgk_54b">
+              <li class="- topic/li " id="li_w1t_bgk_54b"><b class="+ topic/ph hi-d/b ">Saving the new template in a specific framework's directory</b> - Save the new
+                template in a directory (for example, called <filepath class="+ topic/ph sw-d/filepath ">templates</filepath>) within
+                that specific framework directory<ph class="- topic/ph " product="author editor authorEclipse editorEclipse"> (usually a <xref class="- topic/xref " collection-type="sequence" href="author-devel-guide-intro.dita" keyref="chapter_authoring-customization-guide" type="topic"><?ditaot usertext?>custom framework</xref>)</ph>.
+                Then open the <xref class="- topic/xref " href="the-document-type-dialog.dita#the-document-type-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type</uicontrol> configuration dialog box</xref> for that
+                specific framework, go to the <xref class="- topic/xref " href="document-type-templates-tab.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Templates</uicontrol> tab</xref>, and click the <image class="- topic/image " href="../img/Add16.png" placement="inline"/> button in the bottom-right corner to
+                add your new directory to the list. It is recommended that the reference be made
+                relative to the framework directory (for example,
+                  <filepath class="+ topic/ph sw-d/filepath ">${frameworkDir}/templates</filepath>). You can also remove any existing
+                entries in the list that aren't applicable or won't be used in your custom
+                framework. Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to close the configuration dialog box and
+                then <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">Apply</uicontrol> to save your
+                changes.</li>
+              <li class="- topic/li " id="li_x1t_bgk_54b"><b class="+ topic/ph hi-d/b ">Saving the new template in the Oxygen installation directory</b> - Save the new
+                template in the <filepath class="+ topic/ph sw-d/filepath ">templates</filepath> directory of the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> installation directory (<filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/templates</filepath>).
+                Document templates saved in this directory will appear in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Global
+                  templates</uicontrol> category in the <xref class="- topic/xref " href="new-dialog-sa.dita#new-dialog-sa" product="author developer editor" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> document wizard</xref>.</li>
+              <li class="- topic/li " id="li_y1t_bgk_54b"><b class="+ topic/ph hi-d/b ">Saving the new template in a custom directory</b> - Save the new template in
+                any directory of your choice and then add that directory to the list of templates in
+                the <xref class="- topic/xref " href="preferences-editor-document-templates.dita#preferences-editor-document-templates" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document Templates</uicontrol> preferences page</xref>. This
+                user-defined directory will appear in the <xref class="- topic/xref " href="new-dialog-sa.dita#new-dialog-sa" product="author developer editor" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> document wizard</xref> along with all the new document templates
+                that you save inside it. Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> or
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Apply</uicontrol> to save your changes.</li>
+            </ul><note class="- topic/note " id="note_z1t_bgk_54b" type="tip">If you want to create a new template for a binary file (e.g. a zip
+              archive), you need to add <i class="+ topic/ph hi-d/i ">.bin</i> to the end of the file name (for example,
+                <i class="+ topic/ph hi-d/i ">*.zip.bin</i> or <i class="+ topic/ph hi-d/i ">*.epub.bin</i>). Otherwise, the files will be treated as
+              XML/text documents and you will be prompted to choose the editor type.</note><note class="- topic/note " id="note_abt_bgk_54b" type="attention">The name that you use to save the template will
+      be the name that appears in the new document wizard, including capitalization, space, and
+      characters (for example, <filepath class="+ topic/ph sw-d/filepath ">My Custom Template1.xml</filepath> will appear in the new
+      file wizard as <b class="+ topic/ph hi-d/b ">My Custom Template1</b>). You can also configure the displayed name in a
+      properties file by following the procedure found in the <xref class="- topic/xref " href="customizing-templates.dita#customizing-templates/configure_the_displayed_names_for_document_templa" type="section"><?ditaot gentext?>How to Configure the Displayed Names for Document Templates</xref> section.</note></li>
+          <li class="- topic/li " id="li_bbt_bgk_54b">Open the new document wizard (<uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/New16.png" id="image_hy1_zdp_sr" placement="inline" product="author developer editor"/>New</uicontrol> toolbar
+            button or <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor">
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">File</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol>
+            </menucascade>) and you should see your custom template in the appropriate
+              folder.<note class="- topic/note " id="note_cbt_bgk_54b">For DITA templates, they will also appear in the dialog box for creating
+              new DITA topics<ph class="- topic/ph " product="author editor authorEclipse editorEclipse"> from the
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol></ph>, but if you <xref class="- topic/xref " href="customizing-templates.dita#customizing-templates" type="topic"><?ditaot usertext?>customize the
+                template</xref>, you need to set the <codeph class="+ topic/ph pr-d/codeph ">type</codeph> property to <b class="+ topic/ph hi-d/b ">dita</b>
+              in the corresponding properties file.</note></li>
+        </ol></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="creating-new-documents.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating New Documents and Templates</linktext></link><link class="- topic/link " format="dita" href="new-dialog-sa.dita" mapclass="- map/topicref " product="author developer editor json author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>New Document Wizard</linktext></link><link class="- topic/link " format="dita" href="customizing-templates.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing Document Templates</linktext></link></linkpool>
+      <link class="- topic/link " href="customizing-templates.dita#customizing-templates" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Customizing Document Templates</linktext></link>
+      <link class="- topic/link " href="sharing-templates.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Sharing Custom Document Templates</linktext></link>
+  </related-links>
+</topic>

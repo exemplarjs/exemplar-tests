@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="customizing-structure-insertion" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Customizing Text-to-Markup Shortcut Patterns</title>
+  <titlealts class="- topic/titlealts ">
+    <navtitle class="- topic/navtitle ">Text to Markup Shortcut Patterns</navtitle>
+  </titlealts>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Framework customization<indexterm class="- topic/indexterm ">Text to markup shortcut
+          patterns</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Text to markup shortcut patterns</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_zr1_dgk_54b">Some built-in frameworks include a configuration file that defines shortcut patterns that can
+      be used in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode to automatically insert a certain XML structure.
+      More specifically, the XML structure (fragment) automatically replaces a specific prefix
+      pattern. For example, if you are editing a DITA document using the built-in DITA framework,
+      entering a hyphen (<b class="+ topic/ph hi-d/b ">-</b>) followed by a space at the beginning of a paragraph would
+      automatically replace them with an unordered list element (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">ul</xmlelement>) with a
+      child list item element (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">li</xmlelement>). This is made possible by the
+        <term class="- topic/term ">AutoCorrect</term> mechanism in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.</p>
+    <p class="- topic/p " id="p_as1_dgk_54b">It is possible to customize the particular configuration file
+        (<filepath class="+ topic/ph sw-d/filepath ">structureAutocorrect.xml</filepath>) to define your own markup insertion shortcut
+      patterns by following these steps:<ol class="- topic/ol " id="ol_js3_4k5_kq">
+        <li class="- topic/li " id="li_bs1_dgk_54b">Create a new <filepath class="+ topic/ph sw-d/filepath ">resources</filepath> folder (if it does not already exist) in the
+            <filepath class="+ topic/ph sw-d/filepath ">frameworks</filepath> directory for the particular document type (for example,
+            <filepath class="+ topic/ph sw-d/filepath ">OXYGEN_INSTALL_DIR/frameworks/dita/resources</filepath>).</li>
+        <li class="- topic/li " id="li_cs1_dgk_54b"><ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>Open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and go to
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type Association</uicontrol>. Select the particular document type,
+          click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit</uicontrol> button, and in the <xref class="- topic/xref " href="document-type-classpath-tab.dita#document-type-classpath-tab" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Classpath</uicontrol> tab</xref> add a link to that
+            <filepath class="+ topic/ph sw-d/filepath ">resources</filepath> folder (if it does not already exist).</li>
+        <li class="- topic/li " id="li_ds1_dgk_54b">Create a new <filepath class="+ topic/ph sw-d/filepath ">structureAutocorrect.xml</filepath> file or edit an existing one
+          (this file already exists in the <filepath class="+ topic/ph sw-d/filepath ">resources</filepath> folder of particular
+          document types and you can use an existing file as a starting point for your
+          customization).</li>
+        <li class="- topic/li " id="li_es1_dgk_54b">
+          <p class="- topic/p " id="p_fs1_dgk_54b">Make the appropriate changes to your <filepath class="+ topic/ph sw-d/filepath ">structureAutocorrect.xml</filepath>
+            file. The file should look like
+            this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_gs1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;structure-autocorrect&gt;
+  &lt;!-- Unordered lists --&gt;
+  &lt;prefix-replacement prefix="-"&gt;
+    &lt;ul&gt;&lt;li/&gt;&lt;/ul&gt;
+  &lt;/prefix-replacement&gt;  
+  &lt;!-- Ordered lists --&gt;
+  &lt;prefix-replacement prefix="1."&gt;
+    &lt;ol&gt;&lt;li/&gt;&lt;/ol&gt;
+  &lt;/prefix-replacement&gt;  
+  &lt;!-- Code block --&gt;  
+  &lt;prefix-replacement prefix="```"&gt;
+    &lt;codeblock/&gt;
+  &lt;/prefix-replacement&gt;
+&lt;/structure-autocorrect&gt; </codeblock></p>
+          <p class="- topic/p " id="p_hs1_dgk_54b">Using this example, when a user enters one of the defined prefixes at the start of an
+            element that allows the corresponding fragment, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will
+            automatically replace the prefix with its corresponding fragment. For example, entering
+            a hyphen (<b class="+ topic/ph hi-d/b ">-</b>) at the beginning of a paragraph followed by a space would
+            automatically replace them with an unordered list element (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">ul</xmlelement>)
+            with a child list item element (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">li</xmlelement>). Any subsequently added
+            content would be placed inside the first node/element that does not have a child
+            node/element (in this example, the cursor would be placed in the first
+              <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">li</xmlelement> element).</p>
+        </li>
+        <li class="- topic/li " id="li_is1_dgk_54b">Save the file in the <filepath class="+ topic/ph sw-d/filepath ">resources</filepath> folder for the particular document
+          type, using the fixed name: <filepath class="+ topic/ph sw-d/filepath ">structureAutocorrect.xml</filepath> (for example,
+            <filepath class="+ topic/ph sw-d/filepath ">OXYGEN_INSTALL_DIR/frameworks/dita/resources/structureAutocorrect.xml</filepath>).</li>
+        <li class="- topic/li " id="li_js1_dgk_54b">Restart the application and open a document for your particular framework to test your
+            customization.<note class="- topic/note " id="note_ks1_dgk_54b">Once the file is created, changes that you make to it are processed
+            by <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> when you press the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Reload16.png" id="image_zr1_xwc_mkb" placement="inline"/> Reload</uicontrol> toolbar
+            button.</note></li>
+      </ol></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-configuring-author-from-framework.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing the Author Mode Editing Experience for a Framework</linktext></link></linkpool></related-links></topic><?oxy_options track_changes="on"?>

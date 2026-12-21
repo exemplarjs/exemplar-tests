@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="SVG-documents" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Editing SVG Files</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">SVG files</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_ush_cgk_54b"><i class="+ topic/ph hi-d/i ">SVG</i> (Scalable Vector Graphics) is a platform for two-dimensional graphics. It has two
+      parts: an XML-based file format and a programming API for graphical applications. Some of the
+      key features include support for shapes, text, and embedded raster graphics with many painting
+      styles, scripting through languages such as <i class="+ topic/ph hi-d/i ">ECMAScript</i>, and support for animation.</p>
+    <p class="- topic/p " id="p_vsh_cgk_54b">SVG is a vendor-neutral, open standard that has important industry support. Companies such as
+      Adobe, Apple, and IBM have contributed to its W3C specifications. Many documentation <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">frameworks</term></xref> (including DocBook) have
+      support for SVG by defining the graphics directly in the document.</p>
+    <p class="- topic/p " id="p_wsh_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> adds SVG support by using the <xref class="- topic/xref " format="html" href="http://xml.apache.org/batik/" scope="external"><?ditaot usertext?>Batik distribution</xref>
+      package (an open source project developed by the Apache Software Foundation) and the <xref class="- topic/xref " href="using-XML-Catalogs.dita" type="topic"><?ditaot usertext?>default <term class="- topic/term ">XML Catalog</term></xref> resolves the SVG
+        DTD.<note class="- topic/note " id="note_xsh_cgk_54b">Batik partially supports SVG 1.1. For a detailed list of supported elements,
+        attributes, and properties, see the <xref class="- topic/xref " format="html" href="http://xmlgraphics.apache.org/batik/status.html" scope="external"><?ditaot usertext?>Batik Implementation Status</xref> page.</note></p>
+    <section class="- topic/section " id="how_to_render_svg_images_that_use_java_scripting">
+      <title class="- topic/title ">How to Render SVG Images that Use Java Scripting</title>
+      <ol class="- topic/ol " id="ol_ysh_cgk_54b">
+        <li class="- topic/li " id="li_zsh_cgk_54b">Copy the <filepath class="+ topic/ph sw-d/filepath ">js.jar</filepath> library from the <xref class="- topic/xref " format="html" href="http://xml.apache.org/batik/" scope="external"><?ditaot usertext?>Batik
+            distribution</xref> into the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+          <filepath class="+ topic/ph sw-d/filepath ">lib</filepath> folder.</li>
+        <li class="- topic/li " id="li_ath_cgk_54b">Restart the application.</li>
+      </ol>
+    </section>
+    <section class="- topic/section " id="svg_12_rendering_issues">
+      <title class="- topic/title ">SVG 1.2 Rendering Issues</title>
+      <p class="- topic/p " id="p_bth_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> uses the <i class="+ topic/ph hi-d/i ">Apache Batik</i> open source library to render SVG
+        images and it only has partial support for SVG 1.2. For more information, see <xref class="- topic/xref " format="html" href="http://xmlgraphics.apache.org/batik/dev/svg12.html" scope="external"/>. </p>
+      <p class="- topic/p " id="p_cth_cgk_54b">This partial support could lead to some rendering issues in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>. For
+        example, if you are using the <term class="- topic/term ">Inkscape</term> SVG editor, it is possible for it to
+        save the SVG as 1.1, while using SVG 1.2 elements (such as <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">flowRoot</xmlelement>) inside
+        it. This means that the image will not be properly rendered inside the application.<note class="- topic/note " id="note_dth_cgk_54b" product="author editor authorEclipse editorEclipse">SVG images shown in the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> visual editing mode are rendered as static images, without
+          support for animations and JavaScript.</note></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="editing-documents.dita" mapclass="- map/topicref bookmap/chapter " product="author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing Supported Document Types</linktext><?ditaot usershortdesc?><desc class="- topic/desc "> Details about the various types of supported documents and their unique editing
+        features</desc></link><link class="- topic/link " format="dita" href="editing-schematron-quick-fixes.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing Schematron Quick Fixes</linktext></link><link class="- topic/link " format="dita" href="edit-html-documents.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing HTML Documents</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="the-standalone-svg-viewer.dita" mapclass="- map/topicref " product="author editor developer author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Standalone SVG Viewer</linktext></link><link class="- topic/link " format="dita" href="preview-result-pane.dita" mapclass="- map/topicref " product="author editor developer author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Integrated SVG Viewer in the Results Panel</linktext></link></linkpool></linkpool></related-links></topic>

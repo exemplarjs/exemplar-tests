@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="svn-externals-property" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">svn:externals Property</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_asj_dgk_54b">The <codeph class="+ topic/ph pr-d/codeph ">svn:externals</codeph> property can be set on a folder or a file. In the first
+      case, it stores <xref class="- topic/xref " href="working-copy-menu.dita#working-copy-menu/working-copy-new-menu-item" type="dlentry"><?ditaot usertext?>the URL of a
+        folder from another repository</xref>. </p>
+    <p class="- topic/p " id="p_bsj_dgk_54b">In the second case, it stores the URL of a file from another repository. The external file
+      will be added into the working copy as a versioned item. There are a few differences between
+      directory and external file: </p>
+    <ul class="- topic/ul " id="ul_csj_dgk_54b">
+      <li class="- topic/li " id="li_dsj_dgk_54b">The path to the external file must be in a working copy that is already checked out. While
+        external directories can place the external directory at any depth and it will create any
+        intermediate directories, external files must be placed into a working copy that is already
+        checked out.</li>
+      <li class="- topic/li " id="li_esj_dgk_54b">The external file URL must be in the same repository as the URL that the external file
+        will be inserted into (inter-repository external files are not supported).</li>
+      <li class="- topic/li " id="li_fsj_dgk_54b">While commits do not descend into an external directory, a commit in a directory
+        containing an external file will commit any modifications to the external file.</li>
+    </ul>
+    <p class="- topic/p " id="p_gsj_dgk_54b">The difference between a normal versioned file and an external file is that external files
+      cannot be moved or deleted (the <codeph class="+ topic/ph pr-d/codeph ">svn:externals</codeph> property must be modified
+      instead. However, external files can be copied). </p>
+    <p class="- topic/p " id="p_hsj_dgk_54b">An external file is displayed as an X in the switched status column.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="properties-view.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Properties View</linktext></link><link class="- topic/link " format="dita" href="properties-toolbar.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Toolbar / Contextual Menu</linktext></link></linkpool></related-links></topic>

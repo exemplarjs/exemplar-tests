@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="integrate-google-search-whresponsive" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Integrate Google Search in WebHelp Responsive Output</title>
+  
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive<indexterm class="- topic/indexterm ">Google Search</indexterm></indexterm>
+        
+      </keywords>
+      <keywords class="- topic/keywords ">
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_el4_cgk_54b">It is possible to integrate the <term class="- topic/term ">Google Search Engine</term> into your <b class="+ topic/ph hi-d/b ">WebHelp
+        Responsive</b> output and you can specify where you want the results to appear in your
+      WebHelp page.</p>
+    <section class="- topic/section " id="using_a_script_outside_of_oxygen_xml_editorauthor">
+      <title class="- topic/title ">Using a Publishing Template</title>
+      <p class="- topic/p " id="p_fl4_cgk_54b">To integrate the <term class="- topic/term ">Google Search Engine</term> into your WebHelp Responsive output
+        using an <xref class="- topic/xref " collection-type="sequence" href="whr-publishing-template-2.dita" keyref="wh-publishing-template" type="topic"><?ditaot usertext?><term class="- topic/term ">Oxygen Publishing
+          Template</term></xref>, follow this procedure:<ol class="- topic/ol " id="ol_gl4_cgk_54b">
+          <li class="- topic/li " id="li_hl4_cgk_54b">Go to the <xref class="- topic/xref " format="html" href="https://cse.google.com/cse/" scope="external"><?ditaot usertext?>Google Custom Search Engine page</xref> using your Google account.</li>
+          <li class="- topic/li " id="li_il4_cgk_54b">Select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Create a custom search engine</uicontrol> button.</li>
+          <li class="- topic/li " id="li_jl4_cgk_54b">Follow the on-screen instructions to create a search engine component for your
+              site.<note class="- topic/note " id="note_kl4_cgk_54b" type="important">For the <uicontrol class="+ topic/ph ui-d/uicontrol ">Layout</uicontrol>, you must select
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Results only</uicontrol> for the <term class="- topic/term ">Google Search Engine</term> to
+              work with <b class="+ topic/ph hi-d/b ">Oxygen XML WebHelp Responsive</b>.</note></li>
+          <li class="- topic/li " id="li_ll4_cgk_54b">At the end of this process you should obtain a code snippet that
+            looks like
+            this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ml4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;script async src="https://cse.google.com/cse.js?cx=xxxxxxxxxxxxxxx"&gt;&lt;/script&gt;
+&lt;div class="gcse-searchresults-only"&gt;&lt;/div&gt;</codeblock></li>
+          <li class="- topic/li " id="li_nl4_cgk_54b">Create a folder named <filepath class="+ topic/ph sw-d/filepath ">html-fragments</filepath>, and in
+            that folder, create a file named <filepath class="+ topic/ph sw-d/filepath ">google-script.html</filepath>.</li>
+          <li class="- topic/li ">Inside <filepath class="+ topic/ph sw-d/filepath ">google-script.html</filepath>, add only the
+              <codeph class="+ topic/ph pr-d/codeph ">&lt;script&gt;</codeph> element. The file should look like
+            this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_fyw_gcj_fdc" outputclass="language-xml" xml:space="preserve">&lt;script async src="https://cse.google.com/cse.js?cx=xxxxxxxxxxxxxxx"&gt;&lt;/script&gt;</codeblock></li>
+          <li class="- topic/li ">In the <filepath class="+ topic/ph sw-d/filepath ">html-fragments</filepath> folder, create another file named
+              <filepath class="+ topic/ph sw-d/filepath ">google-results.html</filepath>.</li>
+          <li class="- topic/li ">Inside <i class="+ topic/ph hi-d/i ">google-results.html</i>, add only the <i class="+ topic/ph hi-d/i ">&lt;div&gt;</i> element and include
+            the <codeph class="+ topic/ph pr-d/codeph ">data-autoSearchOnLoad="true" data-queryParameterName="searchQuery"</codeph>
+            attributes. The file should look like
+              this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xt3_lcj_fdc" outputclass="language-xml" xml:space="preserve">&lt;div class="gcse-searchresults-only" data-autoSearchOnLoad="true" 
+  data-queryParameterName="searchQuery"&gt;&lt;/div&gt;</codeblock><note class="- topic/note " id="note_mgc_ncj_fdc">For more information about other supported attributes, see <xref class="- topic/xref " format="html" href="https://developers.google.com/custom-search/docs/element#supported_attributes" scope="external"><?ditaot usertext?>Google Custom Search: Supported
+              Attributes</xref>.</note></li>
+          <li class="- topic/li " id="li_ol4_cgk_54b">Open the <xref class="- topic/xref " href="whr_publishing_template_contents.dita#template_descritpor_file" type="topic"><?ditaot usertext?>template
+              descriptor file</xref> associated with your publishing template and add the
+              <codeph class="+ topic/ph pr-d/codeph ">webhelp.google.search.script</codeph> parameter in the parameters section,
+            setting its value to reference <filepath class="+ topic/ph sw-d/filepath ">google-script.html</filepath>. Then add the
+              <codeph class="+ topic/ph pr-d/codeph ">webhelp.google.search.results</codeph> parameter, with its value set to
+              <filepath class="+ topic/ph sw-d/filepath ">google-results.html</filepath>.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_pl4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+  ...
+  &lt;webhelp&gt;
+    ...                
+    &lt;parameters&gt;
+    ...
+    &lt;parameter 
+      name="webhelp.google.search.script" 
+      value="html-fragments/google-script.html"
+      type="filePath"/&gt;
+    &lt;parameter 
+      name="webhelp.google.search.results" 
+      value="html-fragments/google-results.html"
+      type="filePath"/&gt;
+    &lt;/parameters&gt;
+  &lt;/webhelp&gt;
+&lt;/publishing-template&gt;</codeblock></li>
+          <li class="- topic/li " id="li_ul4_cgk_54b">Open the <term class="- topic/term ">DITA Map WebHelp Responsive</term> transformation scenario.</li>
+          <li class="- topic/li " id="li_vl4_cgk_54b">Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Choose Custom Publishing Template</uicontrol> link and select
+            your template.</li>
+          <li class="- topic/li " id="li_wl4_cgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to save the changes to the transformation
+            scenario.</li>
+          <li class="- topic/li " id="li_xl4_cgk_54b">Run the transformation scenario.<note class="- topic/note " id="note_vxk_vcj_fdc" type="important">The Google search feature will not work locally, it must be deployed
+              on an HTTP server.</note></li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="using_oxygen_xml_editorauthor">
+      <title class="- topic/title ">Using a Transformation Scenario in Oxygen XML Editor/Author</title>
+      <p class="- topic/p " id="p_yl4_cgk_54b">To integrate the <term class="- topic/term ">Google Search Engine</term> into your WebHelp Responsive output
+        using a transformation scenario from within <b class="+ topic/ph hi-d/b ">Oxygen XML Editor/Author</b>, follow this procedure:<ol class="- topic/ol " id="ol_zl4_cgk_54b">
+          <li class="- topic/li " id="li_am4_cgk_54b">Go to the <xref class="- topic/xref " format="html" href="https://cse.google.com/cse/" scope="external"><?ditaot usertext?>Google Custom Search Engine page</xref> using your Google account.</li>
+          <li class="- topic/li " id="li_bm4_cgk_54b">Select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Create a custom search engine</uicontrol> button.</li>
+          <li class="- topic/li " id="li_cm4_cgk_54b">Follow the on-screen instructions to create a search engine for your site.<note class="- topic/note " id="note_dm4_cgk_54b" type="important">For the <uicontrol class="+ topic/ph ui-d/uicontrol ">Layout</uicontrol>, you must select
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Results only</uicontrol> for the <term class="- topic/term ">Google Search Engine</term> to
+              work with <b class="+ topic/ph hi-d/b ">Oxygen XML WebHelp Responsive</b>.</note></li>
+          <li class="- topic/li " id="li_em4_cgk_54b">At the end of this process you should obtain a code snippet that
+            looks like
+            this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_fm4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;script async src="https://cse.google.com/cse.js?cx=xxxxxxxxxxxxxxx"&gt;&lt;/script&gt;
+&lt;div class="gcse-searchresults-only"&gt;&lt;/div&gt;</codeblock></li>
+          <li class="- topic/li ">Create a file named <filepath class="+ topic/ph sw-d/filepath ">google-script.html</filepath>, and add only the
+              <codeph class="+ topic/ph pr-d/codeph ">&lt;script&gt;</codeph> element. The file should look like
+            this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_iqn_ndj_fdc" outputclass="language-xml" xml:space="preserve">&lt;script async src="https://cse.google.com/cse.js?cx=xxxxxxxxxxxxxxx"&gt;&lt;/script&gt;</codeblock></li>
+          <li class="- topic/li ">Create a file named <filepath class="+ topic/ph sw-d/filepath ">google-results.html</filepath>, add only the
+              <i class="+ topic/ph hi-d/i ">&lt;div&gt;</i> element and include the <codeph class="+ topic/ph pr-d/codeph ">data-autoSearchOnLoad="true"
+              data-queryParameterName="searchQuery"</codeph> attributes. The file should look like
+              this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_g4j_rdj_fdc" outputclass="language-xml" xml:space="preserve">&lt;div class="gcse-searchresults-only" data-autoSearchOnLoad="true" 
+  data-queryParameterName="searchQuery"&gt;&lt;/div&gt;</codeblock><note class="- topic/note " id="note_jdr_22j_fdc">For more information about other supported attributes, see <xref class="- topic/xref " format="html" href="https://developers.google.com/custom-search/docs/element#supported_attributes" scope="external"><?ditaot usertext?>Google Custom Search: Supported
+              Attributes</xref>.</note></li>
+          <li class="- topic/li " id="li_hm4_cgk_54b">Edit the <term class="- topic/term ">DITA Map WebHelp Responsive</term> transformation scenario and choose a
+              <i class="+ topic/ph hi-d/i ">template</i>.</li>
+          <li class="- topic/li " id="li_im4_cgk_54b">Switch to the <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab and edit the
+              <codeph class="+ topic/ph pr-d/codeph ">webhelp.google.search.script</codeph> parameter to reference the
+              <filepath class="+ topic/ph sw-d/filepath ">google-script.html</filepath> file. Then edit the
+              <codeph class="+ topic/ph pr-d/codeph ">webhelp.google.search.results</codeph> parameter to reference the
+              <filepath class="+ topic/ph sw-d/filepath ">google-results.html</filepath> file.</li>
+          <li class="- topic/li " id="li_nm4_cgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">Ok</uicontrol> and run the transformation
+              scenario.<note class="- topic/note " id="note_vn3_g2j_fdc" type="important">The Google search feature will
+              not work locally, it must be deployed on an HTTP server.</note></li>
+        </ol></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr_searching.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Searching the Output</linktext></link></linkpool></related-links></topic>

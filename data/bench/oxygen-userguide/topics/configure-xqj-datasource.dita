@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Task//EN?><?doctype-system task.dtd?><task xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic task/task " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="configure-xqj-datasource" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Configure an XQJ Data Source</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <taskbody class="- topic/body task/taskbody ">
+    <context class="- topic/section task/context ">
+      <p class="- topic/p " id="p_tdy_cgk_54b">Any transformer that offers an XQJ API implementation can be used when
+        validating XQuery or transforming XML documents.</p>
+    </context>
+    <steps class="- topic/ol task/steps ">
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">If your XQJ Implementation is native, make sure the directory containing the native
+          libraries of the engine is added to your system environment variables: to <b class="+ topic/ph hi-d/b ">PATH</b> - on
+          Windows, to <b class="+ topic/ph hi-d/b ">LD_LIBRARY_PATH</b> - on Linux, or to <b class="+ topic/ph hi-d/b ">DYLD_LIBRARY_PATH</b> - on macOS.
+          Restart <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> after configuring the environment variables.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd "><ph class="- topic/ph "><ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>Open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and
+        go to <uicontrol class="+ topic/ph ui-d/uicontrol ">Data Sources</uicontrol>.</ph></cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd "><ph class="- topic/ph ">Click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Add16.png" placement="inline"/>New</uicontrol>
+        button in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Data Sources</uicontrol> panel.</ph></cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd "><ph class="- topic/ph ">Enter a unique name for the data source.</ph></cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Select <uicontrol class="+ topic/ph ui-d/uicontrol ">XQuery API for Java (XQJ)</uicontrol> in the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Type</uicontrol> combo box.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Add</uicontrol> button to add XQJ API-specific files.</cmd>
+        <info class="- topic/itemgroup task/info ">You can manage the driver files using the <uicontrol class="+ topic/ph ui-d/uicontrol ">Add</uicontrol>,
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Remove</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Detect</uicontrol>, and
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Stop</uicontrol> buttons.</info>
+        <stepresult class="- topic/itemgroup task/stepresult "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> detects any implementation of
+            <term class="- topic/term ">javax.xml.xquery.XQDataSource</term> and presents it in <uicontrol class="+ topic/ph ui-d/uicontrol ">Driver
+            class</uicontrol> field.</stepresult>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Select the most suited driver in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Driver class</uicontrol> combo
+          box.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd "><ph class="- topic/ph ">Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> button to finish the data source
+        configuration.</ph></cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Continue on to <xref class="- topic/xref " href="configure-xqj-connection.dita#configure-xqj-connection" type="task"><?ditaot usertext?>configure the XQJ connection</xref>.</cmd>
+      </step>
+    </steps>
+  </taskbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="xquery-execution-basex.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse editor editorEclipse author authorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Base X XQJ Connection</linktext></link><link class="- topic/link " format="dita" href="configure-xqj-connection.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse editor editorEclipse author authorEclipse developer developerEclipse" role="next" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Configure an XQJ Connection</linktext></link></linkpool></related-links></task>

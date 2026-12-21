@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Task//EN?><?doctype-system task.dtd?><task xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic task/task " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="executing-sql-statements" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Executing SQL Statements</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+    <taskbody class="- topic/body task/taskbody ">
+        <context class="- topic/section task/context ">
+      <p class="- topic/p " id="p_vky_cgk_54b">The steps for executing an SQL statement on a relational database are as follows:</p>
+    </context>
+        <steps class="- topic/ol task/steps ">
+            <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Configure a <xref class="- topic/xref " href="transformation-scenario.dita" type="concept"><?ditaot usertext?>transformation scenario</xref>
+          using the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/TransformConfig16.png" id="image_qxr_1wv_sr" placement="inline"/>Configure Transformation Scenario(s)</uicontrol> action from the toolbar or the
+            <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Document</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Transformation</uicontrol>
+          </menucascade> menu.</cmd>
+        <info class="- topic/itemgroup task/info ">A SQL transformation scenario needs a database connection. You can configure a
+          connection using the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Options16.png" placement="inline"/>Preferences</uicontrol> button from the SQL transformation dialog box.</info>
+        <stepresult class="- topic/itemgroup task/stepresult ">The dialog box contains the list of existing scenarios that apply to SQL
+          documents.</stepresult>
+      </step>
+            <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Set parameter values for SQL placeholders using the <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol>
+          button from the SQL transformation dialog box.</cmd>
+        <info class="- topic/itemgroup task/info ">For example, in <codeph class="+ topic/ph pr-d/codeph ">SELECT * FROM `test`.`department` where DEPT = ? or DEPTNAME =
+            ?</codeph> the two parameters can be configured for the place holders (?) in the
+          transformation scenario.<p class="- topic/p " id="p_wky_cgk_54b">When the SQL statement is executed, the first placeholder is
+            replaced with the value set for the first parameter in the scenario, the second
+            placeholder is replaced by the second parameter value, and so on.<note class="- topic/note " id="note_xky_cgk_54b" type="restriction">When a stored procedure is called in an SQL statement executed on
+              an SQL Server database, mixing inline parameter values with values specified using
+              the <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> button of the scenario dialog box is not
+              recommended. This is due to a limitation of the SQL Server driver for Java
+              applications. An example of stored procedure that is not recommended: <codeph class="+ topic/ph pr-d/codeph ">call
+                dbo.Test(22, ?)</codeph>.</note></p></info>
+      </step>
+            <step class="- topic/li task/step ">
+                <cmd class="- topic/ph task/cmd ">Execute the SQL scenario by clicking the <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> or
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Apply associated</uicontrol> button.</cmd>
+                <stepresult class="- topic/itemgroup task/stepresult ">
+                    <p class="- topic/p " id="p_yky_cgk_54b">The result of a SQL transformation is <xref class="- topic/xref " format="dita" href="results-view.dita#results-view" type="topic"><?ditaot usertext?>displayed in a
+              view</xref> at the bottom of the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> window.</p>
+                </stepresult>
+            </step>
+            <step class="- topic/li task/step ">
+                <cmd class="- topic/ph task/cmd ">View more complex return values of the SQL transformation in a separate editor
+                    panel.</cmd>
+                <info class="- topic/itemgroup task/info ">A more complex value returned by the SQL query (for example, an <i class="+ topic/ph hi-d/i ">XMLTYPE</i>
+          or <i class="+ topic/ph hi-d/i ">CLOB</i> value) cannot be displayed entirely in the result table.</info>
+                <substeps class="- topic/ol task/substeps ">
+                    <substep class="- topic/li task/substep ">
+            <cmd class="- topic/ph task/cmd ">Right-click the cell containing the complex value.</cmd>
+          </substep>
+                    <substep class="- topic/li task/substep ">
+                        <cmd class="- topic/ph task/cmd ">Select the action <uicontrol class="+ topic/ph ui-d/uicontrol ">Copy cell</uicontrol> from the contextual
+              menu.</cmd>
+                        <stepresult class="- topic/itemgroup task/stepresult ">The action copies the value in the clipboard.</stepresult>
+                    </substep>
+                    <substep class="- topic/li task/substep ">
+                        <cmd class="- topic/ph task/cmd ">Paste the value into an appropriate editor.</cmd>
+            <info class="- topic/itemgroup task/info ">For example, you can paste the value in an opened XQuery editor panel of <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.</info>
+                    </substep>
+                </substeps>
+            </step>
+        </steps>
+    </taskbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="relational-sql-execution-support.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse editor editorEclipse author authorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>SQL Execution Support</linktext></link><link class="- topic/link " format="dita" href="sql-validation.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse editor editorEclipse author authorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>SQL Validation</linktext></link></linkpool></related-links></task>

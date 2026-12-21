@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="configuring-xml-node-renderer-customizer" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Customizing XML Node Rendering</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Framework customization<indexterm class="- topic/indexterm ">Extensions<indexterm class="- topic/indexterm ">XML Node Renderer
+              Customizer</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_b4b_dgk_54b">You can use this API extension to customize the way an XML node is rendered in the <xref class="- topic/xref " href="outliner-view.dita#outliner-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Outline</uicontrol>
+        view</xref> in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, <xref class="- topic/xref " href="author-editing-markup.dita#author-editing-markup/using_the_breadcrumb_in_author_mode" type="section"><?ditaot usertext?>breadcrumb navigation bar</xref> in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, <xref class="- topic/xref " href="outliner-view.dita#outliner-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Outline</uicontrol> view</xref> in
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> mode, <xref class="- topic/xref " href="../glossary/content-completion-assistant.dita" keyref="glossentry_content-completion-assistant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Content Completion Assistant</term></xref> window, or <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>
+        view</xref>.<note class="- topic/note " id="note_c4b_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> uses <i class="+ topic/ph hi-d/i ">XMLNodeRendererCustomizer</i>
+        implementations for the following <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">frameworks</term></xref>: DITA, DITA Map, DocBook 4, DocBook 5, TEI, XHTML, XSLT,
+        and XML Schema.</note></p>
+    <p class="- topic/p " id="p_d4b_dgk_54b">There are two methods to provide an implementation of <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/exml/workspace/api/node/customizer/XMLNodeRendererCustomizer.html" keyref="url_XMLNodeRendererCustomizer" product="author editor authorEclipse editorEclipse" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">ro.sync.exml.workspace.api.node.customizer.XMLNodeRendererCustomizer</i></xref>:<ul class="- topic/ul " id="ul_e4b_dgk_54b">
+        <li class="- topic/li " id="li_f4b_dgk_54b">As a part of a bundle, returning it from the <i class="+ topic/ph hi-d/i ">createXMLNodeCustomizer()</i> method of
+          the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/index.html" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">ExtensionsBundle</i></xref> associated with your
+          document type in the <xref class="- topic/xref " href="the-document-type-dialog.dita#the-document-type-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document type</uicontrol> configuration dialog box</xref>
+            (<uicontrol class="+ topic/ph ui-d/uicontrol ">Extensions bundle</uicontrol> field in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Extensions</uicontrol>
+          tab).</li>
+        <li class="- topic/li " id="li_g4b_dgk_54b">As an individual extension, associated with your document type in the <xref class="- topic/xref " href="the-document-type-dialog.dita#the-document-type-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document
+              type</uicontrol> configuration dialog box</xref> (<uicontrol class="+ topic/ph ui-d/uicontrol ">XML node renderer
+            customizer</uicontrol> field in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Individual extensions</uicontrol> section
+          of the <uicontrol class="+ topic/ph ui-d/uicontrol ">Extensions</uicontrol> tab).</li>
+      </ul></p>
+    <section class="- topic/section " id="support_for_retinahidpi_displays">
+      <title class="- topic/title ">Support for Retina/HiDPI Displays</title>
+      <p class="- topic/p " id="p_h4b_dgk_54b">To support Retina or HiDPI displays, the icons provided by the
+          <i class="+ topic/ph hi-d/i ">XMLNodeRendererCustomizer</i> should be backed up by a copy of larger size using the
+        proper <xref class="- topic/xref " href="using-retina-hidpi-images.dita#using-retina-hidpi-images/retina-naming-convention-section" type="section"><?ditaot usertext?>Retina/HiDPI naming convention</xref>.</p>
+      <p class="- topic/p " id="p_i4b_dgk_54b">For example, for the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">title</xmlelement> element, if the
+          <i class="+ topic/ph hi-d/i ">XMLNodeRendererCustomizer</i> returns the path
+          <filepath class="+ topic/ph sw-d/filepath ">${framework}/images/myImg.png</filepath>, then to support Retina images with a
+        scaling factor of 2, an extra file (<filepath class="+ topic/ph sw-d/filepath ">myImg@2x.png</filepath>)should be added to the
+        same images directory (<filepath class="+ topic/ph sw-d/filepath ">${framework}/images/myImg@2x.png</filepath>). If the higher
+        resolution icon (the <i class="+ topic/ph hi-d/i ">@2x</i> file) does not exist, the <i class="+ topic/ph hi-d/i ">normal</i> icon is scaled and
+        used instead.</p>
+      <p class="- topic/p " id="p_j4b_dgk_54b">For more information about using Retina/HiDPI images, refer to the <xref class="- topic/xref " href="using-retina-hidpi-images.dita#using-retina-hidpi-images" type="topic"><?ditaot usertext?>Using Retina/HiDPI Images
+          in Author Mode</xref> section.</p>
+    </section>
+    <note class="- topic/note " id="note_k4b_dgk_54b">The complete source code for <term class="- topic/term ">framework</term> customization
+      examples can be found in the <b class="+ topic/ph hi-d/b ">oxygen-sample-framework</b> module of the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_sdk.html" scope="external"><?ditaot usertext?>Oxygen
+        SDK</xref>, available as a Maven archetype <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/developer.html" scope="external"><?ditaot usertext?>on the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> website</xref>. </note>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="customize-author-mode-with-sdk.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Framework Java Extensibility Guide</linktext></link><link class="- topic/link " format="dita" href="dg-author-link-target-reference-finder.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing the Link Target Reference Finder</linktext></link><link class="- topic/link " format="dita" href="dg-java-api.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing Author Operations</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="rendering-elements-cc-author.dita#rendering-elements-cc-author" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Customizing the Rendering of Elements</linktext></link>
+      <link class="- topic/link " href="adding-retina-hidpi-images-framework.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Using Retina/HiDPI Icons for the Actions from a Framework</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

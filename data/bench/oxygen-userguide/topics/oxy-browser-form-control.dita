@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="oxy-browser-form-control" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Browser Form Control</title>
+  <shortdesc class="- topic/shortdesc ">The <codeph class="+ topic/ph pr-d/codeph ">oxy_browser</codeph> built-in form control is used for providing a
+    mechanism to integrate HTML frames or interact with SVG documents directly in the
+      <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode editor. It can also be used to load HTML that executes
+    JavaScript and from that JavaScript you can access the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+    workspace.</shortdesc>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">CSS extensions<indexterm class="- topic/indexterm ">Form
+          Controls<indexterm class="- topic/indexterm ">Browser</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Form Controls<indexterm class="- topic/indexterm ">Browser</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Form Controls <indexterm class="- topic/indexterm ">Render HTML frames</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Form Controls <indexterm class="- topic/indexterm ">Render SVG</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_lmd_dgk_54b">The <codeph class="+ topic/ph pr-d/codeph ">oxy_browser</codeph> form control supports the following properties:</p>
+    <ul class="- topic/ul " id="ul_mmd_dgk_54b">
+      <li class="- topic/li " id="li_nmd_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">href</uicontrol> - The absolute or relative location of
+          a resource.</ph> This property is
+        mandatory. Relative values are resolved relative to the CSS. If you have media resources
+        relative to the XML document, you can specify their paths like
+        this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_omd_dgk_54b" outputclass="language-css" xml:space="preserve">oxy_browser(href, oxy_url(oxy_base-uri(), 'ex.svg')), width, 50%, height, 50%)</codeblock></li>
+      <li class="- topic/li " id="li_pmd_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">width</uicontrol> - Specifies the width of the
+          content area using relative (<codeph class="+ topic/ph pr-d/codeph ">em</codeph>, <codeph class="+ topic/ph pr-d/codeph ">ex</codeph>), absolute
+            (<codeph class="+ topic/ph pr-d/codeph ">in</codeph>, <codeph class="+ topic/ph pr-d/codeph ">cm</codeph>, <codeph class="+ topic/ph pr-d/codeph ">mm</codeph>, <codeph class="+ topic/ph pr-d/codeph ">pt</codeph>,
+            <codeph class="+ topic/ph pr-d/codeph ">pc</codeph>, <codeph class="+ topic/ph pr-d/codeph ">px</codeph>), and percentage (followed by the
+            <codeph class="+ topic/ph pr-d/codeph ">%</codeph> character) length units.</ph></li>
+      <li class="- topic/li " id="li_qmd_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">height</uicontrol> - Specifies the height of the form
+          control area using relative (<codeph class="+ topic/ph pr-d/codeph ">em</codeph>, <codeph class="+ topic/ph pr-d/codeph ">ex</codeph>), absolute
+            (<codeph class="+ topic/ph pr-d/codeph ">in</codeph>, <codeph class="+ topic/ph pr-d/codeph ">cm</codeph>, <codeph class="+ topic/ph pr-d/codeph ">mm</codeph>, <codeph class="+ topic/ph pr-d/codeph ">pt</codeph>,
+            <codeph class="+ topic/ph pr-d/codeph ">pc</codeph>, <codeph class="+ topic/ph pr-d/codeph ">px</codeph>), and percentage (followed by the
+            <codeph class="+ topic/ph pr-d/codeph ">%</codeph> character) length units.</ph></li>
+    </ul>
+    <p class="- topic/p " id="p_rmd_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: <term class="- topic/term ">oxy_browser</term> Form
+      Control</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_smd_dgk_54b" outputclass="language-css" xml:space="preserve">object {
+  content:
+    oxy_browser(
+      href, 'http://example.page',
+      width, 600px,
+      height, 400px);
+}</codeblock></p>
+    <note class="- topic/note " id="note_tmd_dgk_54b" type="tip">To insert a sample of the <codeph class="+ topic/ph pr-d/codeph ">oxy_browser</codeph> form control in a CSS
+      file <ph class="- topic/ph " product="author developer editor">(or LESS file)</ph>, invoke the <xref class="- topic/xref " href="../glossary/content-completion-assistant.dita" keyref="glossentry_content-completion-assistant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Content Completion
+        Assistant</term></xref> by pressing <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Ctrl +
+                Space</shortcut></uicontrol> and select the <image class="- topic/image " href="../img/CodeTemplates12.gif" id="image_fg1_12h_5r" placement="inline"/>
+      <codeph class="+ topic/ph pr-d/codeph ">oxy_browser</codeph> code template.<p class="- topic/p " id="p_umd_dgk_54b"><ph class="- topic/ph ">To see more detailed examples and more information about how form
+        controls work in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, see the sample files in the following directory:
+            <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/samples/form-controls</filepath>.</ph></p></note>
+    <section class="- topic/section " id="interacting_with_the_workspace">
+      <title class="- topic/title ">Interacting with the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> Workspace</title>
+      <p class="- topic/p " id="p_vmd_dgk_54b">The <codeph class="+ topic/ph pr-d/codeph ">oxy_browser</codeph> form control also provides the possibility of creating
+        custom form control without having to use the Java-based API. You can use the
+          <codeph class="+ topic/ph pr-d/codeph ">oxy_browser</codeph> form control to load HTML that executes JavaScript. In the
+        JavaScript, you can use some predefined global variables that provide a gateway between the
+        JavaScript and the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> Java API. This allows you to perform changes in
+        the document, open resources, and more, solely from the JavaScript.<note class="- topic/note " id="note_wmd_dgk_54b" type="important">This will only work if the loaded HTML is located inside a <xref class="- topic/xref " href="framework-location.dita#framework-location" type="topic"><?ditaot usertext?>framework or plugin directory</xref>,
+          such as: <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/frameworks/</filepath> or <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/plugins/</filepath>.</note></p>
+      <p class="- topic/p " id="p_xmd_dgk_54b">The following global variables can be used:<ul class="- topic/ul " id="ul_ymd_dgk_54b">
+          <li class="- topic/li " id="li_zmd_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">authorAccess</uicontrol> - This object is an instance
+            of <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/AuthorAccess.html" scope="external"><?ditaot usertext?><term class="- topic/term ">ro.sync.ecss.extensions.api.AuthorAccess</term></xref>.</li>
+          <li class="- topic/li " id="li_and_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">contextElement</uicontrol> - An instance of <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/node/AuthorNode.html" scope="external"><?ditaot usertext?>ro.sync.ecss.extensions.api.node.AuthorNode</xref>. The
+            form control is added over this node.</li>
+          <li class="- topic/li " id="li_bnd_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">pluginWorkspace</uicontrol> - An instance of <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/exml/workspace/api/standalone/StandalonePluginWorkspace.html" scope="external"><?ditaot usertext?>ro.sync.exml.workspace.api.standalone.StandalonePluginWorkspace</xref>.</li>
+          <li class="- topic/li " id="li_cnd_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">fcArguments</uicontrol> - A
+              <codeph class="+ topic/ph pr-d/codeph ">java.util.Map</codeph> implementation with the properties (name and value
+            pairs) passed on the form control function.</li>
+          <li class="- topic/li " id="li_dnd_dgk_54b">
+            <p class="- topic/p " id="p_end_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">apiHelper</uicontrol> - A helper object for creating
+              Java objects. It allows you to create Java objects from within the JavaScript code.
+              These objects can then be passed to the Java methods as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_fnd_dgk_54b" outputclass="language-javascript" xml:space="preserve">var newAttrValue = apiHelper.newInstance(
+           "ro.sync.ecss.extensions.api.node.AttrValue",
+           ["normalizedValue", "rawValue", true]);
+authorAccess.getDocumentController().setAttribute(
+        "counter", newAttrValue, contextElement);
+...</codeblock></p>
+            <p class="- topic/p " id="p_gnd_dgk_54b">You can also specify the constructor
+              signature:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_hnd_dgk_54b" outputclass="language-javascript" xml:space="preserve">var newAttrValue = apiHelper.newInstance(
+        "ro.sync.ecss.extensions.api.node.AttrValue
+        (java.lang.String, java.lang.String, boolean)",
+        ["normalizedValue", "rawValue", true]);
+authorAccess.getDocumentController().setAttribute(
+        "counter", newAttrValue, contextElement);
+...</codeblock></p>
+          </li>
+        </ul></p>
+      <p class="- topic/p " id="p_ind_dgk_54b">For more information, open the <filepath class="+ topic/ph sw-d/filepath ">form-controls.xml</filepath>
+        file in the <uicontrol class="+ topic/ph ui-d/uicontrol "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/samples/form-controls</uicontrol> directory and go to section <uicontrol class="+ topic/ph ui-d/uicontrol ">11.1 -
+          Interacting with the Oxygen Workspace</uicontrol>.</p>
+      <p class="- topic/p " id="p_jnd_dgk_54b">
+        <note class="- topic/note " id="note_knd_dgk_54b" type="warning">On macOS, you need to use asynchronous calls to
+          the API, due to the following JDK bug: <xref class="- topic/xref " format="html" href="https://bugs.openjdk.java.net/browse/JDK-8087465" scope="external"/>. By default, the API is called synchronously, but you can change this behavior for each
+          API object by calling two methods: <codeph class="+ topic/ph pr-d/codeph ">sync()</codeph> and
+          <codeph class="+ topic/ph pr-d/codeph ">async()</codeph>.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_lnd_dgk_54b" outputclass="language-javascript" xml:space="preserve">// By default, the methods are invoke synchronously. 
+var ctrl = authorAccess.getDocumentController();
+try {
+  // On Mac, methods that change the document must be executed asynchronously.
+  ctrl.async();
+  ctrl.setAttribute("counter", newAttrValue, contextElement);
+} finally {
+  ctrl.sync();
+}</codeblock></note>
+      </p>
+    </section>
+    <section class="- topic/section " id="listening_for_changes_in_the_document">
+      <title class="- topic/title ">Listening for Changes in the Document</title>
+      <p class="- topic/p " id="p_mnd_dgk_54b">If the form control presents some information from the document (for example, the value of
+        an attribute), then it needs to be notified on changes in the document so that it can update
+        that information. To do this, follow these steps:<ol class="- topic/ol " id="ol_nnd_dgk_54b">
+          <li class="- topic/li " id="li_ond_dgk_54b">In the JavaScript, the <codeph class="+ topic/ph pr-d/codeph ">bridgeReady()</codeph> method is
+            invoked as soon as the form control is loaded and the API bridge is installed. This is
+            where you can add a
+            listener:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_pnd_dgk_54b" outputclass="language-javascript" xml:space="preserve">function bridgeReady () {
+  // We declare a member function for each method of the 
+  // ro.sync.ecss.extensions.api.AuthorListener interface (same function signature)
+  var handler = {
+    attributeChanged : function(event) {
+      var node = event.getOwnerAuthorNode();
+      var attrName = event.getAttributeName();
+            
+      if (node.equals(contextElement) &amp;&amp; attrName === "counter") {
+        init();
+      }
+    },
+    contentDeleted : function(event) {},
+    contentInserted : function(event) {}
+  };
+     
+  // We create a proxy over an ro.sync.ecss.extensions.api.AuthorListener that will 
+  // delegate its methods to the JS object's functions.
+  // We assign the listener to a global variable so that we can remove it later on, 
+  // on the dispose() method.
+  authorDocumentListener = apiHelper.createProxyListener(
+      "ro.sync.ecss.extensions.api.AuthorListener", handler);
+     
+  var ctrl = authorAccess.getDocumentController();
+
+  // Add the proxy listener.
+  ctrl.addAuthorListener(authorDocumentListener);
+}</codeblock></li>
+          <li class="- topic/li " id="li_qnd_dgk_54b">Since a listener was added on the document, it is important to
+            remove it once the form control is not used anymore. When a form control is discarded,
+            the <codeph class="+ topic/ph pr-d/codeph ">dispose()</codeph> JavaScript function is invoked, so if you have any
+            cleanup to do, make sure you define a function with this name and remove any previously
+            created listeners in
+            it.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rnd_dgk_54b" outputclass="language-javascript" xml:space="preserve">/**
+ * The form control will not be used anymore. Clean up.
+ */
+function dispose() {
+  // Dispose all added listeners.
+  var ctrl = authorAccess.getDocumentController();
+  ctrl.removeAuthorListener(authorDocumentListener);
+}</codeblock></li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="debugging_javascript_used_for_custom_form_control">
+      <title class="- topic/title ">Debugging JavaScript Used for Custom Form Controls</title>
+      <p class="- topic/p " id="p_snd_dgk_54b">If you encounter unexpected results when using the <xref class="- topic/xref " format="dita" href="#oxy-browser-form-control/interacting_with_the_workspace" type="section"><?ditaot usertext?>method
+          described above</xref>, you can debug the script by using the following guidelines:<ul class="- topic/ul " id="ul_tnd_dgk_54b">
+          <li class="- topic/li " id="li_und_dgk_54b">Calls to <codeph class="+ topic/ph pr-d/codeph ">alert("message.to.present")</codeph> or
+              <codeph class="+ topic/ph pr-d/codeph ">console.log("message.to.present")</codeph> will be presented in the <xref class="- topic/xref " href="results-view.dita#results-view" type="topic"><?ditaot usertext?>Results panel</xref>.</li>
+          <li class="- topic/li " id="li_vnd_dgk_54b">You can install the <xref class="- topic/xref " format="html" href="http://getfirebug.com/" scope="external"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Firebug</uicontrol> extension</xref> by
+            executing the following
+            script:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_wnd_dgk_54b" outputclass="language-javascript" xml:space="preserve">{code:javascript}
+function installFB() {
+  if (!document.getElementById('FirebugLite')) {
+    E = document['createElement' + 'NS'] &amp;&amp; document.documentElement.namespaceURI;
+    E = E ? document['createElement' + 'NS'](E, 'script') 
+          : document['createElement']('script');
+    E['setAttribute']('id', 'FirebugLite');
+    E['setAttribute']('src', 
+                      'https://getfirebug.com/' + 'firebug-lite.js' + '#startOpened');
+    E['setAttribute']('FirebugLite', '4');
+    (document['getElementsByTagName']('head')[0] 
+          || document['getElementsByTagName']('body')[0]).appendChild(E);
+    E = new Image;
+    E['setAttribute']('src', 'https://getfirebug.com/' + '#startOpened');
+  }
+}
+{code}</codeblock></li>
+        </ul></p>
+      <note class="- topic/note " id="note_xnd_dgk_54b">To force the <term class="- topic/term ">Browser Form Control</term> to reload after
+        making changes to the JavaScript file, you need to use the <uicontrol class="+ topic/ph ui-d/uicontrol ">Reload
+          page</uicontrol> action from the form control's contextual menu.</note>
+    </section>
+    <section class="- topic/section " id="section_jhq_vr2_w5b">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_xpd_dgk_54b">For more information about form controls, watch our video
+        demonstration:</p>
+      <p class="- topic/p " id="p_ypd_dgk_54b"><object class="- topic/object " data="https://www.youtube.com/embed/-WY3wzkMSLM" height="250" outputclass="iframe" width="450">
+          <param class="- topic/param " name="allowfullscreen" value="true"/>
+        </object></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="form-controls.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Form Controls</linktext></link><link class="- topic/link " format="dita" href="oxy-audio-form-control.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Audio File Player Form Control</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">The <codeph class="+ topic/ph pr-d/codeph ">oxy_audio</codeph> built-in form control is used for providing a mechanism     to play audio clips.</desc></link><link class="- topic/link " format="dita" href="button-editor.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Button Form Control</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">The <codeph class="+ topic/ph pr-d/codeph ">oxy_button</codeph> built-in form control is used for graphical user     interface objects that invoke a custom <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode action (defined in the     associated Document Type) referencing it by its ID, or directly in the CSS.</desc></link></linkpool>
+      <link class="- topic/link " href="dg-oxygen-css-functions.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Custom CSS Functions</linktext></link>
+      <link class="- topic/link " href="dg-url-function.dita" type="concept"><?ditaot gentext?><linktext class="- topic/linktext ">URL: oxy_url() Function</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This function extends the standard CSS <codeph class="+ topic/ph pr-d/codeph ">url()</codeph> function by allowing you     to specify additional relative path components (parameters <codeph class="+ topic/ph pr-d/codeph ">loc_1</codeph> to       <codeph class="+ topic/ph pr-d/codeph ">loc_n</codeph>).</desc></link>
+  </related-links>
+</topic>

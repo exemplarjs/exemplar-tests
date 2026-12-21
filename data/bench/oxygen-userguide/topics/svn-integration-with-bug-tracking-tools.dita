@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="svn-integration-with-bug-tracking-tools" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Integration with Bug Tracking Tools</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">SVN Client<indexterm class="- topic/indexterm ">Synchronize with the SVN repository<indexterm class="- topic/indexterm ">Integrating
+              bug tracking tools</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_uh3_dgk_54b">Users of bug tracking systems can associate the changes they make in the repository resources
+      with a specific ID in their bug tracking system. The only requirement is that the user
+      includes the bug ID in the commit message that they enter in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Commit</uicontrol>
+      dialog box. The format and the location of the ID in the commit message are configured with
+      SVN properties.</p>
+    <p class="- topic/p " id="p_vh3_dgk_54b">To make the integration possible <ph class="- topic/ph " keyref="svnProduct" product="author developer editor svnClient">Syncro SVN Client</ph> needs some data about the bug
+      tracking tool used in the project. You can configure this using the following <xref class="- topic/xref " href="show-properties.dita" type="topic"><?ditaot usertext?>SVN properties</xref> that must be set on the folder that
+      contains resources associated with the bug tracking system (usually they are set recursively
+      on the root folder of the working copy):</p>
+    <ul class="- topic/ul " id="ul_wh3_dgk_54b">
+      <li class="- topic/li " id="li_xh3_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">bugtraq:message</uicontrol> - A string property. If it is set the <xref class="- topic/xref " href="send-changes.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Commit</uicontrol> dialog box</xref> will display a
+        text field for entering the bug ID. It must contain the string <i class="+ topic/ph hi-d/i ">%BUGID%</i>, which is
+        replaced with the bug number on commit.</li>
+      <li class="- topic/li " id="li_yh3_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">bugtraq:label</uicontrol> - A string property that sets the label for the text
+        field configured with the <uicontrol class="+ topic/ph ui-d/uicontrol ">bugtraq:message</uicontrol> property.</li>
+      <li class="- topic/li " id="li_zh3_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">bugtraq:url</uicontrol> - A string property that is the URL pointing to the bug
+        tracking tool. The URL string should contain the substring <i class="+ topic/ph hi-d/i ">%BUGID%</i> which <ph class="- topic/ph " keyref="svnProduct" product="author developer editor svnClient">Syncro SVN Client</ph> replaces with the issue number. That way the resulting URL will
+        point directly to the correct issue.</li>
+      <li class="- topic/li " id="li_a33_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">bugtraq:warnifnoissue</uicontrol> - A boolean property with the values
+          <i class="+ topic/ph hi-d/i ">true</i>/<i class="+ topic/ph hi-d/i ">yes</i> or <i class="+ topic/ph hi-d/i ">false</i>/<i class="+ topic/ph hi-d/i ">no</i>. If set to <i class="+ topic/ph hi-d/i ">true</i>, the <ph class="- topic/ph " keyref="svnProduct" product="author developer editor svnClient">Syncro SVN Client</ph> will warn you if the bug ID text field is left empty. The warning
+        will not block the commit, only give you a chance to enter an issue number.</li>
+      <li class="- topic/li " id="li_b33_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">bugtraq:number</uicontrol> - A boolean property with the value <i class="+ topic/ph hi-d/i ">true</i> or
+          <i class="+ topic/ph hi-d/i ">false</i>. If this property is set to <i class="+ topic/ph hi-d/i ">false</i>, then any character can be entered
+        in the bug ID text field. If the property is set to <i class="+ topic/ph hi-d/i ">true</i> or is missing then only
+        numbers are allowed as the bug ID.</li>
+      <li class="- topic/li " id="li_c33_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">bugtraq:append</uicontrol> - A boolean property. If set to <i class="+ topic/ph hi-d/i ">false</i>, then
+        the bug ID is inserted at the beginning of the commit message. If <i class="+ topic/ph hi-d/i ">yes</i> or not set,
+        then it is appended to the commit message.</li>
+      <li class="- topic/li " id="li_d33_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">bugtraq:logregex</uicontrol> - This property contains one or two regular
+        expressions, separated by a newline. If only one expression is set, then the bug ID's must
+        be matched in the groups of the regular expression string (for example, <codeph class="+ topic/ph pr-d/codeph ">[Ii]ssue
+          #?(\d+)</codeph>). If two expressions are set, then the first expression is used to find a
+        string which relates to a bug ID but may contain more than just the bug ID (for example,
+          <codeph class="+ topic/ph pr-d/codeph ">Issue #123</codeph> or <codeph class="+ topic/ph pr-d/codeph ">resolves issue 123</codeph>). The second expression
+        is then used to extract the bug ID from the string extracted with the first expression. An
+        example: if you want to catch every pattern <codeph class="+ topic/ph pr-d/codeph ">issue #XXX</codeph> and <codeph class="+ topic/ph pr-d/codeph ">issue
+          #890, #789</codeph> inside a log message you could use the following strings:<ul class="- topic/ul " id="ul_e33_dgk_54b">
+          <li class="- topic/li " id="li_f33_dgk_54b"><codeph class="+ topic/ph pr-d/codeph ">[Ii]ssue #?(\d+)(,? ?#?(\d+))+</codeph></li>
+          <li class="- topic/li " id="li_g33_dgk_54b"><codeph class="+ topic/ph pr-d/codeph ">(\d+)</codeph></li>
+        </ul></li>
+    </ul>
+    <p class="- topic/p " id="p_h33_dgk_54b">The data configured with these SVN properties is stored on the repository when a revision is
+      committed. A bug tracking system or a statistics tool can retrieve the revisions that affected
+      a bug from the SVN server and present the commits related to that bug to the user of the bug
+      tracking system.</p>
+    <p class="- topic/p " id="p_i33_dgk_54b">If the <uicontrol class="+ topic/ph ui-d/uicontrol ">bugtraq:url</uicontrol> property was filled in with the URL of the bug
+      tracking system and this URL includes the <i class="+ topic/ph hi-d/i ">%BUGID%</i> substring as specified above in the
+      description of the <uicontrol class="+ topic/ph ui-d/uicontrol ">bugtraq:url</uicontrol> property then the <xref class="- topic/xref " href="history-view.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">History</uicontrol> view</xref> presents the bug ID as a
+      hyperlink in the commit message. Clicking such a hyperlink in the commit message of a revision
+      opens a Web browser at the page corresponding to the bug affected by that commit.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="synchronize-with-repos.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Synchronize with Repository</linktext></link><link class="- topic/link " format="dita" href="send-changes.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Send Your Changes to the Repository</linktext></link></linkpool></related-links></topic>

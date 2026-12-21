@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="xml-schema-diagram-complexType-properties" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">xs:complexType</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Design editing
+            mode<indexterm class="- topic/indexterm ">Components<indexterm class="- topic/indexterm ">xs:complexType</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XML Schemas<indexterm class="- topic/indexterm ">Design mode
+                editing<indexterm class="- topic/indexterm ">Components<indexterm class="- topic/indexterm ">xs:complexType</indexterm></indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_evb_cgk_54b">
+      <fig class="- topic/fig " id="fig_fvb_cgk_54b">
+        <title class="- topic/title ">The <i class="+ topic/ph hi-d/i ">xs:complexType</i> Component</title>
+        <image class="- topic/image " href="../img/schema_diagram_complexType.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_gvb_cgk_54b">Defines a top-level complex type. Complex Type Definitions provide for: See more data at
+        <xref class="- topic/xref " format="html" href="http://www.w3.org/TR/xmlschema11-1/#element-complexType" scope="external"/>.</p>
+    <ul class="- topic/ul " id="ul_hvb_cgk_54b">
+      <li class="- topic/li " id="li_ivb_cgk_54b">Constraining element information items by providing Attribute Declarations governing the
+        appearance and content of attributes.</li>
+      <li class="- topic/li " id="li_jvb_cgk_54b">Constraining element information item children to be empty, or to conform to a specified
+        element-only or mixed content model, or else constraining the character information item
+        children to conform to a specified simple type definition.</li>
+      <li class="- topic/li " id="li_kvb_cgk_54b">Using the mechanisms of Type Definition Hierarchy to derive a complex type from another
+        simple or complex type.</li>
+      <li class="- topic/li " id="li_lvb_cgk_54b">Specifying post-schema-validation infoset contributions for elements.</li>
+      <li class="- topic/li " id="li_mvb_cgk_54b">Limiting the ability to derive additional types from a given complex type.</li>
+      <li class="- topic/li " id="li_nvb_cgk_54b">Controlling the permission to substitute, in an instance, elements of a derived type for
+        elements declared in a content model to be of a given complex type.</li>
+    </ul>
+    <note class="- topic/note " id="note_ovb_cgk_54b" type="tip">A complex type that is a base type to another type will be rendered with yellow
+      background.</note>
+    <table class="- topic/table " colsep="1" frame="all" id="table_pvb_cgk_54b" rowsep="1">
+      <title class="- topic/title "><i class="+ topic/ph hi-d/i ">xs:complexType</i> Properties</title>
+      <tgroup class="- topic/tgroup " cols="4">
+        <colspec class="- topic/colspec " colname="col1" colnum="1"/><colspec class="- topic/colspec " colname="col2" colnum="2"/><colspec class="- topic/colspec " colname="col3" colnum="3"/><colspec class="- topic/colspec " colname="col4" colnum="4"/><thead class="- topic/thead ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="1">Property Name</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="1">Description</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="1">Possible Values</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="1">Mentions</entry>
+          </row>
+        </thead>
+        <tbody class="- topic/tbody ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2">
+              <b class="+ topic/ph hi-d/b ">Name</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2">The name of the complex type (always required)</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="2">Any NCName</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="2">Only for global complex types. If missing, will be displayed as '[complexType]'
+              in diagram.</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="3">
+              <b class="+ topic/ph hi-d/b ">Base Type Definition</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3">The name of the extended/restricted types</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="3">Any from the declared simple or complex types</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="3">For complex types with simple or complex content</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="4">
+              <b class="+ topic/ph hi-d/b ">Derivation Method</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="4">The derivation method</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="4">restriction/ extension</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="4">Only when base type is set. If the base type is a simple type, the derivation
+              method is always extension.</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="5">
+              <b class="+ topic/ph hi-d/b ">Content</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="5">The content of the complex type</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="5">simple/ complex</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="5">For complex types that extend/restrict a base type. It is automatically
+              detected.</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="6">
+              <b class="+ topic/ph hi-d/b ">Content Mixed</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="6">Specifies if the complex content model will be mixed</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="6">true/false</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="6">For complex contents</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="7">
+              <b class="+ topic/ph hi-d/b ">Mixed</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="7">Specifies if the complex type content model will be mixed</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="7">true/false</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="7">For global and anonymous complex types</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="8">
+              <b class="+ topic/ph hi-d/b ">Abstract</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="8">When set to <i class="+ topic/ph hi-d/i ">true</i>, this complex type cannot be used directly in the
+              instance documents and needs to be substituted using an <i class="+ topic/ph hi-d/i ">xsi:type</i>
+              attribute</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="8">true/false</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="8">For global and anonymous complex types</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="9">
+              <b class="+ topic/ph hi-d/b ">Block</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="9">Controls if a substitution (either through a <i class="+ topic/ph hi-d/i ">xsi:type</i> or substitution
+              groups) can be performed for a complex type, which is an extension or a restriction of
+              the current complex type. This attribute can only block such substitutions (it cannot
+              "unblock" them), which can also be blocked in the element definition. The default
+              value is defined by the <i class="+ topic/ph hi-d/i ">blockDefault</i> attribute of <i class="+ topic/ph hi-d/i ">xs:schema</i>.</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="9">all, extension, restriction, extension restriction, [Empty]</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="9">For global complex types</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="10">
+              <b class="+ topic/ph hi-d/b ">Final</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="10">Controls whether the complex type can be further derived by extension or
+              restriction to create new complex types</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="10">all, extension, restriction, extension restriction, [Empty]</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="10">For global complex types</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="11"><uicontrol class="+ topic/ph ui-d/uicontrol ">Default Attributes Apply</uicontrol></entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="11">The <i class="+ topic/ph hi-d/i ">schema</i> element can carry a <i class="+ topic/ph hi-d/i ">defaultAttributes</i> attribute, which
+              identifies an attribute group. Each <i class="+ topic/ph hi-d/i ">complexType</i> defined in the schema document
+              then automatically includes that attribute group, unless this is overridden by the
+                <i class="+ topic/ph hi-d/i ">defaultAttributesApply</i> attribute on the <i class="+ topic/ph hi-d/i ">complexType</i> element.</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="11">true/false</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="11">This property is available only for XML Schema 1.1</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="12">
+              <b class="+ topic/ph hi-d/b ">ID</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="12">The component ID</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="12">Any ID</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="12">For all complex types</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="13">
+              <b class="+ topic/ph hi-d/b ">Component</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="13">The edited component name</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="13">Not editable property</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="13">For all complex types</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="14">
+              <b class="+ topic/ph hi-d/b ">Namespace</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="14">The component namespace</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="14">Not editable property</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="14">For all complex types</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="15">
+              <b class="+ topic/ph hi-d/b ">System ID</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="15">The component system ID</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="15">Not editable property</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="15">For all complex types</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="xml-schema-components.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XML Schema Components</linktext></link><link class="- topic/link " format="dita" href="xml-schema-diagram-attributeGroup-properties.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>xs:attributeGroup</linktext></link><link class="- topic/link " format="dita" href="xml-schema-diagram-simpleType-properties.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>xs:simpleType</linktext></link></linkpool></related-links></topic>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-media-at-rule" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">@media Rule</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">CSS @media rule</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_cbc_dgk_54b">The <term class="- topic/term ">@media</term> rule allows you to set different style rules for
+      multiple types of media in the same stylesheet. For example, you can set the font size to be
+      different on the screen than on paper. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> supports several media types,
+      allowing you to set the style rules for presenting a document on various media (on screen,
+      paper, etc.)</p>
+    <section class="- topic/section " id="d2e25">
+      <title class="- topic/title ">Supported Media Types</title>
+    </section>
+    <p class="- topic/p " id="p_dbc_dgk_54b">
+      <ul class="- topic/ul " id="ul_u4n_slb_zq">
+        <li class="- topic/li " id="li_ebc_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">screen</uicontrol> - The styles marked with this media
+          type are used only for rendering a document on screen.</li>
+        <li class="- topic/li " id="li_fbc_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">print</uicontrol> - The styles marked with this media
+          type are used only for printing a document.</li>
+        <li class="- topic/li " id="li_gbc_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">all</uicontrol> - The styles marked with this media type
+          are used for rendering a document in all supported types of media.</li>
+        <li class="- topic/li " id="li_hbc_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">oxygen</uicontrol> - The styles marked with this media
+          type are used only for rendering a document in the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode. For more information, see <xref class="- topic/xref " href="dg-oxygen-media-type.dita" type="topic"><?ditaot gentext?>Specifying Media Types in the CSS</xref>.</li>
+        <li class="- topic/li " id="li_ibc_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">oxygen-dark-theme</uicontrol> - The styles marked with
+          this media type are used only for rendering a document in the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode when a dark theme is used (for example,
+          <i class="+ topic/ph hi-d/i ">Graphite</i>).</li>
+        <li class="- topic/li " id="li_jbc_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">oxygen-high-contrast-black</uicontrol> - The styles
+          marked with this media type are used only for rendering a document in the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode on a Windows High Contrast Theme with a black
+          background.</li>
+        <li class="- topic/li " id="li_kbc_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">oxygen-high-contrast-white</uicontrol> - The styles
+          marked with this media type are used only for rendering a document in the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode on a Windows High Contrast Theme with a white
+          background.</li>
+      </ul>
+    </p>
+    <p class="- topic/p " id="p_lbc_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: <i class="+ topic/ph hi-d/i ">@media</i>
+      Rule</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_mbc_dgk_54b" outputclass="language-css" xml:space="preserve">@media oxygen{
+ b{
+  text-decoration:underline;
+ }
+}
+@media oxygen-high-contrast-white{
+ b{
+  font-weight:bold;
+ }
+}</codeblock></p>
+    <section class="- topic/section " id="d2e102">
+      <title class="- topic/title ">Supported Properties</title>
+    </section>
+    <p class="- topic/p " id="p_nbc_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> also supports a few properties to set specific style rules that depend
+      upon the size of the visible area in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode. These supported
+      properties are as follows:<ul class="- topic/ul " id="ul_hkl_5kb_zq">
+        <li class="- topic/li " id="li_obc_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">min-width</uicontrol> - The styles selected in this
+          property are applied if the visible area in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode is equal to
+          or greater than the specified value.</li>
+        <li class="- topic/li " id="li_pbc_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">max-width</uicontrol> - The styles selected in this
+          property are applied if the visible area in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode is less
+          than or equal to the specified value.</li>
+      </ul></p>
+    <p class="- topic/p " id="p_qbc_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: <i class="+ topic/ph hi-d/i ">min-width</i> and <i class="+ topic/ph hi-d/i ">max-width</i>
+      Properties</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rbc_dgk_54b" outputclass="language-css" xml:space="preserve">@media (min-width:500px){
+ p{
+    content:'XXX';
+ }
+}
+@media (max-width:700px){
+ p:after{
+    content:'yyy';
+ }
+}</codeblock></p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-standard-css-at-rules.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>CSS At-Rules</linktext></link><link class="- topic/link " format="dita" href="dg-font-face-media.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>@font-face At-Rule</linktext></link></linkpool>
+      <link class="- topic/link " href="dg-oxygen-media-type.dita#dg-oxygen-media-type" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Specifying Media Types in the CSS</linktext></link>
+  </related-links>
+</topic>

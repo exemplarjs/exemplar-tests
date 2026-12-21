@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="export-repos" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Exporting Resources From a Repository</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords "><indexterm class="- topic/indexterm ">SVN Client<indexterm class="- topic/indexterm ">Branches/Tags<indexterm class="- topic/indexterm ">Exporting
+          resources</indexterm></indexterm></indexterm></keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_vy3_dgk_54b">This is the process of taking a resource from the repository and saving it locally in a clean
+      form, with no version control information. This is very useful when you need a clean build for
+      an installation kit.</p>
+    <p class="- topic/p " id="p_wy3_dgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Export</uicontrol> dialog box is similar to the <uicontrol class="+ topic/ph ui-d/uicontrol ">Check
+        out</uicontrol> dialog box:</p>
+    <p class="- topic/p " id="p_xy3_dgk_54b">
+      <fig class="- topic/fig " id="fig_yy3_dgk_54b">
+        <title class="- topic/title ">Export from Repository Dialog Box</title>
+        <image class="- topic/image " href="../img/sa_svn_export_dialog.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_zy3_dgk_54b">You can configure the following options:</p>
+    <p class="- topic/p " id="p_az3_dgk_54b">
+      <dl class="- topic/dl " id="dl_bz3_dgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_cz3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">URL</uicontrol></dt>
+          <dd class="- topic/dd ">Specify <xref class="- topic/xref " href="entering-local-paths-urls.dita#entering-local-paths-urls/url-section" type="section"><?ditaot usertext?>the source
+              directory from the repository</xref> by using the text box or the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Browse</uicontrol> button. <note class="- topic/note " id="note_dz3_dgk_54b" type="tip">To export an item that was
+              deleted, moved, or replaced, you need to specify the original URL (before the item was
+              removed) and use a <xref class="- topic/xref " href="using-peg-revisions.dita#using-peg-revisions" type="topic"><?ditaot usertext?><term class="- topic/term ">peg</term> revision</xref> at the end (for example,
+                <codeph class="+ topic/ph pr-d/codeph ">URL@rev1234</codeph>).</note><note class="- topic/note " id="note_ez3_dgk_54b">The content of the selected directory
+              from the repository and not the directory itself will be exported to the file
+              system.</note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_fz3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Revision</uicontrol></dt>
+          <dd class="- topic/dd ">You can choose between the <uicontrol class="+ topic/ph ui-d/uicontrol ">HEAD</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">Other</uicontrol>
+            revision. If you need to export a specific revision, specify it in the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Other</uicontrol> text box or use the <uicontrol class="+ topic/ph ui-d/uicontrol ">History</uicontrol> button
+            and choose a revision from the <uicontrol class="+ topic/ph ui-d/uicontrol ">History</uicontrol> dialog box.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_gz3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Export to</uicontrol></dt>
+          <dd class="- topic/dd ">Specify <xref class="- topic/xref " href="entering-local-paths-urls.dita#entering-local-paths-urls/local-path-section" type="section"><?ditaot usertext?>the
+              location where you want to export</xref> the repository directory by typing the local
+            path in the text box or by using the <uicontrol class="+ topic/ph ui-d/uicontrol ">Browse</uicontrol> button. If the
+            specified local path does not point to an existing directory, it will automatically be
+              created.<note class="- topic/note " id="note_hz3_dgk_54b" type="important">By default, the SVN system only exports the content of
+              the directory specified by the URL, and not the directory itself. Therefore, it is
+              recommended to use the <uicontrol class="+ topic/ph ui-d/uicontrol ">Browse</uicontrol> button to select the
+                <i class="+ topic/ph hi-d/i ">export</i> location so that the client will automatically append the name
+              of the remote directory to the path of the selected directory.</note><note class="- topic/note " id="note_iz3_dgk_54b" type="warning">The destination directory should be empty. If files exist, they will be
+              overwritten by exported files with matching names. </note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_jz3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Depth</uicontrol></dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_kz3_dgk_54b">
+              <dl class="- topic/dl " id="dl_lz3_dgk_54b">
+                <dlentry class="- topic/dlentry " id="dlentry_mz3_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Recursive (infinity)</uicontrol></dt>
+                  <dd class="- topic/dd ">Exports all the files and folders contained in the selected folder.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_nz3_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Immediate children (immediates)</uicontrol></dt>
+                  <dd class="- topic/dd ">Exports only the child files and folders without recursing subfolders.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_oz3_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">File children only (files)</uicontrol></dt>
+                  <dd class="- topic/dd ">Exports only the child files.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_pz3_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">This folder only (empty)</uicontrol></dt>
+                  <dd class="- topic/dd ">Exports only the selected folder (no child file or folder is included).</dd>
+                </dlentry>
+              </dl>
+            </p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_qz3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Ignore "svn:externals" definitions</uicontrol></dt>
+          <dd class="- topic/dd ">When selected, external items are ignored in the export operation. This option is only
+            available if you choose the <uicontrol class="+ topic/ph ui-d/uicontrol ">Recursive (infinity)</uicontrol> depth.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_rz3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">EOL style</uicontrol></dt>
+          <dd class="- topic/dd ">Defines the <i class="+ topic/ph hi-d/i ">end-of-line (EOL)</i> marker that should be used when exporting
+            files that have the value or the <codeph class="+ topic/ph pr-d/codeph ">svn:eol-style</codeph> property set to
+              <codeph class="+ topic/ph pr-d/codeph ">native</codeph>. You can choose between the following styles:<ul class="- topic/ul " id="ul_a33_t5c_4r">
+              <li class="- topic/li " id="li_sz3_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Default</uicontrol> - It uses the system-specific
+                  <i class="+ topic/ph hi-d/i ">end-of-line</i> marker.</li>
+              <li class="- topic/li " id="li_tz3_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">CRLF</uicontrol> - The Windows-specific <i class="+ topic/ph hi-d/i ">end-of-line</i> marker
+                  (<i class="+ topic/ph hi-d/i ">carriage return - line feed</i>).</li>
+              <li class="- topic/li " id="li_uz3_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">LF</uicontrol> - The Unix / macOS-specific <i class="+ topic/ph hi-d/i ">end-of-line</i>
+                marker (<i class="+ topic/ph hi-d/i ">line feed</i>).</li>
+              <li class="- topic/li " id="li_vz3_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">CR</uicontrol> - The macOS 9 (or older)-specific
+                  <i class="+ topic/ph hi-d/i ">end-of-line</i> marker (<i class="+ topic/ph hi-d/i ">carriage return</i>).</li>
+            </ul></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_wz3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Ignore keywords</uicontrol></dt>
+          <dd class="- topic/dd ">When selected, the export operation does not expand the <i class="+ topic/ph hi-d/i ">SVN keywords</i>
+            found inside the files.</dd>
+        </dlentry>
+      </dl>
+    </p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="working-with-repositories.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working with Repositories</linktext></link><link class="- topic/link " format="dita" href="import-repos.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Importing Resources Into a Repository</linktext></link><link class="- topic/link " format="dita" href="operations-repos.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Copy / Move / Delete Resources From a Repository</linktext></link></linkpool></related-links></topic>

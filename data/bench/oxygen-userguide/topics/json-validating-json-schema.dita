@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="json-validating-json-schema" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Validating JSON Schema Documents</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">JSON documents<indexterm class="- topic/indexterm ">Validating JSON schema</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Validating JSON schema</indexterm>
+        <indexterm class="- topic/indexterm ">JSON schema</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_jgg_cgk_54b">A <i class="+ topic/ph hi-d/i ">valid</i> JSON Schema document is a <i class="+ topic/ph hi-d/i ">well-formed</i> document that also conforms to
+      the JSON meta-schema rules that defines the legal syntax of a JSON Schema document.</p>
+    <p class="- topic/p " id="p_kgg_cgk_54b">If a JSON document includes a meta-schema URL in the document root with the <b class="+ topic/ph hi-d/b ">"$schema"</b>
+      key, the file will be validated as a JSON Schema against the specified meta-schema.</p>
+    <p class="- topic/p " id="p_lgg_cgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Quick Reference</u></b><ul class="- topic/ul " id="ul_mgg_cgk_54b">
+        <li class="- topic/li " id="li_ngg_cgk_54b">If there is a <b class="+ topic/ph hi-d/b ">"$schema": "http://json-schema.org/draft-04/schema"</b> property in the
+          schema root, then <xref class="- topic/xref " format="html" href="https://tools.ietf.org/html/draft-fge-json-schema-validation-00" scope="external"><?ditaot usertext?>Draft 4</xref> will be used.</li>
+        <li class="- topic/li " id="li_ogg_cgk_54b">If there is a <b class="+ topic/ph hi-d/b ">"$schema": "http://json-schema.org/draft-06/schema"</b> property in the
+          schema root, then <xref class="- topic/xref " format="html" href="https://tools.ietf.org/html/draft-wright-json-schema-validation-01" scope="external"><?ditaot usertext?>Draft 6</xref> will be used.</li>
+        <li class="- topic/li " id="li_pgg_cgk_54b">If there is a <b class="+ topic/ph hi-d/b ">"$schema": "http://json-schema.org/draft-07/schema"</b> property in the
+          schema root, then <xref class="- topic/xref " format="html" href="https://tools.ietf.org/html/draft-handrews-json-schema-validation-01" scope="external"><?ditaot usertext?>Draft 7</xref> will be used.</li>
+        <li class="- topic/li " id="li_qgg_cgk_54b">If there is a <b class="+ topic/ph hi-d/b ">"$schema":
+              "<b class="+ topic/ph hi-d/b ">http://json-schema.org/draft/2019-09/schema</b>"</b> property in the schema root,
+          then <xref class="- topic/xref " format="html" href="https://json-schema.org/draft/2019-09/json-schema-validation.html" scope="external"><?ditaot usertext?>2019-09</xref> will be used.</li>
+        <li class="- topic/li " id="li_gxp_t2t_drb">If there is a <b class="+ topic/ph hi-d/b ">"$schema":
+              "<b class="+ topic/ph hi-d/b ">http://json-schema.org/draft/2020-12/schema</b>"</b> property in the schema root,
+          then <xref class="- topic/xref " format="html" href="https://json-schema.org/draft/2020-12/json-schema-validation.html" scope="external"><?ditaot usertext?>2020-12</xref> will be used.</li>
+        <li class="- topic/li " id="li_rgg_cgk_54b">If there is a <b class="+ topic/ph hi-d/b ">"$schema"</b> property in the schema root, but with
+          a different draft value, then an error will be displayed (<i class="+ topic/ph hi-d/i ">"could not determine
+            version"</i>).</li>
+        <li class="- topic/li " id="li_sgg_cgk_54b">If none of these are found, then it is validated as a simple JSON instance.</li>
+        <li class="- topic/li " id="li_tgg_cgk_54b">You could also select the <uicontrol class="+ topic/ph ui-d/uicontrol ">JSON Schema Validator</uicontrol> in a <xref class="- topic/xref " href="json-validation-scenario.dita" type="topic"><?ditaot usertext?>JSON validation scenario</xref> and it will use the
+          version specified in the JSON Schema, or if a version is not specified, the <xref class="- topic/xref " format="html" href="https://tools.ietf.org/html/draft-fge-json-schema-validation-00" scope="external"><?ditaot usertext?>JSON Schema draft-04</xref> will be used.</li>
+      </ul></p>
+    <p class="- topic/p " id="p_ugg_cgk_54b">For information about how to associate a JSON Schema for the purposes of
+      validation, see <xref class="- topic/xref " href="json-associate-schema-validation-scenario.dita" type="topic"><?ditaot gentext?>Associating a JSON Schema Through a Validation Scenario</xref>.</p>
+    <p class="- topic/p " id="p_bgg_cgk_54b">For information about using a JSON Schema to validate documents, see <xref class="- topic/xref " href="json-validating-documents-against-schema.dita" type="topic"><?ditaot gentext?>Validating JSON Documents Against JSON Schema or Schematron</xref>. </p>
+    <section class="- topic/section " id="section_n4d_llf_y5b">
+      <title class="- topic/title ">2019-09 and 2020-12 Validator Limitations</title>
+    </section>
+    <p class="- topic/p ">The JSON Schema Validator handles all the newly introduced keywords in 2019-09 and
+      2020-12 specifications. However, there are still some limitations:<ol class="- topic/ol " id="ol_rdf_2lf_y5b">
+        <li class="- topic/li ">The keywords <b class="+ topic/ph hi-d/b ">"$recursiveRef"</b> and <b class="+ topic/ph hi-d/b ">"$recursiveAnchor"</b> (2019-09) are
+          not supported. This is also indicated by a validation warning.</li>
+        <li class="- topic/li ">The keyword <b class="+ topic/ph hi-d/b ">"$dynamicRef"</b> has the same functionality as <b class="+ topic/ph hi-d/b ">"$ref"</b>, and
+            <b class="+ topic/ph hi-d/b ">"$dynamicAnchor"</b> (2020-12) is not supported. This is also indicated by a
+          validation warning.</li>
+        <li class="- topic/li ">The keywords <b class="+ topic/ph hi-d/b ">"unevaluatedProperties"</b> / <b class="+ topic/ph hi-d/b ">"unevaluatedItems"</b> can "see
+          through" the subschemas of adjacent keywords <b class="+ topic/ph hi-d/b ">"if", "then", "else",</b> but do not know
+          about successfully validated <i class="+ topic/ph hi-d/i ">properties</i> / <i class="+ topic/ph hi-d/i ">items</i>. This means that all the
+            <i class="+ topic/ph hi-d/i ">properties</i> / <i class="+ topic/ph hi-d/i ">items</i> defined by those subschemas are considered
+          evaluated.</li>
+        <li class="- topic/li ">The keywords <b class="+ topic/ph hi-d/b ">"unevaluatedProperties"</b> / <b class="+ topic/ph hi-d/b ">"unevaluatedItems"</b> can "see
+          through" the nested subschemas of adjacent keywords <b class="+ topic/ph hi-d/b ">"oneOf", "anyOf", "allOf"</b>, but
+          all the <i class="+ topic/ph hi-d/i ">properties</i> / <i class="+ topic/ph hi-d/i ">items</i> defined by those subschemas are considered
+          evaluated, regardless of other nested restrictions.</li>
+      </ol></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="editing-JSON-schema.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing JSON Schema Documents</linktext></link><link class="- topic/link " format="dita" href="json-schema-converter.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>JSON Schema Converter</linktext></link><link class="- topic/link " format="dita" href="syntax-highlight-in-JSON-schema.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Syntax Highlighting in JSON Schema Documents</linktext></link></linkpool></related-links></topic>

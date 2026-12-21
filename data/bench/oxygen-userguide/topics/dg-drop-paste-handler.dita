@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-drop-paste-handler" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Handling When URLs or XHTML Fragments are Dropped or Pasted in Author Mode</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Framework customization<indexterm class="- topic/indexterm ">Extensions<indexterm class="- topic/indexterm ">Custom Object Insertion
+              Handler</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_yrb_dgk_54b">The <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/AuthorExternalObjectInsertionHandler.html" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i "><b class="+ topic/ph hi-d/b ">AuthorExternalObjectInsertionHandler</b></i>
+        extension</xref> can be used to configure how URLs or XHTML fragments from external
+      applications are handled when they are dropped or pasted in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol>
+      mode. </p>
+    <section class="- topic/section " id="implement_an_authoractioneventhandler">
+      <title class="- topic/title ">How to Implement an <i class="+ topic/ph hi-d/i ">AuthorExternalObjectInsertionHandler</i></title>
+      <p class="- topic/p " id="p_zrb_dgk_54b">To implement your own <i class="+ topic/ph hi-d/i ">AuthorExternalObjectInsertionHandler</i>, follow this procedure:<ol class="- topic/ol " id="ol_asb_dgk_54b">
+          <li class="- topic/li " id="li_bsb_dgk_54b">Implement the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/AuthorExternalObjectInsertionHandler.html" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">ro.sync.ecss.extensions.api.AuthorExternalObjectInsertionHandler</i></xref>
+            interface.</li>
+          <li class="- topic/li " id="li_csb_dgk_54b">To instruct <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> to use this newly created implementation, use
+            either of the following methods:<ol class="- topic/ol " id="ol_dsb_dgk_54b">
+              <li class="- topic/li " id="li_esb_dgk_54b">If your framework is an extension of DITA, DocBook, TEI, or
+                XHTML, you can specify the <i class="+ topic/ph hi-d/i ">AuthorExternalObjectInsertionHandler</i> in the
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Author extern object Insertion handler</uicontrol> individual extension
+                in the <xref class="- topic/xref " href="document-type-extensions-tab.dita#document-type-extensions-tab" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Extensions</uicontrol> tab</xref> of the <xref class="- topic/xref " href="the-document-type-dialog.dita#the-document-type-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document
+                    Type</uicontrol> configuration dialog box</xref> for your particular document
+                type.</li>
+              <li class="- topic/li " id="li_fsb_dgk_54b">Otherwise, you can <xref class="- topic/xref " href="dg-extensions-bundle.dita#dg-extensions-bundle" type="task"><?ditaot usertext?>configure an extensions bundle</xref>, then return the
+                  <i class="+ topic/ph hi-d/i ">AuthorExternalObjectInsertionHandler</i> implementation using the
+                  <i class="+ topic/ph hi-d/i ">ro.sync.ecss.extensions.api.ExtensionsBundle.createAuthorExternalObjectInsertionHandler()</i>
+                method.</li>
+            </ol></li>
+          <li class="- topic/li " id="li_gsb_dgk_54b">
+            <p class="- topic/p " id="p_hsb_dgk_54b">You can use a stylesheet to convert the pasted XHTML to your own XML vocabulary by
+              overwriting the following method:</p>
+            <p class="- topic/p " id="p_isb_dgk_54b"><i class="+ topic/ph hi-d/i ">ro.sync.ecss.extensions.api.AuthorExternalObjectInsertionHandler.getImporterStylesheetFileName(AuthorAccess)</i></p>
+            <p class="- topic/p " id="p_jsb_dgk_54b">and return the file name of the stylesheet that will be applied. The path to the
+              importer stylesheet must also be added in the <xref class="- topic/xref " href="document-type-classpath-tab.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Classpath</uicontrol> tab</xref>
+              in the <xref class="- topic/xref " href="the-document-type-dialog.dita#the-document-type-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type</uicontrol> configuration dialog box</xref> for your
+              particular document type.</p>
+          </li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="example">
+      <title class="- topic/title ">Example</title>
+      <p class="- topic/p " id="p_ksb_dgk_54b">The following example illustrates an implementation for the DITA
+        framework:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_lsb_dgk_54b" outputclass="language-java" xml:space="preserve">  /**
+   * @see ro.sync.ecss.extensions.api.ExtensionsBundle#
+createExternalObjectInsertionHandler()
+   */
+  @Override
+  public AuthorExternalObjectInsertionHandler createExternalObjectInsertionHandler() {
+    return new DITAExternalObjectInsertionHandler();
+  }</codeblock></p>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_msb_dgk_54b" outputclass="language-java" xml:space="preserve">  /**
+   * @see ro.sync.ecss.extensions.api.AuthorExternalObjectInsertionHandler#
+getImporterStylesheetFileName(ro.sync.ecss.extensions.api.AuthorAccess)
+   */
+  @Override
+  protected String getImporterStylesheetFileName(AuthorAccess authorAccess) {
+    return "xhtml2ditaDriver.xsl";
+  }</codeblock>
+    </section>
+    <p class="- topic/p " id="p_nsb_dgk_54b">
+      <note class="- topic/note " id="note_osb_dgk_54b" type="tip">For XHTML fragments, there is another method that you could use to configure
+        how they are handled when they are pasted in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode. For more
+        information, see <xref class="- topic/xref " href="author-customize-smart-paste.dita" type="topic"><?ditaot gentext?>Customizing Smart Paste Support</xref>.</note>
+    </p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="customize-author-mode-with-sdk.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Framework Java Extensibility Guide</linktext></link><link class="- topic/link " format="dita" href="dg-author-schema-aware-editing-handler.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Handling Schema-Aware Editing Events</linktext></link><link class="- topic/link " format="dita" href="edit-properties-handler.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Presenting an Edit Properties Dialog Box for Actions in Author Mode</linktext></link></linkpool></related-links></topic>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dita-embedding-latex-equations" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Adding LaTeX Equations in DITA Topics</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Topics<indexterm class="- topic/indexterm ">LaTeX
+          equations</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_chm_dgk_54b">LaTeX is a high-quality typesetting system that includes features designed for the production
+      of technical and scientific documentation. LaTeX can also be used to express mathematical
+      formulas in a textual format. By default, web browsers and PDF readers do not have support to
+      show mathematical equations written in LaTeX, but there are open-source projects that can read
+      LaTeX and convert it to other image types.</p>
+    <p class="- topic/p " id="p_dhm_dgk_54b">Adding support for writing LaTeX equations in a DITA topic implies three stages:<ol class="- topic/ol " id="ul_kcm_jw1_chb">
+        <li class="- topic/li " id="li_ehm_dgk_54b">Find a way to write the equation in the DITA XML content. You can either create a DITA
+          DTD specialization and add a new element (for example, called
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">latex</xmlelement> and it extends the DITA <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">foreign</xmlelement>
+          element). Alternatively, you can directly use the DITA <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">foreign</xmlelement>
+          element with a specific <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">outputclass</xmlatt> attribute value:
+          <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_fhm_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd"&gt;
+&lt;topic id="testEquation"&gt;
+  &lt;title&gt;Test equation&lt;/title&gt;
+  &lt;body&gt;
+    &lt;p&gt;&lt;foreign outputclass="embed-latex"&gt;L' = {L}{\sqrt{1-\frac{v^2}{c^2}}}&lt;/foreign&gt;&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/topic&gt;</codeblock></li>
+        <li class="- topic/li " id="li_ghm_dgk_54b"> If you want <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> to properly present the LaTeX equation when editing
+          in the <b class="+ topic/ph hi-d/b ">Author</b> visual mode, you need a plugin that converts the equation content to
+          an image. There is a sample plugin that does that here: <xref class="- topic/xref " format="html" href="https://github.com/oxygenxml/wsaccess-javascript-sample-plugins/tree/master/latex-images-support" scope="external"/>. You can download and copy the plugin folder
+            <b class="+ topic/ph hi-d/b ">latex-images-support</b> to the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+          <b class="+ topic/ph hi-d/b ">plugins</b> folder, then restart <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.</li>
+        <li class="- topic/li " id="li_hhm_dgk_54b">The final stage would be to publish the content to HTML-based or PDF output. The
+          following DITA Open Toolkit plugin automatically converts LaTeX images to SVG when
+          publishing: <xref class="- topic/xref " format="html" href="https://github.com/oxygenxml/dita-latex" scope="external"/>.</li>
+      </ol></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="eppo-pathfinder-structure.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working with DITA Topics</linktext></link><link class="- topic/link " format="dita" href="working-with-mathml.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Adding MathML Equations in DITA Topics</linktext></link><link class="- topic/link " format="dita" href="creating_a_questions_and_answers_topic.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA Questions and Answers Topic Type</linktext></link></linkpool></related-links></topic>

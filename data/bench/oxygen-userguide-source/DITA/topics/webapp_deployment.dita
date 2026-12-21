@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="webapp_deployment">
+  <title><ph product="webauthor">Deploying <ph keyref="webappProduct"/></ph><ph product="waCustom"
+      >Deployment and Administration</ph></title>
+  <prolog>
+    <metadata>
+      <keywords>
+        <indexterm>Deploying Web Author</indexterm>
+      </keywords>
+    </metadata>
+  </prolog>
+  <body>
+    <section id="intended_audience">
+      <title>Intended Audience</title>
+      <p id="p_dfq_dgk_54b">This section is intended for system administrators and others who are
+        responsible for deploying <ph keyref="webappProduct"/>.</p>
+      <p product="webauthor" id="p_efq_dgk_54b">If you are an integrator or system administrator
+        looking for information about integrating and customizing Web Author, see the <xref
+          href="https://www.oxygenxml.com/doc/ug-waCustom/" format="html" scope="external">Oxygen
+          XML Web Author Customization Guide</xref>.</p>
+      <p product="waCustom" id="p_ffq_dgk_54b">For information about integrating and customizing Web Author, see <xref
+          href="customization_overview.dita#customization_overview"/>.</p>
+    </section>
+    <section id="what_is_wa">
+      <title>What is <ph keyref="webappProduct"/>?</title>
+      <p id="p_gfq_dgk_54b"><ph keyref="webappProduct"/> is a web-based editing platform that uses
+        the advanced authoring technology of <term>Oxygen XML Editor/Author</term> to bring XML
+        editing and reviewing to mobile devices and desktop systems. It is supported on Windows,
+        Linux, and macOS platforms, as well as in the most popular browsers.</p>
+    </section>
+    <section id="server_requirements">
+      <title>Server Requirements</title>
+      <p id="p_hfq_dgk_54b">Although the requirements are not strict, you should consider the
+        following metrics when provisioning the server to run <ph keyref="webappProduct"/>:<ul
+          id="ul_nn3_psf_br">
+          <li id="li_ifq_dgk_54b">A processor core can handle 50 to 100 active users.</li>
+          <li id="li_jfq_dgk_54b">Editing an average DITA file consumes about 10 MB of RAM. However,
+              <ph keyref="webappProduct"/> includes a configurable caching mechanism that stores the
+            oldest files on disk when memory resources become low. For details, see the
+              <term>com.oxygenxml.webapp.datastore.docs.memory.expire</term> option in the <xref
+              href="customizing-options.dita#customizing-options/options-table"><b>Oxygen XML
+                Editor/Author Options Supported in Oxygen XML Web Author</b> table</xref>.</li>
+        </ul></p>
+    </section>
+    <section id="software_requirements">
+      <title>Software Requirements</title>
+      <p id="p_kfq_dgk_54b">The following server-side applications are supported:</p>
+      <p id="p_lfq_dgk_54b">
+        <dl id="dl_mfq_dgk_54b">
+          <dlentry id="dlentry_nfq_dgk_54b">
+            <dt>Operating System</dt>
+            <dd>
+              <ul id="ul_ofq_dgk_54b">
+                <li id="li_pfq_dgk_54b">Windows 10 (64-bit)</li>
+                <li id="li_qfq_dgk_54b">Windows Server 2016, 2019, 2022</li>
+                <li id="li_rfq_dgk_54b">Linux 64-bit</li>
+                <li id="li_sfq_dgk_54b">macOS 64-bit</li>
+              </ul>
+            </dd>
+          </dlentry>
+          <dlentry id="dlentry_tfq_dgk_54b">
+            <dt>Hardware</dt>
+            <dd>
+              <ul id="ul_bdb_xr1_thb">
+                <li id="li_ufq_dgk_54b">Dual-core CPU (recommended)</li>
+                <li id="li_vfq_dgk_54b">At least 4 GB of RAM (6 GB recommended)</li>
+                <li id="li_wfq_dgk_54b">1 GB free disk space</li>
+              </ul>
+            </dd>
+          </dlentry>
+          <dlentry id="dlentry_xfq_dgk_54b">
+            <dt>Servlet Container</dt>
+            <dd>
+              <ul id="ul_gnj_1nq_s5">
+                <li id="li_yfq_dgk_54b">Apache Tomcat 10</li>
+              </ul>
+            </dd>
+          </dlentry>
+          <dlentry id="dlentry_cgq_dgk_54b">
+            <dt>JVM Vendors</dt>
+            <dd>
+              <ul id="ul_dgq_dgk_54b">
+                <li id="li_egq_dgk_54b">Oracle</li>
+                <li id="li_fgq_dgk_54b">Open JDK</li>
+              </ul>
+            </dd>
+          </dlentry>
+          <dlentry id="dlentry_ggq_dgk_54b">
+            <dt>Java</dt>
+            <dd>
+              <ul id="ul_hgq_dgk_54b">
+                <li id="li_wxb_xzr_skc">Java 21 (bundled by default)</li>
+                <li>Java 17 (minimum requirement)<note id="note_lnc_mll_swb" othertype="Notes">When
+                    using the Web Application Archive (WAR) distribution, you need to pass the
+                    following command-line flags to the <codeph>java</codeph>
+                    application:<codeblock id="codeblock_yxs_tll_swb" outputclass="language-bourne">--add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED -Djava.security.manager=allow</codeblock>Custom
+                    plugins may cause exceptions of the type
+                      <codeph>java.lang.reflect.InaccessibleObjectException</codeph> to appear in
+                    the server logs. This happens when the plugin uses <term>reflection</term> in a
+                    way that is not allowed in Java 17. To work around these errors, you need to add
+                    more <codeph>--add-opens</codeph> flags. To determine the exact set of flags,
+                    contact the plugin developer.</note></li>
+              </ul>
+            </dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section id="other_notes">
+      <title>Other Important Deployment Notes</title>
+      <ul id="ul_kgq_dgk_54b">
+        <li id="li_lgq_dgk_54b">It is recommended that you install <ph keyref="webappProduct"/> in
+          its own Tomcat instance, without <xref href="how_to_share_tomcat.dita#how_to_share_tomcat"
+            >sharing it with other applications</xref>.</li>
+        <li id="li_mgq_dgk_54b">If you want to reload the application, you must restart the server
+          by following the procedure in <xref href="webauthor-restart.dita"/>.</li>
+      </ul>
+    </section>
+  </body>
+  <related-links>
+      <link format="html"
+        href="https://www.oxygenxml.com/doc/ug-editor/topics/floating-license-servlet-setup.html"
+        scope="external" product="waCustom">
+        <linktext>Setting up an HTTP Floating License Server</linktext>
+      </link>
+      <link href="floating-license-servlet-setup.dita#floating-license-servlet-setup"
+        product="webauthor"/>
+  </related-links>
+</topic>

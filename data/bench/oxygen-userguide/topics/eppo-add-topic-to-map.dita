@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="eppo-add-topic-to-map" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Adding Topics to a DITA Map</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Maps<indexterm class="- topic/indexterm ">Add topics</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Maps<indexterm class="- topic/indexterm ">Remove topics</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_tll_dgk_54b">When you are working in DITA, there are several approaches that you can use to create topics
+      and maps. You can start by first creating topics and then assembling your finished topics into
+      one or more documents by creating one or more maps, or you can start by creating a map and
+      then adding new topics to it as you work. </p>
+    <p class="- topic/p " id="p_ull_dgk_54b">The topics-first approach is generally more appropriate if you intend to do a lot of content
+      reuse, as it encourages you to think of each topic as an independent unit that can be combined
+      with other topics in various ways. The map-first approach will be more familiar to you if you
+      are used to creating books or manuals as a whole. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> supports both
+      approaches.</p>
+    <p class="- topic/p " id="p_vll_dgk_54b">A <xref class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA map</term></xref> organizes content
+      hierarchically, so you can add a topic as a child of the map root element or as a child or
+      sibling of any item already in the map. Therefore, the first step to adding a topic to a map
+      is always to choose the place it will be inserted into the map. </p>
+    <section class="- topic/section " id="adding_existing_topics_to_a_map">
+      <title class="- topic/title ">Adding Existing Topics to a Map</title>
+      <p class="- topic/p " id="p_wll_dgk_54b">At the XML-level, a topic is added to a map by adding a reference to the map that points to
+        the topic. There are a variety of reference types that you can use. The default type is the
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement> element. See the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/dita/1.3/specs/langRef/base/map.html" scope="external"><?ditaot usertext?>DITA documentation</xref> for the full range of reference
+        elements and their uses. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> provides several tools for inserting
+        reference elements into a map:</p>
+      <p class="- topic/p " id="p_xll_dgk_54b">
+        <dl class="- topic/dl " id="dl_yll_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_zll_dgk_54b">
+            <dt class="- topic/dt ">Using the Insert Reference Dialog Box</dt>
+            <dd class="- topic/dd ">The <xref class="- topic/xref " href="dita-insert-topic-ref.dita" keyref="dita_insert-reference-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Insert
+                  Reference</uicontrol> dialog box</xref> allows you to create various reference
+              types and configure the most commonly used attributes. You can open the
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Reference</uicontrol> dialog box with any of the following
+                methods:<ul class="- topic/ul " id="ul_z4z_szf_1q">
+                <li class="- topic/li " id="li_aml_dgk_54b">Right-click an item in the current map where you want to add the reference,
+                  select <uicontrol class="+ topic/ph ui-d/uicontrol ">Append Child</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Before</uicontrol>,
+                  or <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert After</uicontrol> and select the type of reference to
+                  enter.</li>
+                <li class="- topic/li " id="li_bml_dgk_54b">If the topic you want to add is currently open in the editor, you can
+                  right-click an item in the current map where you want to add the reference and
+                  select <uicontrol class="+ topic/ph ui-d/uicontrol ">Reference to the currently edited file</uicontrol>.</li>
+                <li class="- topic/li " id="li_cml_dgk_54b">Selecting an item in the map and click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Topicref16.png" id="image_lkm_2vx_sr" placement="inline"/>Insert
+                    Reference</uicontrol> button from the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+                      Manager</uicontrol></xref> toolbar.</li>
+                <li class="- topic/li " id="li_dml_dgk_54b">Select <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Topicref16.png" id="image_vwt_fvx_sr" placement="inline"/>Insert Reference</uicontrol> from the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps</uicontrol>
+                  menu.</li>
+              </ul></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_eml_dgk_54b">
+            <dt class="- topic/dt ">Dragging and Dropping a File into the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol></dt>
+            <dd class="- topic/dd ">You can add a topic to a <term class="- topic/term ">DITA map</term> by dragging and dropping the file
+              into the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+                  Manager</uicontrol></xref>. You can drag and drop files from any of the
+                following:<ul class="- topic/ul " id="ul_b1c_mbg_1q">
+                <li class="- topic/li " id="li_fml_dgk_54b">Your OS file system explorer.</li>
+                <li class="- topic/li " id="li_gml_dgk_54b">The <xref class="- topic/xref " href="using-the-project-view.dita#using-the-project-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol " product="author editor">Project</uicontrol> view</xref>.</li>
+                <li class="- topic/li " id="li_hml_dgk_54b" product="author editor">The <xref class="- topic/xref " href="open-find-resource-view.dita#open-find-resource-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Open/Find
+                      Resource</uicontrol> view</xref>.</li>
+              </ul>Adding topics this way will not open the <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Reference</uicontrol>
+              dialog box, but you can adjust all the same properties by invoking the contextual menu
+              from the topic and selecting <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit Properties</uicontrol>.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="adding_a_new_topic_to_a_map">
+      <title class="- topic/title ">Adding a New Topic to a Map</title>
+      <p class="- topic/p " id="p_iml_dgk_54b">To add a new topic to a map, follow these steps:<ol class="- topic/ol " id="ol_jml_dgk_54b">
+      <li class="- topic/li " id="li_sv3_bgk_54b">In the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA
+            Maps Manager</uicontrol></xref>, right-click the node in the current map where you want
+        to add the new topic.</li>
+      <li class="- topic/li " id="li_tv3_bgk_54b">
+        <p class="- topic/p " id="p_uv3_bgk_54b">Select one of the following actions:<ul class="- topic/ul " id="ul_c4t_xvr_w3b">
+            <li class="- topic/li " id="li_vv3_bgk_54b"><menucascade xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/menucascade ">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Append Child</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol>
+              </menucascade> - Select this action to insert the new topic as a child of the selected
+              node. This action opens a <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="create-topic-in-map.dita#create-topic-in-map/new_dita_file_dialog_box" type="section"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> file dialog box</xref> that allows you to select the
+              type of document and assists you with naming it. After you have configured your new
+              topic, click <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Create</uicontrol>.</li>
+            <li class="- topic/li " id="li_wv3_bgk_54b"><menucascade xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/menucascade ">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Before</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol>
+              </menucascade> - Select this action to insert the new topic as a sibling to the
+              current node, before it. This action opens a <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="create-topic-in-map.dita#create-topic-in-map/new_dita_file_dialog_box" type="section"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> file dialog box</xref> that allows you to select the
+              type of document and assists you with naming it. After you have configured your new
+              topic, click <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Create</uicontrol>.</li>
+            <li class="- topic/li " id="li_xv3_bgk_54b"><menucascade xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/menucascade ">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert After</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol>
+              </menucascade> - Select this action to insert the new topic as a sibling to the
+              current node, after it. This action opens a <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="create-topic-in-map.dita#create-topic-in-map/new_dita_file_dialog_box" type="section"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> file dialog box</xref> that allows you to select the
+              type of document and assists you with naming it. After you have configured your new
+              topic, click <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Create</uicontrol>.</li>
+            <li class="- topic/li " id="li_yv3_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Duplicate</uicontrol> - Select this action to create a copy of the
+              selected topic and insert it as a sibling. This action opens a dialog box that allows
+              you to choose the file name and location for the newly created copy of the topic.
+              After you have selected the name and path for your new topic, click
+                <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">OK</uicontrol>.<note class="- topic/note " id="note_zv3_bgk_54b">The value of the root ID is generated taking the
+                  <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">Use the file name as the value of the root ID attribute</i> option from the
+                  <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="preferences-dita-new-topics.dita" type="topic"><?ditaot usertext?><menucascade class="+ topic/ph ui-d/menucascade ">
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol>
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">Topics</uicontrol>
+                  </menucascade> preferences page</xref> into account. When the option is
+                deselected, a unique ID is generated.</note></li>
+          </ul></p>
+        <p class="- topic/p " id="p_aw3_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">Step Result:</b> The new topic is now referenced (as a
+            <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement>) in the <term xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/term ">DITA map</term> at the location where
+          you inserted it and the new topic is opened in the editor. </p>
+      </li>
+      <li class="- topic/li " id="li_bw3_bgk_54b">Save the <term xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/term ">DITA map</term>.</li>
+    </ol></p>
+    </section>
+    <section class="- topic/section " id="adding_multiple_skeleton_topics_at_once">
+      <title class="- topic/title ">Adding Multiple Skeleton Topics at Once</title>
+      <p class="- topic/p " id="p_lml_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes a feature in the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+          Manager</uicontrol></xref> that allows you to quickly create multiple skeleton topics at
+        once and you can specify their hierarchical structure within the <xref class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA map</term></xref>.</p>
+      <p class="- topic/p " id="p_mml_dgk_54b">To access this feature, right-click a node in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>
+        where you want the new topics to be inserted and select <uicontrol class="+ topic/ph ui-d/uicontrol ">Fast Create
+          Topics</uicontrol>. This opens the <uicontrol class="+ topic/ph ui-d/uicontrol ">Fast Create Topics</uicontrol> dialog box
+        where you can configure the structure for the new topics.</p>
+      <p class="- topic/p " id="p_nml_dgk_54b">For more information, see <xref class="- topic/xref " href="fast-create-topics.dita#fast-create-topics" type="topic"><?ditaot gentext?>Fast Create Multiple DITA Topics</xref>.</p>
+    </section>
+    <section class="- topic/section " id="adding_multiple_references_to_the_same_topic_in_a">
+      <title class="- topic/title ">Adding Multiple References to the Same Topic in a Map</title>
+      <p class="- topic/p " id="p_oml_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> allows you to reuse entire topics by adding multiple references to
+        the same topic in a <term class="- topic/term ">DITA map</term>. Whenever multiple references to the same topic
+        are detected in the context of the current map in the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+          Manager</uicontrol></xref>, an indicator will appear in the top-right corner of the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode editor that shows the number of times the topic is
+        referenced in the <term class="- topic/term ">DITA map</term>. It also includes navigation arrows that allow you
+        to jump to the next or previous reference.</p>
+      <p class="- topic/p " id="p_pml_dgk_54b">
+        <image class="- topic/image " href="../img/sa_multiple_references.png" placement="break"/>
+      </p>
+    </section>
+    <section class="- topic/section " id="remove_topics_from_a_map">
+      <title class="- topic/title ">Remove Topics from a Map</title>
+      <p class="- topic/p " id="p_qml_dgk_54b">You can remove topics from a map in a number of ways. Some ways to remove a topic from a
+        map include:<ul class="- topic/ul " id="ul_bwt_cjv_1q">
+          <li class="- topic/li " id="li_rml_dgk_54b">Highlight the topic and press the <uicontrol class="+ topic/ph ui-d/uicontrol ">Delete</uicontrol><ph class="- topic/ph " product="author editor"> or <uicontrol class="+ topic/ph ui-d/uicontrol ">Backspace</uicontrol></ph> key on your
+            keyboard.</li>
+          <li class="- topic/li " id="li_sml_dgk_54b">Highlight the topic and click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/RemoveSelected16.gif" id="image_as2_4jv_1q" placement="inline"/>Delete</uicontrol> button on the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+                Manager</uicontrol></xref> extended toolbar. </li>
+        </ul></p>
+    </section>
+    <section class="- topic/section " id="submap_nodes">
+      <title class="- topic/title ">Submap Nodes</title>
+      <p class="- topic/p ">When working with maps in the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol></xref>, by default, references within submaps
+        are not editable unless you open the submap separately in its own tab. <ph class="- topic/ph ">If you want to be able to edit submaps when the main (root/parent) map is open in the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>, go to <menucascade class="+ topic/ph ui-d/menucascade ">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Maps</uicontrol>
+          </menucascade> and select the <xref class="- topic/xref " href="preferences-dita-maps.dita#preferences-dita-maps/allow-submaps-editing" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Allow referenced submaps to be edited</uicontrol> option</xref>.</ph> The references within
+        submap nodes are shown with a gray background if they are not editable.</p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="eppo-manage-map.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Managing DITA Maps</linktext></link><link class="- topic/link " format="dita" href="change-order-in-maps.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Change the Order of Topics in DITA Maps</linktext></link><link class="- topic/link " format="dita" href="move-rename-resource.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Moving and Renaming Resources</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="fast-create-topics.dita#fast-create-topics" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Fast Create Multiple DITA Topics</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

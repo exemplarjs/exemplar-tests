@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="svn-patches" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Patches</title>
+    <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords "><indexterm class="- topic/indexterm ">SVN Client<indexterm class="- topic/indexterm ">Branches/Tags<indexterm class="- topic/indexterm ">Patching</indexterm></indexterm></indexterm></keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+        <p class="- topic/p " id="p_qs3_dgk_54b">This section explains how to work with patches in <ph class="- topic/ph " keyref="svnProduct" product="author developer editor svnClient">Syncro SVN Client</ph>.</p>
+    <section class="- topic/section " id="what_is_a_patch">
+      <title class="- topic/title ">What is a Patch</title>
+      <p class="- topic/p " id="p_rs3_dgk_54b">Suppose you are working with a set of XML files that you want to tag the project and
+        distribute releases to other team members. While working on the project and correcting
+        problems, you may need to distribute the corrections to other team members. In this case,
+        you can distribute a patch (a collection of differences) that would correct the problems
+        when applied over the last distribution. By default, the <ph class="- topic/ph " keyref="svnProduct" product="author developer editor svnClient">Syncro SVN Client</ph> generates
+        patches in <xref class="- topic/xref " format="html" href="http://en.wikipedia.org/wiki/Diff#Unified_format" scope="external"><?ditaot usertext?>the Unified Diff format</xref>, but it can also use <xref class="- topic/xref " href="create-patch-options.dita#create-patch-options/git-dlentry" type="dlentry"><?ditaot usertext?>the <term class="- topic/term ">Git</term>
+          format</xref>. </p>
+      <p class="- topic/p " id="p_ss3_dgk_54b">Creating a patch in <tm class="- topic/tm " tmtype="tm">Apache Subversion</tm> implies the access to either two
+        revisions of a versioned item, or two different versioned items from the repository:</p>
+      <ul class="- topic/ul " id="ul_hqf_5cx_lr">
+        <li class="- topic/li " id="li_ts3_dgk_54b"><i class="+ topic/ph hi-d/i ">Two revisions of a version item</i> - the item can be local or remote and you can
+          select two versions of it. This also applies when you need to generate a patch that only
+          contains the changes in the working copy that were not yet committed.</li>
+        <li class="- topic/li " id="li_us3_dgk_54b"><i class="+ topic/ph hi-d/i ">Two different versioned items from the repository</i> - the items are remote and you
+          need to specify a revision for both.</li>
+      </ul>
+      <note class="- topic/note " id="note_vs3_dgk_54b" type="warning">The resulting patch file may contain content that was written using a mix
+        of encodings, based upon the encodings of the files that were compared. If you open the
+        generated patch file in a text editor, it may result in unrecognizable content.</note>
+    </section>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="creating-branch-tag.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Branches and Tags</linktext></link><link class="- topic/link " format="dita" href="relocate-working-copy.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Relocate a Working Copy</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="create-patch-local.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Generating a Patch - Local Items</linktext></link><link class="- topic/link " format="dita" href="create-patch-remote.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Generating a Patch - Remote Items</linktext></link><link class="- topic/link " format="dita" href="create-patch-options.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Patch Options</linktext></link></linkpool></linkpool></related-links></topic>

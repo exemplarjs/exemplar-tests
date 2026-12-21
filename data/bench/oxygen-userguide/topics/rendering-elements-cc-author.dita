@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="rendering-elements-cc-author" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Customizing the Rendering of Elements</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Framework customization<indexterm class="- topic/indexterm ">Configuring content completion
+            proposals</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Configuring content completion proposals</indexterm>
+        <indexterm class="- topic/indexterm ">Content completion configuration file (cc_config.xml)</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_fz1_dgk_54b">In addition to the support for configuring the proposals that appear in the <xref class="- topic/xref " href="../glossary/content-completion-assistant.dita" keyref="glossentry_content-completion-assistant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Content Completion
+        Assistant</term></xref>, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> also includes support for customizing how
+      the elements are rendered. You can do this by using the <xref class="- topic/xref " href="configuring-xml-node-renderer-customizer.dita#configuring-xml-node-renderer-customizer" type="topic"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">XMLNodeRendererCustomizer</i> API extension</xref>, but you can also use the same
+      configuration file that is used to configure the content completion proposals.</p>
+    <p class="- topic/p " id="p_gz1_dgk_54b">For an example of a specific use-case, suppose that in DITA you want the
+      names of paragraph elements (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">p</xmlelement>) to be rendered as <b class="+ topic/ph hi-d/b ">"Paragraph"</b>
+      instead of <b class="+ topic/ph hi-d/b ">"p"</b> in the various components in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode (such as
+      in the <xref class="- topic/xref " href="outliner-view.dita#outliner-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Outline</uicontrol>
+        view</xref>, <xref class="- topic/xref " href="author-elements-view.dita#author-elements-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Elements</uicontrol> view</xref>, <xref class="- topic/xref " href="author-attributes-view.dita#author-attributes-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Attributes</uicontrol>
+        view</xref>, and the breadcrumb navigation bar). To achieve this, you can use the
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">elementRenderings</xmlelement> element in the configuration file. For more
+      details about the configuration file, see <xref class="- topic/xref " href="customize-content-completion.dita#customize-content-completion/d2e47" type="section"><?ditaot usertext?>Setting up the
+        Content Completion Configuration File</xref>.</p>
+    <section class="- topic/section " id="configuration_file">
+      <title class="- topic/title ">Changing the Rendering of Elements (Their Names, Annotations, and Icons) </title>
+      <p class="- topic/p " id="p_hz1_dgk_54b">For the purposes of customizing how the content completion elements are
+        rendered, in the <xref class="- topic/xref " href="customize-content-completion.dita#customize-content-completion/d2e47" type="section"><?ditaot usertext?>configuration
+          file</xref>, you can use the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">render</xmlelement> element inside a
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">elementRenderings</xmlelement> element to specify how element names, their
+        annotations, and their icons are rendered. </p>
+      <p class="- topic/p " id="p_iz1_dgk_54b">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">elementRenderings</xmlelement> element supports the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">platform</xmlatt>
+        attribute, which can have one of the following values:</p>
+      <p class="- topic/p " id="p_jz1_dgk_54b">
+        <dl class="- topic/dl " id="dl_kz1_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_lz1_dgk_54b">
+            <dt class="- topic/dt ">webapp</dt>
+            <dd class="- topic/dd ">The element renderings are only applied to <ph class="- topic/ph " keyref="webappProduct" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud webhelp-responsive ope">Oxygen XML Web Author</ph>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_mz1_dgk_54b">
+            <dt class="- topic/dt ">standalone</dt>
+            <dd class="- topic/dd ">The element renderings are only applied to standalone distributions of
+              <b class="+ topic/ph hi-d/b ">Oxygen</b>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_nz1_dgk_54b">
+            <dt class="- topic/dt ">eclipse</dt>
+            <dd class="- topic/dd ">The element renderings are only applied to Eclipse plugin distributions of
+                <b class="+ topic/ph hi-d/b ">Oxygen</b>.<note class="- topic/note " id="note_oz1_dgk_54b">If the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">platform</xmlatt> attribute is missing, the
+                element renderings are applied to all types of distributions.</note></dd>
+          </dlentry>
+        </dl>
+      </p>
+      <p class="- topic/p " id="p_pz1_dgk_54b">You can use the following attributes for the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">render</xmlelement> element:</p>
+      <p class="- topic/p " id="p_qz1_dgk_54b">
+        <dl class="- topic/dl " id="dl_rz1_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_sz1_dgk_54b">
+            <dt class="- topic/dt ">element</dt>
+            <dd class="- topic/dd ">Identifies the element to be customized, in the form of a qualified name. If it does
+              not have a prefix, it is considered to be from <i class="+ topic/ph hi-d/i ">noNamespace</i>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_tz1_dgk_54b">
+            <dt class="- topic/dt ">as</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_uz1_dgk_54b">Provides the name (label) that will be displayed for the element in various
+                components in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode (the <term class="- topic/term ">Content Completion
+                  Assistant</term>, the breadcrumb navigation bar, the <xref class="- topic/xref " href="author-display-markup.dita#author-display-markup" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Full
+                    Tags</uicontrol> display mode</xref>, and the <xref class="- topic/xref " href="outliner-view.dita#outliner-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Outline</uicontrol></xref>,
+                  <xref class="- topic/xref " href="author-elements-view.dita#author-elements-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Elements</uicontrol></xref>, and <xref class="- topic/xref " href="author-attributes-view.dita#author-attributes-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Attributes</uicontrol></xref> views). This attribute is optional. If
+                it is missing, the name of the element is used.</p>
+              <p class="- topic/p " id="p_vz1_dgk_54b">If you want to translate this label into another language, use
+                the <xref class="- topic/xref " href="editor-variables.dita#editor-variables/localization" type="li"><?ditaot usertext?><codeph class="+ topic/ph pr-d/codeph ">${i18n(key_name)}</codeph> editor variable</xref>. The following code
+                snippet shows how the DITA paragraph elements (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">p</xmlelement>) can be
+                  translated:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_wz1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;elementRenderings&gt;
+    &lt;render element="p" as="${i18n(cc_p)}"/&gt;
+&lt;/elementRenderings&gt;</codeblock><note class="- topic/note " id="note_xz1_dgk_54b">The
+                    <codeph class="+ topic/ph pr-d/codeph ">cc_p</codeph> id is a key that identifies the translations available for
+                  the paragraph element.</note></p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_yz1_dgk_54b">
+            <dt class="- topic/dt ">iconPath</dt>
+            <dd class="- topic/dd ">Optional attribute that specifies the icon for the element. This is shown in the
+                <term class="- topic/term ">Content Completion Assistant</term> and the <xref class="- topic/xref " href="outliner-view.dita#outliner-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Outline</uicontrol>
+                view</xref> in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode. If it is a relative path, the
+              full path of the icon image file will be computed starting from the directory of the
+              configuration file (for example, a value of <filepath class="+ topic/ph sw-d/filepath ">"myImg.png"</filepath> will cause
+                <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> to load <filepath class="+ topic/ph sw-d/filepath ">"frameworks/$
+                {framework}/resources/myImg.png"</filepath>). If you want to access a built-in
+              resource, the value can begin with a forward slash <codeph class="+ topic/ph pr-d/codeph ">"/"</codeph>, and the image
+              file will be searched for in the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> classpath resources (for
+                example,<filepath class="+ topic/ph sw-d/filepath ">"/images/OrderedList16.png"</filepath> will load an icon from the
+              built-in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+              <term class="- topic/term ">JAR</term> file resources.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_zz1_dgk_54b">
+            <dt class="- topic/dt ">xml:lang (Deprecated)</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_a1b_dgk_54b">It is recommended to use the <xref class="- topic/xref " href="editor-variables.dita#editor-variables/localization" type="li"><?ditaot usertext?><codeph class="+ topic/ph pr-d/codeph ">${i18n(key_name)}</codeph> editor variable</xref> instead. Optional
+                attribute that could be used to render the same element differently, depending on
+                the language. If there are multiple <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">render</xmlelement> elements for the
+                same <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">element</xmlatt> attribute (element name) and the
+                  <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">xml:lang</xmlatt> attribute is missing on one of them, that one will be
+                considered the default fallback value to be used if none of the others match the
+                language specified in the interface.<note class="- topic/note " id="note_b1b_dgk_54b">The default entry should be listed first,
+                  since the application tries to match them in sequence and the last match found is
+                  the one that is used.</note></p>
+              <p class="- topic/p " id="p_c1b_dgk_54b">For example, suppose that you want the name of DITA paragraph
+                elements (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">p</xmlelement>) to be rendered as "Paragraphe" if the language
+                is French, "Absatz" if the language is German, and "Paragraph" if the language is
+                English (or any other language). Your configuration file should look something like
+                this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_d1b_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;elementRenderings&gt;
+    &lt;render element="p" as="Paragraph"/&gt;
+    &lt;render element="p" as="Paragraphe" xml:lang="fr"/&gt;
+    &lt;render element="p" as="Absatz" xml:lang="de"/&gt;
+&lt;/elementRenderings&gt;</codeblock></p>
+            </dd>
+          </dlentry>
+        </dl>
+      </p>
+      <p class="- topic/p " id="p_e1b_dgk_54b">You can also use the configuration file to customize the annotations for elements. For this
+        purpose, the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">render</xmlelement> element also accepts the following element to change
+        the tooltip annotations for an element (in both <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode and
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> mode):</p>
+      <p class="- topic/p " id="p_f1b_dgk_54b">
+        <dl class="- topic/dl " id="dl_g1b_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_h1b_dgk_54b">
+            <dt class="- topic/dt ">annotation</dt>
+            <dd class="- topic/dd ">This element can be used within the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">render</xmlelement> element to customize the
+              tooltip annotations that are displayed for the element in various components in
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode (such as tooltips shown in the <term class="- topic/term ">Content
+                Completion Assistant</term> documentation window, the breadcrumb navigation bar, the
+                <xref class="- topic/xref " href="author-display-markup.dita#author-display-markup" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Full
+                  Tags</uicontrol> display mode</xref>, and the <xref class="- topic/xref " href="outliner-view.dita#outliner-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Outline</uicontrol></xref>, <xref class="- topic/xref " href="author-elements-view.dita#author-elements-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Elements</uicontrol></xref>, <xref class="- topic/xref " href="author-attributes-view.dita#author-attributes-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Attributes</uicontrol></xref> views), as well as the tooltips that are
+              displayed when you hover over elements in <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> mode. You can
+              use HTML content to style the annotations (see the <xref class="- topic/xref " format="dita" href="#rendering-elements-cc-author/example-rendering" type="section"><?ditaot usertext?>example
+                below</xref>).<note class="- topic/note " id="note_i1b_dgk_54b">If this element is missing, the <xref class="- topic/xref " href="content-completion-schema-annotations-author.dita#content-completion-schema-annotations-author" type="topic"><?ditaot usertext?>styling for the annotations for that element is collected from the associated
+                  schema</xref>.</note><note class="- topic/note " id="note_j1b_dgk_54b" type="tip">The annotations can also be translated in
+                the configuration file. For
+                example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_k1b_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;elementRenderings&gt;
+    &lt;render element="p" as="${i18n(cc_p)}"&gt;
+        &lt;annotation&gt;${i18n(cc_p)}&lt;/annotation&gt;
+    &lt;/render&gt;
+&lt;/elementRenderings&gt;</codeblock></note></dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="other_important_notes">
+      <title class="- topic/title ">Other Important Notes About the Configuration File for Rendering Elements</title>
+      <note class="- topic/note " id="note_l1b_dgk_54b" type="important">
+        <ul class="- topic/ul " id="ul_m1b_dgk_54b">
+          <li class="- topic/li " id="li_n1b_dgk_54b"><xref class="- topic/xref " href="customize-content-completion.dita#customize-content-completion/d2e47" type="section"><?ditaot usertext?>The
+              configuration file</xref> only affects the content completion assistance, not
+            validation.</li>
+          <li class="- topic/li " id="li_o1b_dgk_54b">To test the effects of your changes, you should restart the application, although in
+            some cases, you can simply use the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Reload16.png" placement="inline"/>Reload
+                (<shortcut class="+ topic/keyword ui-d/shortcut ">F5</shortcut>)</uicontrol> action to test your customizations.</li>
+          <li class="- topic/li " id="li_p1b_dgk_54b">If the <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref> has an
+            associated <i class="+ topic/ph hi-d/i ">style guide</i>, then the annotations defined in the configuration file
+            will take precedence over those defined in the <i class="+ topic/ph hi-d/i ">style guide</i>. To check to see if
+            your <term class="- topic/term ">framework</term> uses a <i class="+ topic/ph hi-d/i ">style guide</i>, look for the following folder:
+              <filepath class="+ topic/ph sw-d/filepath ">${oXygenInstallDir}frameworks/${framework}/styleguide/</filepath>. If that
+            folder exists, it is recommended that you make your annotation changes directly in the
+              <term class="- topic/term ">style guide</term>, rather than in the configuration file.</li>
+          <li class="- topic/li " id="li_q1b_dgk_54b">If an <xref class="- topic/xref " href="configuring-xml-node-renderer-customizer.dita#configuring-xml-node-renderer-customizer" type="topic"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">XMLNodeRendererCustomizer</i> API extension</xref> has been implemented for the
+              <term class="- topic/term ">framework</term> and a configuration file is also used, the rendering
+            customization for an element will be the result of merging the two. For example, if the
+              <i class="+ topic/ph hi-d/i ">XMLNodeRendererCustomizer</i> implementation customizes the element name, while the
+            configuration file specifies an icon for the element, the properties of both
+            customizations will be rendered. However, if both implementations define the same
+            property (for example, both specify the rendering of an element name), the
+            customizations defined in the configuration file take precedence.</li>
+          <li class="- topic/li " id="li_r1b_dgk_54b">The rendering customizations defined in the configuration file also apply to aspects
+            of the <ph class="- topic/ph " keyref="webappProduct" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud webhelp-responsive ope">Oxygen XML Web Author</ph> interface.</li>
+        </ul>
+      </note>
+    </section>
+    <section class="- topic/section " id="example-rendering">
+      <title class="- topic/title ">Example: Changing the Rendering of an Element</title>
+      <p class="- topic/p " id="p_s1b_dgk_54b">Suppose that you want to render the name of the DITA
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">title</xmlelement> element to begin with a capital letter, use a custom icon
+        for it, and provide specific documentation for that element in the various components in
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode. The configuration file should look like
+        this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_t1b_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;elementRenderings&gt;
+   &lt;render element="title"   as="Title"  iconPath="cimg/AcceptAll16.png"&gt;
+      &lt;annotation&gt;
+         &lt;html xmlns="http://www.w3.org/1999/xhtml"&gt;
+           &lt;head&gt;
+             &lt;title&gt;Documentation for the Title Element&lt;/title&gt;
+           &lt;/head&gt;
+             &lt;body&gt;
+           &lt;p&gt;A &lt;i&gt;heading&lt;/i&gt; or &lt;b&gt;label&lt;/b&gt; for the main parts of a topic&lt;/p&gt;
+             &lt;/body&gt;
+         &lt;/html&gt;
+             &lt;/annotation&gt;
+   &lt;/render&gt;
+&lt;/elementRenderings&gt;</codeblock></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="customize-content-completion.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing the Content Completion Assistant Using a Configuration File</linktext></link><link class="- topic/link " format="dita" href="configuring-content-completion-proposals.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Configuring the Proposals for Attribute and Element Values</linktext></link><link class="- topic/link " format="dita" href="author-styleguide-annotations.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing Annotations in the Content Completion Assistant</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="customize-content-completion.dita#customize-content-completion/d2e47" type="section"><?ditaot usertext?><linktext class="- topic/linktext ">Setting up the Content Completion Configuration File</linktext></link>
+      <link class="- topic/link " href="configuring-content-completion-proposals.dita#configuring-content-completion-proposals" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Configuring the Proposals for Attribute and Element Values</linktext></link>
+      <link class="- topic/link " href="configure-elements-attr-cc-individually.dita#configure-elements-attr-cc-individually" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Configuring the Proposals for Elements and Attributes</linktext></link>
+      <link class="- topic/link " href="configuring-xml-node-renderer-customizer.dita#configuring-xml-node-renderer-customizer" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Customizing XML Node Rendering</linktext></link>
+      <link class="- topic/link " href="content-completion-schema-annotations-author.dita#content-completion-schema-annotations-author" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Schema Annotations in Author Mode</linktext></link>
+      <link class="- topic/link " href="author-styleguide-annotations.dita#author-styleguide-annotations" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Customizing Annotations in the Content Completion Assistant</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

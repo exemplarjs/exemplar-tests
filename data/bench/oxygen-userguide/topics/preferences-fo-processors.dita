@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="preferences-fo-processors" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">FO Processors Preferences</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Preferences<indexterm class="- topic/indexterm ">FO Processor</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">FO processor preferences</indexterm>
+        <indexterm class="- topic/indexterm ">Out Of Memory error</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_vkq_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes a built-in formatting objects processor (Apache FOP), but you
+      can also configure other external processors and use them in the transformation scenarios for
+      processing XSL-FO documents.</p>
+    <p class="- topic/p " id="p_wkq_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> provides an easy way to add two of the most commonly used commercial
+      FO processors: <b class="+ topic/ph hi-d/b ">RenderX XEP</b> and <b class="+ topic/ph hi-d/b ">Antenna House Formatter</b>. You can easily add
+        <i class="+ topic/ph hi-d/i ">RenderX XEP</i> as an external FO processor if you have the XEP installed. Also, if you
+      have the <i class="+ topic/ph hi-d/i ">Antenna House Formatter</i>, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> uses the environment variables
+      set by the XSL formatter installation to detect and use it for XSL-FO transformations. If the
+      environment variables are not set for the XSL formatter installation, you can browse and
+      choose the executable file just as you would for XEP. You can use these two external FO
+      processors for <xref class="- topic/xref " href="dita-ot-transformation.dita#dita-ot-transformation" type="topic"><?ditaot usertext?>DITA-OT
+        transformations scenarios<?ditaot genshortdesc?><desc class="- topic/desc ">This type of transformation specifies the parameters for an Ant transformation that     executes a DITA-OT build script. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes a built-in version of Ant and a     built-in version of DITA-OT, but other versions can be set in the scenario.</desc></xref> and <xref class="- topic/xref " href="xml-transformation-with-xslt.dita#xml-transformation-with-xslt" type="topic"><?ditaot usertext?>XML with XSLT
+        transformation scenarios<?ditaot genshortdesc?><desc class="- topic/desc ">This type of transformation specifies the transformation parameters and location of an     XSLT stylesheet that is applied to the edited XML document. This scenario is useful when you     develop an XML document and the XSLT document is in its final form.</desc></xref>.</p>
+    <p class="- topic/p " id="p_xkq_bgk_54b">To configure the options for the FO processors, <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and go to <menucascade class="+ topic/ph ui-d/menucascade ">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">XML</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">PDF Output</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">FO Processors</uicontrol>
+      </menucascade>. This preferences page includes the following options:</p>
+    <section class="- topic/section " id="apache_fop_section">
+      <title class="- topic/title ">Apache FOP Section</title>
+      <p class="- topic/p " id="p_ykq_bgk_54b">In this section, you can configure options for the built-in Apache processor. The following
+        options are available:</p>
+      <p class="- topic/p " id="p_zkq_bgk_54b">
+        <dl class="- topic/dl " id="dl_alq_bgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_blq_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Use built-in Apache FOP</uicontrol></dt>
+            <dd class="- topic/dd ">Instructs <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> to use the built-in Apache FO processor. To see the
+              version of the built-in XSL-FO processor for your installation, go to <menucascade class="+ topic/ph ui-d/menucascade ">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Help</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">About</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Libraries</uicontrol>
+              </menucascade> and search for <i class="+ topic/ph hi-d/i ">Apache FOP</i>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_clq_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Use other Apache FOP</uicontrol></dt>
+            <dd class="- topic/dd ">Instructs <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> to use another Apache FO processor that is
+              installed on your computer. <ph class="- topic/ph " product="author developer editor authorEclipse developerEclipse editorEclipse json">You can
+        specify the path by using the text field, the <xref class="- topic/xref " href="editor-variables.dita#editor-variables" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/InsertEditorVariables16.png" placement="inline"/>Insert Editor
+          Variables</uicontrol></xref> button, or the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Open16.png" placement="inline"/>Browse</uicontrol> button.</ph></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_dlq_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Enable the output of the built-in FOP</uicontrol></dt>
+            <dd class="- topic/dd ">All Apache FOP output is displayed in a results pane at the bottom of the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> window, including warning messages about FO instructions not
+              supported by Apache FOP.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="memory-available-fop">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Memory available to the Apache FOP</uicontrol></dt>
+            <dd class="- topic/dd ">If your Apache FOP transformations fail with an Out of Memory error
+                (<uicontrol class="+ topic/ph ui-d/uicontrol ">OutOfMemoryError</uicontrol>), use this combo box to select a larger
+              value for the amount of memory reserved for Apache FOP transformations.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_elq_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Configuration file for the built-in FOP</uicontrol></dt>
+            <dd class="- topic/dd ">Use this option to specify the path to an Apache FOP configuration file (for
+              example, to render to PDF a document containing Unicode content using a special
+                <i class="+ topic/ph hi-d/i ">true type</i> font). <ph class="- topic/ph " product="author developer editor authorEclipse developerEclipse editorEclipse json">You can
+        specify the path by using the text field, the <xref class="- topic/xref " href="editor-variables.dita#editor-variables" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/InsertEditorVariables16.png" placement="inline"/>Insert Editor
+          Variables</uicontrol></xref> button, or the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Open16.png" placement="inline"/>Browse</uicontrol> button.</ph></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_flq_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Generates PDF/A-1b output</uicontrol></dt>
+            <dd class="- topic/dd ">When selected, PDF/A-1b output is generated.<note class="- topic/note " id="note_glq_bgk_54b" othertype="Notes" type="other">
+                <ul class="- topic/ul " id="ul_nwf_zfk_tlb">
+                  <li class="- topic/li " id="li_hlq_bgk_54b">All fonts have to be embedded, even the implicit ones. More information about
+                    configuring metrics files for the embedded fonts can be found in <xref class="- topic/xref " href="add-font-to-builtin-FOP.dita" type="task"><?ditaot usertext?>Add a font to the built-in
+                    FOP</xref>.</li>
+                  <li class="- topic/li " id="li_ilq_bgk_54b">You cannot use the <codeph class="+ topic/ph pr-d/codeph ">&lt;filterList&gt;</codeph> key in the
+                    configuration file since the FOP would generate the following error: <cite class="- topic/cite ">The
+                      Filter key is prohibited when PDF/A-1 is active</cite>.</li>
+                </ul>
+              </note></dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="external_fo_processors_section">
+      <title class="- topic/title ">External FO Processors Section</title>
+      <p class="- topic/p " id="p_jlq_bgk_54b">In this section, you can manage the external FO processors you want to use in
+        transformation scenarios. You can use the two options at the bottom of the section to use
+        the <b class="+ topic/ph hi-d/b ">RenderX XEP</b> or <b class="+ topic/ph hi-d/b ">Antenna House Formatter</b> commercial FO processors.<dl class="- topic/dl " id="dl_klq_bgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_llq_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Add 'XEP' FO processor (executable file is needed)</uicontrol></dt>
+            <dd class="- topic/dd ">If <b class="+ topic/ph hi-d/b ">RenderX XEP</b> is already installed on your computer, you can use this button
+              to choose the XEP executable script (<filepath class="+ topic/ph sw-d/filepath ">xep.bat</filepath> for Windows,
+                <filepath class="+ topic/ph sw-d/filepath ">xep</filepath> for Linux).</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_mlq_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Add 'Antenna House' FO processor (executable file is
+              needed)</uicontrol></dt>
+            <dd class="- topic/dd ">If <b class="+ topic/ph hi-d/b ">Antenna House Formatter</b> is already installed on your computer, you can use
+              this button to choose the Antenna House executable script
+                (<filepath class="+ topic/ph sw-d/filepath ">AHFCmd.exe</filepath> or <filepath class="+ topic/ph sw-d/filepath ">XSLCmd.exe</filepath> for Windows, and
+                <filepath class="+ topic/ph sw-d/filepath ">run.sh</filepath> for Linux/macOS).<note class="- topic/note " id="note_nlq_bgk_54b">The
+                built-in <uicontrol class="+ topic/ph ui-d/uicontrol ">Antenna House Formatter GUI</uicontrol> transformation scenario
+                requires that you configure an external FO processor that runs
+                  <filepath class="+ topic/ph sw-d/filepath ">AHFormatter.exe</filepath> (Windows only). In the <xref class="- topic/xref " format="dita" href="#preferences-fo-processors/external-fo-processor-p" type="p"><?ditaot usertext?>external
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">FO Processor</uicontrol> configuration dialog box</xref>, you could
+                use <codeph class="+ topic/ph pr-d/codeph ">"${env(AHF63_64_HOME)}\AHFormatter.exe" -d ${fo} -s</codeph> for the
+                value in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Command line</uicontrol> field, although the environment
+                variable name changes for each version of the AH Formatter and for each system
+                architecture (you can install multiple versions side-by-side). For more information,
+                see <xref class="- topic/xref " format="html" href="https://github.com/AntennaHouse/focheck/wiki/focheck" scope="external"/>. A list with all AntennaHouse command line parameters can be
+                found here: <xref class="- topic/xref " format="html" href="https://www.antenna.co.jp/AHF/help/en/ahf-xslcmd.html#cl-parameter" scope="external"/>.</note></dd>
+          </dlentry>
+        </dl>You can also add external processors or configure existing ones. Click the <uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor">New</uicontrol> button to
+        open a configuration dialog box that allows you to add a new external FO processor. Use the
+        other buttons (<uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor">Edit</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor"><image class="- topic/image " href="../img/Copy16.png" id="image_skn_nlt_rs" placement="inline"/>Duplicate</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor">Delete</uicontrol><ph class="- topic/ph " product="author developer editor">, <uicontrol class="+ topic/ph ui-d/uicontrol ">Up</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Down</uicontrol></ph>) to configure existing
+        external processors.</p>
+      <p class="- topic/p " id="p_olq_bgk_54b">
+        <fig class="- topic/fig " id="fig_plq_bgk_54b" product="editor author developer">
+          <title class="- topic/title ">External FO Processor Configuration Dialog Box</title>
+          <image class="- topic/image " href="../img/sa_external_fop.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_qlq_bgk_54b">
+        
+      </p>
+      <p class="- topic/p " id="external-fo-processor-p">The external <uicontrol class="+ topic/ph ui-d/uicontrol ">FO Processor</uicontrol> configuration
+        dialog box includes the following options:<dl class="- topic/dl " id="dl_slq_bgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_tlq_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Name</uicontrol></dt>
+            <dd class="- topic/dd ">The name that will be displayed in the list of available FO processors on the FOP
+              tab of the transformation scenario dialog box.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_ulq_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Description</uicontrol></dt>
+            <dd class="- topic/dd ">A textual description of the FO processor that will be displayed in the FO
+              processors table and in tooltips of UI components where the processor is
+              selected.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_vlq_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Working directory</uicontrol></dt>
+            <dd class="- topic/dd ">The directory where the intermediate and final results of the processing are stored.
+                <ph class="- topic/ph " product="author developer editor authorEclipse developerEclipse editorEclipse json">You can
+        specify the path by using the text field, the <xref class="- topic/xref " href="editor-variables.dita#editor-variables" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/InsertEditorVariables16.png" placement="inline"/>Insert Editor
+          Variables</uicontrol></xref> button, or the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Open16.png" placement="inline"/>Browse</uicontrol> button.</ph> You can use
+              one of the following <xref class="- topic/xref " href="editor-variables.dita#editor-variables" type="topic"><?ditaot usertext?>editor
+                variables</xref>:<ul class="- topic/ul " id="ul_mm3_z4t_rs">
+                <li class="- topic/li " id="li_wlq_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">${homeDir}</uicontrol> - The path to the user home directory.</li>
+                <li class="- topic/li " id="li_xlq_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">${cfd}</uicontrol> - The path of the current file directory. If the
+                  current file is not a local file, the target is the user desktop directory.</li>
+                <li class="- topic/li " id="li_ylq_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">${pd}</uicontrol> - The project directory.</li>
+                <li class="- topic/li " id="li_zlq_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">${oxygenInstallDir}</uicontrol> -The <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+                  installation directory.</li>
+              </ul></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_amq_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Command line</uicontrol></dt>
+            <dd class="- topic/dd ">The command line that starts the FO processor, specific to each processor. <ph class="- topic/ph " product="author developer editor authorEclipse developerEclipse editorEclipse json">You can
+        specify the path by using the text field, the <xref class="- topic/xref " href="editor-variables.dita#editor-variables" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/InsertEditorVariables16.png" placement="inline"/>Insert Editor
+          Variables</uicontrol></xref> button, or the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Open16.png" placement="inline"/>Browse</uicontrol> button.</ph> You can use one of
+              the following <xref class="- topic/xref " href="editor-variables.dita#editor-variables" type="topic"><?ditaot usertext?>editor
+                variables</xref>:<ul class="- topic/ul " id="ul_xjq_1pt_rs">
+                <li class="- topic/li " id="li_bmq_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">${method}</uicontrol> - The FOP transformation method:
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">pdf</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">ps</uicontrol>, or
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">txt</uicontrol>.</li>
+                <li class="- topic/li " id="li_cmq_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">${fo}</uicontrol> - The input FO file.</li>
+                <li class="- topic/li " id="li_dmq_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">${out}</uicontrol> - The output file.</li>
+                <li class="- topic/li " id="li_emq_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">${pd}</uicontrol> - The project directory.</li>
+                <li class="- topic/li " id="li_fmq_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">${frameworksDir}</uicontrol> - The path of the
+                    <filepath class="+ topic/ph sw-d/filepath ">frameworks</filepath> subdirectory of the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+                  installation directory.</li>
+                <li class="- topic/li " id="li_gmq_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">${oxygenInstallDir}</uicontrol> - The <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+                  installation directory.</li>
+                <li class="- topic/li " id="li_hmq_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">${ps}</uicontrol> - The platform-specific path separator. It is used
+                  between the library files specified in the class path of the command line.</li>
+              </ul></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_imq_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Output Encoding</uicontrol></dt>
+            <dd class="- topic/dd ">The encoding of the FO processor output stream that is displayed in a <xref class="- topic/xref " href="results-view.dita#results-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Results</uicontrol> panel</xref> at
+              the bottom of the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> window.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_jmq_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Error Encoding</uicontrol></dt>
+            <dd class="- topic/dd ">The encoding of the FO processor error stream that is displayed in a <xref class="- topic/xref " href="results-view.dita#results-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Results</uicontrol> panel</xref> at
+              the bottom of the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> window.</dd>
+          </dlentry>
+        </dl></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="preferences-pdf-output.dita" mapclass="- map/topicref " product="author developer editor author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>PDF Output Preferences</linktext></link><link class="- topic/link " format="dita" href="preferences-css-processors.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>CSS-based Processors Preferences</linktext></link></linkpool></related-links></topic>

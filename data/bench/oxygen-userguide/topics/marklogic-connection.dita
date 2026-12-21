@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="marklogic-connection" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">MarkLogic Database Connections (Deprecated)</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Databases<indexterm class="- topic/indexterm ">Connections<indexterm class="- topic/indexterm ">MarkLogic</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">MarkLogic database connection</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_umx_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> Enterprise edition includes support (deprecated)
+      for MarkLogic database connections. Once you <xref class="- topic/xref " href="how-to-marklogic.dita#how-to-marklogic" type="topic"><?ditaot usertext?>configure a MarkLogic connection</xref>, you
+      can use the <xref class="- topic/xref " href="relational-database-explorer.dita#relational-database-explorer" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Data Source Explorer</uicontrol> view</xref> to display all the application
+      servers that are configured on the MarkLogic server. You can expand each application server
+      and view all of its configured modules, and the <xref class="- topic/xref " href="relational-database-explorer.dita#relational-database-explorer" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Data Source Explorer</uicontrol> view</xref> allows you to open and edit these
+        modules.<note class="- topic/note " id="note_vmx_cgk_54b">To browse modules located in a database, directory
+        properties must be associated with them. These directory properties are generated
+        automatically if the <i class="+ topic/ph hi-d/i ">directory creation</i> property of the database is set to automatic.
+        If this property is set to <b class="+ topic/ph hi-d/b ">manual</b> or <b class="+ topic/ph hi-d/b ">manual-enforced</b>, add the directory
+        properties of the modules manually, using the XQuery function
+          <codeph class="+ topic/ph pr-d/codeph ">xdmp:directory-create()</codeph>. For example, for two documents with the
+          <codeph class="+ topic/ph pr-d/codeph ">/code/modules/main.xqy</codeph> and
+          <codeph class="+ topic/ph pr-d/codeph ">/code/modules/imports/import.xqy</codeph> IDs, run the following
+          query:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_wmx_cgk_54b" outputclass="language-xml" xml:space="preserve">(xdmp:directory-create('/code/modules/'), xdmp:directory-create('/code/modules/imports/'))</codeblock><p class="- topic/p " id="p_xmx_cgk_54b">For more information about directory properties, go to: <xref class="- topic/xref " format="html" href="http://blakeley.com/blogofile/2012/03/19/directory-assistance/" scope="external"/>.</p></note></p>
+    <section class="- topic/section " id="marklogic_and_xquery">
+      <title class="- topic/title ">MarkLogic and XQuery</title>
+      <p class="- topic/p " id="p_ymx_cgk_54b">MarkLogic connections can be used in conjunction with XQuery scripts to debug and solve
+        problems with XQuery transformations. XQuery modules can also be validated using a MarkLogic
+        server to allow to you to spot possible issues without the need of actually executing the
+        XQuery script.</p>
+      <p class="- topic/p " id="p_zmx_cgk_54b" product="developer editor developerEclipse editorEclipse">When <xref class="- topic/xref " href="xquery-debugging-with-marklogic.dita#xquery-debugging-with-marklogic" type="topic"><?ditaot usertext?>debugging
+          XQuery files with MarkLogic</xref>, you can use the <xref class="- topic/xref " href="relational-database-explorer.dita#relational-database-explorer" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Data
+            Source Explorer</uicontrol> view</xref> to open the files from the application server
+        that is involved in the debugging process. By using the <xref class="- topic/xref " href="relational-database-explorer.dita#relational-database-explorer" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Data Source Explorer</uicontrol> view</xref>, any imported modules are
+        better identified by the MarkLogic server. You can also <xref class="- topic/xref " href="xquery-debugging-marklogic-import-modules.dita#xquery-debugging-marklogic-import-modules" type="topic"><?ditaot usertext?>use step actions and breakpoints</xref> in the modules to help identify problems.</p>
+    </section>
+    <section class="- topic/section " id="modules_container">
+      <title class="- topic/title ">Modules Container</title>
+      <p class="- topic/p " id="p_anx_cgk_54b">For each Application server (for example: <i class="+ topic/ph hi-d/i ">Bill (HTTP port:8060)</i>), you have access to
+        the XQuery modules that are visible to that server. When editing, executing, or debugging
+        XQuery it is recommended to open the XQuery files from this <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DBModules16.png" placement="inline"/>Modules</uicontrol> container.<note class="- topic/note " id="note_bnx_cgk_54b">You can also manage
+          resources for a MarkLogic database through a WebDAV connection, although it is not
+          recommended if you work with XQuery files since imported modules may not be resolved
+          correctly.</note></p>
+    </section>
+    <section class="- topic/section " id="requests_container">
+      <title class="- topic/title ">Requests Container</title>
+      <p class="- topic/p " id="p_cnx_cgk_54b">Each MarkLogic application server includes a <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DBRequest16.png" placement="inline"/>Requests</uicontrol> container. In this container, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> displays both queries that are stopped for debugging purposes and
+        queries that are still running. To clean up the entire <uicontrol class="+ topic/ph ui-d/uicontrol ">Requests</uicontrol>
+        container at the end of your session, right-click it and use the <xref class="- topic/xref " href="marklogic-contextual-actions.dita#marklogic-contextual-actions/cancel-all-requests" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Cancel all requests</uicontrol> action</xref>.</p>
+    </section>
+    <p class="- topic/p " id="p_dnx_cgk_54b">
+      <fig class="- topic/fig " id="fig_enx_cgk_54b">
+        <title class="- topic/title ">MarkLogic Connection in Data Source Explorer</title>
+        <image class="- topic/image " href="../img/marklogic_connection.png" placement="inline"/>
+      </fig>
+    </p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="database-support.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse editor editorEclipse author authorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Database Connection Support</linktext></link><link class="- topic/link " format="dita" href="exist-connection.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse editor editorEclipse author authorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>eXist Database Connections (Deprecated)</linktext></link><link class="- topic/link " format="dita" href="mysql-database-connection.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse editor editorEclipse author authorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>MySQL Database Connections (Deprecated)</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="how-to-marklogic.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse editor editorEclipse author authorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Configuring a MarkLogic Database Connection</linktext></link><link class="- topic/link " format="dita" href="marklogic-development.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse editor editorEclipse author authorEclipse developer developerEclipse editor editorEclipse author authorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>MarkLogic Development in Oxygen XML Editor</linktext></link><link class="- topic/link " format="dita" href="xquery-debugging-with-marklogic.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse editor editorEclipse author authorEclipse developer developerEclipse editor editorEclipse author authorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Debugging with MarkLogic</linktext></link><link class="- topic/link " format="dita" href="marklogic-contextual-actions.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse editor editorEclipse author authorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>MarkLogic Contextual Menu Actions</linktext></link></linkpool></linkpool></related-links></topic>

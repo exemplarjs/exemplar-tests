@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="control-text-direction-dfc" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Controlling the Text Direction Using the Unicode Direction Formatting Codes</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_nvy_bgk_54b">These Unicode Direction Formatting Codes codes can be embedded in the edited text, specifying
+      a text direction and embedding. However, it is not recommended to use them in XML as they are
+      zero width characters, making it hard to debug the text arrangement.</p>
+    <table class="- topic/table " colsep="1" frame="all" id="table_ovy_bgk_54b" rowsep="1">
+      <title class="- topic/title ">Directional Formatting Codes</title>
+      <tgroup class="- topic/tgroup " cols="3">
+        <colspec class="- topic/colspec " colname="col1" colnum="1" colsep="1" colwidth="1*" rowsep="1"/>
+        <colspec class="- topic/colspec " colname="col2" colnum="2" colsep="1" colwidth="2*" rowsep="1"/>
+        <colspec class="- topic/colspec " colname="col3" colnum="3" colsep="1" colwidth="4*" rowsep="1"/>
+        <tbody class="- topic/tbody ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="1">U+202A (LRE)</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="1">LEFT-TO-RIGHT EMBEDDING</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="1">Treats the following text as embedded left-to-right.</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2">U+202B (RLE)</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2">RIGHT-TO-LEFT EMBEDDING</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="2">Treats the following text as embedded right to left.</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="3">U+202D (LRO)</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3">LEFT-TO-RIGHT OVERRIDE</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="3">Forces the following characters to be treated as strong left-to-right
+              characters.</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="4">U+202E (RLO)</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="4">RIGHT-TO-LEFT OVERRIDE</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="4">Forces the following characters to be treated as strong right-to-left
+              characters.</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="5">U+202C (PDF)</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="5">POP DIRECTIONAL FORMATTING CODE</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="5">Restores the bidirectional state to what it was before the last LRE, RLE, RLO, or
+              LRO.</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="6">U+200E (LRM)</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="6">LEFT-TO-RIGHT MARK</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="6">Left-to-right strong zero-width character.</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="7">U+200F (RLM)</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="7">RIGHT-TO-LEFT MARK</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="7">Right-to-left strong zero-width character.</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+    <p class="- topic/p " id="p_pvy_bgk_54b">To insert Unicode Direction Formatting Codes, use the <ph class="- topic/ph " product="editor author developer"><xref class="- topic/xref " href="unicode-toolbar.dita#unicode-toolbar" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Character Map</uicontrol></xref>
+        dialog box</ph>. To easily find such a code, you can either enter directly the hexadecimal
+      value, or use the <uicontrol class="+ topic/ph ui-d/uicontrol ">Details</uicontrol> tab to enter the codes name.</p>
+    <p class="- topic/p " id="p_qvy_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> offers the support for bi-directional text in all the side views
+        (<xref class="- topic/xref " href="outliner-view.dita#outliner-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Outline</uicontrol>
+        view</xref>, <xref class="- topic/xref " href="author-attributes-view.dita#author-attributes-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Attributes</uicontrol> view</xref> and so on) and text fields.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="bidi-support.dita" mapclass="- map/topicref " product="author editor authorEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Special Character Support in Author Mode</linktext></link><link class="- topic/link " format="dita" href="control-text-direction-markup.dita" mapclass="- map/topicref " product="author editor authorEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Controlling the Text Direction Using XML Markup</linktext></link></linkpool></related-links></topic>

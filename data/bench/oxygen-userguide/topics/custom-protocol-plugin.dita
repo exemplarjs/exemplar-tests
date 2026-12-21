@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Concept//EN?><?doctype-system concept.dtd?><concept xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic concept/concept " ditaarch:DITAArchVersion="1.3" domains="(topic concept) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="custom-protocol-plugin" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Custom Protocol Plugin Extension</title>
+  <shortdesc class="- topic/shortdesc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> allows you to
+    work with a custom designed protocol for retrieving and storing files.</shortdesc>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Plugin extensions<indexterm class="- topic/indexterm ">Custom Protocol</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Custom Protocol plugin extension</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <conbody class="- topic/body  concept/conbody ">
+    <p class="- topic/p " id="p_sl2_dgk_54b">It provides the following API:</p>
+    <p class="- topic/p " id="p_tl2_dgk_54b">
+      <dl class="- topic/dl " id="dl_ul2_dgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_vl2_dgk_54b">
+          <dt class="- topic/dt "><b class="+ topic/ph hi-d/b "><term class="- topic/term ">URLStreamHandlerPluginExtension</term> interface</b></dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_wl2_dgk_54b">There is one method that must be implemented:</p>
+            <p class="- topic/p " id="p_xl2_dgk_54b">
+              <dl class="- topic/dl " id="dl_yl2_dgk_54b">
+                <dlentry class="- topic/dlentry " id="dlentry_zl2_dgk_54b">
+                  <dt class="- topic/dt "><term class="- topic/term ">getURLStreamHandler(String protocol)</term></dt>
+                  <dd class="- topic/dd ">It takes as an argument the name of the protocol and returns a
+                      <codeph class="+ topic/ph pr-d/codeph ">URLStreamHandler</codeph> object, or null if there is no URL handler
+                    for the specified protocol.</dd>
+                </dlentry>
+              </dl>
+            </p>
+          </dd>
+        </dlentry>
+      </dl>
+    </p>
+    <p class="- topic/p " id="p_am2_dgk_54b">This type of <term class="- topic/term ">plugin</term> extension can be usually combined with a <xref class="- topic/xref " href="workspace-access-plugin.dita" type="concept"><?ditaot usertext?>Workspace Access plugin extension<?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> allows you to     contribute actions to the main menu and toolbars, create custom views, interact with the     application workspace, make modifications to opened documents, and add listeners for various     events.</desc></xref> that can add a
+      custom toolbar with custom actions for opening documents from a certain source.</p>
+    <p class="- topic/p " id="p_bm2_dgk_54b">As an alternative, two older <term class="- topic/term ">plugin</term> extensions can also be used to add a toolbar
+      action for showing a custom URL chooser:</p>
+    <p class="- topic/p " id="p_cm2_dgk_54b">
+      <dl class="- topic/dl " id="dl_dm2_dgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_em2_dgk_54b">
+          <dt class="- topic/dt "><b class="+ topic/ph hi-d/b "><term class="- topic/term ">URLChooserPluginExtension2</term> interface</b></dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_fm2_dgk_54b">Makes it possible to create your own dialog box that works with the custom protocol.
+              This interface provides two methods:</p>
+            <p class="- topic/p " id="p_gm2_dgk_54b">
+              <dl class="- topic/dl " id="dl_hm2_dgk_54b">
+                <dlentry class="- topic/dlentry " id="dlentry_im2_dgk_54b">
+                  <dt class="- topic/dt "><term class="- topic/term ">chooseURLs(StandalonePluginWorkspace workspaceAccess)</term></dt>
+                  <dd class="- topic/dd ">Returns a <codeph class="+ topic/ph pr-d/codeph ">URL[]</codeph> object that contains the URLs the user
+                    decided to open with the custom protocol. You can invoke your own URL chooser
+                    dialog box here and then return the chosen URLs having your own custom protocol.
+                    You have access to the workspace of <ph class="- topic/ph "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></ph>.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_jm2_dgk_54b">
+                  <dt class="- topic/dt "><term class="- topic/term ">getMenuName()</term></dt>
+                  <dd class="- topic/dd ">Returns a <codeph class="+ topic/ph pr-d/codeph ">String</codeph> object that is the name of the entry added
+                    in the <uicontrol class="+ topic/ph ui-d/uicontrol ">File</uicontrol> menu.</dd>
+                </dlentry>
+              </dl>
+            </p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_km2_dgk_54b">
+          <dt class="- topic/dt "><b class="+ topic/ph hi-d/b "><term class="- topic/term ">URLChooserToolbarExtension</term> interface</b></dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_lm2_dgk_54b">Makes it possible to provide a toolbar entry that is used for
+              launching the custom URLs chooser from the <term class="- topic/term ">URLChooserPluginExtension</term>
+              implementation. This interface provides two methods:</p>
+            <p class="- topic/p " id="p_mm2_dgk_54b">
+              <dl class="- topic/dl " id="dl_nm2_dgk_54b">
+                <dlentry class="- topic/dlentry " id="dlentry_om2_dgk_54b">
+                  <dt class="- topic/dt "><term class="- topic/term ">getToolbarIcon()</term></dt>
+                  <dd class="- topic/dd ">Returns the <codeph class="+ topic/ph pr-d/codeph ">javax.swing.Icon</codeph> image used on the toolbar.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_pm2_dgk_54b">
+                  <dt class="- topic/dt "><term class="- topic/term ">getToolbarTooltip()</term></dt>
+                  <dd class="- topic/dd ">Returns a <codeph class="+ topic/ph pr-d/codeph ">String</codeph> that is the tooltip used on the toolbar
+                    button.</dd>
+                </dlentry>
+              </dl>
+            </p>
+          </dd>
+        </dlentry>
+      </dl>
+    </p>
+  </conbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="pluginTypes.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Types of Plugin Extensions Available with the SDK</linktext></link><link class="- topic/link " format="dita" href="contribute-external-dita-ot-extension.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Contribute External DITA-OT Distribution Plugin Extension</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> allows you to     contribute an external DITA-OT distribution to <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.</desc></link><link class="- topic/link " format="dita" href="lock-handler-factory.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="next" scope="local" type="concept"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Lock Handler Plugin Extension</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin extension</term></xref> is     used for locking resources from a specific protocol.</desc></link></linkpool></related-links></concept>

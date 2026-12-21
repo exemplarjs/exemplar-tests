@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Troubleshooting//EN?><?doctype-system troubleshooting.dtd?><troubleshooting xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic troubleshooting/troubleshooting " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic troubleshooting++task) (topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="stretched-images-pdf-output" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Images Appear Stretched Out in the PDF Output</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <troublebody class="- topic/body troubleshooting/troublebody ">
+    <condition class="- topic/section troubleshooting/condition " id="problem">
+      <title class="- topic/title ">Problem</title>
+      <p class="- topic/p " id="p_y4k_dgk_54b">When publishing XML content (DITA, DocBook, etc.), images are sometimes scaled up in the
+        PDF outputs but are displayed perfectly in the HTML (or WebHelp) output.</p>
+    </condition>
+    <troubleSolution class="- topic/bodydiv troubleshooting/troubleSolution ">
+      <remedy class="- topic/section troubleshooting/remedy " id="solution">
+        <title class="- topic/title ">Solution</title>
+        <steps-informal class="- topic/section task/steps-informal ">
+          <p class="- topic/p " id="p_z4k_dgk_54b">PDF output from XML content is obtained by first obtaining an intermediary XML format
+            called XSL-FO and then applying an XSL-FO processor to it to obtain the PDF. This
+            stretching problem is caused by the fact that all XSL-FO processors take into account
+            the DPI (dots-per-inch) resolution when computing the size of the rendered image.</p>
+          <p class="- topic/p " id="p_apk_dgk_54b">The PDF processor that comes out of the box with the application is the open-source
+            Apache FOP processor. Here is what Apache FOP does when deciding the image size:<ol class="- topic/ol " id="ol_bpk_dgk_54b">
+              <li class="- topic/li " id="li_cpk_dgk_54b">If the XSL-FO output contains width, height or a scale specified for the image
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">external-graphic</xmlelement> tag, then these dimensions are used. This means
+                that if in the XML (DITA, DocBook, etc.) you set explicit dimensions to the image
+                they will be used as such in the PDF output.</li>
+              <li class="- topic/li " id="li_dpk_dgk_54b">If there are no sizes (width, height or scale) specified on the image XML element,
+                the processor looks at the image resolution information available in the image
+                content. If the image has such a resolution saved in it, the resolution will be used
+                and combined with the image width and height to obtain the rendered image
+                dimensions.</li>
+              <li class="- topic/li " id="li_epk_dgk_54b">If the image does not contain resolution information inside, Apache FOP will look
+                at the FOP configuration file for a default resolution. The FOP configuration file
+                for XSLT transformations that output PDF is located in the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/lib/fop.xconf</filepath>.
+                DITA publishing uses the DITA Open Toolkit that has the Apache FOP configuration
+                file located in <filepath class="+ topic/ph sw-d/filepath ">[<term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>/plugins/org.dita.pdf2.fop/fop/conf/fop.xconf</filepath>. The configuration file
+                contains two XML elements called <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">source-resolution</xmlelement> and
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">target-resolution</xmlelement>. The values set to those elements can be
+                increased (usually a DPI value of 110 or 120 should render the image in PDF the same
+                as in the HTML output).</li>
+            </ol></p>
+          <p class="- topic/p " id="p_fpk_dgk_54b">The commercial <b class="+ topic/ph hi-d/b ">RenderX XEP</b> XSL-FO processor behaves similarly but as a fallback
+            it uses 120 as the DPI value instead of using a configuration file.<note class="- topic/note " id="note_gpk_dgk_54b" type="tip">It
+              is best to save your images without any DPI resolution information. For example, when
+              saving a PNG image in the open-source GIMP image editor, you do not want to save the resolution.<p class="- topic/p " id="p_hpk_dgk_54b">
+                <image class="- topic/image " href="../img/gimpSaveResolution.png" id="image_b4x_zrk_wh" placement="break"/>
+              </p><p class="- topic/p " id="p_ipk_dgk_54b">This allows you to control the image resolution from the configuration file for
+                all referenced images.</p></note></p>
+        </steps-informal>
+      </remedy>
+    </troubleSolution>
+  </troublebody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="common-problems.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Misc Problems and Solutions</linktext></link><link class="- topic/link " format="dita" href="scaling-issues-linux.dita" mapclass="- map/topicref " product="author developer editor json author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>High Resolution Scaling Issues on Linux</linktext></link><link class="- topic/link " format="dita" href="dita-map-increase-Ant-memory.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Increasing the Memory for the Ant Process</linktext></link></linkpool></related-links></troubleshooting>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="import-https-server-certificate" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Troubleshooting HTTPS</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">HTTPS troubleshooting</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    
+      <p class="- topic/p " id="p_gjt_bgk_54b">If <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> cannot connect to an HTTPS-capable server and
+      an error message appears stating that it is "unable to find a valid certification path to the
+      requested target", the HTTPS server is most likely either configured to use a self-signed
+      certificate or to use a certificate issued by an unknown authority that the <i class="+ topic/ph hi-d/i ">Java Runtime
+        Environment (JRE)</i> used by <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> does not trust.</p>
+    <note class="- topic/note ">For Windows, starting with version 26.0, by default, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> uses the
+      trusted root certificates from the Windows certificate store instead of the JRE cacerts store.
+      To trust a certificate, the root certificate should be imported in the Windows Trusted Root
+      certificates store.</note>
+    <p class="- topic/p " id="p_i2t_xkp_4sb">
+      <note class="- topic/note " id="note_jjt_bgk_54b" type="tip">To make <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> accept a certificate
+        even if it is invalid, <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph>, go to <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor json">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Connection settings</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">HTTP(S)/WebDAV</uicontrol>
+        </menucascade>, and select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Automatically accept a security certificate, even
+          if invalid</uicontrol> option.<p class="- topic/p " id="p_lzx_ykp_4sb">
+          
+        </p></note>
+    </p>
+    <p class="- topic/p " id="p_r5b_2h1_psb">To trust a certificate, follow this procedure:</p>
+      <p class="- topic/p " id="p_fmd_g3p_4sb">
+      <ol class="- topic/ol " id="ol_es3_g3p_4sb">
+        <li class="- topic/li " id="li_fs3_g3p_4sb">Export a certificate into a local file using any HTTPS-capable web
+            browser:<p class="- topic/p " id="p_jdp_n3p_4sb"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Chrome or Edge</b></u><ol class="- topic/ol " id="ol_i34_q3p_4sb">
+              <li class="- topic/li " id="li_j34_q3p_4sb">Navigate to the page that uses the certificate.</li>
+              <li class="- topic/li " id="li_orw_r3p_4sb">Right-click the page and select
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Inspect</uicontrol>.</li>
+              <li class="- topic/li " id="li_v23_t3p_4sb">Select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Security</uicontrol> tab.</li>
+              <li class="- topic/li " id="li_j4g_53p_4sb">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">View
+                    Certificate</uicontrol>.<itemgroup class="- topic/itemgroup "><b class="+ topic/ph hi-d/b ">Step Result:</b> A
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">Certificate</uicontrol> dialog box is displayed.</itemgroup></li>
+              <li class="- topic/li " id="li_dnw_w3p_4sb">Select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Details</uicontrol> tab of the
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Certificate</uicontrol> dialog box.</li>
+              <li class="- topic/li " id="li_enw_w3p_4sb">Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Export</uicontrol> button.</li>
+              <li class="- topic/li " id="li_fnw_w3p_4sb">In the resulting dialog box, for the <uicontrol class="+ topic/ph ui-d/uicontrol ">Save as
+                  type</uicontrol> option, select <uicontrol class="+ topic/ph ui-d/uicontrol ">DER-encoded binary, single certificate
+                  (*.der)</uicontrol>.</li>
+              <li class="- topic/li " id="li_xry_ck1_sxb">Save the certificate to the local file
+                  <filepath class="+ topic/ph sw-d/filepath ">server.der</filepath>.</li>
+            </ol></p><p class="- topic/p " id="p_wxb_qjp_4sb"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Safari</b></u><ol class="- topic/ol " id="ol_xxb_qjp_4sb">
+              <li class="- topic/li " id="li_yxb_qjp_4sb">Navigate to the page that uses the certificate.</li>
+              <li class="- topic/li " id="li_zxb_qjp_4sb">If there is a <i class="+ topic/ph hi-d/i ">"This connection is not private"</i> message,
+                click <b class="+ topic/ph hi-d/b ">Show Details</b> and in the expanded panel, click <b class="+ topic/ph hi-d/b ">view the
+                  certificate</b>.</li>
+              <li class="- topic/li " id="li_ayb_qjp_4sb">Otherwise, in the address bar, click the <i class="+ topic/ph hi-d/i ">padlock icon</i>
+                on the left side of the website name and in the displayed dialog box, click <b class="+ topic/ph hi-d/b ">Show
+                  Certificate</b>.</li>
+              <li class="- topic/li " id="li_byb_qjp_4sb">Another dialog box is displayed showing information about the
+                  <b class="+ topic/ph hi-d/b ">certificate</b>. Drag the large <b class="+ topic/ph hi-d/b ">certificate</b> icon to a
+                  <term class="- topic/term ">Finder</term> window. A <filepath class="+ topic/ph sw-d/filepath ">.cer</filepath> file will be created in
+                the indicated folder from <term class="- topic/term ">Finder</term>.</li>
+            </ol></p></li>
+        <li class="- topic/li " id="li_kpj_4kp_4sb">Import the local file into the JRE running <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>:<ol class="- topic/ol " id="ol_cyk_qkp_4sb">
+            <li class="- topic/li " id="li_dyk_qkp_4sb">Open a text-mode console with administrative
+                rights.<itemgroup class="- topic/itemgroup ">If <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> has been installed in a user's home
+                directory and includes a bundled JRE, administrative rights are not required. In all
+                other cases, administrative rights will be required.</itemgroup></li>
+            <li class="- topic/li " id="li_eyk_qkp_4sb">Go to the <filepath class="+ topic/ph sw-d/filepath ">lib/security</filepath> directory of the JRE
+              running <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>. You can find the home directory of the JRE in the
+                <i class="+ topic/ph hi-d/i ">java.home</i> property that is displayed in the <uicontrol class="+ topic/ph ui-d/uicontrol ">About</uicontrol>
+              dialog box (<ph class="- topic/ph " product="author developer editor json"><uicontrol class="+ topic/ph ui-d/uicontrol ">System
+                  properties</uicontrol> tab</ph>).<itemgroup class="- topic/itemgroup ">
+                <note class="- topic/note " id="note_fyk_qkp_4sb">On macOS, for the distribution of <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+                  that bundles the JRE from Oracle, the JRE uses the
+                    <filepath class="+ topic/ph sw-d/filepath ">.install4j/jre.bundle/Contents/Home/jre/lib/security/cacerts</filepath>
+                  path within its installation directory.</note>
+              </itemgroup></li>
+            <li class="- topic/li " id="li_gyk_qkp_4sb">Run the following
+                command:<itemgroup class="- topic/itemgroup "><codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-ini" xml:space="preserve">..\..\bin\keytool -import -trustcacerts -file server.cer -keystore cacerts</codeblock>The
+                  <filepath class="+ topic/ph sw-d/filepath ">server.cer</filepath> file contains the server certificate, created
+                during the previous step. The <term class="- topic/term ">keytool</term> requires a password before adding
+                the certificate to the JRE <xref class="- topic/xref " href="../glossary/keystore.dita" keyref="glossentry_keystore" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">keystore</term></xref>. The default password is
+                  <userinput class="+ topic/ph sw-d/userinput ">changeit</userinput>. If someone changed the default password, then
+                that person is the only one who can perform the import.<note class="- topic/note " id="note_hyk_qkp_4sb" type="tip">If you need to import multiple certificates, you need to
+                  specify a different alias for each additional imported certificate with the
+                    <codeph class="+ topic/ph pr-d/codeph ">-alias</codeph> command-line argument, as in the following example:<p class="- topic/p " id="p_iyk_qkp_4sb">
+                    <codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-ini" xml:space="preserve">..\..\bin\keytool -import -alias myalias1 -trustcacerts -file 
+server1.cer -keystore cacerts
+ 
+..\..\bin\keytool -import -alias myalias2 -trustcacerts -file 
+server2.cer -keystore cacerts </codeblock>
+                  </p></note></itemgroup></li>
+          </ol></li>
+        <li class="- topic/li " id="li_aps_vkp_4sb"> Restart <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>. </li>
+      </ol>
+    </p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="webdav-over-https.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>WebDAV over HTTPS</linktext></link></linkpool><link class="- topic/link " href="https-webdav-preferences.dita#https-webdav-preferences" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">HTTP(S)/WebDAV Preferences</linktext></link>
+  </related-links>
+</topic>

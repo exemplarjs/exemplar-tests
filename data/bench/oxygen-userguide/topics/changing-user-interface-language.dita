@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="changing-user-interface-language" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Localizing the User Interface</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Localizing the user interface</indexterm>
+        <indexterm class="- topic/indexterm ">Change language for interface</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_kjs_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> comes with the following built-in languages: English, French, German,
+      Japanese, Dutch, and Chinese. To change the interface language, go to <menucascade class="+ topic/ph ui-d/menucascade ">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Global</uicontrol>
+      </menucascade> preferences page, then choose the appropriate language from the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Language</uicontrol> drop-down menu.</p>
+    <p class="- topic/p " id="p_ljs_bgk_54b">You can also localize the interface in another language by creating an interface localization
+      file.</p>
+    <section class="- topic/section " id="how_to_create_an_interface_localization_file">
+      <title class="- topic/title ">How to Create an Interface Localization File</title>
+      <p class="- topic/p " id="p_mjs_bgk_54b">You can change the language of the <ph class="- topic/ph "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></ph> user interface by
+        creating an interface localization file:<ol class="- topic/ol " id="ol_njs_bgk_54b">
+          <li class="- topic/li " id="li_ojs_bgk_54b">Identify the code for the new language you want to translate the interface. It is
+            composed from a language code (two or three lowercase letters that conform to the <xref class="- topic/xref " format="html" href="http://www.loc.gov/standards/iso639-2/php/code_list.php" scope="external"><?ditaot usertext?>ISO 639 standard</xref>), followed by an underscore character, and a
+            region code (two or three uppercase letters that conform to the <xref class="- topic/xref " format="html" href="https://www.iso.org/obp/ui/#search" scope="external"><?ditaot usertext?>ISO 3166 standard</xref>).</li>
+          <li class="- topic/li " id="li_pjs_bgk_54b">Write an email to the <ph class="- topic/ph "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></ph> support team and ask them to
+            send you the <filepath class="+ topic/ph sw-d/filepath ">translation.xml</filepath> sample file.</li>
+          <li class="- topic/li " id="li_qjs_bgk_54b">Open the <filepath class="+ topic/ph sw-d/filepath ">translation.xml</filepath> file in <ph class="- topic/ph "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></ph>.
+            The file contains all the interface messages that can be translated and is updated at
+            every new release with the latest additions. Here is a small sample of its
+            content:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rjs_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;translation&gt;
+    &lt;languageList&gt;
+        &lt;language description="English" lang="en_US"/&gt;
+    &lt;/languageList&gt;
+    &lt;key value="New"&gt;
+        &lt;comment&gt;The File/New action. Creates a new document.&lt;/comment&gt;
+        &lt;val lang="en_US"&gt;New&lt;/val&gt;
+    &lt;/key&gt;    
+    &lt;key value="New_folder"&gt;
+        &lt;comment&gt;Creates a folder in the Project View.&lt;/comment&gt;
+        &lt;val lang="en_US"&gt;New Folder&lt;/val&gt;
+    &lt;/key&gt;
+    .....
+&lt;/translation&gt;    </codeblock></li>
+          <li class="- topic/li " id="li_sjs_bgk_54b">Update the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">language</xmlelement> element to reflect the new language. For example,
+            set the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">description</xmlatt> attribute to <codeph class="+ topic/ph pr-d/codeph ">Spanish</codeph> and the
+              <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">lang</xmlatt> attribute to <codeph class="+ topic/ph pr-d/codeph ">es_ES</codeph>.</li>
+          <li class="- topic/li " id="li_tjs_bgk_54b">For each <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">key</xmlelement> element, translate the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">comment</xmlelement>
+            (optional) and <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">val</xmlelement> elements. For example, set the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">lang</xmlatt>
+            attribute to <codeph class="+ topic/ph pr-d/codeph ">es_ES</codeph>.<note class="- topic/note " id="note_ujs_bgk_54b">After you are finished, the file should look
+              like
+              this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_vjs_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;translation&gt;
+    &lt;languageList&gt;
+        &lt;language description="Español" lang="es_ES"/&gt;
+    &lt;/languageList&gt;
+    &lt;key value="New"&gt;
+        &lt;comment&gt;El Archivo / Nueva acción. Crea un nuevo documento.&lt;/comment&gt;
+        &lt;val lang="es_ES"&gt;Nuevo&lt;/val&gt;
+    &lt;/key&gt;    
+    &lt;key value="New_folder"&gt;
+        &lt;comment&gt;Crea una carpeta en la vista del proyecto.&lt;/comment&gt;
+        &lt;val lang="es_ES"&gt;Nueva carpeta&lt;/val&gt;
+    &lt;/key&gt;
+    .....
+&lt;/translation&gt;</codeblock></note></li>
+          <li class="- topic/li " id="li_wjs_bgk_54b"><ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>Open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph>, go to
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Global</uicontrol>, and select the <xref class="- topic/xref " href="preferences-global.dita#preferences-global/other-language" keyref="options_global/other-language" product="author developer editor json" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Other language</uicontrol>
+              option</xref>. Browse for the <filepath class="+ topic/ph sw-d/filepath ">translation.xml</filepath> file.</li>
+          <li class="- topic/li " id="li_xjs_bgk_54b">Restart the application.</li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="adding_new_languages_to_the_interface">
+      <title class="- topic/title ">Adding New Languages to the Interface</title>
+      <p class="- topic/p " id="p_yjs_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> provides a <term class="- topic/term ">plugin</term> extension is available in the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_sdk.html" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Oxygen
+            SDK</b></xref> that provides the ability to contribute a new translation language to the
+        interface. By using this <term class="- topic/term ">plugin</term> extension, you can bundle the new language
+        translation and that new language will be available in the <xref class="- topic/xref " href="preferences-global.dita#preferences-global/language" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Languages</uicontrol> drop-down menu in the <menucascade class="+ topic/ph ui-d/menucascade ">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Global</uicontrol>
+          </menucascade> preferences page</xref>.</p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="configure-application.dita" mapclass="- map/topicref bookmap/chapter " product="author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Configuring Oxygen XML Editor</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Description of all of the options that allow you to configure <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></desc></link><link class="- topic/link " format="dita" href="custom-system-properties.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Custom System Properties</linktext></link><link class="- topic/link " format="dita" href="set-parameter-in-startup-script.dita#set-parameter-in-startup-script" mapclass="- map/topicref " product="author developer editor svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Setting a Java Virtual Machine Parameter when Launching Oxygen XML Editor</linktext></link></linkpool></related-links></topic>

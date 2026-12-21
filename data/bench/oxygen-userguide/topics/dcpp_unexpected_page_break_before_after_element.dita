@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Troubleshooting//EN?><?doctype-system troubleshooting.dtd?><troubleshooting xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic troubleshooting/troubleshooting " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic troubleshooting++task) (topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="dcpp_unexpected_page_break_before_after_element" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Unexpected Page Break Before or After an Element</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Troubleshooting<indexterm class="- topic/indexterm ">Unexpected Page
+          Break</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <troublebody class="- topic/body troubleshooting/troublebody ">
+    <condition class="- topic/section troubleshooting/condition " id="condition_rpt_lzg_tvb">
+      <title class="- topic/title ">Problem</title>
+      <p class="- topic/p ">A page break occurs before or after an element that has <codeph class="+ topic/ph pr-d/codeph ">break-before</codeph> or
+          <codeph class="+ topic/ph pr-d/codeph ">break-after</codeph> (<codeph class="+ topic/ph pr-d/codeph ">break-before</codeph> or
+          <codeph class="+ topic/ph pr-d/codeph ">break-after</codeph>) property set to <i class="+ topic/ph hi-d/i ">avoid</i>. For example, after a
+        topic/section title (set by
+        default):<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ovz_fwg_f1c" outputclass="language-css" xml:space="preserve">*[class ~= "topic/title"] {
+  break-after: avoid;
+}</codeblock></p>
+    </condition>
+    <troubleSolution class="- topic/bodydiv troubleshooting/troubleSolution ">
+      <cause class="- topic/section troubleshooting/cause " id="cause_ex5_mzg_tvb">
+        <title class="- topic/title ">Cause</title>
+        <p class="- topic/p ">An empty element (for example, <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">p</xmlelement> or
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">shortdesc</xmlelement>) is present before or after the element with the
+          break set to avoid. The page-break actually occurs at this element level.</p>
+      </cause>
+      <remedy class="- topic/section troubleshooting/remedy " id="remedy_izd_nzg_tvb">
+        <title class="- topic/title ">Solution</title>
+        <steps-informal class="- topic/section task/steps-informal " id="steps-informal_y1y_szg_tvb">
+          <p class="- topic/p " id="p_oyt_cgk_54b">Either remove the empty element from the DITA source topic
+            (preferable) or set the display to <i class="+ topic/ph hi-d/i ">none</i> using the following CSS
+            rule:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_mrt_wzg_tvb" outputclass="language-css" xml:space="preserve">*[class ~= "topic/shortdesc"]:empty {
+  display: none;
+}</codeblock></p>
+        </steps-informal>
+      </remedy>
+    </troubleSolution>
+  </troublebody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_troubleshooting.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Troubleshooting</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Information about fixing publishing issues</desc></link><link class="- topic/link " format="dita" href="dcpp_highlights_are_spanning_too_much.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Highlights Span Unexpectedly to the End of the Page</linktext></link><link class="- topic/link " format="dita" href="dcpp_error_processing_topics_with_chunk_and_copy_to_attributes.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Error When Processing Topics With Chunk and Copy-To Attribute</linktext></link></linkpool></related-links></troubleshooting>

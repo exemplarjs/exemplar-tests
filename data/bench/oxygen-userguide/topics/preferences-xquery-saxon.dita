@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="preferences-xquery-saxon" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Saxon-HE/PE/EE Preferences</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Preferences<indexterm class="- topic/indexterm ">Saxon-HE/PE/EE XQuery</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Saxon HE/PE/EE XQuery preferences</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_agq_bgk_54b">To configure global options for XQuery transformation and validation
+      scenarios that use the <uicontrol class="+ topic/ph ui-d/uicontrol ">Saxon HE/PE/EE</uicontrol> engine, <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and go to <menucascade class="+ topic/ph ui-d/menucascade ">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">XML</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">XSLT-XQuery</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">XQuery</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Saxon-HE/PE/EE</uicontrol>
+      </menucascade>.</p>
+    <p class="- topic/p " id="p_bgq_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> allows you to configure the following XQuery options for the Saxon <ph class="- topic/ph " keyref="saxon9FullVersion" product="author developer editor authorEclipse developerEclipse editorEclipse json">12.10</ph> Home Edition (HE), Professional Edition (PE), and Enterprise
+      Edition (EE):<dl class="- topic/dl " id="dl_cgq_bgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_dgq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Use a configuration file ("-config")</uicontrol></dt>
+          <dd class="- topic/dd ">Sets a Saxon <ph class="- topic/ph " keyref="saxon9FullVersion" product="author developer editor authorEclipse developerEclipse editorEclipse json">12.10</ph> configuration file that is used for
+            XQuery transformation and validation scenarios.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="optimization-level">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Enable Optimizations ("-opt")</uicontrol></dt>
+          <dd class="- topic/dd ">This option is selected by default, which means that optimization is enabled. If not
+            selected, the optimization is suppressed, which is helpful when reducing the compiling
+            time is important, optimization conflicts with debugging, or optimization causes
+            extension functions with side-effects to behave unpredictably.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_egq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Use linked tree model ("-tree:linked")</uicontrol></dt>
+          <dd class="- topic/dd ">This option activates the linked tree model.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_ggq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Strip whitespaces ("-strip")</uicontrol></dt>
+          <dd class="- topic/dd ">Specifies how the <i class="+ topic/ph hi-d/i ">strip whitespaces</i> operation is handled. You can choose one of
+            the following values:<ul class="- topic/ul " id="ul_v4k_bgk_54b">
+              <li class="- topic/li " id="li_w4k_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">All ("all")</uicontrol> - Strips <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">all</i> whitespace text nodes from
+                source documents before any further processing, regardless of any
+                  <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">xml:space</xmlatt> attributes in the source document.</li>
+              <li class="- topic/li " id="li_x4k_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Ignore ("ignorable")</uicontrol> - Strips all <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">ignorable</i>
+                whitespace text nodes from source documents before any further processing,
+                regardless of any <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">xml:space</xmlatt> attributes in the source document.
+                Whitespace text nodes are ignorable if they appear in elements defined in the DTD or
+                schema as having element-only content.</li>
+              <li class="- topic/li " id="li_y4k_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">None ("none")</uicontrol> - Strips <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">no</i> whitespace before further
+                processing.</li>
+            </ul></dd>
+        </dlentry>
+      </dl></p>
+    <p class="- topic/p " id="p_hgq_bgk_54b">The following option is available for Saxon <ph class="- topic/ph " keyref="saxon9FullVersion" product="author developer editor authorEclipse developerEclipse editorEclipse json">12.10</ph> Professional
+      Edition (PE) and Enterprise Edition (EE) only:<dl class="- topic/dl " id="dl_igq_bgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_jgq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Allow calls on extension functions ("-ext")</uicontrol></dt>
+          <dd class="- topic/dd ">If selected, calls on external functions are allowed. Selecting this option is not
+            recommended in an environment where untrusted stylesheets may be executed. It also
+            disables user-defined extension elements and the writing of multiple output files, both
+            of which carry similar security risks.</dd>
+        </dlentry>
+      </dl></p>
+    <p class="- topic/p " id="p_kgq_bgk_54b">The options available specifically for Saxon <ph class="- topic/ph " keyref="saxon9FullVersion" product="author developer editor authorEclipse developerEclipse editorEclipse json">12.10</ph> Enterprise
+      Edition (EE) are as follows:<dl class="- topic/dl " id="dl_lgq_bgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_mgq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Validation of the source file ("-val")</uicontrol></dt>
+          <dd class="- topic/dd ">Requests schema-based validation of the source file and of any files read using
+              <codeph class="+ topic/ph pr-d/codeph ">document()</codeph> or similar functions. It can have the following values:<ul class="- topic/ul " id="ul_dpk_bgk_54b">
+              <li class="- topic/li " id="li_epk_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Schema validation ("strict")</uicontrol> - This mode requires an XML
+                Schema and allows for parsing the source documents with strict schema-validation
+                enabled.</li>
+              <li class="- topic/li " id="li_fpk_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Lax schema validation ("lax")</uicontrol> - If an XML Schema is
+                provided, this mode allows for parsing the source documents with schema-validation
+                enabled but the validation will not fail if, for example, element declarations are
+                not found.</li>
+              <li class="- topic/li " id="li_gpk_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Disable schema validation</uicontrol> - This specifies that the source
+                documents should be parsed with schema-validation disabled.</li>
+            </ul></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_ngq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Validation errors in the result tree treated as warnings
+              ("-outval")</uicontrol></dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_z4k_bgk_54b">Normally, if validation of result documents is requested, a validation error is
+              fatal. Selecting this option causes such validation failures to be treated as
+              warnings.</p>
+            <p class="- topic/p " id="p_apk_bgk_54b">
+              <dl class="- topic/dl " id="dl_bpk_bgk_54b">
+                <dlentry class="- topic/dlentry " id="dlentry_cpk_bgk_54b">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Write comments for non-fatal validation errors of the result
+                      document</uicontrol></dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">The validation messages for non-fatal errors are written (wherever possible)
+                    as a comment in the result document itself.</dd>
+                </dlentry>
+              </dl>
+            </p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_ogq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Enable XQuery update ("-update:(on|off)")</uicontrol></dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_hpk_bgk_54b">This option controls whether or not XQuery update syntax is accepted. The default
+              value is off.</p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_it1_34v_z5b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Backup files updated by XQuery ("-backup:(on|off)")</uicontrol></dt>
+          <dd class="- topic/dd ">If selected, backup versions for any XML files updated with an XQuery Update are
+            generated. This option is available when the <uicontrol class="+ topic/ph ui-d/uicontrol ">Enable XQuery update</uicontrol>
+            option is selected.</dd>
+        </dlentry>
+      </dl></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="preferences-xquery.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XQuery Preferences</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="preferences-advanced-xquery-saxon.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor author developer editor author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Saxon HE/PE/EE Advanced Preferences</linktext></link></linkpool></linkpool></related-links></topic>

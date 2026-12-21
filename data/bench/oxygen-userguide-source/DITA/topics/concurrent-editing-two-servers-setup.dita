@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="concurrent-editing-two-servers-setup">
+  <title>Using Shared Editing Sessions on Two Web Author Servers</title>
+  <prolog>
+    <metadata>
+      <keywords>
+        <indexterm>Shared editing session on 2 servers</indexterm>
+      </keywords>
+    </metadata>
+  </prolog>
+  <body>
+    <section id="section_adj_cjr_vyb">
+      <title>How to Configure Two Web Author Servers for Shared Editing Sessions</title>
+      <p id="p_iwr_djr_vyb">To configure two Web Author servers for shared editing sessions, follow
+        these steps:<ol id="ol_zpr_zvm_qyb">
+          <li id="li_jwr_djr_vyb">Install two Web Author kits in separate locations. Follow the
+              <xref href="webapp-initial-installation.dita">standard installation
+            procedure</xref>.</li>
+          <li id="li_afk_qjf_gzb">For both Web Author servers, set the
+              <codeph>otherServerUrl</codeph> system property that is used for communicating between
+            the two servers. Follow the <xref href="webauthor-set-system-property.dita">instructions
+              on how to set a system property</xref> depending on the type of installer you used and
+            add the following
+              line:<codeblock outputclass="language-bourne">-DotherServerUrl="[the URL of the other Web Author server you configured]"</codeblock><p
+              id="p_bfk_qjf_gzb">The format of the URL is:
+                <codeph>http://my-server:[port]/oxygen-xml-web-author/</codeph>.</p></li>
+          <li id="li_nwr_djr_vyb">On both Web Author servers, configure the
+              <codeph>ce.multiserver.password</codeph> option for HTTP Basic Authentication. Follow
+            the <xref href="customizing-options.dita">instructions for configuring options</xref>.
+            The servers must use the same password. In the <filepath>options.xml</filepath> file,
+            add the following
+            lines:<codeblock id="codeblock_qmv_fnl_vyb" outputclass="language-xml">&lt;entry>
+  &lt;String>ce.multiserver.password&lt;/String>
+  &lt;String>[the password]&lt;/String>
+&lt;/entry></codeblock></li>
+        </ol></p>
+    </section>
+    <section id="section_qfx_djr_vyb">
+      <title>How to Join a Shared Editing Session Using Two Web Author Servers</title>
+      <p id="p_phj_hjr_vyb">To join a shared editing session from both Web Author servers:<ol
+          id="ol_snp_bmg_ryb">
+          <li id="li_qhj_hjr_vyb">Start the two Web Author servers.</li>
+          <li id="li_rhj_hjr_vyb">Create or open a document from the first Web Author instance.
+            Initiate a <xref
+              href="https://www.oxygenxml.com/doc/ug-webauthor/topics/webauthor-concurrent-editing.html"
+              format="html" scope="external">shared editing session</xref> normally using the
+              <uicontrol>Share Session</uicontrol> toolbar button. Copy the link from the
+              <uicontrol>Share Editing Session</uicontrol> dialog box and click
+              <uicontrol>Share</uicontrol>.</li>
+          <li id="li_shj_hjr_vyb">To join the shared editing session from the second Web Author
+            server, replace the server address in the copied link with the second server's
+            address.</li>
+        </ol></p>
+    </section>
+  </body>
+</topic>

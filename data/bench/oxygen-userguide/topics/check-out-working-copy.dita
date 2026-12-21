@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="check-out-working-copy" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Check Out a Working Copy</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">SVN Client<indexterm class="- topic/indexterm ">Checking out a working copy</indexterm>
+        </indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_n5h_dgk_54b"><i class="+ topic/ph hi-d/i ">Check out</i> means to make a copy of a project from a repository to your local file
+      system. This copy is called a <i class="+ topic/ph hi-d/i ">working copy</i>. An <tm class="- topic/tm " tmtype="tm">Apache Subversion</tm>
+      working copy is a specially formatted directory structure that contains additional
+        <filepath class="+ topic/ph sw-d/filepath ">.svn</filepath> directories that store Subversion information, as well as a
+      pristine copy of each item that is checked out.</p>
+    <p class="- topic/p " id="p_o5h_dgk_54b">To check out a working copy, locate and select the desired directory in the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Repositories</uicontrol> view and select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Check out</uicontrol>
+      action from the contextual menu, the toolbar, or the <uicontrol class="+ topic/ph ui-d/uicontrol ">Repository</uicontrol>
+      menu.</p>
+    <p class="- topic/p " id="p_p5h_dgk_54b">
+      <fig class="- topic/fig " id="fig_bhn_tyk_4r">
+        <title class="- topic/title ">Check Out Dialog Box</title>
+        <image class="- topic/image " href="../img/sa_svn_check_out_dialog.png" id="image_lhn_tyk_4r" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_q5h_dgk_54b">The following options can be configured in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Check out</uicontrol> dialog
+      box:</p>
+    <p class="- topic/p " id="p_r5h_dgk_54b">
+      <dl class="- topic/dl " id="dl_s5h_dgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_t5h_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">URL</uicontrol></dt>
+          <dd class="- topic/dd "><xref class="- topic/xref " href="entering-local-paths-urls.dita#entering-local-paths-urls/url-section" type="section"><?ditaot usertext?>The
+              location of the repository directory</xref> to be <i class="+ topic/ph hi-d/i ">checked out</i>.<note class="- topic/note " id="note_u5h_dgk_54b" type="note">To check out an item that was deleted, moved, or replaced, you need to specify the
+              original URL (before the item was removed) and use a <xref class="- topic/xref " href="using-peg-revisions.dita#using-peg-revisions" type="topic"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">peg</i>
+                revision</xref> at the end (for example, <codeph class="+ topic/ph pr-d/codeph ">URL@rev1234</codeph>).</note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_v5h_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Revision</uicontrol></dt>
+          <dd class="- topic/dd ">You can choose between the <uicontrol class="+ topic/ph ui-d/uicontrol ">HEAD</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">Other</uicontrol>
+            revision. If you need to <i class="+ topic/ph hi-d/i ">check out</i> a specific revision, specify it in the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Other</uicontrol> text box or use the <uicontrol class="+ topic/ph ui-d/uicontrol ">History</uicontrol> button
+            and choose a revision from <xref class="- topic/xref " format="dita" href="history-dialog.dita#history-dialog" type="topic"><?ditaot usertext?>the <uicontrol class="+ topic/ph ui-d/uicontrol ">History</uicontrol> dialog box</xref>.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_w5h_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Check out to</uicontrol></dt>
+          <dd class="- topic/dd ">Specify<xref class="- topic/xref " href="entering-local-paths-urls.dita#entering-local-paths-urls/local-path-section" type="section"><?ditaot usertext?>
+              the location where you want to <i class="+ topic/ph hi-d/i ">check out</i></xref> the new working copy by typing
+            the local path in the text box or by using the <uicontrol class="+ topic/ph ui-d/uicontrol ">Browse</uicontrol> button. If
+            the specified local path does not point to an existing directory, it will automatically
+            be created.<note class="- topic/note " id="note_x5h_dgk_54b" type="important">By default, the SVN system only checks out the content
+              of the directory specified by the URL, and not the directory itself. Therefore, it is
+              recommended to use the <uicontrol class="+ topic/ph ui-d/uicontrol ">Browse</uicontrol> button to select the <i class="+ topic/ph hi-d/i ">check
+                out</i> location so that the client will automatically append the name of the remote
+              directory to the path of the selected directory.<p class="- topic/p " id="p_y5h_dgk_54b">
+                <note class="- topic/note " id="note_z5h_dgk_54b" type="warning">The destination directory should be empty. If files exist, they
+                  are skipped (left unchanged) by the <i class="+ topic/ph hi-d/i ">check out</i> operation and <xref class="- topic/xref " href="working-copy-view.dita#working-copy-view/wc_local_file_status" type="li"><?ditaot usertext?>displayed
+                    as <i class="+ topic/ph hi-d/i ">modified</i></xref> after the operation has finished. Also, the
+                  destination directory must not already be under version control.</note>
+              </p></note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_avh_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Format</uicontrol></dt>
+          <dd class="- topic/dd ">The SVN format of the working copy. You can choose between <uicontrol class="+ topic/ph ui-d/uicontrol ">SVN
+              1.8</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">SVN 1.7</uicontrol>.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_bvh_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Depth</uicontrol></dt>
+          <dd class="- topic/dd ">The depth is useful if you want to <i class="+ topic/ph hi-d/i ">check out</i> only a part of the selected
+            repository directory and bring the rest of the files and subdirectories in a future
+            update. You can find out more about the checkout depth in the <xref class="- topic/xref " href="sparse-checkouts.dita" type="topic"><?ditaot usertext?>sparse checkouts</xref> section. You can choose
+            between the following depths:<ul class="- topic/ul " id="ul_zp2_jzk_4r">
+              <li class="- topic/li " id="li_cvh_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Recursive (infinity)</uicontrol> - Checks out all the files and folders
+                contained in the selected folder.</li>
+              <li class="- topic/li " id="li_dvh_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Immediate children (immediates)</uicontrol> - Checks out only the child
+                files and folders without recursing subfolders.</li>
+              <li class="- topic/li " id="li_evh_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">File children only (files)</uicontrol> - Checks out only the child
+                files.</li>
+              <li class="- topic/li " id="li_fvh_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">This folder only (empty)</uicontrol> - Checks out only the selected
+                folder (no child file or folder is included).</li>
+            </ul></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_gvh_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Ignore "svn:externals" definitions</uicontrol></dt>
+          <dd class="- topic/dd ">When selected, external items are ignored in the <i class="+ topic/ph hi-d/i ">check out</i> operation. This
+            option is only available if you choose the <uicontrol class="+ topic/ph ui-d/uicontrol ">Recursive (infinity)</uicontrol>
+            depth.</dd>
+        </dlentry>
+      </dl>
+    </p>
+    <p class="- topic/p " id="p_hvh_dgk_54b">After a <i class="+ topic/ph hi-d/i ">check out</i>, the new working copy is added to the list in the <xref class="- topic/xref " href="working-copy-view.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Working Copy</uicontrol> view</xref> and
+      loaded automatically.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="define-working-copy.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Defining a Working Copy</linktext></link><link class="- topic/link " format="dita" href="use-existing-working-copy.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Use an Existing Working Copy</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="history-dialog.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>History Dialog Box</linktext></link></linkpool></linkpool></related-links></topic>

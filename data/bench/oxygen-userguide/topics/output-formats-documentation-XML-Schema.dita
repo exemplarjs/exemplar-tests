@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="output-formats-documentation-XML-Schema" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Output Formats for Generating XML Schema Documentation</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">XML Schemas<indexterm class="- topic/indexterm ">Generate documentation for XML Schema<indexterm class="- topic/indexterm ">Output
+              formats</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Generate XML Schema Documentation tool<indexterm class="- topic/indexterm ">Output
+          formats</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_b1d_cgk_54b">XML Schema documentation can be generated in HTML, PDF, DocBook, or a custom format. You can
+      choose the format from the <xref class="- topic/xref " collection-type="sequence" href="documentation-XML-Schema.dita" keyref="editing_XML-schema_generating-documentation" type="topic"><?ditaot usertext?>Schema Documentation</xref> dialog box. For the PDF and DocBook formats, the option to
+      split the output in multiple files is not available.</p>
+    <section class="- topic/section " id="HTML-section">
+      <title class="- topic/title ">HTML Output Format</title>
+      <p class="- topic/p " id="p_c1d_cgk_54b">The XML Schema documentation generated in HTML format contains images corresponding to the
+        same schema definitions as the ones displayed by <xref class="- topic/xref " href="xml-schema-diagram-introduction.dita" type="topic"><?ditaot usertext?>the schema diagram editor.</xref> These images
+        are divided in clickable areas that are linked to the definitions of the names of types or
+        elements. The documentation of a definition includes a <uicontrol class="+ topic/ph ui-d/uicontrol ">Used By</uicontrol>
+        section with links to the other definitions that reference it. If the <uicontrol class="+ topic/ph ui-d/uicontrol ">Escape XML
+          Content</uicontrol> option is unchecked, the HTML or XHTML tags used inside the
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xs:documentation</xmlelement> elements of the input XML Schema for formatting
+        the documentation text (for example, <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">b</xmlelement>, <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">i</xmlelement>,
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">u</xmlelement>, <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">ul</xmlelement>, <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">li</xmlelement>,
+        etc.) are rendered in the generated HTML documentation.</p>
+      <p class="- topic/p " id="p_d1d_cgk_54b">The generated images format is <b class="+ topic/ph hi-d/b ">PNG</b>. The image of an XML Schema component contains
+        the graphical representation of that component as it is rendered in <xref class="- topic/xref " href="xml-schema-diagram-introduction.dita#xml-schema-diagram-introduction/figure-schema-diagram-example" type="fig"><?ditaot usertext?>the schema diagram panel of the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> XSD editor panel.</xref>
+      </p>
+      <p class="- topic/p " id="p_e1d_cgk_54b">
+        <fig class="- topic/fig " id="fig_f1p_cdh_gs">
+          <title class="- topic/title ">XML Schema Documentation Example</title>
+          <image class="- topic/image " href="../img/schema_doc_browser_view.png" id="image_g1p_cdh_gs" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_f1d_cgk_54b">The generated documentation includes a table of contents. You can group the contents by
+        namespace, location, or component type. After the table of contents there is some
+        information about the main, imported, included, and redefined schemas. This information
+        contains the schema target namespace, schema properties (attribute form default, element
+        form default, version), and schema location. </p>
+      <p class="- topic/p " id="p_g1d_cgk_54b">
+        <fig class="- topic/fig " id="fig_h1p_cdh_gs">
+          <title class="- topic/title ">Information About a Schema</title>
+          <image class="- topic/image " href="../img/xml_schema_doc_main_schema.png" id="image_i1p_cdh_gs" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_h1d_cgk_54b">If you choose to split the output into multiple files, the table of contents is displayed
+        in the left frame. The contents are grouped in the same mode. If you split the output by
+        location, each file contains a schema description and the components that you have chosen to
+        include. If you split the output by namespace, each file contains information about schemas
+        from that namespace and the list with all included components. If you choose to split the
+        output by component, each file contains information about a schema component.</p>
+      <p class="- topic/p " id="p_i1d_cgk_54b">After the documentation is generated, you can collapse or expand details for some schema
+        components by using the <uicontrol class="+ topic/ph ui-d/uicontrol ">Showing</uicontrol> options or the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DocCollapse16.png" id="image_z4g_txh_gs" placement="inline"/>Collapse</uicontrol> or
+            <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DocExpand16.png" id="image_ab4_txh_gs" placement="inline"/>Expand</uicontrol> buttons.</p>
+      <p class="- topic/p " id="p_j1d_cgk_54b">
+        <fig class="- topic/fig " id="fig_j1p_cdh_gs">
+          <title class="- topic/title ">Showing Options</title>
+          <image class="- topic/image " href="../img/xml_schema_doc_showing_view.png" id="image_k1p_cdh_gs" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_k1d_cgk_54b">For each component included in the documentation, the section presents the component type
+        follow by the component name. For local elements and attributes, the name of the component
+        is specified as <i class="+ topic/ph hi-d/i ">parent name/component name</i>. You can easily go to the parent
+        documentation by clicking the parent name.</p>
+      <p class="- topic/p " id="p_l1d_cgk_54b">
+        <fig class="- topic/fig " id="fig_l1p_cdh_gs">
+          <title class="- topic/title ">Documentation for a Schema Component</title>
+          <image class="- topic/image " href="../img/xml_schema_doc_component_info.png" id="image_m1p_cdh_gs" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_m1d_cgk_54b">If the schema contains imported or included modules, their dependencies tree is generated
+        in the documentation.</p>
+      <p class="- topic/p " id="p_n1d_cgk_54b">
+        <fig class="- topic/fig " id="fig_o1d_cgk_54b">
+          <title class="- topic/title ">Example: Generated Documentation</title>
+          <image class="- topic/image " href="../img/schema-documentation-import-include.png" id="image_n1p_cdh_gs" placement="inline"/>
+        </fig>
+      </p>
+    </section>
+    <section class="- topic/section " id="PDF-section">
+      <title class="- topic/title ">PDF Output Format</title>
+      <p class="- topic/p " id="p_p1d_cgk_54b">For the PDF output format, the documentation is generated in DocBook format and a
+        transformation using the FOP processor is applied to obtain the PDF file. To configure the
+        FOP processor, see the <xref class="- topic/xref " href="preferences-fo-processors.dita" type="topic"><?ditaot usertext?>FO Processors</xref>
+        preferences page.</p>
+      <p class="- topic/p " id="p_q1d_cgk_54b">For information about customizing the PDF output, see <xref class="- topic/xref " href="customizing-xml-schema-documentation.dita#customizing-xml-schema-documentation" type="topic"><?ditaot gentext?>Customizing PDF or DocBook Output of Generated XML Schema Documentation</xref>.</p>
+    </section>
+    <section class="- topic/section " id="DocBook-section">
+      <title class="- topic/title ">DocBook Output Format</title>
+      <p class="- topic/p " id="p_r1d_cgk_54b">If you generate the documentation in DocBook output format, the documentation is generated
+        as a DocBook XML file. You can then apply a <xref class="- topic/xref " href="author-docbook5-transformation-scenarios.dita#author-docbook5-transformation-scenarios" type="topic"><?ditaot usertext?>built-in DocBook transformation scenario</xref> (such as, <i class="+ topic/ph hi-d/i ">DocBook PDF</i> or
+          <i class="+ topic/ph hi-d/i ">DocBook HTML</i>) on the output file, or <xref class="- topic/xref " href="defining-new-transformation-scenario.dita#defining-new-transformation-scenario" type="topic"><?ditaot usertext?>configure your own transformation scenario</xref> to convert it into whatever format you
+        desire.</p>
+      <p class="- topic/p " id="p_s1d_cgk_54b">For information about customizing the DocBook output, see <xref class="- topic/xref " href="customizing-xml-schema-documentation.dita#customizing-xml-schema-documentation" type="topic"><?ditaot gentext?>Customizing PDF or DocBook Output of Generated XML Schema Documentation</xref>.</p>
+    </section>
+    <section class="- topic/section " id="DITA-section">
+      <title class="- topic/title ">DITA Output Format</title>
+      <p class="- topic/p " id="p_t1d_cgk_54b">If you generate the documentation in DITA output format, each element of the schema is
+        converted to a DITA <term class="- topic/term ">Topic</term> and all the generated topics are referenced in a
+          <xref class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA map</term></xref> file. You can then apply a
+        built-in DITA transformation scenario (such as, <i class="+ topic/ph hi-d/i ">DITA Map PDF</i> or <i class="+ topic/ph hi-d/i ">DITA Map
+        XHTML</i>), or <xref class="- topic/xref " href="dita-ot-transformation.dita#dita-ot-transformation" type="topic"><?ditaot usertext?>configure
+          your own DITA-OT transformation scenario<?ditaot genshortdesc?><desc class="- topic/desc ">This type of transformation specifies the parameters for an Ant transformation that     executes a DITA-OT build script. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes a built-in version of Ant and a     built-in version of DITA-OT, but other versions can be set in the scenario.</desc></xref> to convert it into whatever format you
+        desire.</p>
+      <p class="- topic/p " id="p_u1d_cgk_54b">For information about customizing the DITA output, see <xref class="- topic/xref " href="customizing-xml-schema-documentation-dita.dita#customizing-xml-schema-documentation-dita" type="topic"><?ditaot gentext?>Customizing DITA Output of Generated XML Schema</xref>.</p>
+    </section>
+    <section class="- topic/section " id="Custom-section">
+      <title class="- topic/title ">Custom Output Format</title>
+      <p class="- topic/p " id="p_v1d_cgk_54b">For the custom format, you can specify a stylesheet to transform the intermediary XML file
+        generated in the documentation process. You have to edit your stylesheet based on the schema
+          <filepath class="+ topic/ph sw-d/filepath ">xsdDocSchema.xsd</filepath> from <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/frameworks/schema_documentation</filepath>. You can create a custom format starting
+        from one of the stylesheets used in the built-in HTML, PDF, DocBook, and DITA formats. These
+        stylesheets are available in <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/frameworks/schema_documentation/xsl</filepath>.</p>
+      <p class="- topic/p " id="p_w1d_cgk_54b">When using a custom format you can also copy additional resources into the output folder
+        and choose to keep the intermediate XML files created during the documentation process.<note class="- topic/note " id="note_x1d_cgk_54b" type="important">If you create a custom format for DITA, you must select the <xref class="- topic/xref " collection-type="sequence" href="documentation-XML-Schema.dita#documentation-XML-Schema/split-output-muliple-files" keyref="editing_XML-schema_generating-documentation/split-output-muliple-files" type="li"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Split output into multiple files</uicontrol> option in the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Output</uicontrol> tab</xref> and choose <uicontrol class="+ topic/ph ui-d/uicontrol ">Split by
+            component</uicontrol>.</note>
+      </p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="documentation-XML-Schema.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Generating Documentation for an XML Schema</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="customizing-xml-schema-documentation.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing PDF or DocBook Output of Generated XML Schema Documentation</linktext></link><link class="- topic/link " format="dita" href="customizing-xml-schema-documentation-dita.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing DITA Output of Generated XML Schema</linktext></link></linkpool></linkpool></related-links></topic>

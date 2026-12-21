@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_debugging_the_css" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Debugging the CSS</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Debugging</indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="single-topic-pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css ope">DITA PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Debugging</indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_qjq_cgk_54b">If you notice that some of the CSS properties were not applied as expected, some of the tips
+      offered in this topic might help you with the debugging process.</p>
+    <note class="- topic/note " id="note_dkq_cgk_54b" type="caution">Do not modify the built-in rules directly
+                  in the CSS files from the <b class="+ topic/ph hi-d/b ">Oxygen XML Editor/Author</b> installation. Instead,
+                  copy the rules to your own customization CSS.</note>
+    <section class="- topic/section " id="merged_map_file">
+      <title class="- topic/title ">Inspecting the Merged Map File</title>
+      <p class="- topic/p " id="p_rjq_cgk_54b">During the transformation stages, two merged map files are created.
+        These files could be used to help debug unexpected results.<ol class="- topic/ol " id="ol_sjq_cgk_54b">
+          <li class="- topic/li " id="li_tjq_cgk_54b">The first thing you should try is to check the file structure of
+            the <b class="+ topic/ph hi-d/b ">HTML merged map file</b>. This file can be found in the
+              <filepath class="+ topic/ph sw-d/filepath ">out/pdf-css</filepath> directory and it has the
+              <filepath class="+ topic/ph sw-d/filepath ">.merged.html</filepath> file extension (you will also find a
+              <filepath class="+ topic/ph sw-d/filepath ">.merged.xml</filepath> file that aggregates the entire DITA map structure).
+            You can open the HTML files in <b class="+ topic/ph hi-d/b ">Oxygen XML Editor/Author</b> to examine the structure.
+            Optionally, you can use the pretty print feature (<uicontrol class="+ topic/ph ui-d/uicontrol ">Format and
+              Indent</uicontrol>) to make the structure easier to read.</li>
+          <li class="- topic/li " id="li_ujq_cgk_54b">If the structure is as expected, you can start checking that the
+            CSS selectors are written correctly against the document structure.</li>
+          <li class="- topic/li " id="li_vjq_cgk_54b">If the CSS selectors are correctly written, you can start
+            inspecting how the styles are applied (you can try any of the methods listed
+            below).</li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="section_hwl_jwq_5cb">
+      <title class="- topic/title ">Inspecting the Applied Styles Using a Browser</title>
+      <sectiondiv class="- topic/sectiondiv ">The following procedure explains how to inspect the applied CSS styles using
+        Chrome, but any modern browser can be used and the procedure for each of them is
+        similar:</sectiondiv>
+      <ol class="- topic/ol " id="ol_iwl_jwq_5cb">
+        <li class="- topic/li " id="li_wjq_cgk_54b">Open the file ending in <filepath class="+ topic/ph sw-d/filepath ">.merged.html</filepath>.</li>
+        <li class="- topic/li " id="li_yjq_cgk_54b">Open the <uicontrol class="+ topic/ph ui-d/uicontrol ">Chrome Developer Tools</uicontrol> by using <menucascade class="+ topic/ph ui-d/menucascade ">
+            <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/WebAuthorMore16.png" placement="inline"/></uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">More Tools</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Developer Tools</uicontrol>
+          </menucascade> (or press <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">CTRL+SHIFT+I</shortcut></uicontrol>).</li>
+        <li class="- topic/li " id="li_zjq_cgk_54b" importance="optional">Activate the <uicontrol class="+ topic/ph ui-d/uicontrol ">Rendering</uicontrol>
+          pane by using <menucascade class="+ topic/ph ui-d/menucascade ">
+            <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/WebAuthorMore16.png" placement="inline"/></uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">More Tools</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Rendering</uicontrol>
+          </menucascade> then select <uicontrol class="+ topic/ph ui-d/uicontrol ">print</uicontrol> from the <uicontrol class="+ topic/ph ui-d/uicontrol ">Emulate CSS
+            media</uicontrol> section. This will activate the CSS selectors enclosed in
+            <codeph class="+ topic/ph pr-d/codeph ">@media print {..}</codeph>:<p class="- topic/p " id="p_phf_jtn_2yb">
+            <image class="- topic/image " href="../img/dcpp_debugging_the_css_chrome_activate_rendering_pane_and_emulate_media.png" id="image_f3j_fxq_5cb" placement="break"/>
+          </p><note class="- topic/note " id="note_bkq_cgk_54b">This allows you to debug the styling of elements, the
+            table of contents, and the index, but not the styles of the page margin boxes (headers,
+            footers) or page breaks.</note></li>
+        <li class="- topic/li ">Right-click on the element you want to inspect and select the <b class="+ topic/ph hi-d/b ">Inspect</b> action, you
+          will see the element (in the <b class="+ topic/ph hi-d/b ">Elements</b> pane) and the list of styles that are applied
+          on it (in the <b class="+ topic/ph hi-d/b ">Styles</b> pane):<p class="- topic/p " id="p_fgq_3tn_2yb">
+            <image class="- topic/image " href="../img/dcpp_debugging_the_css_chrome_element_and_styles.png" id="image_rpg_2hk_2yb" placement="break"/>
+          </p><note class="- topic/note " id="note_ckq_cgk_54b" type="tip">Clicking any of the stylesheet links from the
+              <b class="+ topic/ph hi-d/b ">Styles</b> pane opens the original CSS files in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Sources</uicontrol>
+            pane. Editing the rules in that pane results in a live preview of how the change will
+            affect the output (these modifications will be lost on reload).</note></li>
+      </ol>
+    </section>
+    <section class="- topic/section " id="section_jnm_vmq_5cb">
+      <title class="- topic/title ">Inspecting the Applied Styles Using Oxygen XML Editor/Author</title>
+      <sectiondiv class="- topic/sectiondiv ">To inspect the applied CSS styles using <b class="+ topic/ph hi-d/b ">Oxygen</b>:</sectiondiv>
+      <ol class="- topic/ol " id="ol_mwv_dnq_5cb">
+        <li class="- topic/li " id="li_ekq_cgk_54b">In <b class="+ topic/ph hi-d/b ">Oxygen XML Editor/Author</b>, open the file ending in
+            <filepath class="+ topic/ph sw-d/filepath ">.merged.html</filepath>.</li>
+        <li class="- topic/li " id="li_fkq_cgk_54b">From the <uicontrol class="+ topic/ph ui-d/uicontrol ">Styles</uicontrol> toolbar, choose the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">+ Print Ready</uicontrol> entry. This will activate certain CSS selectors
+          enclosed in <codeph class="+ topic/ph pr-d/codeph ">@media print {..}</codeph>.<note class="- topic/note " id="note_yzf_g3k_2yb">This allows you
+            to debug the styling of elements, the table of contents, and the index, but not the
+            styles of the page margin boxes (headers, footers) or page breaks.</note></li>
+        <li class="- topic/li " id="li_gkq_cgk_54b">Right-click on the element you want to inspect and select the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Inspect Styles</uicontrol> action. The dedicated <uicontrol class="+ topic/ph ui-d/uicontrol ">CSS
+            Inspector</uicontrol> view will be opened and it will show the applied CSS rules.<note class="- topic/note " id="note_hkq_cgk_54b" type="tip">With this file open in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol>
+            mode, it might be helpful to switch the <uicontrol class="+ topic/ph ui-d/uicontrol ">Tags Display Mode</uicontrol> to
+                <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/FullTagsWithAttrs16.png" id="image_gmv_lrm_wr" placement="inline"/>Full
+              Tags with Attributes</uicontrol>. You might be able to identify the selector you need
+            to style without using the <uicontrol class="+ topic/ph ui-d/uicontrol ">CSS Inspector</uicontrol> view.</note></li>
+      </ol>
+    </section>
+    <section class="- topic/section " id="section_xp5_vnq_5cb">
+      <title class="- topic/title ">Other Debugging Techniques</title>
+      <p class="- topic/p " id="p_kkq_cgk_54b">Here are some other debugging techniques you may find useful:</p>
+      <ul class="- topic/ul " id="ul_yp5_vnq_5cb">
+        <li class="- topic/li " id="li_lkq_cgk_54b">Add background and border properties to the specific CSS rule. If
+          they do not appear in the output, then there is a problem with the rule selector.</li>
+        <li class="- topic/li " id="li_mkq_cgk_54b">Add the <codeph class="+ topic/ph pr-d/codeph ">!important</codeph> keyword to a property that is
+          not applied, or make the selector more specific (by adding more parent selectors). </li>
+        <li class="- topic/li " id="li_nkq_cgk_54b">Add the following fragment in your customization CSS to show how the
+          elements are mapped to
+          PDF:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_okq_cgk_54b" outputclass="language-css" xml:space="preserve">* {
+   border: 1pt solid blue !important;
+}
+
+*:before(1000) {
+   content:  oxy_name() !important;
+   color: orange;
+}
+
+*:before(900) {
+   content: "[ class= '" attr(class) "'] " !important;
+   color: orange;
+}</codeblock>This will show the element name, its class attribute, and will paint a blue
+          border around each of the elements in the output. It will not show the page margin boxes
+          or some content elements that are hidden.</li>
+      </ul>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_the_customization_css.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing PDF Output Using CSS</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Numerous topics that provide instructions for how to customize your PDF
+        output</desc></link><link class="- topic/link " format="dita" href="dcpp_default_page_definitions_css.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Default Page Definitions</linktext></link><linkpool class="- topic/linkpool "><link class="- topic/link " format="dita" href="dcpp_how_to_speed_up_css_development_and_debugging.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Speed up CSS Development and Debugging</linktext></link><link class="- topic/link " format="dita" href="dcpp_how_to_use_xpath_expressions_in_css.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Use XPath Expressions in CSS</linktext></link></linkpool></linkpool></related-links></topic>

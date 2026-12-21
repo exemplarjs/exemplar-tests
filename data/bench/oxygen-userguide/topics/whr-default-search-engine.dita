@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr-default-search-engine" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Built-in JavaScript-based Search Engine</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">Search features</indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">Search rules</indexterm></indexterm>
+        
+        
+      </keywords>
+      <keywords class="- topic/keywords ">
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_jlm_cgk_54b">The client-side JavaScript-based search engine comes preconfigured in the
+      WebHelp responsive plugin. It is enabled by default when you run the WebHelp Responsive
+      transformation.</p>
+    <p class="- topic/p " id="p_klm_cgk_54b">
+      <dl class="- topic/dl " id="dl_llm_cgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_mlm_cgk_54b">
+          <dt class="- topic/dt ">Search Index</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_nlm_cgk_54b">The search index is created when you publish your documentation to
+              WebHelp by traverses all HTML pages (for DITA topics) from output folder to gather
+              information.</p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_olm_cgk_54b">
+          <dt class="- topic/dt ">Search interface</dt>
+          <dd class="- topic/dd ">This component is an interface between the user and the <term class="- topic/term ">search index</term>. It
+            helps the user to search through the <term class="- topic/term ">search index</term> and displays results in
+            the search page.</dd>
+        </dlentry>
+      </dl>
+    </p>
+    <section class="- topic/section " id="search_field">
+      <title class="- topic/title ">Search Field and Results Page</title>
+      <p class="- topic/p " id="p_plm_cgk_54b">When you enter search terms in the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Search</uicontrol> field, the results are displayed in a results page. When you
+        click on a result, the topic is opened in the main pane and the search results are
+        highlighted. If you want to remove the colored highlights, click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ShowHighlight16.png" placement="inline"/>Toggle Highlights</uicontrol> button at the
+        top-right side of the page. The <uicontrol class="+ topic/ph ui-d/uicontrol ">Search</uicontrol> field also includes an
+          <term class="- topic/term ">autocomplete</term> feature.</p>
+      <p class="- topic/p " id="p_qlm_cgk_54b">Each result includes the topic title that can be clicked to open that page.
+        Under the title, a breadcrumb is displayed that shows the path of the topic and you can
+        click any of the topics in the breadcrumb to open that particular page.</p>
+      <p class="- topic/p " id="p_rlm_cgk_54b">If you enter multiple search terms (other than <term class="- topic/term ">stop
+        words</term>), for any result that the search engine found at least one term but not one or
+        more of the other terms, the <uicontrol class="+ topic/ph ui-d/uicontrol ">Missing</uicontrol> terms will be listed below each
+        result. </p>
+      <note class="- topic/note " id="note_dzg_4td_dvb" type="tip">You can use the <codeph class="+ topic/ph pr-d/codeph ">searchQuery</codeph> URL
+        parameter to perform a search operation when WebHelp is loaded. This opens the Search
+        Results page with the specified search query processed. The URL should look something like
+        this:<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-ini" xml:space="preserve">http://localhost/webhelp/search.html?searchQuery=deploying%20feedback</codeblock></note>
+    </section>
+    <section class="- topic/section " id="section_t2q_ncr_5cb">
+      <title class="- topic/title ">5-Star Rating Mechanism and Sorting</title>
+      <p class="- topic/p " id="p_slm_cgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Search</uicontrol> feature is also enhanced with
+        a rating mechanism that computes scores for every result that matches the search criteria.
+        These scores are then translated into a 5-star rating scheme and the stars are displayed to
+        the right of each result. The search results are sorted depending on the following:<ul class="- topic/ul " id="ul_ely_wvx_cr">
+          <li class="- topic/li " id="li_ysk_bgk_54b">Search entries that satisfy the phrase search criterion are presented first.</li>
+          <li class="- topic/li " id="li_zsk_bgk_54b">The number of keywords found in a single page (the higher the number, the
+            better).</li>
+          <li class="- topic/li " id="li_atk_bgk_54b">The context (for example, a word found in a title, scores better than a word found in
+            unformatted text). The search ranking order, sorted by relevance is as follows:<ul class="- topic/ul " id="ul_swf_qzg_dr">
+              <li class="- topic/li " id="li_ctk_bgk_54b">The search term is in the title of the page.</li>
+              <li class="- topic/li " id="li_btk_bgk_54b">The search term is included in a meta keyword.</li>
+              <li class="- topic/li " id="li_dtk_bgk_54b">The search term is in bold text in a paragraph.</li>
+              <li class="- topic/li " id="li_etk_bgk_54b">The search term is in normal text in a paragraph.</li>
+            </ul></li>
+        </ul></p>
+    </section>
+    <section class="- topic/section " id="section_s5c_qcr_5cb">
+      <title class="- topic/title ">Tag Element Scoring Values</title>
+      <p class="- topic/p " id="webhelp_scoring">HTML tag elements are also assigned a scoring value and these values
+        are evaluated for the search results. For information about editing these values, see <xref class="- topic/xref " href="scoring-properties-search-results.dita#scoring-properties-search-results" type="task"><?ditaot gentext?>How to Change Element Scoring in Search Results</xref>.</p>
+    </section>
+    <section class="- topic/section " id="search_rules">
+      <title class="- topic/title ">Search Rules</title>
+      <p class="- topic/p " id="p_tlm_cgk_54b">Rules that are applied during a search include:<ul class="- topic/ul " id="ul_zmy_wvx_cr">
+          <li class="- topic/li " id="li_htk_bgk_54b">You can use quotes to perform an exact search for multiple word phrases (for example,
+              <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">"grow flowers"</i> will only return results if both words are found consecutively
+            and exactly as they are typed in the search field). This type of search is known as a
+              <term xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/term ">phrase search</term>.</li>
+          <li class="- topic/li " id="li_itk_bgk_54b"><term xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/term ">Boolean Search</term> is supported using the following operators: <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">and</i>,
+              <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">or</i>, <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">not</i>. When there are two adjacent search terms without an operator,
+              <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">or</i> is used as the default search operator (for example, <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">grow flowers</i> is
+            the same as <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">grow or flowers</i>).</li>
+          <li class="- topic/li " id="li_jtk_bgk_54b">The space character separates keywords (an expression such as <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">grow flowers</i>
+            counts as two separate keywords.</li>
+          <li class="- topic/li " id="li_ktk_bgk_54b">Words composed by merging two or more words with colon (":"), minus ("-"), underline
+            ("_"), or dot (".") characters count as a single word.</li>
+          <li class="- topic/li " id="li_ltk_bgk_54b">Your search terms should contain two or more characters (note that stop words will be
+            ignored). This rule does not apply to CJK (Chinese, Japanese, Korean) languages.</li>
+          <li class="- topic/li " id="li_mtk_bgk_54b">When searching for multiple words in CJK (Chinese, Japanese,
+            Korean) languages that often have them appear in strings without a space separator, you
+            may need to add a space to separate the words. Otherwise, WebHelp will not find results.
+            For example, Chinese uses a specialized character for space separators, but the current
+            WebHelp implementation cannot detect such specialized characters, so to search for
+              <b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">开始之前</b> (it translates as "before you begin" or "before start"), you have to enter
+              <b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">开始 之前</b> (notice the space between the second and third symbols) in the search
+              field.<note class="- topic/note " id="note_rf5_jrk_4tb">Phrase searches (two or more consecutive words in an
+              exact order) do not work for CJK (Chinese, Japanese, Korean) languages.</note></li>
+        </ul></p>
+      <note class="- topic/note " id="note_ulm_cgk_54b" type="tip">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">indexterm</xmlelement> and
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">keywords</xmlelement> DITA elements are an effective way to increase the
+        ranking of a page (for example, content inside a <i class="+ topic/ph hi-d/i ">keywords</i> element weighs more than an
+          <i class="+ topic/ph hi-d/i ">H1</i> HTML element).</note>
+    </section>
+    <section class="- topic/section " id="section_kn3_rcr_5cb">
+      <title class="- topic/title ">Excluded Terms</title>
+      <p class="- topic/p " id="p_vlm_cgk_54b">To improve performance, the <uicontrol class="+ topic/ph ui-d/uicontrol ">Search</uicontrol> feature
+        excludes certain <term class="- topic/term ">stop words</term>. For example, the English version of the <term class="- topic/term ">stop
+          words</term> includes: <i class="+ topic/ph hi-d/i ">a, an, and, are, as, at, be, but, by, for, if, in, into, is, it,
+          no, not, of, on, or, such, that, the, their, then, there, these, they, this, to, was,
+          will, with</i>.</p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="webhelp-responsive-description.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Layout and Features</linktext></link><link class="- topic/link " format="dita" href="whr-html5-pages.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Layout of the Responsive Page Types</linktext></link><link class="- topic/link " format="dita" href="whr-context-sensitive.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Context-Sensitive Help System</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="whr-html5-pages.dita#whr-search-page-layout" type="topic"><?ditaot usertext?><linktext class="- topic/linktext ">WebHelp Responsive HTML5 Pages: Search Page</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

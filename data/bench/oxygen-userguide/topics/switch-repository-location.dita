@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="switch-repository-location" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Switch the Repository Location</title><prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords "><indexterm class="- topic/indexterm ">SVN Client<indexterm class="- topic/indexterm ">Branches/Tags<indexterm class="- topic/indexterm ">Switch repository
+            location</indexterm></indexterm></indexterm></keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_nr3_dgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Switch</uicontrol> action is useful when the repository location of a working
+      copy, or an already committed item in the working copy, must be changed within the same
+      repository. The action is available on the <uicontrol class="+ topic/ph ui-d/uicontrol ">Tools</uicontrol> menu when a versioned
+      resource is selected in the current working copy that is displayed in the <xref class="- topic/xref " format="dita" href="working-copy-view.dita#working-copy-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Working
+          Copy</uicontrol> view</xref>.</p>
+    <note class="- topic/note " id="note_or3_dgk_54b"><i class="+ topic/ph hi-d/i ">External</i> items cannot be switched using this action. Instead, change the
+      value of the <codeph class="+ topic/ph pr-d/codeph ">svn:externals</codeph> property set on the parent directory of the
+      external item and update the parent directory.</note>
+    <p class="- topic/p " id="p_pr3_dgk_54b">
+      <fig class="- topic/fig " id="fig_nww_rzd_4r">
+        <title class="- topic/title "><uicontrol class="+ topic/ph ui-d/uicontrol ">Switch</uicontrol> Dialog Box</title>
+        <image class="- topic/image " href="../img/svn_switch_dialog.png" id="image_wp3_n22_4r" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_qr3_dgk_54b">The following options can be configured in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Switch</uicontrol> dialog box:</p>
+    <p class="- topic/p " id="p_rr3_dgk_54b">
+      <dl class="- topic/dl " id="dl_sr3_dgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_tr3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Switch to URL</uicontrol></dt>
+          <dd class="- topic/dd "><xref class="- topic/xref " href="entering-local-paths-urls.dita#entering-local-paths-urls/url-section" type="section"><?ditaot usertext?>The
+              new location in the same repository</xref> you are switching to.<note class="- topic/note " id="note_ur3_dgk_54b" type="tip">You
+              can switch to items that were deleted, moved, or replaced, by specifying the original
+              URL (before the item was removed) and use a <xref class="- topic/xref " href="using-peg-revisions.dita#using-peg-revisions" type="topic"><?ditaot usertext?><term class="- topic/term ">peg</term>
+                revision</xref> at the end (for example,
+              <codeph class="+ topic/ph pr-d/codeph ">URL@rev1234</codeph>).</note><note class="- topic/note " id="note_vr3_dgk_54b">For items that are already <xref class="- topic/xref " href="working-copy-view.dita#working-copy-view/switched-li" type="li"><?ditaot usertext?><term class="- topic/term ">switched</term></xref> that you want to switch back, the proposed URL is the
+              original location of the item.</note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_wr3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Revision</uicontrol></dt>
+          <dd class="- topic/dd ">The specific version of the location that you are switching to.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_xr3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Depth</uicontrol> - (This option is applicable only for directories)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_yr3_dgk_54b">
+              <dl class="- topic/dl " id="dl_zr3_dgk_54b">
+                <dlentry class="- topic/dlentry " id="dlentry_as3_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Current depth</uicontrol></dt>
+                  <dd class="- topic/dd ">Obeys the depths registered for the directories in the working copy that are
+                    to be switched.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_bs3_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Recursive (infinity)</uicontrol></dt>
+                  <dd class="- topic/dd ">Switches the location of the selected folder and all of its files and
+                    folders.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_cs3_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Immediate children (immediates)</uicontrol></dt>
+                  <dd class="- topic/dd ">Switches the location of the selected folder and its child files and folders
+                    without recursing subfolders.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_ds3_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">File children only (files)</uicontrol></dt>
+                  <dd class="- topic/dd ">Switches the location of the selected folder and its child files.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_es3_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">This folder only (empty)</uicontrol></dt>
+                  <dd class="- topic/dd ">Switches the location of the selected folder (no child files or folders are
+                    included).</dd>
+                </dlentry>
+              </dl>
+            </p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_fs3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Ignore "svn:externals" definitions</uicontrol></dt>
+          <dd class="- topic/dd ">When selected, external items are ignored in the switch operation. This option is only
+            available if you choose the <uicontrol class="+ topic/ph ui-d/uicontrol ">Current depth</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">Recursive
+              (infinity)</uicontrol> depth.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_gs3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Change the working copy item to the specified depth</uicontrol></dt>
+          <dd class="- topic/dd ">Changes the <i class="+ topic/ph hi-d/i ">sticky</i> depth on the directory in the working copy.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_hs3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Ignore ancestry</uicontrol></dt>
+          <dd class="- topic/dd ">When not selected, the SVN system does not allow you to switch to a location that does
+            not share a common ancestry with the current location. If selected, the SVN does not
+            check for a common ancestry. </dd>
+        </dlentry>
+      </dl>
+    </p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="creating-branch-tag.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Branches and Tags</linktext></link><link class="- topic/link " format="dita" href="merge-branches.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Merging</linktext></link><link class="- topic/link " format="dita" href="relocate-working-copy.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Relocate a Working Copy</linktext></link></linkpool></related-links></topic>

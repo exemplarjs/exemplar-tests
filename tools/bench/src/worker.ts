@@ -2,104 +2,114 @@ import { readFileSync, statSync } from 'node:fs';
 import {
   type Adapter,
   type Input,
+  type PassTimes,
   TREE_WORKLOADS,
   type Workload,
   decode,
-  detectedEncoding,
-  takeQueryTimes,
+  getAndResetQueryTimes,
 } from '@exemplarjs/adapters';
+import { BYTES_PER_KIB, commandArguments, sum } from '@exemplarjs/test-common';
+import { answer } from './answer.ts';
 import { type Dataset, ensureDataset, inputBytes } from './datasets.ts';
-import { library } from './libraries.ts';
+import { createAdapter, getAdapter } from './libraries.ts';
 
-/** The timed pass, document by document: each input's index among the dataset's documents, size, time, 1 if it threw, and count. */
+/** The timed pass's result for one document: its index among the dataset's documents, its size, its time and what the adapter counted, 0 where it threw. */
 interface DocumentTimes {
-  readonly index: readonly number[];
-  readonly bytes: readonly number[];
-  readonly ms: readonly number[];
-  readonly failed: readonly number[];
-  /** What the adapter counted in each document; 0 where it threw. */
-  readonly counts: readonly number[];
+  readonly index: number;
+  readonly bytes: number;
+  readonly ms: number;
+  readonly failed: boolean;
+  readonly count: number;
 }
 
-/** What one worker process measured: one warm-up pass, then one timed pass. */
+/** The untimed passes each library makes before its timed one, unless the bench is told otherwise. */
+export const DEFAULT_WARMUPS = 1;
+
+/** What one worker process measured: its warm-up passes, then one timed pass. */
 export interface Measurement {
   readonly ms: number;
   readonly documents: number;
   readonly errors: number;
   readonly heapUsed: number;
   readonly maxRss: number;
-  /** For `tree` and `xdm`: the heap and external memory every document's tree holds, all kept at once. */
-  readonly retained?: number;
+  /** For `tree` and `xdm`: the heap and external memory every document's tree holds, all retained at once. */
+  readonly retained?: number | undefined;
   /** Left out of the report's rounds once the harness has summed it over the documents each comparison needs. */
-  readonly perDocument?: DocumentTimes;
+  readonly perDocument: readonly DocumentTimes[];
   /** For `axes`: the timed pass's milliseconds for each query, summed over the documents. */
-  readonly queryMs?: readonly number[];
+  readonly queryMs?: readonly number[] | undefined;
 }
+
+/** The sizes of the documents the `small` workload reads, in bytes. */
+const SMALL_MIN_BYTES = 2048;
+const SMALL_MAX_BYTES = 20_480;
 
 /** Whether a document is the size the `small` workload reads: 2–20 KB. */
 export function isSmall(file: string): boolean {
   const { size } = statSync(file);
-  return size >= 2048 && size <= 20_480;
+  return size >= SMALL_MIN_BYTES && size <= SMALL_MAX_BYTES;
 }
 
 /** An input with its index among the dataset's documents and its size in bytes. */
-interface Indexed extends Input {
+interface IndexedInput extends Input {
   readonly index: number;
   readonly size: number;
 }
 
 /** Loads documents into memory before timing; a document that cannot be decoded is left out. */
-function load(dataset: Dataset, workload: Workload): Indexed[] {
-  const inputs: Indexed[] = [];
+function load(dataset: Dataset, workload: Workload): IndexedInput[] {
+  const inputs: IndexedInput[] = [];
   for (const [index, file] of dataset.documents.entries()) {
     if (workload === 'stream') {
-      inputs.push({ path: file, bytes: new Uint8Array(0), text: '', index, size: statSync(file).size });
+      inputs.push({ path: file, bytes: new Uint8Array(0), index, size: statSync(file).size });
       continue;
     }
     if (workload === 'small' && !isSmall(file)) continue;
-    // `compile` needs only the dataset's query set, which its first document stands for.
-    if (workload === 'compile' && inputs.length > 0) break;
+    // `compile` and `xslt-compile` need only the dataset's query set or stylesheet, which its first document stands for.
+    if ((workload === 'compile' || workload === 'xslt-compile') && inputs.length > 0) break;
     const bytes = readFileSync(file);
     try {
-      const text = decode(bytes, detectedEncoding(bytes));
-      inputs.push({ path: file, bytes, text, index, size: inputBytes(dataset, file) });
+      // Every library starts from the bytes; a document no decoder accepts cannot be given to the libraries that read strings.
+      decode(bytes);
+      inputs.push({ path: file, bytes, index, size: inputBytes(dataset, file), ...dataset.xslt });
     } catch {
-      // A document no decoder accepts cannot be given to string-based libraries.
+      // Left out for every library.
     }
   }
   return inputs;
 }
 
-/** What the adapter prepares for each input before timing, or undefined where it prepares nothing or fails. */
-function prepare(adapter: Adapter, workload: Workload, inputs: readonly Input[]): unknown[] {
-  return inputs.map((input) => {
-    try {
-      return adapter.prepare?.(workload, input);
-    } catch {
-      // A document the adapter cannot prepare fails when it is run, and is counted as an error.
-      return null;
-    }
-  });
+/**
+ * Makes a new adapter and prepares every input for it, so that a pass shares nothing with an earlier one. What it
+ * prepared for an input is undefined where it prepares nothing, and null where it failed.
+ */
+async function setUp(name: string, workload: Workload, inputs: readonly Input[]) {
+  const adapter = createAdapter(name);
+  // A document the adapter cannot prepare fails when it is run, and is counted as an error.
+  const prepared = await Promise.all(
+    inputs.map((input) => Promise.try(() => adapter.prepare?.(workload, input)).catch(() => null))
+  );
+  return { adapter, prepared };
 }
 
 /** Per-document results, each starting at 0: time, 1 if the document threw, and what the adapter counted. */
-function results(length: number): { ms: number[]; failed: number[]; counts: number[] } {
+function emptyResults(length: number): { ms: number[]; failed: number[]; counts: number[] } {
   const zeros = (): number[] => Array.from({ length }, () => 0);
   return { ms: zeros(), failed: zeros(), counts: zeros() };
 }
 
 /** Runs a workload over every input once, recording each input's results. */
-async function pass(
-  adapter: Adapter,
+async function runPass(
+  { adapter, prepared }: Awaited<ReturnType<typeof setUp>>,
   workload: Workload,
   inputs: readonly Input[],
-  prepared: readonly unknown[],
-  out: ReturnType<typeof results>
+  out: ReturnType<typeof emptyResults>
 ): Promise<void> {
   for (const [i, input] of inputs.entries()) {
     const start = performance.now();
     try {
       const result = adapter.run(workload, input, prepared[i]);
+      // eslint-disable-next-line no-await-in-loop -- each measurement is timed alone
       out.counts[i] = typeof result === 'number' ? result : await result;
     } catch {
       out.failed[i] = 1;
@@ -109,70 +119,107 @@ async function pass(
 }
 
 /** Collects garbage, then again after a turn of the event loop, so that native memory freed by finalizers is gone too. */
-async function settle(): Promise<void> {
+async function collectGarbage(): Promise<void> {
   globalThis.gc?.();
   await new Promise((resolve) => setImmediate(resolve));
   globalThis.gc?.();
 }
 
-/** Measures one library on one workload and dataset, in this process. */
-async function work(name: string, workload: Workload, datasetName: string): Promise<Measurement> {
-  const adapter = library(name);
-  const inputs = load(await ensureDataset(datasetName), workload);
-  const prepared = prepare(adapter, workload, inputs);
-  await pass(adapter, workload, inputs, prepared, results(inputs.length));
-  await settle();
-  // The warm-up pass's query times are dropped.
-  takeQueryTimes();
-  const times = results(inputs.length);
+/** Times a library in this process: `warmups` untimed passes, then the timed one. */
+async function timeInProcess(
+  name: string,
+  workload: Workload,
+  inputs: readonly Input[],
+  warmups: number
+): Promise<PassTimes> {
+  for (let warmup = 0; warmup < warmups; warmup++) {
+    // eslint-disable-next-line no-await-in-loop -- passes run one at a time
+    await runPass(await setUp(name, workload, inputs), workload, inputs, emptyResults(inputs.length));
+  }
+  // The warm-up passes' query times are dropped.
+  getAndResetQueryTimes();
+  // No garbage is collected before timing, as a forced collection can throw away V8's optimized code.
+  const setup = await setUp(name, workload, inputs);
+  const times = emptyResults(inputs.length);
   const start = performance.now();
-  await pass(adapter, workload, inputs, prepared, times);
-  const ms = performance.now() - start;
-  const queryMs = takeQueryTimes();
-  await settle();
-  const heapUsed = process.memoryUsage().heapUsed;
-  const retained =
-    TREE_WORKLOADS.has(workload) && adapter.build ? await retainedBy(adapter, workload, inputs) : undefined;
+  await runPass(setup, workload, inputs, times);
+  const totalMs = performance.now() - start;
+  const queryMs = getAndResetQueryTimes();
+  await collectGarbage();
+  const { heapUsed } = process.memoryUsage();
+  const measuresTrees = TREE_WORKLOADS.has(workload) && setup.adapter.build !== undefined;
   return {
-    ms,
-    documents: inputs.length,
-    errors: times.failed.reduce((sum, failed) => sum + failed, 0),
+    ...times,
+    totalMs,
     heapUsed,
-    maxRss: process.resourceUsage().maxRSS * 1024,
-    ...(retained !== undefined && { retained }),
+    ...(measuresTrees && { retained: await measureRetainedMemory(createAdapter(name), workload, inputs) }),
     ...(queryMs.length > 0 && { queryMs }),
-    perDocument: { index: inputs.map((input) => input.index), bytes: inputs.map((input) => input.size), ...times },
+    maxRss: process.resourceUsage().maxRSS * BYTES_PER_KIB,
+  };
+}
+
+/** Measures one library on one workload and dataset, here or, for one such as a JVM's that times itself, in a process of its own. */
+export async function measureLibrary(
+  name: string,
+  workload: Workload,
+  dataset: Dataset,
+  warmups: number
+): Promise<Measurement> {
+  const inputs = load(dataset, workload);
+  const times =
+    (await getAdapter(name).timeAll?.(workload, inputs, warmups)) ??
+    (await timeInProcess(name, workload, inputs, warmups));
+  return {
+    ms: times.totalMs ?? sum(times.ms),
+    documents: inputs.length,
+    errors: sum(times.failed),
+    heapUsed: times.heapUsed,
+    maxRss: times.maxRss ?? 0,
+    retained: times.retained,
+    queryMs: times.queryMs,
+    perDocument: inputs.map(({ index, size }, i) => ({
+      index,
+      bytes: size,
+      ms: times.ms[i] ?? 0,
+      failed: times.failed[i] === 1,
+      count: times.counts[i] ?? 0,
+    })),
   };
 }
 
 /** The memory in use: the heap, native memory V8 is told of, and native memory the library reports itself. */
-function used(adapter: Adapter): number {
+function memoryInUse(adapter: Adapter): number {
   const { heapUsed, external } = process.memoryUsage();
   return heapUsed + external + (adapter.nativeMemory?.() ?? 0);
 }
 
-/** The trees being measured, held here so that nothing collects them before the measurement. */
-let kept: unknown[] = [];
+/** The trees being measured, retained here so that nothing collects them before the measurement. */
+let retainedTrees: unknown[] = [];
 
-/** The memory the trees of every input hold while all are kept. */
-async function retainedBy(adapter: Adapter, workload: Workload, inputs: readonly Input[]): Promise<number> {
-  await settle();
-  const before = used(adapter);
+/**
+ * Measures the memory the trees of every input hold while all are retained. Each tree is built from the document's
+ * bytes, as when timed, so text a library decodes and a tree keeps hold of counts against it.
+ */
+async function measureRetainedMemory(adapter: Adapter, workload: Workload, inputs: readonly Input[]): Promise<number> {
+  await collectGarbage();
+  const before = memoryInUse(adapter);
   for (const input of inputs) {
     try {
-      kept.push(await adapter.build?.(input, workload));
+      // eslint-disable-next-line no-await-in-loop -- trees are built one at a time, as a reader builds them
+      retainedTrees.push(await adapter.build?.(input, workload));
     } catch {
       // A document the library throws on holds no tree.
     }
   }
-  await settle();
-  const after = used(adapter);
-  const trees = kept.length;
-  kept = [];
-  return trees === 0 ? 0 : after - before;
+  await collectGarbage();
+  const retained = retainedTrees.length === 0 ? 0 : memoryInUse(adapter) - before;
+  retainedTrees = [];
+  return retained;
 }
 
 if (import.meta.main) {
-  const [name = '', workload = 'read', dataset = ''] = process.argv.slice(2);
-  process.stdout.write(`${JSON.stringify(await work(name, workload as Workload, dataset))}\n`);
+  const [libraryName = '', workload = 'read', datasetName = '', warmups = `${DEFAULT_WARMUPS}`] = commandArguments();
+  await answer(async () =>
+    measureLibrary(libraryName, workload as Workload, await ensureDataset(datasetName), Number(warmups))
+  );
 }

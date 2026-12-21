@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="markdown-dita" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Working with Markdown Documents in DITA</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Markdown documents<indexterm class="- topic/indexterm ">DITA</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">DITA and Markdown documents</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_r33_cgk_54b">The <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> has special features that make it easy to
+      incorporate Markdown documents into a DITA project. This is particularly useful for teams with
+      members who are familiar with Markdown syntax but want to generate their output from DITA
+      projects. The integration between the Markdown editor and DITA includes options to export or
+      convert Markdown documents into DITA topics, as well as a live preview of the edited Markdown
+      content.</p>
+    <section class="- topic/section " id="section_n3q_g5f_t1c">
+      <title class="- topic/title ">Preview</title>
+      <p class="- topic/p " product="author editor">By default, when a Markdown file is opened, the <uicontrol class="+ topic/ph ui-d/uicontrol ">Markdown
+          Preview</uicontrol> side view is displayed. It can be also displayed by selecting
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Markdown Preview</uicontrol> from <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Window</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Show View</uicontrol>
+        </menucascade> on the main menu.</p>
+      <p class="- topic/p ">The changes made to the Markdown content can be previewed live in three separate tabs:
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">XDITA</uicontrol>, and
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">HTML</uicontrol>.</p>
+      <p class="- topic/p " id="p_r33_cgk_54bc">The <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol> tab in the <i class="+ topic/ph hi-d/i ">Preview</i> pane shows
+        how an equivalent DITA topic will look after conversion. Similarly, the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">XDITA</uicontrol> tab shows how a Lightweight DITA topic will look after
+        conversion. The <uicontrol class="+ topic/ph ui-d/uicontrol ">HTML</uicontrol> tab shows a preview of the HTML equivalent.</p>
+      <p class="- topic/p ">Keys that are defined in the root map are also resolved in the <i class="+ topic/ph hi-d/i ">Preview</i> pane in the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">XDITA</uicontrol> and <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol> tabs. <ph class="- topic/ph " product="author editor"> If the Markdown document contains profiling attributes (e.g.
+            <codeph class="+ topic/ph pr-d/codeph ">## Header 2 {audience=expert}</codeph>), the <i class="+ topic/ph hi-d/i ">Preview</i> pane presents the
+          profiling attributes, colors, and filtered elements similar to
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode (if profiling is set to be shown in the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager/dlentry_qgl_dgk_54b" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ProfilingDrop.png" id="image_gvd_tn1_5r" placement="inline"/>Profiling/Conditional
+              Text</uicontrol> drop-down</xref> in the DITA Maps Manager).</ph></p>
+      <p class="- topic/p ">
+        <note class="- topic/note " id="note_avq_x5f_t1c">
+          <p class="- topic/p ">To make the content generated for preview in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol> and
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">XDITA</uicontrol> preview tabs more readable and to improve the conversion
+            of Markdown to DITA in the editor, you can add an XML catalog to the <xref class="- topic/xref " href="using-XML-Catalogs.dita" type="topic"><?ditaot usertext?>XML catalogs</xref> list. This XML catalog will help
+            with post-processing before the content is displayed. Here is an example of an XML
+            catalog that you can use:</p>
+          <codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;catalog 
+  xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog"&gt;
+  &lt;uri 
+  name="http://www.oxygenxml.com/ns/preview/postprocess/dita" uri="postProcessDITA.xsl"/&gt;
+  &lt;uri 
+  name="http://www.oxygenxml.com/ns/preview/postprocess/lwdita" uri="postProcessLWDITA.xsl"/&gt;
+&lt;/catalog&gt;</codeblock>
+        </note>
+      </p>
+    </section>
+    <section class="- topic/section " id="export_markdown_syntax_as_a_dita_topic">
+      <title class="- topic/title ">Export Markdown as a DITA Topic</title>
+      <p class="- topic/p " id="p_s33_cgk_54b">The Markdown editor includes an option to quickly convert the current Markdown document
+        into a DITA topic. The <uicontrol class="+ topic/ph ui-d/uicontrol ">Export as DITA Topic</uicontrol> action is available in
+        the contextual menu.</p>
+      <p class="- topic/p " id="p_t33_cgk_54b">The conversion creates a new XML file that is defined as a DITA topic and opens it in the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> editing mode. You can then work with the document as you would
+        with any other DITA topic, although you may need to manually correct some issues where the
+        parser could not properly map Markdown syntax to DITA markup.</p>
+    </section>
+    <section class="- topic/section " id="working_with_markdown_documents_in_the_dita_maps_" product="author editor authorEclipse editorEclipse">
+      <title class="- topic/title ">Working with Markdown Documents in the DITA Maps Manager</title>
+      <p class="- topic/p " id="p_u33_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> has some specialized features that allow you to integrate Markdown
+        documents directly into your DITA project using the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+          Manager</uicontrol></xref>. The following features are available for Markdown documents in
+        the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol> view:<ul class="- topic/ul " id="ul_v33_cgk_54b">
+          <li class="- topic/li " id="li_w33_cgk_54b"><b class="+ topic/ph hi-d/b ">Insert Reference to Markdown Document</b> - You can use the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Reference</uicontrol>, and <uicontrol class="+ topic/ph ui-d/uicontrol ">Reference
+              to the currently edited file</uicontrol> actions from the <uicontrol class="+ topic/ph ui-d/uicontrol ">Append
+              Child</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Before</uicontrol>, or <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert
+              After</uicontrol> submenu when invoking the contextual menu in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA
+              Maps Manager</uicontrol> to insert a reference to a Markdown document at the selected
+            location in the map. Markdown documents will be inserted as a topic reference
+              (<codeph class="+ topic/ph pr-d/codeph ">topicref</codeph> element) with the <codeph class="+ topic/ph pr-d/codeph ">format</codeph> attribute set to
+              <codeph class="+ topic/ph pr-d/codeph ">markdown</codeph>.</li>
+          <li class="- topic/li " id="li_x33_cgk_54b"><b class="+ topic/ph hi-d/b ">Validate Markdown Documents in DITA Maps</b> - When you use the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ValidateAndCheck16.png" id="image_vjz_3vv_sr" placement="inline"/>Validate and Check for
+              Completeness</uicontrol> action from the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>
+            toolbar to check the integrity of the structure of a <term class="- topic/term ">DITA map</term>, Markdown
+            documents that are referenced in the <term class="- topic/term ">DITA map</term> will be converted to DITA
+            topics in the background and validated the same as any other DITA topic.</li>
+          <li class="- topic/li " id="li_y33_cgk_54b"><b class="+ topic/ph hi-d/b ">Transforming DITA Maps with Markdown Documents</b> - When transforming <term class="- topic/term ">DITA
+              maps</term> that have Markdown documents referenced, the transformation will convert
+            the Markdown documents to normal DITA output without you needing to manually convert the
+            Markdown documents to DITA topics.</li>
+          <li class="- topic/li " id="convert-md-dita">
+            <p class="- topic/p " id="p_z33_cgk_54b"><b class="+ topic/ph hi-d/b ">Manually Convert Markdown Documents to DITA Topics</b> - If you need to use DITA
+              semantics that are not possible in Markdown syntax (such as content references,
+              related links, and other DITA-specific syntax), you can manually convert the Markdown
+              document into a DITA topic. To do so, right-click the Markdown document in the
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol> and select <menucascade class="+ topic/ph ui-d/menucascade ">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Refactoring</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Convert Markdown to DITA Topic</uicontrol>
+              </menucascade>. This will open a dialog box that allows you to configure options for
+              converting the document to an XML file that is defined as a DITA topic.</p>
+            <p class="- topic/p " id="p_aj3_cgk_54b">
+              <fig class="- topic/fig " id="fig_bj3_cgk_54b">
+                <title class="- topic/title ">Convert Markdown to DITA Topic Dialog Box</title>
+                <image class="- topic/image " href="../img/convert_md_dita.png" placement="inline"/>
+              </fig>
+            </p>
+            <p class="- topic/p " id="p_cj3_cgk_54b">This dialog box includes the following options:</p>
+            <p class="- topic/p " id="p_dj3_cgk_54b">
+              <dl class="- topic/dl " id="dl_ej3_cgk_54b">
+                <dlentry class="- topic/dlentry " id="dlentry_fj3_cgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Destination</uicontrol></dt>
+                  <dd class="- topic/dd ">The destination path for the new DITA topic.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_gj3_cgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">File Name</uicontrol></dt>
+                  <dd class="- topic/dd ">Presents the current name and allows you to change it.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_hj3_cgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Update references</uicontrol></dt>
+                  <dd class="- topic/dd ">Select this option to update all references of the file in the <term class="- topic/term ">DITA
+                      map</term> and in the files referenced from the <term class="- topic/term ">DITA map</term>.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_ij3_cgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Delete Markdown file</uicontrol></dt>
+                  <dd class="- topic/dd ">If selected, the Markdown version of the file is deleted when the document is
+                    converted into a DITA file. If deselected (default value), when the document is
+                    converted into a DITA file, the original Markdown file is also preserved in its
+                    current location.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_jj3_cgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Preview</uicontrol></dt>
+                  <dd class="- topic/dd ">Select this button to display a preview of the changes <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+                    is about to make.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_kj3_cgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert</uicontrol></dt>
+                  <dd class="- topic/dd ">Select this button to perform the conversion. If the Markdown file has
+                      <codeph class="+ topic/ph pr-d/codeph ">format="markdown"</codeph>, it will be converted to a DITA topic. If
+                    it has <codeph class="+ topic/ph pr-d/codeph ">format="mdita"</codeph>, it will be converted to a <xref class="- topic/xref " format="html" href="http://docs.oasis-open.org/dita/LwDITA/v1.0/cnprd01/LwDITA-v1.0-cnprd01.html" scope="external"><?ditaot usertext?>LightWeight DITA topic</xref>.</dd>
+                </dlentry>
+              </dl>
+            </p>
+          </li>
+        </ul></p>
+    </section>
+    <note class="- topic/note " id="note_lj3_cgk_54b" type="tip"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> comes with a sample ditamap project for converting
+      Markdown to DITA. Go to the <xref class="- topic/xref " href="using-the-project-view.dita#using-the-project-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor">Project</uicontrol> view</xref>,
+      open the <filepath class="+ topic/ph sw-d/filepath ">sample.xpr</filepath> project, and navigate to the
+        <filepath class="+ topic/ph sw-d/filepath ">dita/markdown-user-guide</filepath> folder.</note>
+    <section class="- topic/section " id="converting_multiple_markdown_documents_to_dita" product="author developer editor">
+      <title class="- topic/title ">Converting Multiple Markdown Documents to DITA</title>
+      <p class="- topic/p " id="p_mj3_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> offers an add-on that contributes actions in the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Tools</uicontrol> menu and contextual menu to enable batch conversion between
+        various formats, including Markdown to DITA. For more information and instructions for
+        installing the add-on, see <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/doc/ug-addons/add-ons/batch-converter-addon.html" scope="external"><?ditaot usertext?>Batch Converter Add-on</xref>.</p>
+    </section>
+    <section class="- topic/section " id="section_zff_35q_sqb">
+      <title class="- topic/title ">DITA-Related Markdown Syntax</title>
+      <p class="- topic/p " id="p_agf_35q_sqb">For a list of Markdown rules and syntax examples that are specific to
+        DITA, see the <xref class="- topic/xref " format="html" href="https://www.dita-ot.org/dev/topics/markdown-dita-syntax-reference.html" scope="external"><?ditaot usertext?>Markdown DITA Syntax Reference</xref>.</p>
+    </section>
+    <section class="- topic/section " id="section_k1v_3yt_t3c">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_l1v_3yt_t3c">The <filepath class="+ topic/ph sw-d/filepath ">markdown-dita</filepath> subfolder inside the
+            <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/samples/dita</filepath> folder contains a sample that references Markdown documents in
+        a DITA map.</p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="author-dita.dita" mapclass="- map/topicref bookmap/chapter " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA Authoring</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">A guide to help content authors who create and publish DITA content</desc></link><link class="- topic/link " format="dita" href="eppo-pathfinder-structure.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working with DITA Topics</linktext></link><link class="- topic/link " format="dita" href="dita-compatible-docs.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working with DITA-Compatible Documents</linktext></link></linkpool>
+      <link class="- topic/link " href="markdown-editor.dita#markdown-editor" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Markdown Editor</linktext></link>
+      <link class="- topic/link " href="markdown-actions.dita#markdown-actions" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Actions Available in the Markdown Editor</linktext></link>
+      <link class="- topic/link " href="markdown-rules.dita#markdown-rules" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Markdown Editor Syntax Rules and Specifications</linktext></link>
+      <link class="- topic/link " href="markdown-validation.dita#markdown-validation" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Markdown Validation</linktext></link>
+      <link class="- topic/link " format="html" href="https://www.dita-ot.org/dev/topics/markdown-dita-syntax-reference.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">Markdown DITA Syntax Reference</linktext></link>
+  </related-links>
+</topic>

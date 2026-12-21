@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Troubleshooting//EN?><?doctype-system troubleshooting.dtd?><troubleshooting xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic troubleshooting/troubleshooting " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic troubleshooting++task) (topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="damaged-file-associations-mac" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Damaged File Associations on macOS</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <troublebody class="- topic/body troubleshooting/troublebody ">
+    <condition class="- topic/section troubleshooting/condition " id="problem">
+      <title class="- topic/title ">Problem</title>
+      <p class="- topic/p " id="p_tgk_dgk_54b">After upgrading macOS and <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, it is no longer associated to the
+        appropriate file types (such as <ph class="- topic/ph ">XML</ph>, <ph class="- topic/ph ">XSL</ph>, <ph class="- topic/ph ">XSD</ph>). How can I
+        re-create the file associations?</p>
+    </condition>
+    <troubleSolution class="- topic/bodydiv troubleshooting/troubleSolution ">
+      <cause class="- topic/section troubleshooting/cause " id="cause">
+        <title class="- topic/title ">Cause</title>
+        <p class="- topic/p " id="p_ugk_dgk_54b">The upgrade damaged the file associations in the LaunchService Database on your macOS
+          machine.</p>
+      </cause>
+      <remedy class="- topic/section troubleshooting/remedy " id="solution">
+        <title class="- topic/title ">Solution</title>
+        <steps-informal class="- topic/section task/steps-informal ">
+          <p class="- topic/p " id="p_vgk_dgk_54b">You can rebuild the LaunchService Database with the following procedure. This will
+            reset all file associations and rescan the entire file system searching for applications
+            that declare file associations and collect them in a database used by Finder.<ol class="- topic/ol " id="ol_wgk_dgk_54b">
+              <li class="- topic/li " id="li_xgk_dgk_54b">Find all the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> installations on your hard drive.</li>
+              <li class="- topic/li " id="li_ygk_dgk_54b">Delete them by dragging them to the Trash.</li>
+              <li class="- topic/li " id="li_zgk_dgk_54b">Clear the Trash.</li>
+              <li class="- topic/li " id="li_ahk_dgk_54b">Unpack the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> installation kit on your desktop.</li>
+              <li class="- topic/li " id="li_bhk_dgk_54b">Copy the contents of the archive into the folder
+                  <filepath class="+ topic/ph sw-d/filepath ">/Applications/Oxygen</filepath>.</li>
+              <li class="- topic/li " id="li_chk_dgk_54b">
+                <p class="- topic/p " id="p_dhk_dgk_54b">Run the following command in a Terminal:</p>
+                <p class="- topic/p " id="p_ehk_dgk_54b"><codeph class="+ topic/ph pr-d/codeph ">/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/Support/lsregister
+                    -kill -r -domain local -domain system -domain user</codeph></p>
+              </li>
+              <li class="- topic/li " id="li_fhk_dgk_54b">
+                <p class="- topic/p " id="p_ghk_dgk_54b">Restart Finder with the following command:</p>
+                <p class="- topic/p " id="p_hhk_dgk_54b"><codeph class="+ topic/ph pr-d/codeph ">killall Finder</codeph></p>
+              </li>
+              <li class="- topic/li " id="li_ihk_dgk_54b">Create an XML or XSD file on your desktop. It should have the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> icon.</li>
+              <li class="- topic/li " id="li_jhk_dgk_54b">Double-click the file.</li>
+              <li class="- topic/li " id="li_khk_dgk_54b">Accept the confirmation.</li>
+            </ol></p>
+          <p class="- topic/p " id="p_lhk_dgk_54b"><b class="+ topic/ph hi-d/b ">Result:</b> When you start <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, the file associations should work
+            correctly.</p>
+        </steps-informal>
+      </remedy>
+    </troubleSolution>
+  </troublebody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="common-problems.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Misc Problems and Solutions</linktext></link><link class="- topic/link " format="dita" href="crash-at-startup-on-windows-nvoglv32.dita" mapclass="- map/topicref " product="author developer editor json author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Crash at Startup on Windows with an Error About the nvoglv32.dll File</linktext></link><link class="- topic/link " format="dita" href="problem-report-submitted-on-technical-support-form.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Details to Submit in a Request for Technical Support Using the Online Form</linktext></link></linkpool></related-links></troubleshooting>

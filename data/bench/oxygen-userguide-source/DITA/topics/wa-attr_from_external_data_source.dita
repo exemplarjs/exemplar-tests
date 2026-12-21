@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="wa-attr_from_external_data_source">
+  <title>Proposing Attribute Values from an External Database</title>
+  <body>
+    <p id="p_l4s_dgk_54b">In some cases, an attribute value references an external database (for
+      example, a citation or product number). You can configure <ph keyref="webappProduct"/> to
+      propose only values that are valid in that database (for example, valid product numbers or
+      article references).</p>
+    <p id="p_m4s_dgk_54b">You can set the attribute value in the <uicontrol>Attributes</uicontrol>
+      side-view or with an inline form control, such as a combo box. By default, a combo box
+      provides the same options as the <uicontrol>Attributes</uicontrol> side-view: the valid
+      attribute values defined in the schema associated with the XML document.</p>
+    <p id="p_n4s_dgk_54b">There are several ways to implement this:<ul id="ul_lyl_xqb_kfb">
+        <li id="li_o4s_dgk_54b">Use a <xref href="wa-cc-configuration.dita#wa-cc-configuration/section_hfb_vns_vz"
+              ><filepath>cc_config.xml</filepath> configuration file</xref> for your custom
+          framework to configure the values that are proposed for an attribute in the
+            <uicontrol>Attributes</uicontrol> side-view.</li>
+        <li id="li_p4s_dgk_54b">Use the JavaScript <xref keyref="jscript_AttributeEditingActions"
+              ><i>sync.actions.AttributeEditingActionsProvider</i> API</xref> to implement a widget
+          that will be presented in the <uicontrol>Attributes</uicontrol> side-view to allow the
+          user to choose a value for an attribute.</li>
+        <li id="li_q4s_dgk_54b">Customize <ph keyref="webappProduct"/> to propose custom values for
+          an attribute by using the <xref
+            href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/contentcompletion/xml/SchemaManagerFilter.html"
+            format="html" scope="external">SchemaManagerFilter</xref> Java API. This server-side
+          implementation can cache values across multiple documents.</li>
+        <li id="li_r4s_dgk_54b">For DITA documents, if a <term>Subject Scheme</term> map is referenced in the root DITA
+          map, it will be used when proposing values for an attribute. If having a static map with
+          possible attribute values is not flexible enough, you can use the
+            <i>ro.sync.exml.workspace.api.editor.page.ditamap.keys.KeyDefinitionManager</i> API
+          class. It has a <i>getEnumerationDefinitions</i> method that can be used to return
+          possible values for an attribute.</li>
+        <li id="li_s4s_dgk_54b">Implement a custom <xref href="dg-form-controls-properties-matrix.dita">form
+            control</xref> that connects to the external database to propose choices to the user. In
+          this form control, you can fetch the options on-demand, which may be useful for large
+          databases. An example of a custom form control is available <xref
+            href="https://github.com/oxygenxml/web-author-mathml-plugin/" format="html"
+            scope="external">on GitHub</xref>.<note type="warning" id="note_t4s_dgk_54b">Your external database needs to
+            have an HTTP API with CORS enabled to be able to query it from <ph
+              keyref="webappProduct"/>.</note></li>
+      </ul></p>
+  </body>
+</topic>

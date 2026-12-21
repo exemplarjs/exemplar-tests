@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="json-schema-components" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">JSON Schema Components</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">JSON Schema diagram editor<indexterm class="- topic/indexterm ">Components</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">JSON Schema Design mode<indexterm class="- topic/indexterm ">Components</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <section class="- topic/section " id="section_npq_xzb_prb">
+      <title class="- topic/title "><uicontrol class="+ topic/ph ui-d/uicontrol ">Schema</uicontrol></title>
+      <p class="- topic/p " id="p_opq_xzb_prb">
+        <fig class="- topic/fig " id="fig_gqg_c1c_prb">
+          <title class="- topic/title ">The <uicontrol class="+ topic/ph ui-d/uicontrol ">schema</uicontrol> Component</title>
+          <image class="- topic/image " href="../img/json-schema-components-schema.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_kkj_1cc_prb"><uicontrol class="+ topic/ph ui-d/uicontrol ">Description:</uicontrol> Defines the root element of a JSON
+        schema. A JSON schema document contains all the steps that are necessary to be performed to
+        validate JSON documents and it contains a collection of JSON schema components.</p>
+    </section>
+    <section class="- topic/section " id="section_xsg_tdc_prb">
+      <title class="- topic/title "><uicontrol class="+ topic/ph ui-d/uicontrol ">Property</uicontrol></title>
+      <p class="- topic/p " id="p_zsg_tdc_prb">
+        <fig class="- topic/fig " id="fig_atg_tdc_prb">
+          <title class="- topic/title ">Example of a <uicontrol class="+ topic/ph ui-d/uicontrol ">property</uicontrol> Component</title>
+          <image class="- topic/image " href="../img/json-schema-components-property.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_ysg_tdc_prb"><uicontrol class="+ topic/ph ui-d/uicontrol ">Description:</uicontrol> Each <codeph class="+ topic/ph pr-d/codeph ">key:value</codeph> pair
+        is known as a <uicontrol class="+ topic/ph ui-d/uicontrol ">property</uicontrol> of the object. The value can be any JSON data
+        type.</p>
+    </section>
+    <section class="- topic/section " id="section_wyz_zcc_prb">
+      <title class="- topic/title "><uicontrol class="+ topic/ph ui-d/uicontrol ">Properties</uicontrol></title>
+      <p class="- topic/p " id="p_xyz_zcc_prb">
+        <fig class="- topic/fig " id="fig_yyz_zcc_prb">
+          <title class="- topic/title ">The <uicontrol class="+ topic/ph ui-d/uicontrol ">properties</uicontrol> Component</title>
+          <image class="- topic/image " href="../img/json-schema-components-properties.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_zyz_zcc_prb"><uicontrol class="+ topic/ph ui-d/uicontrol ">Description:</uicontrol> An object is valid against the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">properties</uicontrol> keyword if every property that is present in both the
+        object and the value of this keyword validates against the corresponding schema. The value
+        must be an object, where properties must contain valid JSON schemas (object or boolean).
+        Only the property names that are present in both the object and the keyword value are
+          checked.<note class="- topic/note " id="note_y14_44k_jsb">Properties with a boolean value are presented in
+          diagram as components. You can change the boolean value by modifying the <codeph class="+ topic/ph pr-d/codeph ">any
+            type</codeph> property value. You can also convert a boolean <codeph class="+ topic/ph pr-d/codeph ">any type</codeph>
+          property into a standard <codeph class="+ topic/ph pr-d/codeph ">type</codeph> property using the <uicontrol class="+ topic/ph ui-d/uicontrol ">Convert
+            property to standard type</uicontrol> contextual menu action.</note></p>
+    </section>
+    <section class="- topic/section " id="section_y5m_g2c_prb">
+      <title class="- topic/title "><uicontrol class="+ topic/ph ui-d/uicontrol ">Pattern Property</uicontrol></title>
+      <p class="- topic/p " id="p_avm_g2c_prb">
+        <fig class="- topic/fig " id="fig_bvm_g2c_prb">
+          <title class="- topic/title ">Example of a <uicontrol class="+ topic/ph ui-d/uicontrol ">patternProperty</uicontrol> Component</title>
+          <image class="- topic/image " href="../img/json-schema-components-pattern-property.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_z5m_g2c_prb"><uicontrol class="+ topic/ph ui-d/uicontrol ">Description:</uicontrol> Maps regular expressions to schemas.
+        If a property name matches the given regular expression, the property value must validate
+        against the corresponding schema.</p>
+    </section>
+    <section class="- topic/section " id="section_ylp_2dc_prb">
+      <title class="- topic/title "><uicontrol class="+ topic/ph ui-d/uicontrol ">Pattern Properties</uicontrol></title>
+      <p class="- topic/p " id="p_zlp_2dc_prb">
+        <fig class="- topic/fig " id="fig_amp_2dc_prb">
+          <title class="- topic/title ">The <uicontrol class="+ topic/ph ui-d/uicontrol ">patternProperties</uicontrol> Component</title>
+          <image class="- topic/image " href="../img/json-schema-components-pattern-properties.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_bmp_2dc_prb"><uicontrol class="+ topic/ph ui-d/uicontrol ">Description:</uicontrol> An object is valid against the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">patternProperties</uicontrol> keyword if every property where a property name
+        (key) matches a regular expression from the value of this keyword is also valid against the
+        corresponding schema. The value must be an object where the keys must be valid regular
+        expressions and the corresponding values must be valid JSON schemas (object or boolean).</p>
+    </section>
+    <section class="- topic/section " id="section_vxl_krr_r5b">
+      <title class="- topic/title "><uicontrol class="+ topic/ph ui-d/uicontrol ">Unevaluated Properties</uicontrol> (for 2019-09 or 2020-12
+        schemas)</title>
+      <p class="- topic/p " id="p_wxl_krr_r5b">
+        <fig class="- topic/fig " id="fig_xxl_krr_r5b">
+          <title class="- topic/title ">The <uicontrol class="+ topic/ph ui-d/uicontrol ">unevaluatedProperties</uicontrol> Component</title>
+          <image class="- topic/image " href="../img/json-schema-components-unevaluated-properties.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_yxl_krr_r5b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Description:</uicontrol> An object is valid against the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">unevaluatedProperties</uicontrol> keyword if every unevaluated property is
+        valid against the schema defined by the value of this keyword. Unevaluated properties are
+        the properties that were not evaluated anywhere in the current schema. This keyword can see
+        through adjacent keywords, such as <uicontrol class="+ topic/ph ui-d/uicontrol ">allOf</uicontrol>.</p>
+    </section>
+    <section class="- topic/section " id="section_zmg_f2c_prb">
+      <title class="- topic/title "><uicontrol class="+ topic/ph ui-d/uicontrol ">Definition</uicontrol></title>
+      <p class="- topic/p " id="p_bng_f2c_prb">
+        <fig class="- topic/fig " id="fig_cng_f2c_prb">
+          <title class="- topic/title ">Example of a <uicontrol class="+ topic/ph ui-d/uicontrol ">definition</uicontrol> Component</title>
+          <image class="- topic/image " href="../img/json-schema-components-definition.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_ang_f2c_prb"><uicontrol class="+ topic/ph ui-d/uicontrol ">Description:</uicontrol> The definition of a component of a
+        schema. It can be referenced from a property to define its specification.</p>
+    </section>
+    <section class="- topic/section " id="section_okk_ddc_prb">
+      <title class="- topic/title "><uicontrol class="+ topic/ph ui-d/uicontrol ">Definitions</uicontrol></title>
+      <p class="- topic/p " id="p_pkk_ddc_prb">
+        <fig class="- topic/fig " id="fig_qkk_ddc_prb">
+          <title class="- topic/title ">The <uicontrol class="+ topic/ph ui-d/uicontrol ">definitions</uicontrol> Component</title>
+          <image class="- topic/image " href="../img/json-schema-components-definitions.png" placement="inline"/>
+          <p class="- topic/p "> or </p>
+          <image class="- topic/image " href="../img/json-schema-components-definitions2.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_rkk_ddc_prb"><uicontrol class="+ topic/ph ui-d/uicontrol ">Description:</uicontrol> The optional
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">definitions</uicontrol> keyword (or <uicontrol class="+ topic/ph ui-d/uicontrol ">$defs</uicontrol> for <i class="+ topic/ph hi-d/i ">draft
+          2019-09</i> or <i class="+ topic/ph hi-d/i ">2020-12</i> schemas) does not directly validate data, but it
+        contains a map of validation schemas. The value can be anything.<note class="- topic/note " id="note_wv1_1pk_jsb">Definitions with a boolean value are presented in diagram as components. You can change
+          the boolean value by modifying the definition's <codeph class="+ topic/ph pr-d/codeph ">any type</codeph> property value.
+          You can also convert a definition's boolean <codeph class="+ topic/ph pr-d/codeph ">any type</codeph> property into a
+          standard <codeph class="+ topic/ph pr-d/codeph ">type</codeph> property using the <uicontrol class="+ topic/ph ui-d/uicontrol ">Convert definition to
+            standard type</uicontrol> contextual menu action.</note></p>
+    </section>
+    <section class="- topic/section " id="section_yxb_l2c_prb">
+      <title class="- topic/title "><uicontrol class="+ topic/ph ui-d/uicontrol ">Additional Properties</uicontrol></title>
+      <p class="- topic/p " id="p_ayb_l2c_prb">
+        <fig class="- topic/fig " id="fig_byb_l2c_prb">
+          <title class="- topic/title ">The <uicontrol class="+ topic/ph ui-d/uicontrol ">additionalProperties</uicontrol> Component</title>
+          <image class="- topic/image " href="../img/json-schema-components-additional-properties.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_zxb_l2c_prb"><uicontrol class="+ topic/ph ui-d/uicontrol ">Description:</uicontrol>
+      </p>
+      <p class="- topic/p " dir="ltr" id="p_x4m_t3n_qrb">An object is valid against the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">additionalProperties</uicontrol> keyword if all <i class="+ topic/ph hi-d/i ">unchecked</i> properties are
+        valid against the schema defined by the value of this keyword. <i class="+ topic/ph hi-d/i ">Unchecked</i> properties
+        are the properties not checked by the <uicontrol class="+ topic/ph ui-d/uicontrol ">properties</uicontrol> and
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">patternProperties</uicontrol> keywords (if a property name is not present in
+        the <uicontrol class="+ topic/ph ui-d/uicontrol ">properties</uicontrol> keyword and does not match any regular expression
+        defined by the <uicontrol class="+ topic/ph ui-d/uicontrol ">patternProperties</uicontrol> keyword, then it is considered
+          <i class="+ topic/ph hi-d/i ">unchecked</i>). The value must be a valid JSON schema (object or boolean).</p>
+      <p class="- topic/p " id="p_ul1_x3n_qrb">To be more concise, if there are <i class="+ topic/ph hi-d/i ">unchecked</i> properties:<ul class="- topic/ul " id="ul_y1t_53n_qrb">
+          <li class="- topic/li " id="li_z1t_53n_qrb">If the value of the <uicontrol class="+ topic/ph ui-d/uicontrol ">additionalProperties</uicontrol>
+            keyword is <i class="+ topic/ph hi-d/i ">true</i>, it is always valid.</li>
+          <li class="- topic/li " id="li_y2m_v3n_qrb">If the value is <i class="+ topic/ph hi-d/i ">false</i>, it is never valid.</li>
+          <li class="- topic/li " id="li_r21_w3n_qrb">If the value contains an object (schema), every property must be
+            valid against that schema.</li>
+        </ul></p>
+    </section>
+    <section class="- topic/section " id="section_ilk_rdc_prb">
+      <title class="- topic/title "><uicontrol class="+ topic/ph ui-d/uicontrol ">Additional Items</uicontrol></title>
+      <p class="- topic/p " id="p_klk_rdc_prb">
+        <fig class="- topic/fig " id="fig_llk_rdc_prb">
+          <title class="- topic/title ">The <uicontrol class="+ topic/ph ui-d/uicontrol ">additionalItems</uicontrol> Component</title>
+          <image class="- topic/image " href="../img/json-schema-components-additional-items.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_jlk_rdc_prb"><uicontrol class="+ topic/ph ui-d/uicontrol ">Description:</uicontrol> An array is valid against the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">additionalItems</uicontrol> keyword if all <i class="+ topic/ph hi-d/i ">unchecked</i> items are valid
+        against the schema defined by the keyword value. An item is considered <i class="+ topic/ph hi-d/i ">unchecked</i> if
+        the <uicontrol class="+ topic/ph ui-d/uicontrol ">items</uicontrol> keyword or <uicontrol class="+ topic/ph ui-d/uicontrol ">prefixItems</uicontrol> keyword
+        (starting with 2020-12) contains an array of schemas and does not have a corresponding
+        position (index). The value must be a valid JSON schema (object or boolean).</p>
+    </section>
+    <section class="- topic/section " id="section_kk1_gdc_prb">
+      <title class="- topic/title "><uicontrol class="+ topic/ph ui-d/uicontrol ">Items</uicontrol></title>
+      <p class="- topic/p " id="p_lk1_gdc_prb">
+        <fig class="- topic/fig " id="fig_mk1_gdc_prb">
+          <title class="- topic/title ">The <uicontrol class="+ topic/ph ui-d/uicontrol ">items</uicontrol> Component</title>
+          <image class="- topic/image " href="../img/json-schema-components-items.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_nk1_gdc_prb"><uicontrol class="+ topic/ph ui-d/uicontrol ">Description:</uicontrol> An array is valid against the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">items</uicontrol> keyword if the items are valid against the corresponding
+        schemas provided by the keyword value. The value can be:<ul class="- topic/ul " id="ul_xk2_h3n_qrb">
+          <li class="- topic/li " id="li_yk2_h3n_qrb">A valid JSON schema (object or boolean). Every item must be valid
+            against this schema.</li>
+          <li class="- topic/li " id="li_xmr_33n_qrb">An array of valid JSON schemas. Each item must be valid against
+            the schema defined at the same position (index). Items that do not have a corresponding
+            position (e.g. an array contains 5 items but this keyword only has 3) are considered
+            valid unless the <uicontrol class="+ topic/ph ui-d/uicontrol ">additionalItems</uicontrol> keyword is present, which will
+            decide the validity.</li>
+        </ul></p>
+    </section>
+    <section class="- topic/section " id="section_vrm_3qr_r5b">
+      <title class="- topic/title "><uicontrol class="+ topic/ph ui-d/uicontrol ">Prefix Items</uicontrol> (for 2020-12 schemas)</title>
+      <p class="- topic/p " id="p_wrm_3qr_r5b">
+        <fig class="- topic/fig " id="fig_xrm_3qr_r5b">
+          <title class="- topic/title ">The <uicontrol class="+ topic/ph ui-d/uicontrol ">prefixItems</uicontrol> Component</title>
+          <image class="- topic/image " href="../img/json-schema-components-prefix-items.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_yrm_3qr_r5b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Description:</uicontrol> An array is valid against the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">prefixItems</uicontrol> keyword if items are valid against the corresponding
+        schemas provided by the keyword value. The value of this keyword must be an array of valid
+        JSON schemas and each item must be valid against the schema defined at the same position
+        (index). Items that do not have a corresponding position (an array contains 5 items and this
+        keyword only has 3) will be considered valid, unless the <uicontrol class="+ topic/ph ui-d/uicontrol ">items</uicontrol>
+        keyword is present (which will decide the validity).</p>
+    </section>
+    <section class="- topic/section " id="section_r4m_dsr_r5b">
+      <title class="- topic/title "><uicontrol class="+ topic/ph ui-d/uicontrol ">Unevaluated Items</uicontrol> (for 2019-09 or 2020-12
+        schemas)</title>
+      <p class="- topic/p " id="p_s4m_dsr_r5b">
+        <fig class="- topic/fig " id="fig_t4m_dsr_r5b">
+          <title class="- topic/title ">The <uicontrol class="+ topic/ph ui-d/uicontrol ">unevaluatedItems</uicontrol> Component</title>
+          <image class="- topic/image " href="../img/json-schema-components-unevaluated-items.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_u4m_dsr_r5b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Description:</uicontrol> An object is valid against the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">unevaluatedItems</uicontrol> keyword if every unevaluated item is valid against
+        the schema defined by the value of this keyword. Unevaluated items are the items that were
+        not evaluated anywhere in the current schema. This keyword can see through adjacent
+        keywords, such as <uicontrol class="+ topic/ph ui-d/uicontrol ">allOf</uicontrol>.</p>
+    </section>
+    <section class="- topic/section " id="section_w11_t2c_prb">
+      <title class="- topic/title "><uicontrol class="+ topic/ph ui-d/uicontrol ">AllOf</uicontrol></title>
+      <p class="- topic/p " id="p_y11_t2c_prb">
+        <fig class="- topic/fig " id="fig_z11_t2c_prb">
+          <title class="- topic/title ">Example of an <uicontrol class="+ topic/ph ui-d/uicontrol ">allOf</uicontrol> Component</title>
+          <image class="- topic/image " href="../img/json-schema-components-all-of.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_x11_t2c_prb"><uicontrol class="+ topic/ph ui-d/uicontrol ">Description:</uicontrol> An instance is valid against the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">allOf</uicontrol> keyword if it is valid against all schemas defined by the
+        value of this keyword. The value of this keyword must be an array of valid JSON schemas
+        (objects or boolean).</p>
+    </section>
+    <section class="- topic/section " id="section_hk5_x2c_prb">
+      <title class="- topic/title "><uicontrol class="+ topic/ph ui-d/uicontrol ">AnyOf</uicontrol></title>
+      <p class="- topic/p " id="p_jk5_x2c_prb">
+        <fig class="- topic/fig " id="fig_kk5_x2c_prb">
+          <title class="- topic/title ">Example of an <uicontrol class="+ topic/ph ui-d/uicontrol ">anyOf</uicontrol> Component</title>
+          <image class="- topic/image " href="../img/json-schema-components-any-of.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_ik5_x2c_prb"><uicontrol class="+ topic/ph ui-d/uicontrol ">Description:</uicontrol> An instance is valid against the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">anyOf</uicontrol> keyword if it is valid against at least one schema defined by
+        the value of this keyword. The value must be an array of valid JSON schemas (objects or
+        boolean).</p>
+    </section>
+    <section class="- topic/section " id="section_mlx_y2c_prb">
+      <title class="- topic/title "><uicontrol class="+ topic/ph ui-d/uicontrol ">OneOf</uicontrol></title>
+      <p class="- topic/p " id="p_olx_y2c_prb">
+        <fig class="- topic/fig " id="fig_plx_y2c_prb">
+          <title class="- topic/title ">Example of an <uicontrol class="+ topic/ph ui-d/uicontrol ">oneOf</uicontrol> Component</title>
+          <image class="- topic/image " href="../img/json-schema-components-one-of.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_nlx_y2c_prb"><uicontrol class="+ topic/ph ui-d/uicontrol ">Description:</uicontrol> An instance is valid against the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">oneOf</uicontrol> keyword if it is valid against exactly one schema defined by
+        the value of this keyword. The value must be an array of valid JSON schemas (object or
+        boolean).</p>
+    </section>
+    <section class="- topic/section " id="section_gxy_z2c_prb">
+      <title class="- topic/title "><uicontrol class="+ topic/ph ui-d/uicontrol ">Not</uicontrol></title>
+      <p class="- topic/p " id="p_ixy_z2c_prb">
+        <fig class="- topic/fig " id="fig_jxy_z2c_prb">
+          <title class="- topic/title ">Example of a <uicontrol class="+ topic/ph ui-d/uicontrol ">not</uicontrol> Component</title>
+          <image class="- topic/image " href="../img/json-schema-components-not.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_hxy_z2c_prb"><uicontrol class="+ topic/ph ui-d/uicontrol ">Description:</uicontrol> An instance is valid against the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">not</uicontrol> keyword if it is not valid against the schema defined by the
+        value of this keyword. The value must be a valid JSON schema (object or boolean).</p>
+    </section>
+    <section class="- topic/section " id="section_ib2_bfc_prb">
+      <title class="- topic/title "><uicontrol class="+ topic/ph ui-d/uicontrol ">If/Then/Else</uicontrol></title>
+      <p class="- topic/p " id="p_kb2_bfc_prb">
+        <fig class="- topic/fig " id="fig_lb2_bfc_prb">
+          <title class="- topic/title ">Examples of an <uicontrol class="+ topic/ph ui-d/uicontrol ">if</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">then</uicontrol>, and
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">else</uicontrol> Components</title>
+          <image class="- topic/image " href="../img/json-schema-components-if-then-else.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_jb2_bfc_prb"><uicontrol class="+ topic/ph ui-d/uicontrol ">Description:</uicontrol> A conditional structure that
+        contains three keywords: <uicontrol class="+ topic/ph ui-d/uicontrol ">if</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">then</uicontrol>, and
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">else</uicontrol>. Every keyword value must be a valid JSON schema (object or
+        boolean). When the <uicontrol class="+ topic/ph ui-d/uicontrol ">if</uicontrol> keyword is not present, the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">then</uicontrol> and <uicontrol class="+ topic/ph ui-d/uicontrol ">else</uicontrol> keywords are ignored. When the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">if</uicontrol> keyword is present, at least one of the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">then</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">else</uicontrol> keywords should also be present
+        (or both). The instance is valid against this keyword in one of the following cases:<ul class="- topic/ul " id="ul_wfg_cjn_qrb">
+          <li class="- topic/li " id="li_xfg_cjn_qrb">The <uicontrol class="+ topic/ph ui-d/uicontrol ">if</uicontrol> keyword validates the instance and
+            the <uicontrol class="+ topic/ph ui-d/uicontrol ">then</uicontrol> keyword also validates it.</li>
+          <li class="- topic/li " id="li_oyl_2jn_qrb">The <uicontrol class="+ topic/ph ui-d/uicontrol ">if</uicontrol> keyword does not validate the
+            instance but the <uicontrol class="+ topic/ph ui-d/uicontrol ">else</uicontrol> keyword validates it.</li>
+        </ul></p>
+    </section>
+    <section class="- topic/section " id="section_mpf_dw1_q5b">
+      <title class="- topic/title "><uicontrol class="+ topic/ph ui-d/uicontrol ">Dependencies</uicontrol></title>
+      <p class="- topic/p " id="p_npf_dw1_q5b">
+        <fig class="- topic/fig " id="fig_opf_dw1_q5b">
+          <title class="- topic/title ">The <uicontrol class="+ topic/ph ui-d/uicontrol ">dependencies</uicontrol> Component</title>
+          <image class="- topic/image " href="../img/json-schema-components-dependencies.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_ppf_dw1_q5b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Description:</uicontrol> An object is valid against the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">dependencies</uicontrol> keyword if it meets all dependencies specified by this
+        keyword value. Only property names (from this keyword value) that are also present in the
+        object are checked. The value of this keyword must be an object, where property values can
+        be:</p>
+      <ul class="- topic/ul " id="ul_yvd_5tr_r5b">
+        <li class="- topic/li " id="li_zvd_5tr_r5b">
+          <p class="- topic/p " id="p_awd_5tr_r5b">Objects representing valid JSON schemas and the whole object must
+            match the entire schema.<note class="- topic/note " id="note_ct3_ytr_r5b" type="important">For <i class="+ topic/ph hi-d/i ">draft
+                2019-09</i> and <i class="+ topic/ph hi-d/i ">2020-12</i> schemas, you should use the <xref class="- topic/xref " href="#json-schema-components/section_dependent-schemas" type="section"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">dependentSchemas</uicontrol> keyword</xref> instead.</note></p>
+        </li>
+        <li class="- topic/li " id="li_cwd_5tr_r5b">
+          <p class="- topic/p " id="p_dwd_5tr_r5b">Arrays of strings representing property names, then the object must
+            contain all property names.<note class="- topic/note " id="note_xll_1vr_r5b" type="important">For <i class="+ topic/ph hi-d/i ">draft
+                2019-09</i> and <i class="+ topic/ph hi-d/i ">2020-12</i> schemas, you should use the <xref class="- topic/xref " href="#json-schema-components/section_dependent-required" type="section"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">dependentRequired</uicontrol> keyword</xref> instead.</note></p>
+        </li>
+      </ul>
+    </section>
+    <section class="- topic/section " id="section_dependent-required">
+      <title class="- topic/title "><uicontrol class="+ topic/ph ui-d/uicontrol ">Dependent Required</uicontrol> (for 2019-09 or 2020-12
+        schemas)</title>
+      <p class="- topic/p " id="p_vz2_wsr_r5b">
+        <fig class="- topic/fig " id="fig_wz2_wsr_r5b">
+          <title class="- topic/title ">The <uicontrol class="+ topic/ph ui-d/uicontrol ">dependentRequired</uicontrol> Component</title>
+          <image class="- topic/image " href="../img/json-schema-components-dependent-required.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_xz2_wsr_r5b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Description:</uicontrol>  An object is valid against the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">dependentRequired</uicontrol> keyword if it meets all dependencies specified by
+        this keyword value. The value of this keyword must be an object where property values must
+        be arrays of strings representing property names, and the object must contain all property
+        names. Only property names (from this keyword value) that are also present in the object are
+        checked.</p>
+    </section>
+    <section class="- topic/section " id="section_dependent-schemas">
+      <title class="- topic/title "><uicontrol class="+ topic/ph ui-d/uicontrol ">Dependent Schemas</uicontrol> (for 2019-09 or 2020-12
+        schemas)</title>
+      <p class="- topic/p " id="p_sqk_wsr_r5b">
+        <fig class="- topic/fig " id="fig_tqk_wsr_r5b">
+          <title class="- topic/title ">The <uicontrol class="+ topic/ph ui-d/uicontrol ">dependentSchemas</uicontrol> Component</title>
+          <image class="- topic/image " href="../img/json-schema-components-dependent-schemas.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_uqk_wsr_r5b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Description:</uicontrol> An object is valid against the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">dependentSchemas</uicontrol> keyword if it meets all dependencies specified by
+        this keyword value. The value of this keyword must be an object where property values must
+        be objects representing valid JSON schemas, and the whole object must match the entire
+        schema. Only property names (from this keyword value) that are also present in the object
+        are checked.</p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="json-schema-components-intro.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>JSON Schema Design Mode Components and Properties</linktext></link><link class="- topic/link " format="dita" href="json-schema-component-properties.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>JSON Schema Component Properties</linktext></link></linkpool>
+    <link class="- topic/link " href="json-schema-component-properties.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">JSON Schema Component Properties</linktext></link>
+  </related-links>
+</topic>

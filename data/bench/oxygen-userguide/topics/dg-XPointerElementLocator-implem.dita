@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-XPointerElementLocator-implem" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">XPointer Element Locator</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_ymb_dgk_54b"><i class="+ topic/ph hi-d/i ">XPointerElementLocator</i> is an implementation of the abstract class <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/link/ElementLocator.html" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">ro.sync.ecss.extensions.api.link.ElementLocator</i></xref>
+      for links that have one of the following XPointer element() scheme patterns:</p>
+    <p class="- topic/p " id="p_zmb_dgk_54b">
+      <dl class="- topic/dl " id="dl_anb_dgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_bnb_dgk_54b">
+          <dt class="- topic/dt ">element (<i class="+ topic/ph hi-d/i ">elementID</i>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_cnb_dgk_54b">Locate the element with the specified ID.</p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_dnb_dgk_54b">
+          <dt class="- topic/dt ">element (<i class="+ topic/ph hi-d/i ">/1/2/3</i>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_enb_dgk_54b">A child sequence appearing alone identifies an element by means of stepwise
+              navigation, which is directed by a sequence of integers separated by slashes (/). Each
+              integer n locates the nth child element of the previously located element.</p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_fnb_dgk_54b">
+          <dt class="- topic/dt ">element (<i class="+ topic/ph hi-d/i ">elementID/3/4</i>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_gnb_dgk_54b">A child sequence appearing after a <i class="+ topic/ph hi-d/i ">NCName</i> identifies an element by means of
+              stepwise navigation, starting from the element located by the given name.</p>
+          </dd>
+        </dlentry>
+      </dl>
+    </p>
+    <p class="- topic/p " id="p_hnb_dgk_54b">The constructor separates the ID/integers, which are delimited by slashes(/) into a sequence
+      of identifiers (an XPointer path). It will also check that the link has one of the supported
+      patterns of the XPointer element() scheme.</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_inb_dgk_54b" outputclass="language-java" xml:space="preserve">public XPointerElementLocator(IDTypeVerifier idVerifier, String link)
+                      throws ElementLocatorException {
+  super(link);
+  this.idVerifier = idVerifier;
+
+  link = link.substring("element(".length(), link.length() - 1);
+
+  StringTokenizer stringTokenizer = new StringTokenizer(link, "/", false);
+  xpointerPath = new String[stringTokenizer.countTokens()];
+  int i = 0;
+  while (stringTokenizer.hasMoreTokens()) {
+    xpointerPath[i] = stringTokenizer.nextToken();
+    boolean invalidFormat = false;
+    
+    // Empty xpointer component is not supported
+    if(xpointerPath[i].length() == 0){
+      invalidFormat = true;
+    }
+    
+    if(i &gt; 0){
+      try {
+        Integer.parseInt(xpointerPath[i]);
+      } catch (NumberFormatException e) {
+        invalidFormat = true;
+      }
+    }
+
+    if(invalidFormat){
+      throw new ElementLocatorException(
+        "Only the element() scheme is supported when locating XPointer links."
+        + "Supported formats: element(elementID), element(/1/2/3), 
+              element(elemID/2/3/4).");
+    }
+    i++;
+  }
+
+  if(Character.isDigit(xpointerPath[0].charAt(0))){
+    // This is the case when xpointer have the following pattern /1/5/7
+    xpointerPathDepth = xpointerPath.length;
+  } else {
+    // This is the case when xpointer starts with an element ID
+    xpointerPathDepth = -1;
+    startWithElementID  = true;
+  }
+}</codeblock>
+    <p class="- topic/p " id="p_jnb_dgk_54b">The method <i class="+ topic/ph hi-d/i ">startElement</i> will be invoked at the beginning of every element in the XML
+      document(even when the element is empty). The arguments it takes are</p>
+    <p class="- topic/p " id="p_knb_dgk_54b">
+      <dl class="- topic/dl " id="dl_lnb_dgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_mnb_dgk_54b">
+          <dt class="- topic/dt ">
+            <i class="+ topic/ph hi-d/i ">uri</i>
+          </dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_nnb_dgk_54b">The namespace URI, or the empty string if the element has no namespace URI or if
+              namespace processing is disabled.</p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_onb_dgk_54b">
+          <dt class="- topic/dt ">
+            <i class="+ topic/ph hi-d/i ">localName</i>
+          </dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_pnb_dgk_54b">Local name of the element.</p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_qnb_dgk_54b">
+          <dt class="- topic/dt ">
+            <i class="+ topic/ph hi-d/i ">qName</i>
+          </dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_rnb_dgk_54b">Qualified name of the element.</p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_snb_dgk_54b">
+          <dt class="- topic/dt ">
+            <i class="+ topic/ph hi-d/i ">atts</i>
+          </dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_tnb_dgk_54b">Attributes attached to the element. If there are no attributes, this argument will be
+              empty.</p>
+          </dd>
+        </dlentry>
+      </dl>
+    </p>
+    <p class="- topic/p " id="p_unb_dgk_54b">The method returns <codeph class="+ topic/ph pr-d/codeph ">true</codeph> if the processed element is found to be the one
+      indicated by the link.</p>
+    <p class="- topic/p " id="p_vnb_dgk_54b">The <i class="+ topic/ph hi-d/i ">XPointerElementLocator</i> implementation of the <i class="+ topic/ph hi-d/i ">startElement</i> will update the
+      depth of the current element and keep the index of the element in its parent. If the
+        <codeph class="+ topic/ph pr-d/codeph ">xpointerPath</codeph> starts with an element ID then the current element ID is
+      verified to match the specified ID. If this is the case the depth of the XPointer is updated
+      taking into account the depth of the current element.</p>
+    <p class="- topic/p " id="p_wnb_dgk_54b">If the XPointer path depth is the same as the current element depth then the kept indices of
+      the current element path are compared to the indices in the XPointer path. If all of them
+      match then the element has been found.</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xnb_dgk_54b" outputclass="language-java" xml:space="preserve">public boolean startElement(String uri, String localName, 
+        String name, Attr[] atts) {
+  boolean linkLocated = false;
+  // Increase current element document depth
+  startElementDepth ++;
+  
+  if (endElementDepth != startElementDepth) {
+    // The current element is the first child of the parent
+    currentElementIndexStack.push(new Integer(1));
+  } else {
+    // Another element in the parent element
+    currentElementIndexStack.push(new Integer(lastIndexInParent + 1));
+  }
+  
+  if (startWithElementID) {
+    // This the case when xpointer path starts with an element ID.
+    String xpointerElement = xpointerPath[0];
+    for (int i = 0; i &lt; atts.length; i++) {
+      if(xpointerElement.equals(atts[i].getValue())){
+        if(idVerifier.hasIDType(
+            localName, uri, atts[i].getQName(), atts[i].getNamespace())){
+          xpointerPathDepth = startElementDepth + xpointerPath.length - 1;
+          break;
+        }
+      }
+    }
+  }
+      
+  if (xpointerPathDepth == startElementDepth){
+    // check if xpointer path matches with the current element path
+    linkLocated = true;
+    try {        
+      int xpointerIdx = xpointerPath.length - 1;
+      int stackIdx = currentElementIndexStack.size() - 1;
+      int stopIdx = startWithElementID ? 1 : 0;
+      while (xpointerIdx &gt;= stopIdx &amp;&amp; stackIdx &gt;= 0) {
+        int xpointerIndex = Integer.parseInt(xpointerPath[xpointerIdx]);
+        int currentElementIndex = 
+          ((Integer)currentElementIndexStack.get(stackIdx)).intValue();
+        if(xpointerIndex != currentElementIndex) {
+          linkLocated = false;
+          break;
+        }
+        
+        xpointerIdx--;
+        stackIdx--;
+      }
+
+    } catch (NumberFormatException e) {
+      logger.warn(e,e);
+    }
+  }
+  return linkLocated;
+}</codeblock>
+    <p class="- topic/p " id="p_ynb_dgk_54b">The method <i class="+ topic/ph hi-d/i ">endElement</i> will be invoked at the end of every element in the XML document
+      (even when the element is empty).</p>
+    <p class="- topic/p " id="p_znb_dgk_54b">The <i class="+ topic/ph hi-d/i ">XPointerElementLocator</i> implementation of the <i class="+ topic/ph hi-d/i ">endElement</i> updates the depth
+      of the current element path and the index of the element in its parent.</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_a4b_dgk_54b" outputclass="language-java" xml:space="preserve">public void endElement(String uri, String localName, String name) {
+  endElementDepth = startElementDepth;
+  startElementDepth --;
+  lastIndexInParent = ((Integer)currentElementIndexStack.pop()).intValue();
+}</codeblock>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-DefaultElementLocatorProvider-implem.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Default Link Target Reference Finder</linktext></link><link class="- topic/link " format="dita" href="dg-IDElementLocator-implem.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>ID Element Locator</linktext></link></linkpool></related-links></topic>

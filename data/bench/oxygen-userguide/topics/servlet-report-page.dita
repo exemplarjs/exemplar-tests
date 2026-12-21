@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="servlet-report-page" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">License Server Management and Statistics Pages</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">License server<indexterm class="- topic/indexterm ">Management and Statistics</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_ehn_bgk_54b">A system administrator can manage the license server and view status information at:
+        <codeph class="+ topic/ph pr-d/codeph ">http://hostName:port/oXygenLicenseServlet</codeph>.</p>
+    <note class="- topic/note " id="note_browsers_54b">These pages require a recent web browser. See <xref class="- topic/xref " href="license-server-browser-compatibility.dita#license-server-browser-compatibility" type="topic"><?ditaot usertext?>Browser Compatibility</xref>.</note>
+    <p class="- topic/p " id="p_fhn_bgk_54b">This page provides access to statistics reports and management
+      tasks. It also displays the current status of the server and provides additional instructions
+      for using the license server with <uicontrol class="+ topic/ph ui-d/uicontrol ">Oxygen XML
+      Editor/Author/Developer</uicontrol>.</p>
+    <p class="- topic/p " id="p_ghn_bgk_54b">This page includes the following links:<ul class="- topic/ul " id="ul_hhn_bgk_54b">
+        <li class="- topic/li " id="li_ihn_bgk_54b"><b class="+ topic/ph hi-d/b ">Current Allocated Licenses</b> - Opens the <xref class="- topic/xref " format="dita" href="#servlet-report-page/allocated_license_report_page" type="section"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Allocated License Report</uicontrol> page</xref>.</li>
+        <li class="- topic/li " id="li_jhn_bgk_54b"><b class="+ topic/ph hi-d/b ">Usage Statistics</b> (Available only for floating licenses) -
+          Opens the <xref class="- topic/xref " format="dita" href="#servlet-report-page/floating_license_usage_statistics_page" type="section"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">License Usage Statistics</uicontrol> page</xref>.</li>
+        <li class="- topic/li " id="li_khn_bgk_54b"><b class="+ topic/ph hi-d/b ">View License Key</b> - Use this link to open a page where you can
+          see details about the license key.</li>
+        <li class="- topic/li " id="li_lhn_bgk_54b"><b class="+ topic/ph hi-d/b ">Replace/Remove License Key</b> - Use this link if you need to <xref class="- topic/xref " href="replace-floating-license.dita#replace-floating-license" type="topic"><?ditaot usertext?>replace or remove the
+            current license key</xref>.</li>
+        <li class="- topic/li " id="li_mhn_bgk_54b"><b class="+ topic/ph hi-d/b ">Configuration</b> - Opens a page where you can configure
+          notification settings and set up the mail server used for sending emails whenever license
+          requests from users are rejected.<ph class="- topic/ph " product="author developer editor authorEclipse developerEclipse editorEclipse license-server"> This page also contains a <uicontrol class="+ topic/ph ui-d/uicontrol ">Allow users to lock licenses</uicontrol> option.
+            Enabling this option allows the users to <xref class="- topic/xref " href="reserve-floating-license.dita" type="task"><?ditaot usertext?>lock/reserve a floating license</xref>.</ph></li>
+        <li class="- topic/li " id="li_nhn_bgk_54b"><b class="+ topic/ph hi-d/b ">Users management</b> (Available only for named-user licenses) -
+          Opens a page where you can manage the list of users who are entitled to use the license
+          key.</li>
+        <li class="- topic/li " id="li_ehf_dhc_v4b"><b class="+ topic/ph hi-d/b ">Allowed users list</b> (Available only for named-user licenses) -
+          Opens a page where you can see the allowed users list (if one has already been
+          configured), along with instructions for configuring one.</li>
+      </ul></p>
+    <section class="- topic/section " id="allocated_license_report_page">
+      <title class="- topic/title ">Allocated License Report Page</title>
+      <p class="- topic/p " id="p_ohn_bgk_54b">This report page allows a system administrator to revoke or unlock current
+        running instances of licenses and includes the following information:<ul class="- topic/ul " id="ul_phn_bgk_54b">
+          <li class="- topic/li " id="li_qhn_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">License load</uicontrol> - A graphical indicator that shows how many
+            licenses are available.</li>
+          <li class="- topic/li " id="li_rhn_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">License server status</uicontrol> - General information about the license
+            server status, such as start time, license counts, rejected and acknowledged requests,
+            average usage time, license refresh and timeout intervals, location of the license key,
+            and the server version.</li>
+          <li class="- topic/li " id="li_shn_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Current running instances</uicontrol> - Lists all
+            currently acknowledged users, including user name, date and time when the license was
+            granted, IP and MAC address of the computer where <uicontrol class="+ topic/ph ui-d/uicontrol ">Oxygen</uicontrol> runs,
+            and lock status.<ul class="- topic/ul " id="ul_thn_bgk_54b">
+              <li class="- topic/li " id="li_uhn_bgk_54b"><b class="+ topic/ph hi-d/b ">Revoke</b> - A system administrator can click on the
+                    <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Remove16.png" placement="inline"/>Revoke</uicontrol> icon next to a
+                user name to release that particular license and return it to the pool.</li>
+              <li class="- topic/li " id="unlock" product="author developer editor authorEclipse developerEclipse editorEclipse license-server"><b class="+ topic/ph hi-d/b ">Unlock</b> - If a user has locked their license, the system
+                administrator can also unlock it from this page.</li>
+            </ul></li>
+        </ul></p>
+      <note class="- topic/note " id="note_vhn_bgk_54b">This report is also available <xref class="- topic/xref " href="license-server-xml-report.dita#license-server-xml-report" type="topic"><?ditaot usertext?>in XML
+          format</xref>.</note>
+    </section>
+    <section class="- topic/section " id="floating_license_usage_statistics_page">
+      <title class="- topic/title ">License Usage Statistics Page (Floating License Only)</title>
+      <p class="- topic/p " id="p_whn_bgk_54b">This report page provides usage statistics for floating licenses. It is helpful
+        for determining the number of licenses that are needed and monitoring times when licenses
+        are consumed. It includes the following information:<ul class="- topic/ul " id="ul_xhn_bgk_54b">
+          <li class="- topic/li " id="li_yhn_bgk_54b"><b class="+ topic/ph hi-d/b ">Maximum number of concurrent licenses</b> - Shows the maximum number of floating
+            licenses that can be consumed at any given time.</li>
+          <li class="- topic/li " id="li_zhn_bgk_54b">
+            <p class="- topic/p " id="p_a3n_bgk_54b"><b class="+ topic/ph hi-d/b ">Concurrent license consumption per day</b> - A chart that shows the peak number of
+              licenses that were consumed and the total number of users that were rejected, on a              daily basis. This chart can be used to determine how many concurrent licenses are
+                needed to avoid having rejected users.<note class="- topic/note " id="note_b3n_bgk_54b" type="tip">You can click on any bar to
+                see the license consumption per hour for that particular day.</note></p>
+            <p class="- topic/p " id="p_c3n_bgk_54b">
+              <fig class="- topic/fig " id="fig_d3n_bgk_54b">
+                <title class="- topic/title ">Concurrent License Consumption per Day Chart</title>
+                <image class="- topic/image " href="../img/License_per_day.png" placement="inline"/>
+              </fig>
+            </p>
+          </li>
+          <li class="- topic/li " id="li_e3n_bgk_54b">
+            <p class="- topic/p " id="p_f3n_bgk_54b"><b class="+ topic/ph hi-d/b ">Concurrent license consumption per hour</b> - A chart that shows the peak number
+              of licenses that were consumed per hour during that particular month. This is
+              useful for identifying the time of day when the most licenses were consumed.</p>
+            <p class="- topic/p " id="p_g3n_bgk_54b">
+              <fig class="- topic/fig " id="fig_h3n_bgk_54b">
+                <title class="- topic/title ">Concurrent License Consumption per Hour Chart</title>
+                <image class="- topic/image " href="../img/Licenses_per_hour.png" placement="inline"/>
+              </fig>
+            </p>
+          </li>
+        </ul></p>
+    </section>
+    <section class="- topic/section " id="users_management_page">
+      <title class="- topic/title ">Users Management Page (Named-User License Only)</title>
+      <p class="- topic/p " id="p_i3n_bgk_54b">When a named-user license key is used, the license server allocates
+        available licenses in the order they are requested until the maximum number is reached. Any
+        additional users attempting to obtain a license key will be rejected.</p>
+      <p class="- topic/p " id="p_j3n_bgk_54b">This page provides access to the list of registered users and allows the system administrator to:<ul class="- topic/ul " id="ul_k3n_bgk_54b">
+          <li class="- topic/li " id="li_l3n_bgk_54b">Revoke a user's right to use a license.</li>
+          <li class="- topic/li " id="li_m3n_bgk_54b">Reactivate a previously deactivated user.</li>
+        </ul></p>
+      <p class="- topic/p " id="p_n3n_bgk_54b">
+        <fig class="- topic/fig " id="fig_o3n_bgk_54b">
+          <title class="- topic/title ">Users List Management Page</title>
+          <image class="- topic/image " href="../img/LicenseServerUsersManagement.png" placement="inline"/>
+        </fig>
+      </p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="license-server-management.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Managing License Servers</linktext></link><link class="- topic/link " format="dita" href="license-server-browser-compatibility.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Browser Compatibility</linktext></link><link class="- topic/link " format="dita" href="license-server-xml-report.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>License Server Report in XML Format</linktext></link></linkpool></related-links></topic>

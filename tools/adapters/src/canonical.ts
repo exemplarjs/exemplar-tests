@@ -1,127 +1,132 @@
 import { byCodeUnit } from '@exemplarjs/xml/internal';
-import type { CanonicalForm } from './adapter.ts';
+import {
+  type CanonicalForm,
+  type Configuration,
+  type ParseOptions,
+  type Source,
+  type XmlParser,
+  rejection,
+} from './adapter.ts';
+import { declaredVersion, decode } from './decode.ts';
 
-const ESCAPES: Record<string, string> = {
-  '&': '&amp;',
-  '<': '&lt;',
-  '>': '&gt;',
-  '"': '&quot;',
-  '\t': '&#9;',
-  '\n': '&#10;',
-  '\r': '&#13;',
-};
+/** The markup characters, which have references by name; the forms write any other character they escape by its number. */
+const NAMED_REFERENCES: Readonly<Record<string, string>> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 
-/** Escapes character data as the first canonical form does. */
-export function escape(data: string): string {
-  return data.replaceAll(/[&<>"\t\n\r]/g, (c) => ESCAPES[c] ?? c);
-}
-
-/** Escapes character data as the XML 1.1 variant does: C0 and C1 controls become references too. */
-function escape11(data: string): string {
-  let out = '';
-  for (const c of data) {
-    const code = c.codePointAt(0) as number;
-    const named = ESCAPES[c];
-    if (named !== undefined) out += named;
-    else if ((code >= 0x01 && code <= 0x1f) || (code >= 0x7f && code <= 0x9f)) out += `&#${code};`;
-    else out += c;
-  }
-  return out;
-}
-
-/** Compares names in UTF-16 code-unit order, as the evaluation's serializer did. */
-function byName(a: readonly [string, string], b: readonly [string, string]): number {
-  if (a[0] === b[0]) return 0;
-  return a[0] < b[0] ? -1 : 1;
-}
-
-/** A notation declaration, for the second canonical form. */
-interface Notation {
-  readonly publicId?: string;
-  readonly systemId?: string;
-}
+/** What the canonical forms escape in XML 1.0, and in XML 1.1: there every control character but NUL. */
+const ESCAPED_CHARACTERS = /[&<>"\t\n\r]/g;
+const ESCAPED_CHARACTERS_11 = /[&<>"[\p{Cc}--\0]]/gv;
 
 /** Writes the XML Test Suite's first or second canonical form from parse events. */
 export class CanonicalWriter {
-  readonly form: CanonicalForm;
-  readonly #parts: string[] = [];
-  readonly #notations = new Map<string, Notation>();
-  #version: '1.0' | '1.1' = '1.0';
+  readonly #form: CanonicalForm;
+  readonly #output: string[] = [];
+  /** The public and system identifiers of the notations declared, by name. */
+  readonly #notations = new Map<string, readonly [string | undefined, string | undefined]>();
+  #isVersion11 = false;
   #depth = 0;
-  #root = '';
-  /** Where the root start tag sits in the parts, which the second form's DOCTYPE goes before. */
-  #rootPart = -1;
+  #rootName = '';
+  /** Where the root start tag sits in the output, which the second form's DOCTYPE goes before. */
+  #rootIndex = -1;
 
   constructor(form: CanonicalForm) {
-    this.form = form;
+    this.#form = form;
   }
 
   /** Selects the XML 1.1 variant: an XML declaration, and references for C0 and C1 controls. */
-  version(version: string): void {
-    this.#version = version === '1.1' ? '1.1' : '1.0';
+  version(version: string | undefined): void {
+    this.#isVersion11 = version === '1.1';
   }
 
   /** Writes a start tag, with its attributes sorted by name. */
   startElement(name: string, attributes: Iterable<readonly [string, string]>): void {
-    if (this.#depth === 0 && this.#rootPart === -1) {
-      this.#root = name;
-      this.#rootPart = this.#parts.length;
+    if (this.#depth === 0 && this.#rootIndex === -1) {
+      this.#rootName = name;
+      this.#rootIndex = this.#output.length;
     }
     let tag = `<${name}`;
-    for (const [attribute, value] of [...attributes].toSorted(byName)) tag += ` ${attribute}="${this.#escape(value)}"`;
-    this.#parts.push(`${tag}>`);
+    for (const [attribute, value] of [...attributes].toSorted(([a], [b]) => byCodeUnit(a, b)))
+      tag += ` ${attribute}="${this.#escape(value)}"`;
+    this.#output.push(`${tag}>`);
     this.#depth++;
   }
 
   /** Writes an end tag. */
   endElement(name: string): void {
-    this.#parts.push(`</${name}>`);
+    this.#output.push(`</${name}>`);
     this.#depth--;
   }
 
   /** Writes character data; text outside the root element is not part of the form. */
   text(data: string): void {
-    if (this.#depth > 0) this.#parts.push(this.#escape(data));
+    if (this.#depth > 0) this.cdata(data);
   }
 
   /** Writes a CDATA section's content as character data. */
   cdata(data: string): void {
-    this.#parts.push(this.#escape(data));
+    this.#output.push(this.#escape(data));
   }
 
   /** Writes a processing instruction; an XML declaration reported as one is dropped. */
   processingInstruction(target: string, data: string): void {
-    if (target !== 'xml') this.#parts.push(`<?${target} ${data}?>`);
+    if (target !== 'xml') this.#output.push(`<?${target} ${data}?>`);
   }
 
   /** Records a notation declaration for the second form. */
-  notation(name: string, publicId?: string, systemId?: string): void {
-    this.#notations.set(name, {
-      ...(publicId !== undefined && { publicId }),
-      ...(systemId !== undefined && { systemId }),
-    });
+  notation(name: string, publicId?: string | null, systemId?: string | null): void {
+    this.#notations.set(name, [publicId ?? undefined, systemId ?? undefined]);
   }
 
   /** Returns the document in canonical form. */
   toString(): string {
-    const declaration = this.#version === '1.1' ? '<?xml version="1.1"?>' : '';
-    const split = Math.max(0, this.#rootPart);
-    return declaration + this.#parts.slice(0, split).join('') + this.#doctype() + this.#parts.slice(split).join('');
+    const declaration = this.#isVersion11 ? '<?xml version="1.1"?>' : '';
+    const split = Math.max(0, this.#rootIndex);
+    return declaration + this.#output.slice(0, split).join('') + this.#doctype() + this.#output.slice(split).join('');
   }
 
   #escape(data: string): string {
-    return this.#version === '1.1' ? escape11(data) : escape(data);
+    const pattern = this.#isVersion11 ? ESCAPED_CHARACTERS_11 : ESCAPED_CHARACTERS;
+    return data.replaceAll(pattern, (character) => NAMED_REFERENCES[character] ?? `&#${character.codePointAt(0)};`);
   }
 
   #doctype(): string {
-    if (this.form === 'first' || this.#notations.size === 0) return '';
-    let out = `<!DOCTYPE ${this.#root} [\n`;
-    for (const name of [...this.#notations.keys()].toSorted(byCodeUnit)) {
-      const { publicId, systemId } = this.#notations.get(name) ?? {};
+    if (this.#form === 'first' || this.#notations.size === 0) return '';
+    let out = `<!DOCTYPE ${this.#rootName} [\n`;
+    for (const [name, [publicId, systemId]] of [...this.#notations].toSorted(([a], [b]) => byCodeUnit(a, b))) {
       if (publicId === undefined) out += `<!NOTATION ${name} SYSTEM '${systemId ?? ''}'>\n`;
       else if (systemId === undefined) out += `<!NOTATION ${name} PUBLIC '${publicId}'>\n`;
       else out += `<!NOTATION ${name} PUBLIC '${publicId}' '${systemId}'>\n`;
     }
     return `${out}]>\n`;
   }
+}
+
+/** What a writing callback may give: the number of validity errors found, or nothing for a library that reports none. */
+type ValidityErrorCount = number | void;
+
+/** A parser's `parse`, from what reads a document into the canonical writer; what that throws rejects the document. */
+export function canonicalBy(
+  write: (
+    writer: CanonicalWriter,
+    source: Source,
+    options: ParseOptions,
+    configuration: Configuration
+  ) => ValidityErrorCount | Promise<ValidityErrorCount>
+): XmlParser['parse'] {
+  return async (source, configuration, form, options = {}) => {
+    const writer = new CanonicalWriter(form);
+    try {
+      writer.version(declaredVersion(source.bytes));
+      const validityErrors = (await write(writer, source, options, configuration)) ?? 0;
+      return { accepted: true, canonical: writer.toString(), validityErrors };
+    } catch (error) {
+      return rejection(error);
+    }
+  };
+}
+
+/** As `canonicalBy`, for a parser that takes strings, under every configuration alike. */
+export function canonicalFromText(
+  write: (writer: CanonicalWriter, text: string, options: ParseOptions) => void | Promise<void>
+): XmlParser['parse'] {
+  return canonicalBy((writer, { bytes }, options) => write(writer, decode(bytes), options));
 }

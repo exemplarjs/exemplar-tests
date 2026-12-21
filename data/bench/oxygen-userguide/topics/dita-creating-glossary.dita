@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dita-creating-glossary" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Working with a Glossary of Terms in DITA</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Glossary</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Glossary terms</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">DITA <indexterm class="- topic/indexterm ">Abbreviated form</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+        <p class="- topic/p " id="p_b3m_dgk_54b">There are several ways to manage a Glossary of Terms in DITA, but it is considered best
+      practices to create a separate submap for the glossary and embed that glossary map in the
+        <xref class="- topic/xref " href="../glossary/root-map_glossentry.dita" keyref="glossentry_root-map" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webhelp-responsive ope" type="glossentry"><?ditaot usertext?><term class="- topic/term ">main (root) map</term></xref>. The actual glossary
+      terms are small <i class="+ topic/ph hi-d/i ">glossary entry</i> topics that are referenced in the glossary map. You can
+      add <xref class="- topic/xref " format="dita" href="#dita-creating-glossary/how_to_create_links_to_glossary_terms" type="section"><?ditaot usertext?>links to the glossary terms</xref> in the output and you can even <xref class="- topic/xref " format="dita" href="#dita-creating-glossary/using_abbreviated_forms_acronyms_with_glossary_te" type="section"><?ditaot usertext?>define abbreviated forms</xref> for terms that have an acronym or some other
+      type of abbreviation.</p>
+    <section class="- topic/section " id="how_to_create_a_glossary_of_terms_in">
+      <title class="- topic/title ">How to Create a Glossary of Terms in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></title>
+      <p class="- topic/p " id="p_c3m_dgk_54b">Even though there are several ways to create a glossary and reference the glossary terms,
+        the following is the recommended approach:<ol class="- topic/ol " id="ol_xtr_d3g_1q">
+          <li class="- topic/li " id="li_d3m_dgk_54b"><xref class="- topic/xref " href="eppo-submaps.dita#eppo-submaps/adding_a_submap_to_a_map" type="section"><?ditaot usertext?>Create a new
+              submap</xref> for your glossary and embed it in your main map.</li>
+          <li class="- topic/li " id="li_e3m_dgk_54b">
+            <p class="- topic/p " id="p_f3m_dgk_54b">Create a glossary entry topic (<xref class="- topic/xref " format="html" href="https://docs.oasis-open.org/dita/v1.2/os/spec/langref/glossentry.html" scope="external"><?ditaot usertext?><xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">glossentry</xmlelement></xref>) for each
+              glossary term. The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">glossentry</xmlelement> element may contain numerous
+                <xref class="- topic/xref " format="html" href="https://docs.oasis-open.org/dita/v1.2/os/spec/common/glossary2.html" scope="external"><?ditaot usertext?>optional glossentry elements</xref>, but every
+              glossentry topic must contain a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">glossterm</xmlelement> and
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">glossdef</xmlelement> element. The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">glossterm</xmlelement> is
+              the name of the term while the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">glossdef</xmlelement> is its
+              definition.</p>
+            <p class="- topic/p " id="p_g3m_dgk_54b">Here is an simple
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_h3m_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;glossentry id="ddl"&gt;
+    &lt;glossterm&gt;Data Definition Language&lt;/glossterm&gt;
+    &lt;glossdef&gt;A language used for defining database schemas.&lt;/glossdef&gt;
+&lt;/glossentry&gt;</codeblock></p>
+            <p class="- topic/p " id="p_i3m_dgk_54b">The easiest way to create a glossentry topic in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>:<ol class="- topic/ol " id="ol_j3m_dgk_54b">
+                <li class="- topic/li " id="li_k3m_dgk_54b">Click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/New16.png" placement="inline"/> New</uicontrol> file
+                  wizard button on the toolbar.</li>
+                <li class="- topic/li " id="li_l3m_dgk_54b">Type <term class="- topic/term ">glossentry</term> in the search field at the top
+                  of the dialog box.</li>
+                <li class="- topic/li " id="li_m3m_dgk_54b">Select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Glossentry</uicontrol> DITA topic type, configure the name
+                  and optionally the title, and click <uicontrol class="+ topic/ph ui-d/uicontrol ">Create</uicontrol>.</li>
+              </ol></p>
+          </li>
+          <li class="- topic/li " id="li_n3m_dgk_54b">
+            <p class="- topic/p " id="p_o3m_dgk_54b">Reference each glossary entry topic in your glossary submap using the
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">glossref</xmlelement> element. This element requires a
+                <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keys</xmlatt> attribute. Please make sure the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">print</xmlatt>
+              attribute is set to <codeph class="+ topic/ph pr-d/codeph ">yes</codeph> to show the glossary also in the PDF
+              output.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_p3m_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;glossref keys="gloss_ddl" href="ddl.dita" print="yes"/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_q3m_dgk_54b">The easiest way to reference a glossentry in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>:<ol class="- topic/ol " id="ol_r3m_dgk_54b">
+                <li class="- topic/li " id="li_s3m_dgk_54b">
+                  <p class="- topic/p " id="p_t3m_dgk_54b">With the glossary entry topic opened in the main editor, open the glossary
+                    submap in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>, right-click the map node
+                    and select <menucascade class="+ topic/ph ui-d/menucascade ">
+                      <uicontrol class="+ topic/ph ui-d/uicontrol ">Append Child</uicontrol>
+                      <uicontrol class="+ topic/ph ui-d/uicontrol ">Reference to the currently edited file</uicontrol>
+                    </menucascade> (if you already have existing glossentry topics, you can
+                    right-click the glossentry where you want to insert the new one and select <menucascade class="+ topic/ph ui-d/menucascade ">
+                      <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert After</uicontrol>
+                      <uicontrol class="+ topic/ph ui-d/uicontrol ">Reference to the currently edited file</uicontrol>
+                    </menucascade>).</p>
+                  <p class="- topic/p " id="p_u3m_dgk_54b"><b class="+ topic/ph hi-d/b ">Step Result:</b> This opens the <xref class="- topic/xref " href="dita-insert-topic-ref.dita#dita-insert-topic-ref" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Insert
+                        Reference</uicontrol> dialog box</xref>.</p>
+                </li>
+                <li class="- topic/li " id="li_v3m_dgk_54b">Go to the <uicontrol class="+ topic/ph ui-d/uicontrol ">Keys</uicontrol> tab and enter a name in the
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">Define keys</uicontrol> field.</li>
+                <li class="- topic/li " id="li_w3m_dgk_54b">Select <uicontrol class="+ topic/ph ui-d/uicontrol ">Glossary Reference</uicontrol> from the
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">Reference type</uicontrol> drop-down list at the top of the dialog
+                  box.</li>
+                <li class="- topic/li " id="li_x3m_dgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert and Close</uicontrol>.</li>
+              </ol></p>
+          </li>
+        </ol></p>
+      <note class="- topic/note " id="note_y3m_dgk_54b" type="tip">You could also group multiple glossentry topics into a single collection by
+        using the <xref class="- topic/xref " format="html" href="https://docs.oasis-open.org/dita/v1.2/os/spec/langref/glossgroup.html" scope="external"><?ditaot usertext?><xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">glossgroup</xmlelement></xref> element.</note>
+    </section>
+    <section class="- topic/section " id="how_to_create_links_to_glossary_terms">
+      <title class="- topic/title ">How to Create Links to Glossary Terms</title>
+      <p class="- topic/p " id="p_z3m_dgk_54b">To specify that a link is generated in the output from the glossary term
+        to its definition, use the <xref class="- topic/xref " format="html" href="http://docs.oasis-open.org/dita/v1.2/os/spec/langref/term.html#term" scope="external"><?ditaot usertext?><xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">term</xmlelement></xref> element (or
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">abbreviated-form</xmlelement> element as described in <xref class="- topic/xref " format="dita" href="#dita-creating-glossary/using_abbreviated_forms_acronyms_with_glossary_te" type="section"><?ditaot usertext?>the next section</xref>) with a <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attribute that
+        references the corresponding key specified in the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">glossref</xmlelement>. Of
+        course, the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">glossref</xmlelement> points to the
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">glossentry</xmlelement> topic where the glossary term is
+        defined.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ajm_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;term keyref="gloss_ddl"/&gt;</codeblock></p>
+      <p class="- topic/p " id="p_bjm_dgk_54b">In the output, the text specified in the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">glossterm</xmlelement> element is
+        displayed for the glossary term with a link to its glossentry topic that contains its
+        definition.</p>
+      <p class="- topic/p " id="p_cjm_dgk_54b">The easiest way to add a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">term</xmlelement> element and reference the glossary
+        term in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>:<ol class="- topic/ol " id="ol_djm_dgk_54b">
+          <li class="- topic/li " id="li_ejm_dgk_54b">Place the cursor at the location where you want to insert a link to the glossary
+            term.</li>
+          <li class="- topic/li " id="li_fjm_dgk_54b">In the <xref class="- topic/xref " href="dita-reusable-components-view.dita#dita-reusable-components-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Reusable Componts</uicontrol> view</xref>, go to the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Keys</uicontrol> tab and use the search filter field at the top of the view
+            to find the key for the particular glossary term.</li>
+          <li class="- topic/li " id="li_gjm_dgk_54b">Right-click the key and select <menucascade class="+ topic/ph ui-d/menucascade ">
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert as Keyref</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">More</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Term</uicontrol>
+            </menucascade>.</li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="using_abbreviated_forms_acronyms_with_glossary_te">
+      <title class="- topic/title ">Using Abbreviated Forms (Acronyms) with Glossary Terms </title>
+      <p class="- topic/p " id="p_hjm_dgk_54b">The <xref class="- topic/xref " format="html" href="https://docs.oasis-open.org/dita/v1.2/os/spec/langref/abbreviated-form.html" scope="external"><?ditaot usertext?><xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">abbreviated-form</xmlelement></xref> element
+        can be used for glossary terms that you want to appear in an abbreviated form (such as an
+        acronym). Abbreviated forms are expanded to their full form the first time that they appear
+        in a document, and then all subsequent instances will display the short form (or acronym).
+        You would need to define the long and short forms in the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">glossentry</xmlelement>
+        and then reference it with the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">abbreviated-form</xmlelement> element (instead of
+        the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">term</xmlelement> element).</p>
+      <p class="- topic/p " id="p_ijm_dgk_54b">The recommended best practices for defining the long and short forms would be to use a
+        structure similar to
+        this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jjm_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;glossentry id="ddl"&gt;
+  &lt;glossterm&gt;Data Definition Language&lt;/glossterm&gt;
+  &lt;glossBody&gt;
+    &lt;glossSurfaceForm&gt;Data Definition Language (DDL)&lt;/glossSurfaceForm&gt;
+    &lt;glossAlt&gt;
+      &lt;glossAcronym&gt;DDL&lt;/glossAcronym&gt;
+    &lt;/glossAlt&gt;
+  &lt;/glossBody&gt;
+&lt;/glossentry&gt;</codeblock></p>
+      <p class="- topic/p " id="p_kjm_dgk_54b">The long form is declared using the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">glossSurfaceForm</xmlelement> element while
+        the short form is declared using the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">glossAcronym</xmlelement> element.</p>
+      <p class="- topic/p " id="p_ljm_dgk_54b">Then you need to reference the glossentry that contains the long and short forms using the
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">abbreviated-form</xmlelement>
+        element:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_mjm_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;abbreviated-form keyref="gloss_ddl"/&gt;</codeblock></p>
+      <p class="- topic/p " id="p_njm_dgk_54b">For more information about the recommended best practices for using abbreviations,
+        including information about using multiple languages, see: <xref class="- topic/xref " format="doc" href="http://www.oasis-open.org/committees/download.php/29734/AcronymBestPractice_08112008.doc" scope="external"/>.</p>
+    </section>
+    </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="author-dita.dita" mapclass="- map/topicref bookmap/chapter " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA Authoring</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">A guide to help content authors who create and publish DITA content</desc></link><link class="- topic/link " format="dita" href="eppo-background-keys.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working with Keys in DITA</linktext></link><link class="- topic/link " format="dita" href="eppo-pathfinder-reuse.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Reusing DITA Content</linktext></link></linkpool>
+      <link class="- topic/link " format="html" href="https://docs.oasis-open.org/dita/v1.2/os/spec/langref/glossentry.html" scope="external"/>
+      <link class="- topic/link " format="html" href="https://docs.oasis-open.org/dita/v1.2/os/spec/langref/abbreviated-form.html" scope="external"/>
+  </related-links>
+</topic>

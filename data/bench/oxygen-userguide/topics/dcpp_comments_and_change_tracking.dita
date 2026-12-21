@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><dita xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" ditaarch:DITAArchVersion="2.0"><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_comments_and_change_tracking" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Comments, Highlights, and Tracked Changes</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Comments</indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Tracked changes</indexterm></indexterm>
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_c5t_cgk_54b">The comments and tracked changes can be made visible in the PDF output by setting the
+        <codeph class="+ topic/ph pr-d/codeph ">show.changes.and.comments</codeph> transformation parameter to <codeph class="+ topic/ph pr-d/codeph ">yes</codeph>. </p>
+    <p class="- topic/p " id="p_d5t_cgk_54b">
+      <fig class="- topic/fig " id="fig_alt_msw_1fb">
+        <title class="- topic/title ">Chemistry Annotations in Acrobat Reader</title>
+        <image class="- topic/image " href="../img/ch_annotations.png" id="image_z44_ksw_1fb" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_e5t_cgk_54b">By default, they are shown as PDF text annotations (sticky notes). These are graphical
+      markers in the document content and are also listed in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Comments</uicontrol>
+      section when opening the output file in Acrobat Reader.<note class="- topic/note " id="note_f5t_cgk_54b">Comments with the <b class="+ topic/ph hi-d/b ">Mark as
+          Done</b> flag selected appear with a check mark in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Comments</uicontrol>
+        section and with a <uicontrol class="+ topic/ph ui-d/uicontrol ">Completed</uicontrol> label (<image class="- topic/image " href="../img/Mark_as_done_PDF.png" placement="inline"/>).</note></p>
+    <p class="- topic/p " id="p_g5t_cgk_54b">To avoid rendering the elements as PDF annotations and show them as footnotes instead, you
+      can use the <codeph class="+ topic/ph pr-d/codeph ">show.changes.and.comments.as.pdf.sticky.notes</codeph> transformation
+      parameter set to <codeph class="+ topic/ph pr-d/codeph ">no</codeph>. </p>
+    <p class="- topic/p " id="p_h5t_cgk_54b">The comments and changes are included in the <xref class="- topic/xref " href="dcpp_debugging_the_css.dita#dcpp_debugging_the_css/merged_map_file" type="section"><?ditaot usertext?>merged map
+        file</xref> either as XML elements (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">oxy-insert</xmlelement>,
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">oxy-delete</xmlelement>, <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">oxy-comment</xmlelement>,
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">oxy-attributes</xmlelement>) in the case of the XML merged map, or as HTML
+      elements with similar classes (<codeph class="+ topic/ph pr-d/codeph ">oxy-insert</codeph>, <codeph class="+ topic/ph pr-d/codeph ">oxy-delete</codeph>,
+        <codeph class="+ topic/ph pr-d/codeph ">oxy-comment</codeph>, <codeph class="+ topic/ph pr-d/codeph ">oxy-attributes</codeph>) in the case of the HTML
+      merged map. Sub-elements contain meta-information about each change.</p>
+    <note class="- topic/note " id="note_i5t_cgk_54b" type="tip">These elements are automatically recognized and transformed in PDF annotations
+      when using Chemistry as PDF processor. </note>
+    <note class="- topic/note " id="note_j5t_cgk_54b">The inserted text, deleted text, and deleted markup are included in the sticky notes, you
+      can change this behavior by using the <xref class="- topic/xref " href="dcpp_parameters.dita#dcpp_parameters/show-changed-text-content" type="entry"><?ditaot usertext?><codeph class="+ topic/ph pr-d/codeph ">show.changed.text.in.pdf.sticky.notes.content</codeph> parameter</xref>.</note>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_the_customization_css.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing PDF Output Using CSS</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Numerous topics that provide instructions for how to customize your PDF
+        output</desc></link><link class="- topic/link " format="dita" href="dcpp_fonts.dita#dcpp_fonts" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Fonts</linktext></link><link class="- topic/link " format="dita" href="dcpp_draft_watermark.dita#dcpp_draft_watermark" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Draft Watermarks</linktext></link><linkpool class="- topic/linkpool "><link class="- topic/link " format="dita" href="dcpp_comments_and_change_tracking.dita#dcpp_comments_and_change_tracking___built_in_css" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Comments and Tracked Changes - Built-in CSS</linktext></link><link class="- topic/link " format="dita" href="dcpp_comments_and_change_tracking.dita#dcpp_comments_and_tracked_changes___input_html_fragment" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Comments and Tracked Changes - HTML Fragment</linktext></link><link class="- topic/link " format="dita" href="dcpp_comments_and_change_tracking.dita#dcpp_how_to_style_tracked_changes_or_comments" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Style Tracked Changes or Comments</linktext></link><link class="- topic/link " format="dita" href="dcpp_comments_and_change_tracking.dita#dcpp_how_to_style_tracked_changes_footnotes" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Style Tracked Changes Shown as Footnotes</linktext></link><link class="- topic/link " format="dita" href="dcpp_comments_and_change_tracking.dita#dcpp_how_to_show_only_changebars_on_tracked_changes" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Show Only Change Bars on Tracked Changes</linktext></link></linkpool></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="dcpp_parameters.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Transformation Parameters</linktext></link>
+      <link class="- topic/link " href="dcpp_debugging_the_css.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Debugging the CSS</linktext></link>
+    </linklist>
+  </related-links>
+<topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_comments_and_change_tracking___built_in_css" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Comments and Tracked Changes - Built-in CSS</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_fwt_cgk_54b">The built-in CSS that controls the way tracked changes and comments are displayed is found
+      in: <filepath class="+ topic/ph sw-d/filepath ">[PLUGIN_DIR]css/print/p-side-notes.css</filepath>.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_comments_and_change_tracking.dita#dcpp_comments_and_change_tracking" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Comments, Highlights, and Tracked Changes</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_comments_and_tracked_changes___input_html_fragment" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Comments and Tracked Changes - HTML Fragment</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_ovt_cgk_54b">This section contains information about how each type of tracked change is structured in <ph class="- topic/ph " product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css ope">the <xref class="- topic/xref " href="dcpp_debugging_the_css.dita#dcpp_debugging_the_css/merged_map_file" type="section"><?ditaot usertext?>merged
+          map HTML file</xref></ph>.</p>
+    <section class="- topic/section " id="section_rh1_bg2_2dbh">
+      <title class="- topic/title ">Insertions</title>
+      <p class="- topic/p " id="p_pvt_cgk_54b">For an insertion type of tracked change, the structure that defines the insertion details
+        is inside a <i class="+ topic/ph hi-d/i ">range</i> (<codeph class="+ topic/ph pr-d/codeph ">oxy-range-start</codeph> to
+        <codeph class="+ topic/ph pr-d/codeph ">oxy-range-end</codeph>), the inserted text is highlighted by a
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">span</xmlelement> element with the class <codeph class="+ topic/ph pr-d/codeph ">oxy-insert-hl</codeph>, and
+        the details are stored in a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">span</xmlelement> element with the
+          <codeph class="+ topic/ph pr-d/codeph ">oxy-insert</codeph> class.</p>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qvt_cgk_54b" outputclass="language-xml" xml:space="preserve">    &lt;span class="oxy-range-start" id="sc_1" hr_id="1"/&gt;
+
+       &lt;span class="oxy-insert" href="#sc_1" hr_id="1"&gt;
+           &lt;span class="oxy-author"&gt;dan&lt;/span&gt;
+           &lt;span class="oxy-content"&gt;insert&lt;/span&gt;
+           &lt;span class="oxy-date"&gt;2018/03/15&lt;/span&gt;
+           &lt;span class="oxy-hour"&gt;09:38:29&lt;/span&gt;
+           &lt;span class="oxy-tz"&gt;+02:00&lt;/span&gt;
+       &lt;/span&gt;
+       &lt;span class="oxy-insert-hl"&gt;This is an insert!!&lt;/span&gt;
+
+    &lt;span class="oxy-range-end" hr_id="1"/&gt;</codeblock>
+    </section>
+    <section class="- topic/section " id="section_pjn_5g2_2dbh">
+      <title class="- topic/title ">Comments</title>
+      <p class="- topic/p " id="p_rvt_cgk_54b">Similar to insertions, comments are defined in a <i class="+ topic/ph hi-d/i ">range</i>
+          (<codeph class="+ topic/ph pr-d/codeph ">oxy-range-start</codeph> to <codeph class="+ topic/ph pr-d/codeph ">oxy-range-end</codeph>), the comment details
+        in an element with the class <codeph class="+ topic/ph pr-d/codeph ">oxy-comment</codeph>, and the highlighted content is
+        wrapped in the <codeph class="+ topic/ph pr-d/codeph ">oxy-comment-hl</codeph> element.</p>
+      <p class="- topic/p " id="p_svt_cgk_54b">
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_tvt_cgk_54b" outputclass="language-xml" xml:space="preserve">    &lt;span class="oxy-range-start" id="sc_1" hr_id="1"/&gt;
+      
+        &lt;span class="oxy-comment" href="#sc_1" hr_id="1"&gt;
+              &lt;span class="oxy-author"&gt;dan&lt;/span&gt;
+              &lt;span class="oxy-comment-text"&gt;This is a comment.&lt;/span&gt;
+              &lt;span class="oxy-date"&gt;2018/03/15&lt;/span&gt;
+              &lt;span class="oxy-hour"&gt;09:56:59&lt;/span&gt;
+              &lt;span class="oxy-tz"&gt;+02:00&lt;/span&gt;
+        &lt;/span&gt;
+          
+        &lt;span class="oxy-comment-hl"&gt;The commented text.&lt;/span&gt;
+          
+    &lt;span class="oxy-range-end" hr_id="1"/&gt;           </codeblock>
+      </p>
+      <note class="- topic/note " id="note_uvt_cgk_54b">Comments that are marked as done have a <codeph class="+ topic/ph pr-d/codeph ">flag="done"</codeph>
+        attribute:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_vvt_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;span class="oxy-comment" href="#sc_6" hr_id="6" flag="done"&gt;</codeblock></note>
+    </section>
+    <section class="- topic/section " id="section_mr5_qh2_2dbh">
+      <title class="- topic/title ">Attribute changes</title>
+      <p class="- topic/p " id="p_wvt_cgk_54b">The attribute changes are more complex. The range is empty, and is directly above the
+        affected element (the one that has modified attributes). The element with the class
+          <codeph class="+ topic/ph pr-d/codeph ">oxy-attributes</codeph> contains details about multiple attribute changes, each
+        stored in an element with the class <codeph class="+ topic/ph pr-d/codeph ">oxy-attribute-change</codeph>. </p>
+      <p class="- topic/p " id="p_xvt_cgk_54b">
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_yvt_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;element&gt;
+
+  &lt;span class="oxy-range-start" id="sc_3" hr_id="3"/&gt;
+  &lt;span class="oxy-range-end" hr_id="3"/&gt;
+
+  &lt;span class="oxy-attributes" href="#sc_3" hr_id="3"&gt;
+
+     &lt;span class="oxy-attribute-change" type="inserted" name="platform"&gt;
+          &lt;span class="oxy-author"&gt;dan&lt;/span&gt;
+          &lt;span class="oxy-current-value"&gt;windows&lt;/span&gt;
+          &lt;span class="oxy-date"&gt;2018/03/15&lt;/span&gt;
+          &lt;span class="oxy-hour"&gt;10:05:04&lt;/span&gt;
+          &lt;span class="oxy-tz"&gt;+02:00&lt;/span&gt;
+     &lt;/span&gt;
+    ....
+     &lt;span class="oxy-attribute-change" type="removed" name="audience"&gt;
+        ....    
+     &lt;/span&gt;
+  &lt;/span&gt;
+...
+&lt;/element&gt;</codeblock>
+      </p>
+    </section>
+    <section class="- topic/section " id="section_jjz_wf2_2dbh">
+      <title class="- topic/title ">Deletions</title>
+      <p class="- topic/p " id="p_zvt_cgk_54b">For a deletion, there are some elements that define the start and end of the deletion, and
+        the highlighted text is wrapped in an element with the class
+        <codeph class="+ topic/ph pr-d/codeph ">oxy-delete-hl</codeph>.</p>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_awt_cgk_54b" outputclass="language-xml" xml:space="preserve">   &lt;span class="oxy-range-start" id="sc_2" hr_id="2"/&gt;
+   &lt;span class="oxy-delete-hl"&gt; This is a deleted text. &lt;/span&gt;
+   &lt;span class="oxy-range-end" hr_id="2"/&gt;
+</codeblock>
+      <p class="- topic/p " id="p_bwt_cgk_54b">There is a structure that offers details about the deletion change, using the element with
+        the class <codeph class="+ topic/ph pr-d/codeph ">oxy-delete</codeph>. This is linked to the above deletion range by the
+        same ID value:</p>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_cwt_cgk_54b" outputclass="language-xml" xml:space="preserve">   &lt;span class="oxy-delete" href="#sc_2" hr_id="2"&gt;
+       &lt;span class="oxy-author"&gt;dan&lt;/span&gt;
+       &lt;span class="oxy-content"&gt;&lt;image href="../img/ex.gif"&gt;&lt;/span&gt;
+       &lt;span class="oxy-date"&gt;2018/03/14&lt;/span&gt;
+       &lt;span class="oxy-hour"&gt;11:38:06&lt;/span&gt;
+       &lt;span class="oxy-tz"&gt;+02:00&lt;/span&gt;
+   &lt;/span&gt;</codeblock>
+    </section>
+    <section class="- topic/section " id="section_kmz_fqw_1fb">
+      <title class="- topic/title ">Colored Highlights</title>
+      <p class="- topic/p " id="p_dwt_cgk_54b">To show some text as highlighted with a background color:
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ewt_cgk_54b" outputclass="language-xml" xml:space="preserve">  &lt;span class="oxy-color-hl" color="rgba(140,255,140,50)"&gt;Some colored text.&lt;/span&gt;</codeblock></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_comments_and_change_tracking.dita#dcpp_comments_and_change_tracking" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Comments, Highlights, and Tracked Changes</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_style_tracked_changes_or_comments" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Style Tracked Changes or Comments</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Comments<indexterm class="- topic/indexterm ">Styling</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Tracked changes<indexterm class="- topic/indexterm ">Styling</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="single-topic-pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css ope">DITA PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Comments<indexterm class="- topic/indexterm ">Styling</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="single-topic-pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css ope">DITA PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Tracked changes<indexterm class="- topic/indexterm ">Styling</indexterm></indexterm></indexterm>
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p ">Here are some examples showing how to customize tracked changes and highlighted text:<ul class="- topic/ul " id="ul_omn_d1d_qvb">
+        <li class="- topic/li ">If you want to change the highlighted text color from the document content, use the
+            <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">class="oxy-comment-hl"</xmlatt> attribute (or
+            <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">class="oxy-delete-hl"</xmlatt>,
+          <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">class="oxy-insert-hl"</xmlatt>):<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_uwt_cgk_54b" outputclass="language-css" xml:space="preserve">.oxy-comment-hl {
+  color:magenta;
+}</codeblock></li>
+        <li class="- topic/li ">If you want to change the range labels indicating the start or the end of a change (by
+          default, formatted like this: "[n]...[/n]" where n is the change number), you can use the
+          following
+          selectors:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xwt_cgk_54b" outputclass="language-css" xml:space="preserve">.oxy-range-start:before {
+  content:'[START]';
+  color:red;
+}
+.oxy-range-end:before {
+  content:'[END]';
+  color:red;
+}</codeblock></li>
+        <li class="- topic/li ">If you want to only show the changes and comments
+            highlights<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_hnk_cbd_qvb" outputclass="language-css" xml:space="preserve">.oxy-range-start,
+.oxy-range-end {
+  display: none;
+}
+.oxy-insert,
+.oxy-delete {
+  display: none;
+}</codeblock><note class="- topic/note " id="note_pkf_rcd_qvb" type="note">No comments will be displayed in
+            the PDF Viewer Comments view after this modification.</note></li>
+      </ul></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_comments_and_change_tracking.dita#dcpp_comments_and_change_tracking" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Comments, Highlights, and Tracked Changes</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_style_tracked_changes_footnotes" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Style Tracked Changes Shown as Footnotes</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Tracked changes<indexterm class="- topic/indexterm ">Style footnotes</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <note class="- topic/note " id="note_l2w_k2d_qvb" type="important">This topic is relevant if you have set the
+        <codeph class="+ topic/ph pr-d/codeph ">show.changes.and.comments.as.pdf.sticky.notes</codeph> transformation parameter to
+        <codeph class="+ topic/ph pr-d/codeph ">no</codeph>, and therefore the changes are shown as footnotes instead of PDF
+      annotations.</note>
+    <p class="- topic/p ">Here are some examples showing how to customize footnotes:<ul class="- topic/ul " id="ul_omn_d1d_qvb">
+        <li class="- topic/li ">If you want to change the background color and the border of the comment footnote, add
+          the following snippet in your <xref class="- topic/xref " href="dcpp_the_customization_css.dita" type="topic"><?ditaot usertext?>customization
+          CSS</xref>:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_axt_cgk_54b" outputclass="language-css" xml:space="preserve">.oxy-comment {
+  background-color:inherit;
+  border: 2pt solid yellow;
+}</codeblock>Similarly, you can style the other footnotes for
+            <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">class="oxy-attributes"</xmlatt>, <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">class="oxy-delete"</xmlatt>, and
+            <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">class="oxy-insert"</xmlatt>.</li>
+        <li class="- topic/li ">If you want to hide some footnotes (for example, the footnotes associated with the
+          insertions, deletions, or attribute changes when your document contains a lot of tracked
+          changes), add something like this in your <xref class="- topic/xref " href="dcpp_the_customization_css.dita" type="topic"><?ditaot usertext?>customization CSS</xref> (the following
+          example results in the deletions and insertions being hidden, but the comments remain
+          visible):<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_lxt_cgk_54b" outputclass="language-css" xml:space="preserve">.oxy-attributes,
+.oxy-delete,
+.oxy-insert{
+  float:none;
+  display:none;
+}</codeblock></li>
+      </ul></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_comments_and_change_tracking.dita#dcpp_comments_and_change_tracking" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Comments, Highlights, and Tracked Changes</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_show_only_changebars_on_tracked_changes" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">How to Show Only Change Bars on Tracked Changes</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+    <body class="- topic/body ">
+    <p class="- topic/p " id="p_i2x_3fz_vqb">It is possible to only display the change bars for tracked changes
+      (inserted or deleted content) in the PDF document while hiding the other styling for the
+      tracked changes. This is helpful if you want to see the document in a final version while
+      still seeing change bars where content was inserted or deleted.</p>
+        <p class="- topic/p ">To achieve this, follow these steps:<ol class="- topic/ol " id="ol_tz4_fgz_vqb">
+        <li class="- topic/li " id="li_uz4_fgz_vqb">Set the <b class="+ topic/ph hi-d/b ">show.changes.and.comments</b> parameter to
+            <codeph class="+ topic/ph pr-d/codeph ">yes</codeph> and the <b class="+ topic/ph hi-d/b ">show.changes.and.comments.as.pdf.sticky.notes</b>
+          parameter to <codeph class="+ topic/ph pr-d/codeph ">no</codeph>.<p class="- topic/p " id="p_mf5_kgz_vqb"><b class="+ topic/ph hi-d/b ">Step Result:</b> The first
+            parameter causes tracked changes to be visible in your document and styled (e.g.
+            insertions are blue and underlined, while deletions are red with a strike-through).
+            Changing the second parameter to <codeph class="+ topic/ph pr-d/codeph ">no</codeph> causes the tracked changes to be
+            displayed as a footnote instead of a PDF annotation.</p></li>
+        <li class="- topic/li " id="li_f5y_yhz_vqb">Hide the footnotes by adding the following in your <xref class="- topic/xref " href="dcpp_the_customization_css.dita" type="topic"><?ditaot usertext?>customization
+          CSS</xref>:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_txv_pk4_5qb" outputclass="language-css" xml:space="preserve">.oxy-attributes,
+.oxy-comment,
+.oxy-delete,
+.oxy-insert {
+  float: initial;
+  display: none;
+}</codeblock></li>
+        <li class="- topic/li " id="li_nn5_c3z_vqb">Remove the change range markers (the <b class="+ topic/ph hi-d/b ">{</b> and <b class="+ topic/ph hi-d/b ">}</b>
+          symbols):<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_yqj_wk4_5qb" outputclass="language-css" xml:space="preserve">.oxy-range-start:before,
+.oxy-range-end:before {
+  content:none;
+}</codeblock></li>
+        <li class="- topic/li " id="li_by1_g3z_vqb">Remove the styling for the insertions and
+          deletions:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rcq_yk4_5qb" outputclass="language-css" xml:space="preserve">.oxy-insert-hl{
+  color:unset;
+  text-decoration:none;
+}
+.oxy-delete-hl {
+  content: "\200b";
+  text-decoration:none;
+}
+.oxy-comment-hl{
+  background-color:unset;
+}
+.oxy-color-hl[color]{
+  background-color:unset;
+}</codeblock></li>
+        <li class="- topic/li " id="li_dd4_h3z_vqb"><b class="+ topic/ph hi-d/b ">[Optional]</b> You can improve the visibility of the change bars
+          with this
+          construct:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_clt_zk4_5qb" outputclass="language-css" xml:space="preserve">.oxy-range-start[is-changebar]:before(100) {
+  -oxy-changebar-color: red;
+  -oxy-changebar-width: 3pt;
+}</codeblock></li>
+      </ol></p>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_comments_and_change_tracking.dita#dcpp_comments_and_change_tracking" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Comments, Highlights, and Tracked Changes</linktext></link></linkpool></related-links></topic></topic></dita>

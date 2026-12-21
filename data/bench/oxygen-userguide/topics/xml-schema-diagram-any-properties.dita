@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="xml-schema-diagram-any-properties" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">xs:any</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Design editing
+          mode<indexterm class="- topic/indexterm ">Components<indexterm class="- topic/indexterm ">xs:any</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XML Schemas<indexterm class="- topic/indexterm ">Design mode
+                editing<indexterm class="- topic/indexterm ">Components<indexterm class="- topic/indexterm ">xs:any</indexterm></indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_icc_cgk_54b">
+      <fig class="- topic/fig " id="fig_jcc_cgk_54b">
+        <title class="- topic/title ">The <i class="+ topic/ph hi-d/i ">xs:any</i> Component</title>
+        <image class="- topic/image " href="../img/schema_diagram_any.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_kcc_cgk_54b">Enables the author to extend the XML document with elements not specified by the schema. See
+      more info at <xref class="- topic/xref " format="html" href="http://www.w3.org/TR/xmlschema11-1/#element-any" scope="external"/>.</p>
+    <p class="- topic/p " id="p_lcc_cgk_54b">The graphical representation also contains the value for the <i class="+ topic/ph hi-d/i ">minOccurs</i> and
+        <i class="+ topic/ph hi-d/i ">maxOccurs</i> properties (for 0..1 and 1..1 occurs the values are implied by the
+      connector style) and the connectors to the wildcard are drawn using dotted lines if the
+      wildcard is optional.</p>
+    <table class="- topic/table " colsep="1" frame="all" id="table_mcc_cgk_54b" rowsep="1">
+      <title class="- topic/title "><i class="+ topic/ph hi-d/i ">xs:any</i> Properties</title>
+      <tgroup class="- topic/tgroup " cols="3">
+        <colspec class="- topic/colspec " colname="col1" colnum="1"/><colspec class="- topic/colspec " colname="col2" colnum="2"/><colspec class="- topic/colspec " colname="col3" colnum="3"/><thead class="- topic/thead ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="1">Property Name</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="1">Description</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="1">Possible Values</entry>
+          </row>
+        </thead>
+        <tbody class="- topic/tbody ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2">
+              <b class="+ topic/ph hi-d/b ">Namespace</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2">The list of allowed namespaces. The namespace attribute expects a list of
+              namespace URIs. In this list, two values have a specific meaning: '##targetNamespace'
+              stands for the target namespace, and '##local' stands for local attributes (without
+              namespaces).</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="2">##any, ##other, ##targetNamespace, ##local or anyURI</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="3">
+              <b class="+ topic/ph hi-d/b ">notNamespace</b></entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3">Specifies the namespace that extension elements or attributes cannot come
+              from</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="3">##local, ##targetNamespace</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="4">
+              <b class="+ topic/ph hi-d/b ">notQName</b></entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="4">Specifies an element or attribute that is not allowed</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="4">##defined</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="5">
+              <b class="+ topic/ph hi-d/b ">Process Contents</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="5">Type of validation required on the elements allowed for this wildcard</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="5">skip, lax, strict</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="6">
+              <b class="+ topic/ph hi-d/b ">Min Occurs</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="6">Minimum occurrences of any</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="6">A numeric positive value. Default is 1</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="7">
+              <b class="+ topic/ph hi-d/b ">Max Occurs</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="7">Maximum occurrences of any</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="7">A numeric positive value. Default is 1</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="8">
+              <b class="+ topic/ph hi-d/b ">ID</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="8">The component ID</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="8">Any ID</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="9">
+              <b class="+ topic/ph hi-d/b ">Component</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="9">The name of the edited component</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="9">Not editable property</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="10">
+              <b class="+ topic/ph hi-d/b ">System ID</b>
+            </entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="10">The component system ID</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="10">Not editable property</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="xml-schema-components.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XML Schema Components</linktext></link><link class="- topic/link " format="dita" href="xml-schema-diagram-compositors-properties.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>xs:sequence / xs:choice / xs:all</linktext></link><link class="- topic/link " format="dita" href="xml-schema-diagram-anyAttribute-properties.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>xs:anyAttribute</linktext></link></linkpool></related-links></topic>

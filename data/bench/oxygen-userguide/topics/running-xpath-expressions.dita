@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="running-xpath-expressions" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Working with XPath Expressions</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">XPath Expressions</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  <data class="- topic/data " name="wh-menu" product="author editor authorEclipse editorEclipse">
+        <data class="- topic/data " name="hide" value="yes"/>
+      </data></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_ewv_cgk_54b">XPath is a language for addressing specific parts of a document. XPath models an XML document
+      as a tree of nodes. An XPath expression is a mechanism for navigating through and selecting
+      nodes from the document. An XPath expression is, in a way, analogous to an SQL query used to
+      select records from a database.<note class="- topic/note " id="note_fwv_cgk_54b">If an XPath expression is run over a JSON document, it is
+        converted to XML and the XPath is executed over the converted XML document.</note></p>
+    <p class="- topic/p " id="p_gwv_cgk_54b">There are various types of nodes, including element nodes, attribute nodes, and text nodes.
+      XPath defines a way to compute a string-value for each type of node.</p>
+    <p class="- topic/p " id="p_hwv_cgk_54b">XPath defines a library of standard functions for working with strings, numbers and boolean
+      expressions.</p>
+    <p class="- topic/p " id="p_iwv_cgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Examples:</u></b></p>
+    <p class="- topic/p " id="p_jwv_cgk_54b">
+      <ul class="- topic/ul " id="ul_kwv_cgk_54b">
+        <li class="- topic/li " id="li_lwv_cgk_54b"><b class="+ topic/ph hi-d/b ">child::*</b> - Selects all children of the root node.</li>
+        <li class="- topic/li " id="li_mwv_cgk_54b"><b class="+ topic/ph hi-d/b ">.//name</b> - Selects all <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">name</xmlelement> elements
+          and descendants of the current node.</li>
+        <li class="- topic/li " id="li_nwv_cgk_54b"><b class="+ topic/ph hi-d/b ">/catalog/cd[price&gt;10.80]</b> - Selects all the
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">cd</xmlelement> elements that have a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">price</xmlelement> element
+          with a value larger than 10.80.</li>
+        <li class="- topic/li " id="li_bpv_4lp_4pb"><b class="+ topic/ph hi-d/b ">//prolog</b> - Finds all <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">prolog</xmlelement>
+          elements.</li>
+        <li class="- topic/li " id="li_ljy_4lp_4pb"><b class="+ topic/ph hi-d/b ">//prolog[@platform='mac']</b> - Finds all
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">prolog</xmlelement> elements that have the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">platform</xmlatt>
+          attribute value set to <b class="+ topic/ph hi-d/b ">mac</b>.</li>
+        <li class="- topic/li " id="li_gsz_4lp_4pb"><b class="+ topic/ph hi-d/b ">//child::prolog</b> - Selects all <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">prolog</xmlatt>
+          elements and the child content.</li>
+        <li class="- topic/li " id="li_sz5_gtk_qpb"><b class="+ topic/ph hi-d/b ">/*[count(//accountNumber) &gt; 5]</b> - Searches for instances where
+          more than 5 <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">accountNumber</xmlelement> elements are found.</li>
+        <li class="- topic/li " id="li_cyn_wtk_qpb"><b class="+ topic/ph hi-d/b ">collection('file:/C:/path/to/folder/?select=*.xml')/*[not(//prolog)]</b> - Finds a
+          list of all XML files that do not contain any <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">prolog</xmlelement>
+          elements.</li>
+      </ul>
+    </p>
+    <p class="- topic/p " id="p_owv_cgk_54b">To find out more about XPath, see <xref class="- topic/xref " format="html" href="http://www.w3.org/TR/xpath" scope="external"/>.</p>
+  </body>
+  <related-links class="- topic/related-links " product="author developer editor developerEclipse editorEclipse"><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="transforming-documents.dita" mapclass="- map/topicref bookmap/chapter " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Publishing</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Details about transformation scenarios and customizing various types of
+        output</desc></link><link class="- topic/link " format="dita" href="working-with-archives.dita" mapclass="- map/topicref bookmap/chapter " product="author developer editor authorEclipse developerEclipse editorEclipse json author authorEclipse editor editorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working with Archives</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Describes how to use the Archive Browser to work with various type of
+        archives</desc></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="xpath-toolbar.dita" mapclass="- map/topicref " product="editor author developer editor editorEclipse author authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XPath Toolbar</linktext></link><link class="- topic/link " format="dita" href="xpath-builder-view.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XPath Builder View</linktext></link><link class="- topic/link " format="dita" href="xpath-results.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XPath Expression Results View</linktext></link><link class="- topic/link " format="dita" href="xpath-catalogs.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XPath and XML Catalogs</linktext></link><link class="- topic/link " format="dita" href="xpath-namespace.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse editor editorEclipse author authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XPath Prefix Mapping</linktext></link></linkpool></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="content-completion-xpath-expressions.dita#content-completion-xpath-expressions" product="developer editor developerEclipse editorEclipse" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Content Completion in XPath Expressions</linktext></link>
+      <link class="- topic/link " href="find-and-replace-text-in-files.dita#find-and-replace-text-in-files" product="author developer editor" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Find/Replace in Multiple Files</linktext></link>
+      <link class="- topic/link " href="find-replace-dialog.dita#find-replace-dialog" product="author developer editor" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Find/Replace Dialog Box</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="associate-schema-to-document" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Associating a Schema to XML Documents</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">XML documents<indexterm class="- topic/indexterm ">Associate schema</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Associate schema to an XML document</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_pmz_bgk_54b">To provide as-you-type validation and to compute valid proposals for the <xref class="- topic/xref " href="../glossary/content-completion-assistant.dita" keyref="glossentry_content-completion-assistant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Content Completion
+        Assistant</term></xref>, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> requires a schema to be associated with the
+      XML document. The schema specifies how the internal structure of the XML is defined.</p>
+    <section class="- topic/section " id="supported_types_of_schema">
+      <title class="- topic/title ">Supported Types of Schema</title>
+      <p class="- topic/p " id="p_qmz_bgk_54b">The following schema types are supported:<ul class="- topic/ul " id="ul_rmz_bgk_54b">
+          <li class="- topic/li " id="li_smz_bgk_54b"><b class="+ topic/ph hi-d/b ">W3C XML Schema 1.0 and 1.1</b> (with and without embedded Schematron rules) - The
+            association with an XML Schema is added as an attribute of the root element with one of
+            the following:<ul class="- topic/ul " id="ul_tmz_bgk_54b">
+              <li class="- topic/li " id="li_umz_bgk_54b"><xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">xsi:schemaLocation</xmlatt> attribute, if the root element of the document
+                is in the namespace.</li>
+              <li class="- topic/li " id="li_vmz_bgk_54b"><xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">xsi:noNamespaceSchemaLocation</xmlatt> attribute, if the root element is
+                not in the namespace.</li>
+            </ul></li>
+          <li class="- topic/li " id="li_wmz_bgk_54b"><b class="+ topic/ph hi-d/b ">DTD</b> - The association with a DTD is added as a <codeph class="+ topic/ph pr-d/codeph ">DOCTYPE</codeph>
+            declaration.</li>
+          <li class="- topic/li " id="li_xmz_bgk_54b"><b class="+ topic/ph hi-d/b ">Relax NG - XML Syntax</b> (with and without embedded Schematron rules) - The
+            association is added as an <xref class="- topic/xref " format="html" href="https://www.w3.org/TR/xml-model/#the-xml-model-processing-instruction" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">xml-model</i> processing instruction</xref>.</li>
+          <li class="- topic/li " id="li_ymz_bgk_54b"><b class="+ topic/ph hi-d/b ">Relax NG - Compact Syntax</b> - The association is added as an <xref class="- topic/xref " format="html" href="https://www.w3.org/TR/xml-model/#the-xml-model-processing-instruction" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">xml-model</i> processing instruction</xref>.</li>
+          <li class="- topic/li " id="li_zmz_bgk_54b"><b class="+ topic/ph hi-d/b ">NVDL</b> - The association is added as an <xref class="- topic/xref " format="html" href="https://www.w3.org/TR/xml-model/#the-xml-model-processing-instruction" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">xml-model</i> processing instruction</xref>.</li>
+          <li class="- topic/li " id="li_anz_bgk_54b"><b class="+ topic/ph hi-d/b ">Schematron</b> (both ISO Schematron and Schematron 1.5) - The association is added
+            as an <xref class="- topic/xref " format="html" href="https://www.w3.org/TR/xml-model/#the-xml-model-processing-instruction" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">xml-model</i> processing instruction</xref>.</li>
+        </ul></p>
+    </section>
+    <section class="- topic/section " id="detecting_a_default_schema">
+      <title class="- topic/title ">Detecting the Schema(s) for Validation</title>
+      <p class="- topic/p " id="p_bnz_bgk_54b">For validation, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> tries to detect one or more schemas by searching
+        multiple locations, in the following order:<ol class="- topic/ol " id="ol_cnz_bgk_54b">
+          <li class="- topic/li " id="li_dnz_bgk_54b">The schema or multiple schemas <xref class="- topic/xref " href="associate-schema-validation-scenario.dita#associate-schema-validation-scenario" type="topic"><?ditaot usertext?>referenced in validation stages from the validation scenario(s)</xref> associated
+            with the current XML document.</li>
+          <li class="- topic/li " id="li_enz_bgk_54b">If no validation scenario is selected to be used with the current XML document, then
+            it falls back to the schema or multiple schemas <xref class="- topic/xref " href="associate-schema-framework-validation.dita#associate-schema-framework-validation" type="topic"><?ditaot usertext?>defined in validation stages from the validation scenarios specified as default in
+              the particular document type configuration</xref>.</li>
+          <li class="- topic/li " id="li_fnz_bgk_54b">If a schema is still not detected, then it falls back to the <xref class="- topic/xref " href="associating-schema-directly.dita#associating-schema-directly" type="topic"><?ditaot usertext?>schema or multiple
+              schemas associated directly in the XML document</xref>.<note class="- topic/note " id="note_gnz_bgk_54b" type="tip"><ph class="- topic/ph ">To quickly open the schema used for validating the
+        current document, select the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/OpenSchema16.png" id="image_tws_d5z_tr" placement="inline"/>Open Associated Schema</uicontrol> action from the toolbar (or
+          <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor json">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Document</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Schema</uicontrol>
+        </menucascade> menu).</ph></note></li>
+          <li class="- topic/li " id="li_hnz_bgk_54b">If a schema is still not detected, then it falls back to the <xref class="- topic/xref " href="associate-schema-framework.dita#associate-schema-framework" type="topic"><?ditaot usertext?>schema defined in
+              the <uicontrol class="+ topic/ph ui-d/uicontrol ">Schema</uicontrol> tab of a <term class="- topic/term ">framework</term> (document type)
+              configuration</xref>.</li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="detecting_a_schema_for_content_completion">
+      <title class="- topic/title ">Detecting a Schema for Content Completion</title>
+      <p class="- topic/p " id="p_inz_bgk_54b">For content completion, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> uses just one schema and tries to detect
+        that schema by searching multiple locations, in the following order:<ol class="- topic/ol " id="ol_jnz_bgk_54b">
+          <li class="- topic/li " id="li_knz_bgk_54b">If no schema is detected in the document, then it falls back to the highest ranking
+              <xref class="- topic/xref " href="associate-schema-validation-scenario.dita#associate-schema-validation-scenario" type="topic"><?ditaot usertext?>schema defined in validation stages from the validation scenario(s) associated with
+              the current document</xref>.</li>
+          <li class="- topic/li " id="li_lnz_bgk_54b">If a schema is still not detecting, then it falls back to the highest ranking <xref class="- topic/xref " href="associate-schema-framework-validation.dita#associate-schema-framework-validation" type="topic"><?ditaot usertext?>schema defined in validation stages from validation scenarios specified as default in
+              the particular document type configuration</xref>.</li>
+          <li class="- topic/li " id="li_mnz_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> determines the most appropriate or highest ranking <xref class="- topic/xref " href="associating-schema-directly.dita#associating-schema-directly" type="topic"><?ditaot usertext?>schema that is
+              associated directly in the XML document</xref> and uses it for content
+            completion.</li>
+          <li class="- topic/li " id="li_nnz_bgk_54b">If a schema is still not detecting, then it falls back to the <xref class="- topic/xref " href="associate-schema-framework.dita#associate-schema-framework" type="topic"><?ditaot usertext?>schema defined in
+              the <uicontrol class="+ topic/ph ui-d/uicontrol ">Schema</uicontrol> tab of a <term class="- topic/term ">framework</term> (document type)
+              configuration</xref>.</li>
+        </ol></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="editing-xml-documents.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing XML Documents</linktext></link><link class="- topic/link " format="dita" href="xml-quick-fixes.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XML Quick Fixes</linktext></link><link class="- topic/link " format="dita" href="using-XML-Catalogs.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working with XML Catalogs</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="associate-schema-validation-scenario.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Associating a Schema Through a Validation Scenario</linktext></link><link class="- topic/link " format="dita" href="associate-schema-framework-validation.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Associating a Schema in Validation Scenarios Defined in the Document Type</linktext></link><link class="- topic/link " format="dita" href="associating-schema-directly.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Associating a Schema Directly in XML Documents</linktext></link><link class="- topic/link " format="dita" href="associate-schema-framework.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Associating a Schema in a Framework (Document Type) Configuration</linktext></link><link class="- topic/link " format="dita" href="learning-document-structure.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Learn Document Structure When Schema is not Detected</linktext></link></linkpool></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="xml-contextual-editing.dita" product="author developer editor" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Modular Contextual XML Editing Using 'Main Files' Support</linktext></link>
+      <link class="- topic/link " format="html" href="https://www.w3.org/TR/xml-model/" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">W3C: Associating Schemas with XML Documents</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

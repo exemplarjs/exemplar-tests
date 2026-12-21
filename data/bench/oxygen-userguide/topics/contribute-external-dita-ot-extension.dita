@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="contribute-external-dita-ot-extension" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Contribute External DITA-OT Distribution Plugin Extension </title>
+  <shortdesc class="- topic/shortdesc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> allows you to
+    contribute an external DITA-OT distribution to <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.</shortdesc>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Plugin extensions<indexterm class="- topic/indexterm ">Contribute external DITA-OT</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">External DITA-OT plugin extension</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_gl2_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> comes bundled with DITA-OT version <ph class="- topic/ph " keyref="DITAOTVersion" product="author developer editor authorEclipse developerEclipse editorEclipse webhelp-responsive">4.4.1</ph>. If you want to use a different DITA-OT version, the
+        <codeph class="+ topic/ph pr-d/codeph ">AdditionalDITAOT</codeph>
+      <term class="- topic/term ">plugin</term> extension provides the ability to contribute an external distribution of
+      the <term class="- topic/term ">DITA Open Toolkit</term> to <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.</p>
+    <p class="- topic/p " id="p_hl2_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example</u></b></p>
+    <p class="- topic/p " id="p_il2_dgk_54b">For instance, if you wanted to use a DITA-OT version 1.8, your
+        <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath> file might look like
+      this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jl2_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;plugin
+ id="dita-ot-18"
+ name="Contribute DITA-OT 1.8"
+ description="Contributes DITA-OT 1.8"
+ version="1.0"
+ vendor="Syncro Soft"
+ class="ro.sync.exml.plugin.Plugin"&gt;
+ &lt;extension type="AdditionalDITAOT" path="DITA-OT1.8.5" description="DITA-OT 1.8"/&gt;
+&lt;/plugin&gt;</codeblock></p>
+    <p class="- topic/p " id="p_kl2_dgk_54b">The <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">path</xmlatt> attribute points to a folder located relative to the
+        <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath> file and this folder is where the additional distribution of
+      DITA-OT would be located.</p>
+    <p class="- topic/p " id="p_ll2_dgk_54b">When <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> is started with this plugin enabled, that addition DITA-OT
+      version can now be selected in the <xref class="- topic/xref " href="preferences-dita.dita#preferences-dita/DITA-OT-section" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Open
+          Toolkit</uicontrol> option in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol> preferences page</xref>.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="pluginTypes.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Types of Plugin Extensions Available with the SDK</linktext></link><link class="- topic/link " format="dita" href="contribute-new-languages-extension.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Contribute Additional Languages Plugin Extension</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> allows you to     contribute new translation languages to the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> UI.</desc></link><link class="- topic/link " format="dita" href="custom-protocol-plugin.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="next" scope="local" type="concept"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Custom Protocol Plugin Extension</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> allows you to     work with a custom designed protocol for retrieving and storing files.</desc></link></linkpool></related-links></topic>

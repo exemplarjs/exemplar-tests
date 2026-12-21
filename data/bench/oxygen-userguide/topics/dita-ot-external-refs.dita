@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Troubleshooting//EN?><?doctype-system troubleshooting.dtd?><troubleshooting xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic troubleshooting/troubleshooting " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic troubleshooting++task) (topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="dita-ot-external-refs" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">References Outside the Main DITA Map Folder</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <troublebody class="- topic/body troubleshooting/troublebody "><condition class="- topic/section troubleshooting/condition " id="problem">
+      <title class="- topic/title ">Problem</title>
+      <p class="- topic/p " id="p_hwk_dgk_54b">A reference to a DITA topic, <term class="- topic/term ">map</term>, or binary resource (for example, an image)
+        that is located outside of the folder where the main <xref class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA map</term></xref> is located leads to problems when publishing the content
+        using the DITA Open Toolkit.</p>
+    </condition><troubleSolution class="- topic/bodydiv troubleshooting/troubleSolution ">
+      <cause class="- topic/section troubleshooting/cause " id="cause">
+        <title class="- topic/title ">Cause</title>
+        <p class="- topic/p " id="p_iwk_dgk_54b">DITA-OT often has trouble resolving references that are outside the directory where the
+          published <term class="- topic/term ">DITA map</term> is found. By default, it does not even copy the referenced
+          topics to the output directory. </p>
+      </cause><remedy class="- topic/section troubleshooting/remedy " id="solution">
+      <title class="- topic/title ">Solution</title>
+        <steps-informal class="- topic/section task/steps-informal ">
+          <p class="- topic/p " id="p_jwk_dgk_54b">To solve this, try one of the following solutions:<ul class="- topic/ul " id="ul_kwk_dgk_54b">
+              <li class="- topic/li " id="li_lwk_dgk_54b">Create another <term class="- topic/term ">DITA map</term> that is located in a folder path above all
+                referenced folders and reference the original <term class="- topic/term ">DITA map</term> from this new
+                map. Then transform this <term class="- topic/term ">DITA map</term> instead.</li>
+              <li class="- topic/li " id="li_mwk_dgk_54b">Edit the transformation scenario and in the <b class="+ topic/ph hi-d/b ">Parameters</b> tab, change the
+                value of the <uicontrol class="+ topic/ph ui-d/uicontrol ">fix.external.refs.com.oxygenxml</uicontrol> parameter to
+                  <codeph class="+ topic/ph pr-d/codeph ">true</codeph>. This parameter is used to specify whether or not the
+                application tries to fix such references in a temporary files folder before the DITA
+                Open Toolkit is invoked on the fixed references. The fix has no impact on your
+                edited DITA content.<note class="- topic/note " id="note_nwk_dgk_54b" type="important">The
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">fix.external.refs.com.oxygenxml</uicontrol> parameter is only
+                  supported when the DITA-OT transformation process is started from <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> or using the <codeph class="+ topic/ph pr-d/codeph ">transform</codeph> script.</note></li>
+              <li class="- topic/li " id="li_owk_dgk_54b">Edit the transformation scenario and in the <b class="+ topic/ph hi-d/b ">Parameters</b>
+                tab, set the value of the <uicontrol class="+ topic/ph ui-d/uicontrol ">generate.copy.outer</uicontrol> parameter to
+                  <codeph class="+ topic/ph pr-d/codeph ">3</codeph>. This parameter specifies whether to generate output files for
+                content that is not located in or beneath the directory containing the DITA map
+                file. By setting the value of this parameter to <codeph class="+ topic/ph pr-d/codeph ">3</codeph>, the
+                transformation scenario shifts the output directory so that it contains all output
+                for the publication.<note class="- topic/note " id="note_pwk_dgk_54b" type="important">This method is
+                  recommended for transformation scenarios that use an external DITA-OT.</note></li>
+            </ul></p>
+        </steps-informal>
+    </remedy></troubleSolution></troublebody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="common-problems.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Misc Problems and Solutions</linktext></link><link class="- topic/link " format="dita" href="out-of-memory-errors-when-open-large-documents.dita" mapclass="- map/topicref " product="author developer editor json author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Out Of Memory Error When Opening Large Documents</linktext></link><link class="- topic/link " format="dita" href="saxon-issues.dita" mapclass="- map/topicref " product="author developer editor author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Saxon 9.7 Transformer Issues</linktext></link></linkpool></related-links></troubleshooting>

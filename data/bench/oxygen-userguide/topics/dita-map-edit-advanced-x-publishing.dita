@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dita-map-edit-advanced" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Advanced Tab (DITA-OT Transformations)</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">DITA-OT transformation scenario<indexterm class="- topic/indexterm ">Advanced tab</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_dvl_cgk_54b"><ph class="- topic/ph " product="author developer editor authorEclipse developerEclipse editorEclipse">When you
+          <xref class="- topic/xref " href="defining-new-transformation-scenario.dita#defining-new-transformation-scenario" type="topic"><?ditaot usertext?>create a new transformation scenario</xref> or <xref class="- topic/xref " href="edit-scenario-dialog.dita#edit-scenario-dialog" type="topic"><?ditaot usertext?>edit an existing
+          one</xref>, a configuration dialog box is displayed that allows you to customize the
+        transformation with various options in several tabs.</ph></p> 
+    <p class="- topic/p " id="p_evl_cgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Advanced</uicontrol> tab allows you to specify advanced options for the
+      transformation scenario.</p>
+    <p class="- topic/p " id="p_fvl_cgk_54b">
+      <fig class="- topic/fig " id="fig_gvl_cgk_54b" product="author developer editor">
+        <title class="- topic/title ">Advanced Settings Tab</title>
+        <image class="- topic/image " href="../img/sa_advanced_tab_dita_scenario.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_hvl_cgk_54b">
+      
+    </p>
+    <p class="- topic/p " id="p_jvl_cgk_54b">You can specify the following options:<dl class="- topic/dl " id="dl_kvl_cgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_xwm_d1h_ppb">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Prefer using the "dita" command</uicontrol></dt>
+          <dd class="- topic/dd ">When selected, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will attempt to use the
+              <codeph class="+ topic/ph pr-d/codeph ">dita.bat</codeph> executable script (<codeph class="+ topic/ph pr-d/codeph ">dita.sh</codeph> for macOS and
+            Linux) that is bundled with DITA-OT to run the transformation. If not selected, the
+            transformation will run as an ANT process. Also, when this option is selected, other
+            options (<uicontrol class="+ topic/ph ui-d/uicontrol ">Custom build file</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Build target</uicontrol>,
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Ant Home</uicontrol>) become unavailable. This setting is checked by
+            default in newly created DITA-OT transformation scenario.<note class="- topic/note " id="note_lvd_cbh_ppb">Even when this option is selected, the <codeph class="+ topic/ph pr-d/codeph ">dita.bat</codeph>
+                (<codeph class="+ topic/ph pr-d/codeph ">dita</codeph> for macOS and Linux) executable cannot be used in some cases.
+              For example, if the DITA Map is published from a remote location or if the
+                <codeph class="+ topic/ph pr-d/codeph ">fix.external.refs</codeph> parameter is enabled in the
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab, the transformation is started as an ANT
+              process instead of using the executable.</note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_lvl_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Custom build file</uicontrol></dt>
+          <dd class="- topic/dd ">If you use a custom DITA-OT build file, you can specify the path to the customized
+            build file. If empty, the <filepath class="+ topic/ph sw-d/filepath ">build.xml</filepath> file from the
+              <codeph class="+ topic/ph pr-d/codeph ">dita.dir</codeph> parameter that is configured in the <xref class="- topic/xref " href="dita-map-edit-parameters.dita#dita-map-edit-parameters" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab</xref> is used. <ph class="- topic/ph " product="author developer editor authorEclipse developerEclipse editorEclipse json">You can
+        specify the path by using the text field, the <xref class="- topic/xref " href="editor-variables.dita#editor-variables" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/InsertEditorVariables16.png" placement="inline"/>Insert Editor
+          Variables</uicontrol></xref> button, or the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Open16.png" placement="inline"/>Browse</uicontrol> button.</ph></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_mvl_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Build target</uicontrol></dt>
+          <dd class="- topic/dd ">Optionally, you can specify a build target for the build file. If no target is
+            specified, the default <codeph class="+ topic/ph pr-d/codeph ">init</codeph> target is used.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_nvl_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Additional Ant arguments</uicontrol></dt>
+          <dd class="- topic/dd ">You can specify additional <xref class="- topic/xref " format="html" href="https://ant.apache.org/manual/running.html" scope="external"><?ditaot usertext?>Ant-specific</xref> command-line arguments (such as
+              <codeph class="+ topic/ph pr-d/codeph ">-diagnostics</codeph>) or configure a log file using syntax like
+              <filepath class="+ topic/ph sw-d/filepath ">-logfile ${cfd}/test.log</filepath>.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_ovl_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Ant Home</uicontrol></dt>
+          <dd class="- topic/dd ">You can choose between the default or custom Ant installation to run the
+            transformation. <ph class="- topic/ph " product="author developer editor">The default path can be configured
+              in the <xref class="- topic/xref " href="ant-preferences.dita" keyref="ant-preferences" product="author developer editor" type="topic"><?ditaot usertext?>Ant preferences page</xref>.</ph></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_pvl_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Java Home</uicontrol></dt>
+          <dd class="- topic/dd ">You can choose between the default or custom Java installation to run the
+            transformation. The default path is the Java installation that is used by <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.<note class="- topic/note " id="note_qvl_cgk_54b">It may be possible that the used Java
+              version is incompatible with the DITA Open Toolkit engine. If you encounter related
+              errors running the transformation, consider installing a Java VM that is supported by
+              the DITA-OT publishing engine and using it in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Java Home</uicontrol>
+              text field.</note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="jvm-arguments">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">JVM Arguments</uicontrol></dt>
+          <dd class="- topic/dd ">This parameter allows you to set specific parameters for the Java Virtual Machine used
+            by Ant. When performing a large transformation, you may want to increase the memory
+            allocated to the Java Virtual Machine. This will help avoid <i class="+ topic/ph hi-d/i ">Out of Memory</i> error
+            messages (<uicontrol class="+ topic/ph ui-d/uicontrol ">OutOfMemoryError</uicontrol>). For example, if it is set to
+              <b class="+ topic/ph hi-d/b ">-Xmx2g</b>, the transformation process is allowed to use a maximum 2 gigabytes of
+            memory. If you do not specify an <b class="+ topic/ph hi-d/b ">-Xmx</b> value in this field, by default, the
+            application will use a maximum of about a quarter of the total memory available on the
+            machine.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_rvl_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Libraries</uicontrol></dt>
+          <dd class="- topic/dd ">By default, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> adds libraries (as high priority) that are not
+            transformation-dependent and also patches for certain DITA Open Toolkit bugs. You can
+            use this button to specify additional libraries (<xref class="- topic/xref " href="../glossary/jar.dita" keyref="glossentry_jar" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse waCustom fusion fusion-cloud chemistry json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">JAR</term></xref> files or additional class paths) to be used by the
+              transformer.<note class="- topic/note " id="note_zrk_bgk_54b" type="tip">You can specify the path to the additional libraries
+              using wildcards (for example, <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">${oxygenHome}/lib/*.jar</codeph>).</note></dd>
+        </dlentry>
+      </dl></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dita-ot-transformation.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA-OT Transformation</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of transformation specifies the parameters for an Ant transformation that     executes a DITA-OT build script. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes a built-in version of Ant and a     built-in version of DITA-OT, but other versions can be set in the scenario.</desc></link><link class="- topic/link " format="dita" href="dita-map-edit-filters-x-publishing.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Filters Tab (DITA Transformations)</linktext></link><link class="- topic/link " format="dita" href="dita-map-edit-output-x-publishing.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Output Tab (DITA-OT Transformations)</linktext></link></linkpool></related-links></topic>

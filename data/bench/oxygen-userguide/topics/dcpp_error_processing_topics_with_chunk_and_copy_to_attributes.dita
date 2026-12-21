@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Troubleshooting//EN?><?doctype-system troubleshooting.dtd?><troubleshooting xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic troubleshooting/troubleshooting " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic troubleshooting++task) (topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="dcpp_error_processing_topics_with_chunk_and_copy_to_attributes" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Error When Processing Topics With Chunk and Copy-To Attribute</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Troubleshooting<indexterm class="- topic/indexterm ">Error Chunk
+          Copy-To</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <troublebody class="- topic/body troubleshooting/troublebody ">
+    <condition class="- topic/section troubleshooting/condition " id="condition_dmq_zjc_nzb">
+      <title class="- topic/title ">Problem</title>
+      <p class="- topic/p ">A topic marked with both the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">chunk</xmlatt> and <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">copy-to</xmlatt> attributes
+        is missing from the PDF output and the following error appears in the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Results</uicontrol>
+        view:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_sth_bkc_nzb" outputclass="language-cmd" xml:space="preserve">[DOTX008E] File 'file:/D:/path/to/file.dita' does not exist or cannot be loaded.</codeblock></p>
+    </condition>
+    <troubleSolution class="- topic/bodydiv troubleshooting/troubleSolution ">
+      <cause class="- topic/section troubleshooting/cause " id="cause_gw1_cmc_nzb">
+        <title class="- topic/title ">Cause</title>
+        <p class="- topic/p ">The chunk processing is skipped by default and must be enabled.</p>
+      </cause>
+      <remedy class="- topic/section troubleshooting/remedy " id="remedy_ggg_cmc_nzb">
+        <title class="- topic/title ">Solution</title>
+        <steps-informal class="- topic/section task/steps-informal " id="steps-informal_ofj_fmc_nzb">
+          <p class="- topic/p ">Set the <codeph class="+ topic/ph pr-d/codeph ">enable.chunk.processing</codeph> parameter to the value of <b class="+ topic/ph hi-d/b ">true</b>
+            and re-run the transformation scenario.</p>
+        </steps-informal>
+      </remedy>
+    </troubleSolution>
+  </troublebody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_troubleshooting.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Troubleshooting</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Information about fixing publishing issues</desc></link><link class="- topic/link " format="dita" href="dcpp_unexpected_page_break_before_after_element.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Unexpected Page Break Before or After an Element</linktext></link></linkpool></related-links></troubleshooting>

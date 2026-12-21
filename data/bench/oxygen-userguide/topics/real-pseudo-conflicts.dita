@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="real-pseudo-conflicts" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Real Conflicts vs Mergeable Conflicts</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_hc3_dgk_54b">There are two types of conflicts:<ul class="- topic/ul " id="ul_ic3_dgk_54b">
+        <li class="- topic/li " id="li_jc3_dgk_54b"><i class="+ topic/ph hi-d/i ">real conflict</i> (<image class="- topic/image " href="../img/SynchronizeRealConflict.png" placement="inline"/> icon in
+            <i class="+ topic/ph hi-d/i ">Name</i> column) - <ph class="- topic/ph " keyref="svnProduct" product="author developer editor svnClient">Syncro SVN Client</ph> considers the following resource states
+          to be real conflicts:<ul class="- topic/ul " id="ul_kc3_dgk_54b">
+            <li class="- topic/li " id="li_lc3_dgk_54b"><i class="+ topic/ph hi-d/i ">conflicted</i> state - A file reported by SVN as being in this state is obtained
+              after it was updated/merged while having incoming and outgoing content or property
+              changes at the same time, changes that could not be merged. A content conflict (<image class="- topic/image " href="../img/SVNWCConflicted10.png" placement="inline"/> icon in <i class="+ topic/ph hi-d/i ">Local file status</i> column) is
+              reported when the modified file has binary content or it is a text file and both local
+              and remote changes were found on the same line. A properties conflict (<image class="- topic/image " href="../img/SVNWCPropConflicted10.png" placement="inline"/> icon in <i class="+ topic/ph hi-d/i ">Local properties status</i>
+              column) is reported when a property's value was modified both locally and
+              remotely.</li>
+            <li class="- topic/li " id="li_mc3_dgk_54b"><i class="+ topic/ph hi-d/i ">tree conflicted</i> state (<image class="- topic/image " href="../img/SVNWCTreeConflicted10.png" placement="inline"/> icon
+              in <i class="+ topic/ph hi-d/i ">Local file status</i> column) - Obtained after an update or merge operation,
+              while having changes at the directory structure level (for example, file is locally
+              modified and remotely deleted or locally scheduled for deletion and remotely
+              modified).</li>
+            <li class="- topic/li " id="li_nc3_dgk_54b"><i class="+ topic/ph hi-d/i ">obstructed</i> state (<image class="- topic/image " href="../img/SVNWCObstructed10.png" placement="inline"/> icon in
+                <i class="+ topic/ph hi-d/i ">Local file status</i> column) - Obtained after a resource was versioned as one
+              kind of object (file, directory, symbolic link), but has been replaced outside Syncro
+              SVN Client by a different kind of object.</li>
+          </ul></li>
+        <li class="- topic/li " id="li_oc3_dgk_54b"><i class="+ topic/ph hi-d/i ">pseudo-conflict</i> (<image class="- topic/image " href="../img/SVNSynchronizePseudoConflict9.png" placement="inline"/> icon in
+            <i class="+ topic/ph hi-d/i ">Name</i> column) - A file is considered to be in <i class="+ topic/ph hi-d/i ">pseudo-conflict</i> when it
+          contains both incoming and outgoing changes. When incoming and outgoing changes do not
+          intersect, an update operation may automatically merge the incoming file content into the
+          existing locally one. In this case, the <i class="+ topic/ph hi-d/i ">pseudo-conflict</i> marker is removed. This
+          marker is used only as a warning that should prevent you to run into a real conflict.</li>
+      </ul><note class="- topic/note " id="note_pc3_dgk_54b">
+        <ul class="- topic/ul " id="ul_qc3_dgk_54b">
+          <li class="- topic/li " id="li_rc3_dgk_54b">A conflicting resource cannot be committed to repository. You have to resolve it
+            first, by using <uicontrol class="+ topic/ph ui-d/uicontrol ">Mark Resolved</uicontrol> action (after manually
+            editing/merging file contents) or by using <uicontrol class="+ topic/ph ui-d/uicontrol ">Mark as Merged</uicontrol> action
+            (for pseudo-conflicts).</li>
+          <li class="- topic/li " id="li_sc3_dgk_54b"><image class="- topic/image " href="../img/SynchronizeRealConflict.png" placement="inline"/> and <image class="- topic/image " href="../img/SVNSynchronizePseudoConflict9.png" placement="inline"/> icons are presented only when one of
+            the following view modes is selected: <uicontrol class="+ topic/ph ui-d/uicontrol ">Modified</uicontrol>,
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Incoming</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Outgoing</uicontrol>,
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Conflicts</uicontrol>.</li>
+          <li class="- topic/li " id="li_tc3_dgk_54b">The <image class="- topic/image " href="../img/SVNSynchronizePseudoConflict9.png" placement="inline"/> icon is used also for
+            folders to signal that they contain a file in real conflict or pseudo-conflict
+            state.</li>
+        </ul>
+      </note></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="resolving-conflicts.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Conflicts</linktext></link><link class="- topic/link " format="dita" href="content-property-conflicts.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Content Conflicts vs Property Conflicts</linktext></link></linkpool></related-links></topic>

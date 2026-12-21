@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="eppo-pathfinder-linking" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Linking in DITA</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Linking</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_c1n_dgk_54b">DITA provides support for various types of linking between topics, some of which is
+      automated, while others are specified by the author. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> provides support
+      for all forms of linking in DITA.</p>
+    <section class="- topic/section " id="linking_between_parent_child_and_sibling_topics">
+      <title class="- topic/title ">Linking Between Parent, Child, and Sibling Topics</title>
+      <p class="- topic/p " id="p_d1n_dgk_54b">A <xref class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA map</term></xref> creates a hierarchical
+        relationship between topics. That relationship map expresses a narrative flow from one topic
+        to another, or it may be used as a classification system to help the reader find topics
+        based on their classification, without creating a narrative flow. Since there may be various
+        types of relationships between topics in a hierarchy, you may want to create links between
+        topics in a variety of ways. For instance, if your topics are supposed to be organized into
+        a narrative flow, you may want to have links to the next and previous topics in that flow.
+        If your topics are part of a hierarchical classification, you may want links from parent to
+        child topics, and vice versa, but not to the next and previous topics. </p>
+      <p class="- topic/p " id="p_e1n_dgk_54b">Parent, child, and sibling links are created automatically by the DITA output
+        transformations (and may differ between various output formats). The kinds of links that are
+        created are determined by the DITA <xref class="- topic/xref " href="dita-edit-properties.dita#dita-edit-properties/collection-type-attr-dlentry" type="dlentry"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">collection-type</i> attribute</xref>.</p>
+    </section>
+    <section class="- topic/section " id="inline_linking_in_the_content_of_a_topic">
+      <title class="- topic/title ">In-Line Linking in the Content of a Topic</title>
+      <p class="- topic/p " id="p_f1n_dgk_54b">DITA supports linking within the text of a topic using the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xref</xmlelement> element.
+        The destination of the link can be expressed directly using the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">href</xmlatt>
+        attribute or indirectly using the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attribute. If you use the
+          <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attribute, you link to a key rather than directly to a topic. That
+        key is then assigned to a topic in a map that includes that topic. This means that you can
+        change the destination that a key points to by editing the key definition in the map or by
+        substituting another map in the build. </p>
+    </section>
+    <section class="- topic/section " id="linking_between_related_topics">
+      <title class="- topic/title ">Linking Between Related Topics</title>
+      <p class="- topic/p " id="p_g1n_dgk_54b">In addition to the relationships between topics that expressed by their place in the
+        hierarchy of a map, a topic may be related to other topics in various ways. For instance, a
+        task topic may be related to a concept topic that gives the background of the task, or to a
+        reference topic that provides data needed to complete the task. Task topics may also be
+        related to other tasks in a related area, or concepts to related concepts. </p>
+      <p class="- topic/p " id="p_h1n_dgk_54b">Typically, they are grouped in a list at the end of the topic, although this depends on the
+        behavior of the output transformation. DITA provides two mechanisms for expressing
+        relationships between topics at the topic level: the <b class="+ topic/ph hi-d/b ">Related Links</b> section of a topic
+        and relationship tables in maps. To add related links, select <uicontrol class="+ topic/ph ui-d/uicontrol ">Related Link to
+          Topic</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Related Link to File</uicontrol>, or <uicontrol class="+ topic/ph ui-d/uicontrol ">Related Link
+          to Web Page</uicontrol> from the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/LinkDrop.png" id="image_nbp_mkx_sr" placement="inline"/>Link</uicontrol> drop-down menu from the toolbar (or the
+            <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Link16.png" id="image_xsq_rby_thb" placement="inline"/>Link</uicontrol>
+        submenu in the contextual menu or <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol> menu).</p>
+      <note class="- topic/note " id="note_i1n_dgk_54b" type="tip">You can use the <uicontrol class="+ topic/ph ui-d/uicontrol ">Find Similar
+        Topics</uicontrol> action (available in the contextual menu or <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol>
+      menu) to quickly find related topics that can be added as related links. It opens the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Open/Find Resource</uicontrol> view and performs a search using text content from
+      the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">title</xmlelement>, <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">shortdesc</xmlelement>,
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">keyword</xmlelement>, and <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">indexterm</xmlelement> elements.</note>
+    </section>
+    <section class="- topic/section " id="managing_links">
+      <title class="- topic/title ">Managing Links</title>
+      <p class="- topic/p " id="p_j1n_dgk_54b">Links can break for a variety of reasons. The topic that a link points to may be renamed or
+        removed. A topic may be used in a map that does not include a linked topic. A topic or a key
+        may not exist in a map when a particular profile is applied. The <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+          Manager</uicontrol></xref> provides a way to <xref class="- topic/xref " collection-type="sequence" href="dita-map-validate.dita" keyref="dita_validate-and-check-for-completeness" type="topic"><?ditaot usertext?>validate all the links in the documents
+          that are included in the map</xref>. This can include validating all the profiling
+        conditions that are applied. </p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="author-dita.dita" mapclass="- map/topicref bookmap/chapter " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA Authoring</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">A guide to help content authors who create and publish DITA content</desc></link><link class="- topic/link " format="dita" href="eppo-pathfinder-reuse.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Reusing DITA Content</linktext></link><link class="- topic/link " format="dita" href="dita-content-completion.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Content Completion in DITA</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="eppo-hierarchical-linking.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Hierarchical Linking in DITA Maps</linktext></link><link class="- topic/link " format="dita" href="eppo-inline-linking.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Linking in DITA Topics</linktext></link><link class="- topic/link " format="dita" href="eppo-relationship-table-linking.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="child" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Linking with Relationship Tables in DITA</linktext></link></linkpool></linkpool>
+    <link class="- topic/link " format="html" href="https://blog.oxygenxml.com/topics/shorts_insert_links.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">Short Video Clip: Learn DITA Editing with Oxygen - Various Ways to Insert
+        Links</linktext></link>
+  </related-links>
+</topic>

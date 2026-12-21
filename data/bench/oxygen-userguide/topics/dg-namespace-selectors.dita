@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-namespace-selectors" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Namespace Selector</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">CSS namespace selector</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_pcc_dgk_54b">In the CSS 2.1 standard, the element selectors ignore the namespaces of the elements they are
+      matching. Only the local name of the elements are considered in the selector matching
+      process.</p>
+    <p class="- topic/p " id="p_qcc_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> uses a different approach that is similar to the CSS Level 3
+      specification. If the element name from the CSS selector is not preceded by a namespace prefix
+      it is considered to match an element with the same local name as the selector value and ANY
+      namespace. Otherwise, the element must match both the local name and the namespace.</p>
+    <p class="- topic/p " id="p_rcc_dgk_54b">In CSS up to version 2.1, the name tokens from selectors match all elements from ANY
+      namespace that have the same local name. Example:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_scc_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;x:b xmlns:x="ns_x"/&gt;
+&lt;y:b xmlns:y="ns_y"/&gt;</codeblock>
+    <p class="- topic/p " id="p_tcc_dgk_54b">Are both matched by the rule:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ucc_dgk_54b" outputclass="language-css" xml:space="preserve">b {font-weight:bold}</codeblock>
+    <p class="- topic/p " id="p_vcc_dgk_54b">Starting with CSS Level 3, you can create selectors that are namespace aware.</p>
+    <p class="- topic/p " id="p_wcc_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Defining prefixed and default namespaces</u></b></p>
+    <p class="- topic/p " id="p_xcc_dgk_54b">Given the namespace
+      declarations:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ycc_dgk_54b" outputclass="language-css" xml:space="preserve">@namespace sync "http://sync.example.org";
+@namespace "http://example.com/foo";</codeblock></p>
+    <p class="- topic/p " id="p_zcc_dgk_54b">Then:</p>
+    <p class="- topic/p " id="p_adc_dgk_54b">
+      <dl class="- topic/dl " id="dl_bdc_dgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_cdc_dgk_54b">
+          <dt class="- topic/dt ">sync|A</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_ddc_dgk_54b">Represents the name A in the <codeph class="+ topic/ph pr-d/codeph ">http://sync.example.org</codeph> namespace.</p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_edc_dgk_54b">
+          <dt class="- topic/dt ">*|B</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_fdc_dgk_54b">Represents the name B in ANY namespace, including NO NAMESPACE.</p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_gdc_dgk_54b">
+          <dt class="- topic/dt ">C</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_hdc_dgk_54b">Represents the name C in ANY namespace, including NO NAMESPACE.</p>
+          </dd>
+        </dlentry>
+      </dl>
+    </p>
+    <p class="- topic/p " id="p_idc_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Defining prefixed namespaces combined with pseudo-elements</u></b></p>
+    <p class="- topic/p " id="p_jdc_dgk_54b">To match the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">def</xmlelement> element its namespace declares, bind it to the <i class="+ topic/ph hi-d/i ">abs</i>
+      prefix and then write a CSS
+      rule:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_kdc_dgk_54b" outputclass="language-css" xml:space="preserve">@namespace abs "http://www.oxygenxml.com/sample/documentation/abstracts";</codeblock></p>
+    <p class="- topic/p " id="p_ldc_dgk_54b">Then:</p>
+    <p class="- topic/p " id="p_mdc_dgk_54b">
+      <dl class="- topic/dl " id="dl_ndc_dgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_odc_dgk_54b">
+          <dt class="- topic/dt ">abs|def</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_pdc_dgk_54b">Represents the name "def" in the
+                <codeph class="+ topic/ph pr-d/codeph ">http://www.oxygenxml.com/sample/documentation/abstracts</codeph>
+              namespace.</p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_qdc_dgk_54b">
+          <dt class="- topic/dt ">abs|def:before</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_rdc_dgk_54b">Represents the :before pseudo-element of the "def" element from the
+                <codeph class="+ topic/ph pr-d/codeph ">http://www.oxygenxml.com/sample/documentation/abstracts</codeph> namespace.
+            </p>
+          </dd>
+        </dlentry>
+      </dl>
+    </p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-supported-selectors.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Supported CSS Selectors</linktext></link><link class="- topic/link " format="dita" href="dg-subject-selector.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Subject Selector</linktext></link></linkpool></related-links></topic>

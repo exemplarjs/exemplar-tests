@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="subject-scheme-map" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Customizing Profiling Values with a Subject Scheme Map</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Profiling<indexterm class="- topic/indexterm ">Using subject scheme
+            map</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <section class="- topic/section " id="overview">
+      <title class="- topic/title ">Overview</title>
+      <p class="- topic/p " id="p_pjn_dgk_54b">A <xref class="- topic/xref " href="../glossary/subject-scheme-map_glossentry.dita" keyref="glossentry_subject-scheme-map" linking="none" product="author editor authorEclipse editorEclipse" type="glossentry"><?ditaot usertext?><term class="- topic/term ">subject scheme map</term></xref>
+        allows you to create and manage custom profiling values in DITA documents without having to
+        write a DITA specialization. Ultimately, this allows you to filter and flag content in
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode or in transformed output.</p>
+      <p class="- topic/p " id="p_qjn_dgk_54b"><term class="- topic/term ">Subject scheme maps</term> use key definitions to define a collection of profiling
+        values. You can also use <term class="- topic/term ">subject scheme maps</term> to filter out (reject) the values
+        for certain attributes so that you only see the attributes or values that you want to use in
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode or the transformed output.</p>
+      <p class="- topic/p " id="p_rjn_dgk_54b">The highest level of map (<xref class="- topic/xref " href="../glossary/root-map_glossentry.dita" keyref="glossentry_root-map" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webhelp-responsive ope" type="glossentry"><?ditaot usertext?><term class="- topic/term ">main DITA
+          map</term></xref>) that uses the set of profiling values must reference the <term class="- topic/term ">subject
+          scheme map</term> where the profiling values are defined and the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">type</xmlatt>
+        attribute needs to be set to <codeph class="+ topic/ph pr-d/codeph ">subjectScheme</codeph> for the reference, as in the
+        following
+        example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_sjn_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;topicref href="test.ditamap" format="ditamap" type="subjectScheme"/&gt;</codeblock></p>
+    </section>
+    <section class="- topic/section " id="advantages_of_using_a_subject_scheme_map">
+      <title class="- topic/title ">Advantages of Using a Subject Scheme Map</title>
+      <p class="- topic/p " id="p_tjn_dgk_54b">The advantages of using a subject scheme to control profiling attribute values include:<ul class="- topic/ul " id="ul_ujn_dgk_54b">
+          <li class="- topic/li " id="li_vjn_dgk_54b">You can create a hierarchy of profiling attribute values and use a DITAVAL file to
+            filter or flag the tree of values.</li>
+          <li class="- topic/li " id="li_wjn_dgk_54b">You can share the subject scheme files with others without having to share preferences
+            or the entire project.</li>
+          <li class="- topic/li " id="li_xjn_dgk_54b">The subject scheme offers validation support so you are notified if an undefined value
+            is used.</li>
+        </ul></p>
+    </section>
+    <section class="- topic/section " id="creating_a_subject_scheme_map">
+      <title class="- topic/title ">Creating a Subject Scheme Map</title>
+      <p class="- topic/p " id="p_yjn_dgk_54b">To create and configure a <term class="- topic/term ">subject scheme map</term>, follow this procedure:<ol class="- topic/ol " id="ol_zjn_dgk_54b">
+          <li class="- topic/li " id="li_akn_dgk_54b">Use the <xref class="- topic/xref " href="new-dialog-sa.dita#new-dialog-sa" product="author editor" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New Document</uicontrol> wizard</xref> to create a new <b class="+ topic/ph hi-d/b ">Subject Scheme</b> document (<menucascade class="+ topic/ph ui-d/menucascade " product="author editor">
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Framework templates</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Map</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">map</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DitamapIcon16.png" placement="inline"/>Subject Scheme</uicontrol>
+            </menucascade>).</li>
+          <li class="- topic/li " id="li_bkn_dgk_54b">Use the controls in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode to define the hierarchical tree
+            of values for your <term class="- topic/term ">subject scheme</term> (<xref class="- topic/xref " format="dita" href="#subject-scheme-map/author-mode-example" type="p"><?ditaot usertext?>see the Author mode
+              example below</xref>) or switch to <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> mode and define it
+            there if you prefer (<xref class="- topic/xref " format="dita" href="#subject-scheme-map/text-mode-example" type="p"><?ditaot usertext?>see the Text mode example below</xref>).<note class="- topic/note " id="note_ckn_dgk_54b">The pre-defined subject scheme template
+                includes Navigation Titles (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">navtitle</xmlelement> element). This element is not
+                required, but if you use it, the text that you enter for the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">navtitle</xmlelement>
+              will be used (instead of the name of the value) in the various places where <xref class="- topic/xref " format="dita" href="#subject-scheme-map/where_the_profiling_attributes_are_available_in" type="section"><?ditaot usertext?>profiling attributes are presented in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></xref>.
+              An example of when this might be helpful is if you want to use abbreviations for the
+              name of a value, but you want to see its full name in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.</note></li>
+          <li class="- topic/li " id="li_dkn_dgk_54b">Bind the particular attribute to the key you define for the tree of values using the
+              <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">attributedef</xmlelement> and <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">subjectdef</xmlelement> elements
+            inside the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">enumerationdef</xmlelement> element. Notice that in the <xref class="- topic/xref " format="dita" href="#subject-scheme-map/example_subject_scheme_map_that_defines_custom_va" type="section"><?ditaot usertext?>examples below</xref>, the <i class="+ topic/ph hi-d/i ">audience</i> attribute is bound to the
+              <i class="+ topic/ph hi-d/i ">audienceKey</i> value.<note class="- topic/note " id="note_ekn_dgk_54b" type="tip">By default, attributes can accept multiple
+              values, but you can use <codeph class="+ topic/ph pr-d/codeph ">outputclass="single_value"</codeph> to specify that a
+              certain attribute only accepts a single value at a time and the attribute will be
+              presented in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> with radio buttons instead of checkboxes. For
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_fkn_dgk_54b" outputclass="language-xml" xml:space="preserve">  &lt;enumerationdef outputclass="single_value"&gt;
+    &lt;attributedef name="audience"/&gt;
+    &lt;subjectdef keyref="audienceKey"/&gt;
+  &lt;/enumerationdef&gt;</codeblock>You can also define a specific set of possible
+              attribute values for a specific attribute name that is set on a specific element name.
+              For example, you can define a specific set of <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">outputclass</xmlatt> attribute
+              values only for the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">image</xmlelement>
+              element:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_gkn_dgk_54b" outputclass="language-xml" xml:space="preserve"> &lt;enumerationdef&gt;
+    &lt;elementdef name="image"/&gt;
+    &lt;attributedef name="outputclass"/&gt;
+    &lt;subjectdef keyref="imgOutputClassValuesKey"/&gt;
+  &lt;/enumerationdef&gt;</codeblock></note></li>
+          <li class="- topic/li " id="li_hkn_dgk_54b">If you want to filter out (reject) values for certain attributes, bind the attributes
+            to a blank value (as you see for the <codeph class="+ topic/ph pr-d/codeph ">props</codeph> and
+              <codeph class="+ topic/ph pr-d/codeph ">otherprops</codeph> attributes in the <xref class="- topic/xref " format="dita" href="#subject-scheme-map/example_subject_scheme_map_that_defines_custom_va" type="section"><?ditaot usertext?>examples below</xref>). This means that those attributes will not appear
+            in the various places where <xref class="- topic/xref " format="dita" href="#subject-scheme-map/where_the_profiling_attributes_are_available_in" type="section"><?ditaot usertext?>profiling attributes are presented in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></xref>.</li>
+          <li class="- topic/li " id="li_ikn_dgk_54b">Save your <term class="- topic/term ">subject scheme</term> file.</li>
+          <li class="- topic/li " id="li_jkn_dgk_54b">Reference your <term class="- topic/term ">subject scheme</term> in the highest level of map (<xref class="- topic/xref " href="../glossary/root-map_glossentry.dita" keyref="glossentry_root-map" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webhelp-responsive ope" type="glossentry"><?ditaot usertext?><term class="- topic/term ">main DITA map</term></xref>) that will use the set
+            of profiling values and set its type to <codeph class="+ topic/ph pr-d/codeph ">subjectScheme</codeph>. The easiest way
+            to do this is:<ol class="- topic/ol " id="ol_kkn_dgk_54b">
+              <li class="- topic/li " id="li_lkn_dgk_54b">With your <term class="- topic/term ">subject scheme</term> file opened in the editor, go to the
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol> view, right-click the <term class="- topic/term ">main DITA
+                  map</term>, and select <menucascade class="+ topic/ph ui-d/menucascade ">
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Append Child</uicontrol>
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Reference to the currently edited file</uicontrol>
+                </menucascade>.</li>
+              <li class="- topic/li " id="li_mkn_dgk_54b">In the <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Topic Reference</uicontrol> dialog box, go to the
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Attributes</uicontrol> tab and in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Type</uicontrol>
+                field, enter or select <b class="+ topic/ph hi-d/b ">subjectScheme</b>.</li>
+              <li class="- topic/li " id="li_nkn_dgk_54b">Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert and Close</uicontrol> button and save your main DITA
+                map.</li>
+            </ol></li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="using_a_subject_scheme_in_conjuction_with_a_ditav">
+      <title class="- topic/title ">Using a Subject Scheme in Conjunction with a DITAVAL File</title>
+      <p class="- topic/p " id="p_okn_dgk_54b">You can use a subject scheme to customize a hierarchy of profiling attribute values and
+        then use it in conjunction with a <xref class="- topic/xref " href="dita-ditaval-file.dita#dita-ditaval-file" type="topic"><?ditaot usertext?>DITAVAL file to filter or flag</xref> the entire tree of values. For example, suppose one
+        of the values for the <codeph class="+ topic/ph pr-d/codeph ">audience</codeph> attribute in a hierarchical subject scheme
+        is <codeph class="+ topic/ph pr-d/codeph ">surgeon</codeph> and it has two subordinate values of
+          <codeph class="+ topic/ph pr-d/codeph ">neuro-surgeon</codeph> and <codeph class="+ topic/ph pr-d/codeph ">plastic-surgeon</codeph> (see the <xref class="- topic/xref " format="dita" href="#subject-scheme-map/example_subject_scheme_map_that_defines_custom_va" type="section"><?ditaot usertext?>examples below</xref>). You could create a DITAVAL file with the following
+        content:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_pkn_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;val&gt;
+     &lt;prop action="exclude" att="audience" val="surgeon"/&gt;
+&lt;/val&gt;</codeblock></p>
+      <p class="- topic/p " id="p_qkn_dgk_54b">That DITAVAL file could then be used for a <xref class="- topic/xref " href="dita-condition-sets-management.dita#dita-condition-sets-management" type="topic"><?ditaot usertext?>condition
+          set</xref> to filter content in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode or during the
+        transformation stage to <xref class="- topic/xref " href="publish-profiled-text.dita#publish-profiled-text" type="topic"><?ditaot usertext?>filter
+          content in the output</xref> and the <codeph class="+ topic/ph pr-d/codeph ">neuro-surgeon</codeph> and
+          <codeph class="+ topic/ph pr-d/codeph ">plastic-surgeon</codeph> values would be excluded by the filter since the subject
+        scheme defines them as subordinate values of the <codeph class="+ topic/ph pr-d/codeph ">surgeon</codeph> value.</p>
+    </section>
+    <section class="- topic/section " id="example_subject_scheme_map_that_defines_custom_va">
+      <title class="- topic/title ">Example: Subject Scheme Map that Defines Custom Values for the Audience
+        Attribute</title>
+      <p class="- topic/p " id="p_rkn_dgk_54b">This example uses typical audience values for medical personnel
+        (<codeph class="+ topic/ph pr-d/codeph ">therapist</codeph>, <codeph class="+ topic/ph pr-d/codeph ">oncologist</codeph>, <codeph class="+ topic/ph pr-d/codeph ">physicist</codeph>,
+          <codeph class="+ topic/ph pr-d/codeph ">radiologist</codeph>, <codeph class="+ topic/ph pr-d/codeph ">surgeon</codeph>, and so on). The
+          <codeph class="+ topic/ph pr-d/codeph ">audience</codeph> attribute is bound to the <codeph class="+ topic/ph pr-d/codeph ">audienceKey</codeph> value
+        (which defines the tree of values). You can also see that it filters out all possible values
+        for other attributes (<codeph class="+ topic/ph pr-d/codeph ">props</codeph> and <codeph class="+ topic/ph pr-d/codeph ">otherprops</codeph>) so that they
+        won't be available in the various places where <xref class="- topic/xref " format="dita" href="#subject-scheme-map/where_the_profiling_attributes_are_available_in" type="section"><?ditaot usertext?>profiling attributes are presented in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></xref>.</p>
+      <p class="- topic/p " id="author-mode-example"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Example using Author mode controls:</b></u></p>
+      <p class="- topic/p " id="p_skn_dgk_54b">
+        <fig class="- topic/fig " id="fig_tkn_dgk_54b">
+          <title class="- topic/title ">Subject Scheme Author Mode Controls</title>
+          <image class="- topic/image " href="../img/Subject-Scheme-Author-mode.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="text-mode-example"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Example code in Text
+        mode:</b></u><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ukn_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;subjectScheme&gt;
+  &lt;!-- A scheme that defines audience user values --&gt;
+  &lt;subjectdef keys="audienceKey"&gt;
+    &lt;subjectdef keys="therapist"/&gt;
+    &lt;subjectdef keys="oncologist"/&gt;
+    &lt;subjectdef keys="physicist"/&gt;
+    &lt;subjectdef keys="radiologist"/&gt;
+    &lt;subjectdef keys="surgeon"&gt;
+      &lt;subjectdef keys="neuro-surgeon"/&gt;
+      &lt;subjectdef keys="plastic-surgeon"/&gt;
+    &lt;/subjectdef&gt;
+  &lt;/subjectdef&gt;
+  &lt;!-- Binding the audience attribute to the values defined in the key --&gt;
+  &lt;enumerationdef&gt;
+    &lt;attributedef name="audience"/&gt;
+    &lt;subjectdef keyref="audienceKey"/&gt;
+  &lt;/enumerationdef&gt;
+
+  &lt;!--Reject all possible values for other profiling attributes--&gt;
+  &lt;enumerationdef&gt;
+    &lt;attributedef name="props"/&gt;
+    &lt;subjectdef/&gt;
+  &lt;/enumerationdef&gt;
+  &lt;enumerationdef&gt;
+    &lt;attributedef name="otherprops"/&gt;
+    &lt;subjectdef/&gt;
+  &lt;/enumerationdef&gt;
+&lt;/subjectScheme&gt;</codeblock></p>
+    </section>
+    <section class="- topic/section " id="where_the_profiling_attributes_are_available_in">
+      <title class="- topic/title ">Where the Profiling Attributes are Available in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></title>
+      <p class="- topic/p " id="p_vkn_dgk_54b">When you edit a DITA topic in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> or
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> collects all the profiling
+        values from the <xref class="- topic/xref " href="../glossary/subject-scheme-map_glossentry.dita" keyref="glossentry_subject-scheme-map" linking="none" product="author editor authorEclipse editorEclipse" type="glossentry"><?ditaot usertext?><term class="- topic/term ">subject scheme
+          map</term></xref> that is referenced in the map that is currently opened in the <xref class="- topic/xref " href="dita-maps-manager.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol></xref> (or set as
+        the <xref class="- topic/xref " href="root-map.dita" keyref="dita_root-map" type="topic"><?ditaot usertext?><term class="- topic/term ">root map</term></xref>). The values of profiling
+        attributes defined in a <term class="- topic/term ">Subject Scheme Map</term> are available in the following
+        places in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> (regardless of their mapping in the <xref class="- topic/xref " href="preferences-profiling-conditions.dita#preferences-profiling-conditions" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Profiling/Conditional Text</uicontrol> preferences page</xref>):<ul class="- topic/ul " id="ul_wkn_dgk_54b">
+          <li class="- topic/li " id="li_xkn_dgk_54b">The <xref class="- topic/xref " href="dita-edit-properties.dita#dita-edit-properties/profiling_tab" type="section"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Profiling</uicontrol> tab of the <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit Properties</uicontrol>
+              dialog box</xref>.</li>
+          <li class="- topic/li " id="li_ykn_dgk_54b">The <xref class="- topic/xref " href="dita-apply-profiling-attributes.dita#dita-apply-profiling-attributes/edit-profiling-image" type="fig"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Edit Profiling Attribute</uicontrol> dialog box</xref>.</li>
+          <li class="- topic/li " id="li_zkn_dgk_54b">The <xref class="- topic/xref " href="profiling-conditional-text-markers.dita#profiling-conditional-text-markers/anchor1" type="p"><?ditaot usertext?>inline profiling controls in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode</xref>.</li>
+          <li class="- topic/li " id="li_aln_dgk_54b">The proposals for the attribute values in the <xref class="- topic/xref " href="../glossary/content-completion-assistant.dita" keyref="glossentry_content-completion-assistant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Content Completion
+                Assistant</term></xref>.</li>
+        </ul></p>
+    </section>
+    <section class="- topic/section " id="section_odd_wx2_w5b">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_bln_dgk_54b">For more information about using a DITA subject scheme map, watch our
+        video demonstration:</p>
+      <p class="- topic/p " id="p_cln_dgk_54b"><object class="- topic/object " data="https://www.youtube.com/embed/RgkVRg6k6zo" height="250" outputclass="iframe" width="450">
+          <param class="- topic/param " name="allowfullscreen" value="true"/>
+        </object></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dita-profiling-conditional-text.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA Profiling / Conditional Text</linktext></link><link class="- topic/link " format="dita" href="dita-profiling-attribute-groups.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Conditional Profiling Attribute Groups</linktext></link><link class="- topic/link " format="dita" href="dita-ditaval-file.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Filtering Profiling Values with a DITAVAL File</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="dita-ditaval-file.dita#dita-ditaval-file" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Filtering Profiling Values with a DITAVAL File</linktext></link>
+      <link class="- topic/link " format="html" href="https://www.oxygenxml.com/dita/1.3/specs/archSpec/base/subject-scheme-maps-and-usage.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">DITA 1.3 Specifications: Subject Scheme Maps</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

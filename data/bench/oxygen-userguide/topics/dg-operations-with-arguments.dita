@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Task//EN?><?doctype-system task.dtd?><task xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic task/task " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="dg-operations-with-arguments" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Example 2 - Operations with Arguments - Report from Database Operation</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <taskbody class="- topic/body task/taskbody ">
+    <context class="- topic/section task/context ">
+      <p class="- topic/p " id="p_ypb_dgk_54b">In this example, an operation is created that connects to a relational database and
+        executes an SQL statement. The result should be inserted in the edited XML document as a
+        table. To make the operation fully configurable, it will have arguments for the <i class="+ topic/ph hi-d/i ">database
+          connection string</i>, the <i class="+ topic/ph hi-d/i ">user name</i>, the <i class="+ topic/ph hi-d/i ">password</i> and the <i class="+ topic/ph hi-d/i ">SQL
+          expression</i>.</p>
+    </context>
+    <steps class="- topic/ol task/steps " id="procedure-dg-operations-with-arguments">
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Set up a sample project following <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_sdk.html" scope="external"><?ditaot usertext?>this set
+            of instructions</xref>. The <term class="- topic/term ">framework</term> project is
+            <b class="+ topic/ph hi-d/b ">oxygen-sample-framework</b>.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Create the class
+          <codeph class="+ topic/ph pr-d/codeph ">simple.documentation.framework.QueryDatabaseOperation</codeph>. This class must
+          implement the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/AuthorOperation.html" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">ro.sync.ecss.extensions.api.AuthorOperation</i></xref>
+          interface.</cmd>
+        <info class="- topic/itemgroup task/info ">
+          <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_zpb_dgk_54b" outputclass="language-java" xml:space="preserve">
+import ro.sync.ecss.extensions.api.ArgumentDescriptor;
+import ro.sync.ecss.extensions.api.ArgumentsMap;
+import ro.sync.ecss.extensions.api.AuthorAccess;
+import ro.sync.ecss.extensions.api.AuthorOperation;
+import ro.sync.ecss.extensions.api.AuthorOperationException;
+
+public class QueryDatabaseOperation implements AuthorOperation{</codeblock>
+        </info>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Now define the operation's arguments. For each of them, you will use a
+            <codeph class="+ topic/ph pr-d/codeph ">String</codeph> constant representing the argument name:</cmd>
+        <info class="- topic/itemgroup task/info ">
+          <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_aqb_dgk_54b" outputclass="language-java" xml:space="preserve">private static final String ARG_JDBC_DRIVER ="jdbc_driver";
+private static final String ARG_USER ="user";
+private static final String ARG_PASSWORD ="password";
+private static final String ARG_SQL ="sql";
+private static final String ARG_CONNECTION ="connection";</codeblock>
+        </info>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">You must describe the argument name and type. To do this, implement the
+            <codeph class="+ topic/ph pr-d/codeph ">getArguments</codeph> method that will return an array of argument
+          descriptors:</cmd>
+        <info class="- topic/itemgroup task/info ">
+          <p class="- topic/p " id="p_bqb_dgk_54b">
+            <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_cqb_dgk_54b" outputclass="language-java" xml:space="preserve">public ArgumentDescriptor[] getArguments() {
+  ArgumentDescriptor args[] = new ArgumentDescriptor[] {
+    new ArgumentDescriptor(
+      ARG_JDBC_DRIVER,
+      ArgumentDescriptor.TYPE_STRING,
+      "The name of the Java class that is the JDBC driver."),
+    new ArgumentDescriptor(
+      ARG_CONNECTION,
+      ArgumentDescriptor.TYPE_STRING,
+      "The database URL connection string."),
+    new ArgumentDescriptor(
+      ARG_USER,
+      ArgumentDescriptor.TYPE_STRING,
+      "The name of the database user."),
+    new ArgumentDescriptor(
+      ARG_PASSWORD,
+      ArgumentDescriptor.TYPE_STRING,
+      "The database password."),
+   new ArgumentDescriptor(
+     ARG_SQL,
+     ArgumentDescriptor.TYPE_STRING,
+     "The SQL statement to be executed.")
+  };
+  return args;
+}</codeblock>
+          </p>
+          <p class="- topic/p " id="p_dqb_dgk_54b">These names, types and descriptions will be listed in the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Arguments</uicontrol> table when the operation is configured.</p>
+        </info>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">When the operation is invoked, the implementation of the <codeph class="+ topic/ph pr-d/codeph ">doOperation</codeph>
+          method extracts the arguments, forwards them to the method that connects to the database
+          and generates the XML fragment. The XML fragment is then inserted at the cursor
+          position.</cmd>
+        <info class="- topic/itemgroup task/info ">
+          <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_eqb_dgk_54b" outputclass="language-java" xml:space="preserve">public void doOperation(AuthorAccess authorAccess, ArgumentsMap map)
+  throws IllegalArgumentException, AuthorOperationException {
+
+  // Collects the arguments.
+  String jdbcDriver = (String)map.getArgumentValue(ARG_JDBC_DRIVER);
+  String connection = (String)map.getArgumentValue(ARG_CONNECTION);
+  String user = (String)map.getArgumentValue(ARG_USER);
+  String password = (String)map.getArgumentValue(ARG_PASSWORD);
+  String sql = (String)map.getArgumentValue(ARG_SQL);
+
+  int caretPosition = authorAccess.getCaretOffset();
+  try {
+    authorAccess.getDocumentController().insertXMLFragment(
+      getFragment(jdbcDriver, connection, user, password, sql), caretPosition);
+  } catch (SQLException e) {
+    throw new AuthorOperationException(
+      "The operation failed due to the following database error: " 
+      + e.getMessage(), e);
+  } catch (ClassNotFoundException e) {
+    throw new AuthorOperationException(
+      "The JDBC database driver was not found. Tried to load ' " 
+      + jdbcDriver + "'", e);
+  }
+}</codeblock>
+        </info>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">The <codeph class="+ topic/ph pr-d/codeph ">getFragment</codeph> method loads the JDBC driver, connects to the database
+          and extracts the data. The result is a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">table</xmlelement> element from the
+            <codeph class="+ topic/ph pr-d/codeph ">http://www.oxygenxml.com/sample/documentation</codeph> namespace. The
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">header</xmlelement> element contains the names of the SQL columns. All the
+          text from the XML fragment is escaped. This means that the '&lt;' and '&amp;' characters
+          are replaced with the '&amp;lt;' and '&amp;amp;' character entities to ensure that the
+          fragment is well-formed.</cmd>
+        <info class="- topic/itemgroup task/info ">
+          <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_fqb_dgk_54b" outputclass="language-java" xml:space="preserve">private String getFragment(String jdbcDriver, String connectionURL, String user,
+  String password, String sql) throws SQLException, ClassNotFoundException {
+
+      Properties pr = new Properties();
+      pr.put("characterEncoding", "UTF8");
+      pr.put("useUnicode", "TRUE");
+      pr.put("user", user);
+      pr.put("password", password);
+        
+      // Loads the database driver.
+      Class.forName(jdbcDriver);        
+      // Opens the connection
+      Connection connection = DriverManager.getConnection(connectionURL, pr);
+      java.sql.Statement statement = connection.createStatement();
+      ResultSet resultSet = statement.executeQuery(sql);
+        
+      StringBuffer fragmentBuffer = new StringBuffer();
+      fragmentBuffer.append(
+        "&lt;table xmlns=" + 
+        "'http://www.oxygenxml.com/sample/documentation'&gt;");
+        
+      //
+      // Creates the table header.
+      //
+      fragmentBuffer.append("&lt;header&gt;");
+      ResultSetMetaData metaData = resultSet.getMetaData();
+      int columnCount = metaData.getColumnCount();
+      for (int i = 1; i &lt;= columnCount; i++) {
+          fragmentBuffer.append("&lt;td&gt;");
+          fragmentBuffer.append(xmlEscape(metaData.getColumnName(i)));
+          fragmentBuffer.append("&lt;/td&gt;");
+      }
+      fragmentBuffer.append("&lt;/header&gt;");
+        
+      //
+      // Creates the table content.
+      //
+      while (resultSet.next()) {
+          fragmentBuffer.append("&lt;tr&gt;");
+          for (int i = 1; i &lt;= columnCount; i++) {
+              fragmentBuffer.append("&lt;td&gt;");
+              fragmentBuffer.append(xmlEscape(resultSet.getObject(i)));
+              fragmentBuffer.append("&lt;/td&gt;");
+          }
+          fragmentBuffer.append("&lt;/tr&gt;");
+      }
+      
+      fragmentBuffer.append("&lt;/table&gt;");
+      
+      // Cleanup
+      resultSet.close();
+      statement.close();
+      connection.close();
+      return fragmentBuffer.toString();        
+}</codeblock>
+          <note class="- topic/note " id="note_gqb_dgk_54b">The complete source code for <term class="- topic/term ">framework</term> customization
+      examples can be found in the <b class="+ topic/ph hi-d/b ">oxygen-sample-framework</b> module of the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_sdk.html" scope="external"><?ditaot usertext?>Oxygen
+        SDK</xref>, available as a Maven archetype <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/developer.html" scope="external"><?ditaot usertext?>on the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> website</xref>. </note>
+        </info>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Package the compiled class into a <xref class="- topic/xref " href="../glossary/jar.dita" keyref="glossentry_jar" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse waCustom fusion fusion-cloud chemistry json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">JAR</term></xref>
+          file.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Copy the <term class="- topic/term ">JAR</term> file and the JDBC driver files into your custom
+            <term class="- topic/term ">framework</term> directory (<filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>\frameworks\[CUSTOM_FRAMEWORK_DIR]</filepath>).</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Add the <term class="- topic/term ">JARS</term> to the class path. To do this, open the <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences-document-type-association.dita" keyref="options_document-type-associations" product="author developer editor json" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type
+            Association</uicontrol> preferences page</xref></ph>, select
+            <b class="+ topic/ph hi-d/b ">SDF</b> and click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit</uicontrol> button. Select the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Classpath</uicontrol> tab in the lower part of the <xref class="- topic/xref " href="the-document-type-dialog.dita#the-document-type-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document
+              Type</uicontrol> configuration dialog box</xref> and click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Add16.png" id="image_en2_lt4_5r" placement="inline"/>Add</uicontrol> button. In the
+          displayed dialog box, enter the location of the <term class="- topic/term ">JAR</term> file, relative to the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+          <filepath class="+ topic/ph sw-d/filepath ">frameworks</filepath> folder.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Go to the <uicontrol class="+ topic/ph ui-d/uicontrol ">Actions</uicontrol> subtab. The action properties are:</cmd>
+        <info class="- topic/itemgroup task/info ">
+          <ul class="- topic/ul " id="ul_hqb_dgk_54b">
+            <li class="- topic/li " id="li_iqb_dgk_54b">Set <b class="+ topic/ph hi-d/b ">ID</b> to <b class="+ topic/ph hi-d/b ">clients_report</b>.</li>
+            <li class="- topic/li " id="li_jqb_dgk_54b">Set <b class="+ topic/ph hi-d/b ">Name</b> to <b class="+ topic/ph hi-d/b ">Clients Report</b>.</li>
+            <li class="- topic/li " id="li_kqb_dgk_54b">Set <b class="+ topic/ph hi-d/b ">Menu access key</b> to letter <b class="+ topic/ph hi-d/b ">r</b>.</li>
+            <li class="- topic/li " id="li_lqb_dgk_54b">Set <b class="+ topic/ph hi-d/b ">Description</b> to <b class="+ topic/ph hi-d/b ">Connects to the database and collects the list of
+                clients</b>.</li>
+            <li class="- topic/li " id="li_mqb_dgk_54b">Set <b class="+ topic/ph hi-d/b ">Toolbar icon</b> to <b class="+ topic/ph hi-d/b ">${framework}/TableDB20.png</b> (the
+                <filepath class="+ topic/ph sw-d/filepath ">TableDB20.png</filepath> icon is stored in the
+                <filepath class="+ topic/ph sw-d/filepath ">frameworks/sdf</filepath> folder).</li>
+            <li class="- topic/li " id="li_nqb_dgk_54b">Leave empty the <b class="+ topic/ph hi-d/b ">Menu icon</b>.</li>
+            <li class="- topic/li " id="li_oqb_dgk_54b">Set <b class="+ topic/ph hi-d/b ">shortcut key</b> to <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut " id="ctrl_shift_c_shortcut">Ctrl + Shift
+                    + C (Command + Shift + C on macOS)</shortcut></uicontrol>.</li>
+          </ul>
+        </info>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">The action will work only if the current element is a <b class="+ topic/ph hi-d/b ">section</b>. Set up the
+          operation as follows:</cmd>
+        <info class="- topic/itemgroup task/info ">
+          <ul class="- topic/ul " id="ul_pqb_dgk_54b">
+            <li class="- topic/li " id="li_qqb_dgk_54b">Set <b class="+ topic/ph hi-d/b ">XPath expression</b>
+              to:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rqb_dgk_54b" outputclass="language-ini" xml:space="preserve">local-name()='section'</codeblock></li>
+            <li class="- topic/li " id="li_sqb_dgk_54b">
+              <p class="- topic/p " id="p_tqb_dgk_54b">Use the Java operation defined earlier to set the <b class="+ topic/ph hi-d/b ">Invoke
+                  operation</b> field. Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Choose</uicontrol> button, then select
+                  <codeph class="+ topic/ph pr-d/codeph ">simple.documentation.framework.QueryDatabaseOperation</codeph>. Once
+                selected, the list of arguments is displayed. In the figure below the first
+                argument, <i class="+ topic/ph hi-d/i ">jdbc_driver</i>, represents the class name of the MySQL JDBC driver.
+                The connection string has the URL syntax:
+                  <i class="+ topic/ph hi-d/i ">jdbc://&lt;database_host&gt;:&lt;database_port&gt;/&lt;database_name&gt;</i>.</p>
+              <p class="- topic/p " id="p_uqb_dgk_54b">The SQL expression used in the example follows, but it can be any valid SELECT
+                expression that can be applied to the
+                database:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_vqb_dgk_54b" outputclass="language-sql" xml:space="preserve">SELECT userID, email FROM users</codeblock></p>
+            </li>
+          </ul>
+        </info>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Add the action to the toolbar, using the <uicontrol class="+ topic/ph ui-d/uicontrol ">Toolbar</uicontrol> panel.</cmd>
+        <info class="- topic/itemgroup task/info ">
+          <p class="- topic/p " id="p_wqb_dgk_54b">
+            <fig class="- topic/fig " id="fig_xqb_dgk_54b">
+              <title class="- topic/title ">Java Operation Arguments Setup</title>
+              <image class="- topic/image " href="../img/sa_dg_operation_arguments_setup.png" placement="inline"/>
+            </fig>
+          </p>
+        </info>
+      </step>
+    </steps>
+    <result class="- topic/section task/result ">
+      <p class="- topic/p " id="p_yqb_dgk_54b">To test the action, open or create an XML file and place the cursor at a valid location.
+        Then click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/TableDB20.png" id="image_vfk_kkz_tr" placement="inline"/>Create
+          Report</uicontrol> button from the toolbar. You can see below the toolbar with the action
+        button and sample table inserted by the <uicontrol class="+ topic/ph ui-d/uicontrol ">Clients Report</uicontrol> action.</p>
+      <p class="- topic/p " id="p_zqb_dgk_54b">
+        <fig class="- topic/fig " id="fig_arb_dgk_54b">
+          <title class="- topic/title ">Table Content Extracted from the Database</title>
+          <image class="- topic/image " href="../img/dg_database_operation_result.png" placement="inline"/>
+        </fig>
+      </p>
+    </result>
+  </taskbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-java-api.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing Author Operations</linktext></link><link class="- topic/link " format="dita" href="dg-step-by-step-example.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Example 1 - Simple Use of a Dialog Box from an Author Mode Operation</linktext></link></linkpool></related-links></task>

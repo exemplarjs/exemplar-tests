@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="debug-xwatch-view" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">XPath Watch (XWatch) View</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Debugging XSLT<indexterm class="- topic/indexterm ">Information views<indexterm class="- topic/indexterm ">XPath Watch
+            view</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XSLT Debugger perspective<indexterm class="- topic/indexterm ">Information views<indexterm class="- topic/indexterm ">XPath Watch
+              view</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Debugging XQuery<indexterm class="- topic/indexterm ">Information views<indexterm class="- topic/indexterm ">XPath Watch
+              view</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XQuery Debugger perspective<indexterm class="- topic/indexterm ">Information views<indexterm class="- topic/indexterm ">XPath Watch
+              view</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_igz_cgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">XWatch</uicontrol> view shows XPath expressions evaluated during the debugging
+      process. <ph class="- topic/ph ">If the view is not displayed, it can be opened by selecting it from the <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Window</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Show View</uicontrol>
+        </menucascade> menu.</ph></p>
+    <p class="- topic/p " id="p_jgz_cgk_54b">Expressions are evaluated dynamically as the processor changes its source context. When you
+      type an XPath expression in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Expression</uicontrol> column, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> supports you with syntax highlight and <xref class="- topic/xref " format="dita" href="content-completion-xpath-expressions.dita#content-completion-xpath-expressions" type="topic"><?ditaot usertext?>content completion assistance</xref>.</p>
+    <p class="- topic/p " id="p_kgz_cgk_54b">
+      <fig class="- topic/fig " id="the-xpath-watch-view-oxygen" product="editor developer">
+        <title class="- topic/title ">XPath Watch View</title>
+        <image class="- topic/image " href="../img/sa_xwatch_view.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_lgz_cgk_54b">
+      
+    </p>
+    <table class="- topic/table " colsep="1" frame="all" id="table-debug-XWatch-details" rowsep="1">
+      <title class="- topic/title ">XWatch columns</title>
+      <tgroup class="- topic/tgroup " cols="2">
+        <colspec class="- topic/colspec " colname="col1" colnum="1"/><colspec class="- topic/colspec " colname="col2" colnum="2"/><thead class="- topic/thead ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="1">Column</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="1">Description</entry>
+          </row>
+        </thead>
+        <tbody class="- topic/tbody ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2">Expression</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2">XPath expression to be evaluated (XPath 1.0 or 2.0 / 3.0 compliant).</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="3">Value</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3">Result of XPath expression evaluation. Value has a type (see <xref class="- topic/xref " href="debug-variables-view.dita#debug-variables-view/possible-values" type="ul"><?ditaot usertext?>the possible
+                values</xref> in the <xref class="- topic/xref " href="debug-variables-view.dita" type="topic"><?ditaot gentext?>Variables View</xref>) section. For <i class="+ topic/ph hi-d/i ">Node
+                Set</i> results, the number of nodes in the set is shown in parenthesis.</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+    <note class="- topic/note " id="note_mgz_cgk_54b" type="important"> Notes about working with the <uicontrol class="+ topic/ph ui-d/uicontrol ">XWatch</uicontrol> view:<ul class="- topic/ul " id="ul_ngz_cgk_54b">
+        <li class="- topic/li " id="li_ogz_cgk_54b">Expressions that reference variable names are not evaluated.</li>
+        <li class="- topic/li " id="li_pgz_cgk_54b">The expression list is not deleted at the end of the transformation (it is preserved
+          between debugging sessions).</li>
+        <li class="- topic/li " id="li_qgz_cgk_54b">To insert a new expression, click the first empty line of the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Expression</uicontrol> column and start typing. <ph class="- topic/ph " product="developer editor">As an alternative, right-click and select the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Add</uicontrol> action. Press
+              <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Enter</shortcut></uicontrol> on the cell to add and
+            evaluate.</ph></li>
+        <li class="- topic/li " id="li_rgz_cgk_54b">To delete an expression, click its <uicontrol class="+ topic/ph ui-d/uicontrol ">Expression</uicontrol> column and delete
+          its content. <ph class="- topic/ph " product="developer editor">As an alternative, right-click and select the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Remove</uicontrol> action. Press
+              <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Enter</shortcut></uicontrol> on the cell to commit
+          changes.</ph></li>
+        <li class="- topic/li " id="li_sgz_cgk_54b">If the expression result type is a <i class="+ topic/ph hi-d/i ">Node Set</i>, click it
+            (<uicontrol class="+ topic/ph ui-d/uicontrol ">Value</uicontrol> column) and its value is displayed in the <xref class="- topic/xref " href="debug-node-set-view.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Nodes/Values Set</uicontrol>
+          view</xref>.</li>
+        <li class="- topic/li " id="li_tgz_cgk_54b"><ph class="- topic/ph " product="developer editor">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Copy</uicontrol>,
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Add</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Remove</uicontrol> and <uicontrol class="+ topic/ph ui-d/uicontrol ">Remove
+              All</uicontrol> actions are available in every row's contextual menu.</ph></li>
+      </ul></note>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="debug-info-view.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Debugging Information Views</linktext></link><link class="- topic/link " format="dita" href="debug-context-node-view.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Context View</linktext></link><link class="- topic/link " format="dita" href="debug-messages-view.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Messages View</linktext></link></linkpool></related-links></topic>

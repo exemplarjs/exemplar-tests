@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-create-custom-actions" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Creating and Customizing Author Mode Actions for a Framework</title>
+  <titlealts class="- topic/titlealts ">
+    <navtitle class="- topic/navtitle ">Actions</navtitle>
+  </titlealts><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_bc1_dgk_54b">There are several possibilities for creating new <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode
+        actions:<ul class="- topic/ul " id="ul_zwn_mnf_jlb">
+        <li class="- topic/li " id="li_cc1_dgk_54b">You can create new actions for a framework or edit existing ones using the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Actions</uicontrol> subtab of the <xref class="- topic/xref " href="the-document-type-dialog.dita#the-document-type-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document
+              Type</uicontrol> configuration dialog box</xref>. In this case, the actions are stored
+          internally in the <i class="+ topic/ph hi-d/i ">*.framework</i> file.</li>
+        <li class="- topic/li " id="li_dc1_dgk_54b">You can export existing actions from the <xref class="- topic/xref " href="the-document-type-dialog.dita#the-document-type-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document
+              Type</uicontrol> configuration dialog box</xref> into individual XML files or use a
+          built-in template to create a new XML file that defines a single action. In this case, the
+          actions are stored externally as separate XML files. The benefits of using this approach
+          are explained in the <xref class="- topic/xref " format="dita" href="#dg-create-custom-actions/section_2" type="section"><?ditaot gentext?>Creating or Editing Actions Using an Individual XML File for Each Action</xref> section below.</li>
+      </ul></p>
+    <section class="- topic/section " id="section_q5l_h4f_jlb">
+      <title class="- topic/title ">Creating or Editing Actions Using the Document Type Configuration Dialog Box</title>
+      <p class="- topic/p " id="p_ec1_dgk_54b">To add or configure <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode actions for a <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref> (document type) using the
+          <xref class="- topic/xref " href="the-document-type-dialog.dita#the-document-type-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document
+            Type</uicontrol> configuration dialog box</xref>, follow this procedure:<ol class="- topic/ol " id="procedure-dg-author-settings">
+          <li class="- topic/li " id="li_fc1_dgk_54b"><ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>Open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph>, go to
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Document Types Association</uicontrol>, and select the
+              <term class="- topic/term ">framework</term>.</li>
+          <li class="- topic/li " id="li_gc1_dgk_54b">Select your framework and click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit</uicontrol> button<ph class="- topic/ph " product="author editor authorEclipse editorEclipse"> (or you can use the
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Duplicate</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">Extend</uicontrol> button to <xref class="- topic/xref " href="framework-customization-extending.dita" type="topic"><?ditaot usertext?>create an extension of the
+                framework</xref>)</ph>.</li>
+          <li class="- topic/li " id="li_hc1_dgk_54b">In the resulting <xref class="- topic/xref " href="the-document-type-dialog.dita#the-document-type-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type</uicontrol> configuration dialog box</xref>, go to the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> tab, then the <uicontrol class="+ topic/ph ui-d/uicontrol ">Actions</uicontrol> subtab. </li>
+          <li class="- topic/li " id="li_ic1_dgk_54b">To create a new action, click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Add16.png" id="image_p55_2t4_5r" placement="inline"/>New</uicontrol> button. To edit an existing action, select
+            the action and click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Wrench16.png" id="image_ltc_3ns_tr" placement="inline"/>Edit</uicontrol> button.<p class="- topic/p " id="p_jc1_dgk_54b"><b class="+ topic/ph hi-d/b ">Step Result:</b> In either
+              case, this opens the <xref class="- topic/xref " href="the-action-dialog.dita#the-action-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Action</uicontrol> configuration dialog box</xref> where you can
+              configure numerous aspects of the action.</p></li>
+          <li class="- topic/li " id="li_kc1_dgk_54b">Once you are finished, click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> several times to exit the
+            configuration dialog box.</li>
+        </ol></p>
+      <p class="- topic/p " id="p_lc1_dgk_54b"><b class="+ topic/ph hi-d/b ">Result:</b> Your changes are stored in the <i class="+ topic/ph hi-d/i ">*.framework</i> file for your particular
+        framework.</p>
+    </section>
+    <section class="- topic/section " id="section_2">
+      <title class="- topic/title ">Creating or Editing Actions Using an Individual XML File for Each Action</title>
+      <p class="- topic/p " id="p_mc1_dgk_54b">It is possible to work with <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode actions outside the <xref class="- topic/xref " href="the-document-type-dialog.dita#the-document-type-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document
+            Type</uicontrol> configuration dialog box</xref> and store them externally from the
+          <i class="+ topic/ph hi-d/i ">*.framework</i> file. You can either export existing actions or use a template to
+        create a new action from scratch. The benefits of using this approach are:<ul class="- topic/ul " id="ul_tbb_fsf_jlb">
+          <li class="- topic/li " id="li_nc1_dgk_54b">You can share, copy, or reuse each individual action across multiple projects or
+            frameworks.</li>
+          <li class="- topic/li " id="li_oc1_dgk_54b">It is easier to develop and test action configurations. After configuring the XML file
+            that defines an action, you can test its functionality by opening a document from your
+            particular framework and invoking the action to see if it works as expected. If you did
+            not get the desired result, you can simply repeat the process until you are happy with
+            the result without having to navigate through the framework configuration dialog
+            box.</li>
+        </ul></p>
+      <p class="- topic/p " id="exporting-actions"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Exporting Actions</b></u></p>
+      <p class="- topic/p " id="p_pc1_dgk_54b">To export existing <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode actions into individual XML files,
+        follow this procedure:</p>
+      <p class="- topic/p " id="p_qc1_dgk_54b">
+        <ol class="- topic/ol " id="procedure-dg-author-settings2">
+          <li class="- topic/li " id="li_rc1_dgk_54b"><ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>Open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph>, go to
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Document Types Association</uicontrol>, and select the
+              <term class="- topic/term ">framework</term>.</li>
+          <li class="- topic/li " id="li_sc1_dgk_54b">Select your framework and click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit</uicontrol> button<ph class="- topic/ph " product="author editor authorEclipse editorEclipse"> (or you can use the
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Duplicate</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">Extend</uicontrol> button to <xref class="- topic/xref " href="framework-customization-extending.dita" type="topic"><?ditaot usertext?>create an extension of the
+                framework</xref>)</ph>.</li>
+          <li class="- topic/li " id="li_tc1_dgk_54b">In the resulting <xref class="- topic/xref " href="the-document-type-dialog.dita#the-document-type-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type</uicontrol> configuration dialog box</xref>, go to the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> tab, then the <uicontrol class="+ topic/ph ui-d/uicontrol ">Actions</uicontrol>
+            subtab.</li>
+          <li class="- topic/li " id="li_uc1_dgk_54b"><b class="+ topic/ph hi-d/b ">[Important]</b> Make sure the <xref class="- topic/xref " href="the-document-type-dialog.dita#the-document-type-dialog/storage-definition" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Storage</uicontrol> option</xref> in the top part of the dialog box is
+            set to <uicontrol class="+ topic/ph ui-d/uicontrol ">External</uicontrol> and the external location must be a subdirectory
+            of your current framework directory (see the <xref class="- topic/xref " format="dita" href="#dg-create-custom-actions/section_ht2_3jg_jlb" type="section"><?ditaot usertext?>Notes About the
+              Storage Path section</xref>).</li>
+          <li class="- topic/li " id="li_vc1_dgk_54b">Select the action (or multiple actions) you want to export, right-click, and use the
+                <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Export16.png" id="image_rxx_3lg_jlb" placement="inline"/>Export</uicontrol> action (this action is also located at the bottom of the table of
+                actions).<p class="- topic/p " id="p_wc1_dgk_54b"><b class="+ topic/ph hi-d/b ">Step Result:</b> If you choose to export a single action, a resulting
+              dialog box will allow you to select the destination path for the new XML file that
+              contains the configuration details of the action. If you export multiple actions, they
+              will automatically be saved as individual XML files inside a newly created folder (it
+              will have <b class="+ topic/ph hi-d/b "><i class="+ topic/ph hi-d/i ">_externalAuthorActions</i></b> at the end of the folder name) inside
+              your current framework directory.</p></li>
+          <li class="- topic/li " id="li_xc1_dgk_54b"><b class="+ topic/ph hi-d/b ">[Important]</b> Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> several times to confirm your
+            changes and exit the <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box. The files will not
+            be created until you exit this dialog box.<p class="- topic/p " id="p_yc1_dgk_54b"><b class="+ topic/ph hi-d/b ">Step Result:</b> Each exported action is
+              extracted from the framework configuration file and exported as an individual XML
+              file.</p></li>
+          <li class="- topic/li " id="li_zc1_dgk_54b">To configure and test a particular action, you can open its corresponding XML file in
+              <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, make changes, save the file, then open a document from your
+            framework, test the action and repeat until you get the desired result.<note class="- topic/note " id="note_ad1_dgk_54b">You can add or edit the action files outside of <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, but you will need to restart the application each time to reload the
+        changes.</note></li>
+        </ol>
+      </p>
+      <p class="- topic/p " id="p_bd1_dgk_54b"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Creating New Actions</b></u></p>
+      <p class="- topic/p " id="p_cd1_dgk_54b">To create a new <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode action outside the framework
+        configuration dialog box, follow these steps:<ol class="- topic/ol " id="ol_vrl_p5f_jlb">
+          <li class="- topic/li " id="li_dd1_dgk_54b">Open the <xref class="- topic/xref " href="new-dialog-sa.dita#new-dialog-sa" product="author editor" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> document wizard</xref>, search for a template called <uicontrol class="+ topic/ph ui-d/uicontrol ">Author Action</uicontrol>, and
+            choose a storage path and file name. Remember that ultimately, it must be saved in a
+            subdirectory of your particular framework directory (see the <xref class="- topic/xref " format="dita" href="#dg-create-custom-actions/section_ht2_3jg_jlb" type="section"><?ditaot usertext?>Notes About the
+              Storage Path section</xref>). Complete the creation process.<p class="- topic/p " id="p_ed1_dgk_54b"><b class="+ topic/ph hi-d/b ">Step Result:</b> The
+              resulting XML file contains some hints and it is an example of an action configuration
+              that will insert a new paragraph.</p></li>
+          <li class="- topic/li " id="li_fd1_dgk_54b">
+            <p class="- topic/p " id="p_gd1_dgk_54b">Configure the action as needed and save your changes.</p>
+            <note class="- topic/note " id="note_hd1_dgk_54b">You can use XInclude to reuse different fragments (such as XPath expressions or
+              configured operations between actions).<p class="- topic/p " id="p_id1_dgk_54b"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Example: Reusing and XPath
+                    Expression</b></u></p><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jd1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;a:operations&gt;
+    &lt;a:operation id="InsertFragmentOperation"&gt;
+      &lt;a:xpathCondition&gt;
+        &lt;xi:include href="expression.txt" 
+            xmlns:xi="http://www.w3.org/2001/XInclude" parse="text"/&gt;
+        &lt;/a:xpathCondition&gt;
+      &lt;a:arguments&gt;
+        &lt;a:argument name="insertLocation"&gt;
+            &lt;xi:include href="expression.txt" 
+                xmlns:xi="http://www.w3.org/2001/XInclude" parse="text"/&gt;
+            &lt;/a:argument&gt;
+      &lt;/a:arguments&gt;
+    &lt;/a:operation&gt;
+  &lt;/a:operations&gt;</codeblock><p class="- topic/p " id="p_kd1_dgk_54b">Where the content of the
+                  <filepath class="+ topic/ph sw-d/filepath ">expression.txt</filepath> file is
+                    <codeph class="+ topic/ph pr-d/codeph ">self::para</codeph>.</p><p class="- topic/p " id="p_ld1_dgk_54b"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Example: Reusing an Entire
+                    Operation</b></u><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_md1_dgk_54b" outputclass="language-xml" xml:space="preserve">  &lt;a:operations xmlns:a="http://www.oxygenxml.com/ns/author/external-action"&gt;
+      &lt;xi:include href="operation.xml"
+          xpointer="element(/1/1)" xmlns:xi="http://www.w3.org/2001/XInclude" /&gt;
+  &lt;/a:operations&gt;</codeblock></p><p class="- topic/p " id="p_nd1_dgk_54b">Where the content of
+                  <filepath class="+ topic/ph sw-d/filepath ">operation.xml</filepath>
+                is:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_od1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;a:operations xmlns:a="http://www.oxygenxml.com/ns/author/external-action"&gt;
+    &lt;a:operation id="ToggleSurroundWithElementOperation"&gt;
+        &lt;a:xpathCondition&gt;ancestor-or-self::p&lt;/a:xpathCondition&gt;
+        &lt;a:arguments&gt;
+            &lt;a:argument name="element"&gt;&lt;i/&gt;&lt;/a:argument&gt;
+        &lt;/a:arguments&gt;
+    &lt;/a:operation&gt;
+&lt;/a:operations&gt;</codeblock></p></note>
+            <p class="- topic/p " id="p_pd1_dgk_54b"><b class="+ topic/ph hi-d/b ">Step Result:</b> At this point, the action has been created but it needs to be
+              added to the UI (in a toolbar or menu).</p>
+          </li>
+          <li class="- topic/li " id="li_qd1_dgk_54b">Add the new action to a UI component. For example, to add it in a toolbar, open the
+              <xref class="- topic/xref " href="the-document-type-dialog.dita#the-document-type-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type</uicontrol> configuration dialog box</xref>, go to the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> tab, then the <xref class="- topic/xref " href="the-toolbar-tab.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Toolbar</uicontrol> subtab</xref>, and add the action. </li>
+          <li class="- topic/li " id="li_rd1_dgk_54b">To test the action, you can open a document from your framework and test the action.
+            If you don't get the desired result, open the action file, make changes, then test them
+            again. Repeat until you get the desired result.<note class="- topic/note " id="note_sd1_dgk_54b">You can add or edit the action files outside of <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, but you will need to restart the application each time to reload the
+        changes.</note></li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="section_ht2_3jg_jlb">
+      <title class="- topic/title ">Notes About the Storage Path</title>
+      <p class="- topic/p " id="p_td1_dgk_54b">As mentioned above, it is imperative that the action configuration files be stored in a
+        specific subdirectory of your particular framework directory. </p>
+      <p class="- topic/p " id="p_ud1_dgk_54b">There are two possible naming conventions for this subdirectory:</p>
+      <p class="- topic/p " id="p_vd1_dgk_54b">
+        <ul class="- topic/ul " id="ul_d4d_pcg_jlb">
+          <li class="- topic/li " id="li_wd1_dgk_54b"><b class="+ topic/ph hi-d/b "><i class="+ topic/ph hi-d/i ">{framework_directory}</i>/externalAuthorActions</b> - If there are multiple
+            framework subdirectories inside <i class="+ topic/ph hi-d/i ">{framework_directory}</i>, using this path structure
+            will make the actions available to all of them.</li>
+          <li class="- topic/li " id="li_xd1_dgk_54b"><b class="+ topic/ph hi-d/b "><i class="+ topic/ph hi-d/i ">{framework_directory}</i>/<i class="+ topic/ph hi-d/i ">{framework_file_name}</i>_externalAuthorActions</b>
+            - Using this path structure will make the actions only available in the framework stored
+            inside the  <filepath class="+ topic/ph sw-d/filepath ">{framework_file_name}.framework</filepath> file.<note class="- topic/note " id="note_yd1_dgk_54b">When <xref class="- topic/xref " format="dita" href="#dg-create-custom-actions/exporting-actions" type="p"><?ditaot usertext?>exporting actions
+                from the UI</xref>, this is the directory structure that is used.</note></li>
+        </ul>
+      </p>
+    </section>
+    <section class="- topic/section " id="section_lsn_bkg_jlb">
+      <title class="- topic/title ">Action Configuration Tips</title>
+      <ul class="- topic/ul " id="ul_mgv_fkg_jlb">
+        <li class="- topic/li " id="li_zd1_dgk_54b">If an action is configured to insert a fragment that contains entities, you need to wrap
+          it in <codeph class="+ topic/ph pr-d/codeph ">CDATA</codeph> markup.</li>
+        <li class="- topic/li " id="li_a21_dgk_54b">For a list of default operation, see <xref class="- topic/xref " href="dg-default-author-operations.dita" type="topic"><?ditaot gentext?>Built-in Author Mode Operations</xref>.</li>
+      </ul>
+    </section>
+    <section class="- topic/section " id="section_v54_rr5_ypb">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_w54_rr5_ypb">For more information about customizing <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol>
+        mode actions, see the following resources:<ul class="- topic/ul " id="ul_abq_dt5_ypb">
+          <li class="- topic/li " id="li_ug3_4t5_ypb">Webinar: <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/events/2020/webinar_improving_the_oxygen_authoring_experience_through_custom_actions.html" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Improving the Authoring Experience Through Custom
+                Actions</b></xref>.</li>
+          <li class="- topic/li " id="li_bbq_dt5_ypb">Webinar: <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/events/2021/webinar_working_with_dita_in_oxygen_customizing_the_editing_experience.html" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Working with DITA in Oxygen - Customizing the
+                Editing Experience</b></xref>.</li>
+        </ul></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-configuring-author-from-framework.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing the Author Mode Editing Experience for a Framework</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="dg-default-author-operations.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Built-in Author Mode Operations</linktext></link><link class="- topic/link " format="dita" href="dg-insert-section-action.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="child" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Example: Configuring the Insert Section Action for a Framework</linktext></link><link class="- topic/link " format="dita" href="dg-insert-table-action.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="child" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Example: Configuring the Insert Table Action for a Framework</linktext></link><link class="- topic/link " format="dita" href="adding-retina-hidpi-images-framework.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Using Retina/HiDPI Icons for the Actions from a Framework</linktext></link></linkpool></linkpool>
+      <link class="- topic/link " href="the-actions-sub-tab.dita" type="topic"><?ditaot usertext?><linktext class="- topic/linktext ">Framework Configuration Dialog Box: Actions Subtab</linktext></link>
+  </related-links>
+</topic>

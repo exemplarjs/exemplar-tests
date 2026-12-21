@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="final-words-merge" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Additional Notes About the Merge Operation</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <section class="- topic/section " id="subtree_merges">
+      <title class="- topic/title "><i class="+ topic/ph hi-d/i ">Sub-tree Merges</i></title>
+      <p class="- topic/p " id="p_yq3_dgk_54b">It is recommended to perform a merge on the whole working copy (select its root directory
+        when triggering the operation) to avoid <i class="+ topic/ph hi-d/i ">sub-tree mergeinfo</i>. <i class="+ topic/ph hi-d/i ">Sub-tree mergeinfo</i>
+        is the <i class="+ topic/ph hi-d/i ">mergeinfo</i> recorded to describe a <i class="+ topic/ph hi-d/i ">sub-tree merge</i>. That is, a merge done
+        directly to a child of a branch root that might be needed in certain situations. There is
+        nothing special about <i class="+ topic/ph hi-d/i ">sub-tree merges</i> or <i class="+ topic/ph hi-d/i ">sub-tree mergeinfo</i> except that the
+        complete record of merges to a branch may not be contained solely in the <i class="+ topic/ph hi-d/i ">mergeinfo</i> on
+        the branch root and you may have to look to any <i class="+ topic/ph hi-d/i ">sub-tree mergeinfo</i> to get a full
+        accounting. Fortunately, Subversion does this for you and rarely will you need to look for
+        it.</p>
+    </section>
+    <section class="- topic/section " id="merge-from-foreign-repositories">
+      <title class="- topic/title ">Merging from Foreign Repositories</title>
+      <p class="- topic/p " id="p_zq3_dgk_54b">Subversion supports merging from foreign repositories. While all merge source URLs must
+        point to the same repository, the merge target (from the working copy) may come from a
+        different repository than the source. However, copies made in the merge source will be
+        transformed into plain additions in the merge target. Also, <i class="+ topic/ph hi-d/i ">merge-tracking</i> is not
+        supported for merges from foreign repositories.<note class="- topic/note " id="note_ar3_dgk_54b">When performing merges from
+          repositories other than the one corresponding to the target item (from the working copy),
+          the <xref class="- topic/xref " href="merge-options.dita#merge-options/ignore-ancestry-disable-merge" type="li"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Ignore ancestry / Disable merge tracking</uicontrol> option</xref> in the
+            <xref class="- topic/xref " href="merge-options.dita#merge-options" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Merge
+              Options</uicontrol> wizard page</xref> will be selected automatically (and you cannot
+          change this).</note></p>
+    </section>
+    <section class="- topic/section " id="general_merge_recommendations">
+      <title class="- topic/title ">General Merge Recommendations</title>
+      <p class="- topic/p " id="p_br3_dgk_54b">As a recommendation, you should only merge into clean working copies that <b class="+ topic/ph hi-d/b ">do not</b>
+        contain any of the following:<ul class="- topic/ul " id="ul_zgl_hpm_34">
+          <li class="- topic/li " id="li_cr3_dgk_54b">Modifications.</li>
+          <li class="- topic/li " id="li_dr3_dgk_54b">Sparse directories (all directories must be of depth <i class="+ topic/ph hi-d/i ">infinity</i>).</li>
+          <li class="- topic/li " id="li_er3_dgk_54b">Switched items.</li>
+        </ul><note class="- topic/note " id="note_fr3_dgk_54b" type="important">This recommendation becomes mandatory when performing a <xref class="- topic/xref " href="merge-branch.dita#merge-branch/reintegrate-merge-prereq" type="prereq"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">reintegrate
+              merge</i></xref> operation. Also, trying to merge to mixed-revision working copies
+          will fail in all types of merge operations.</note>
+      </p>
+    </section>
+    <p class="- topic/p " id="p_gr3_dgk_54b">
+      <note class="- topic/note " id="note_hr3_dgk_54b" type="remember">The merge result is only in your local working copy and needs to be
+        committed to the repository for it to be available to others.</note>
+    </p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="merge-branches.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Merging</linktext></link><link class="- topic/link " format="dita" href="resolve-merge-conflicts.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Resolving Merge Conflicts</linktext></link></linkpool></related-links></topic>

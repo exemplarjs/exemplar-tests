@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="how_to_cms_auth">
+  <title>Implementing a CMS Authentication Mechanism</title>
+  <prolog>
+    <metadata>
+      <keywords>
+        <indexterm>Implementing CMS authentication mechanism</indexterm>
+      </keywords>
+    </metadata>
+  </prolog>
+  <body>
+    <p id="p_uwr_dgk_54b">If you want to require authentication for users who edit documents in <ph
+        keyref="webappProduct"/>, implement a CMS authentication mechanism. This is usually required
+      when the CMS requires authentication before granting access to a file. <ph
+        keyref="webappProduct"/> provides server-side and client-side APIs for implementing this
+      mechanism.</p>
+    <section id="implement_cms_authentication_mechanism">
+      <title>CMS Authentication Mechanism</title>
+      <p id="p_vwr_dgk_54b">The following is a list of the basic building blocks of the authentication mechanism:<ul
+          id="ul_ucx_slc_cr">
+          <li id="li_wwr_dgk_54b">
+            <p id="p_xwr_dgk_54b"><xref
+                href="https://www.oxygenxml.com/doc/ug-editor/topics/oxygen-plugin.html"
+                format="html" scope="external">Develop a <term>plugin</term></xref> that implements
+              the <xref
+                href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/exml/plugin/urlstreamhandler/URLStreamHandlerPluginExtension.html"
+                format="html" scope="external"
+                  ><i>ro.sync.exml.plugin.urlstreamhandler.URLStreamHandlerPluginExtension</i></xref>
+              interface. Because <ph keyref="webappProduct"/> supports multiple users, the
+                <codeph>getURLStreamHandler</codeph> method should return an instance of the <xref
+                href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/webapp/plugin/URLStreamHandlerWithContext.html"
+                format="html" scope="external"
+                  ><i>ro.sync.ecss.extensions.api.webapp.plugin.URLStreamHandlerWithContext</i></xref>
+              class.</p>
+            <p id="p_ywr_dgk_54b">By default, this class identifies users by their session cookie,
+              so <codeph>contextId</codeph> contains the session-cookie value. This class can use
+              the <xref
+                href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/webapp/SessionStore.html"
+                format="html" scope="external">SessionStore</xref> API to store the user
+                credentials.<note id="note_zwr_dgk_54b">The user identification mechanism relies on
+                the fact that URLs that are present in the XML document (for example, the source of
+                an image, target of a link, or a DITA content reference) are relative URLs. If your
+                documents contain absolute URLs, you need to implement an <xref
+                  href="oxy-url.dita#oxy-url/section_kq1_b1m_3z">extra interface</xref>.</note></p>
+          </li>
+          <li id="li_axr_dgk_54b">If the CMS denies the connection attempt with a message that the user is not
+            authenticated, you should throw a <xref
+              href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/webapp/plugin/UserActionRequiredException.html"
+              format="html" scope="external"
+                ><i>ro.sync.ecss.extensions.api.webapp.plugin.UserActionRequiredException</i></xref>
+            exception. This exception is automatically relayed to the client-side as a <xref
+              keyref="jscript_api_WebappMessage"><i>sync.api.WebappMessage</i></xref> JavaScript
+            object.</li>
+          <li id="li_bxr_dgk_54b">On the client side, follow these steps:<ol id="ul_gxr_n4c_cr">
+              <li id="li_cxr_dgk_54b">Use the <xref keyref="jscript_api_Editor"
+                    ><i>sync.api.Editor.EventTypes.CUSTOM_MESSAGE_RECEIVED</i></xref> event to
+                intercept messages sent from the server.</li>
+              <li id="li_dxr_dgk_54b"><xref keyref="jscript_api_dialog">Display a dialog box</xref> to collect more
+                authentication information from the user.</li>
+              <li id="li_exr_dgk_54b">Send the credentials to the server and save them to the <xref
+                  href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/webapp/SessionStore.html"
+                  format="html" scope="external">SessionStore</xref>. For this part, you will need
+                to implement a secure method for transmitting the credentials. This can range from a
+                simple <xref
+                  href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/webapp/plugin/WebappServletPluginExtension.html"
+                  format="html" scope="external"
+                  >ro.sync.ecss.extensions.api.webapp.plugin.WebappServletPluginExtension</xref> to
+                an <i>OAuth</i> implementation.</li>
+              <li id="li_fxr_dgk_54b">Retry the operation that triggered the authentication procedure.</li>
+            </ol></li>
+        </ul></p>
+    </section>
+  </body>
+</topic>
