@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="edit-conflict" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Edit Real Content Conflicts</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_hd3_dgk_54b">The conflicts of a file in the conflicted state (a file with the red double arrow icon) can
+      be edited visually with the <uicontrol class="+ topic/ph ui-d/uicontrol ">Compare</uicontrol> view (the built-in file comparison
+      tool) or with an <xref class="- topic/xref " href="preferences-svn.dita" type="topic"><?ditaot usertext?>external diff application</xref>. Resolving
+      the conflict means deciding for each conflict if the local version of the change will remain
+      or the remote one instead of the special conflict markers inserted in the file by the SVN
+      server.</p>
+    <p class="- topic/p " id="p_id3_dgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Compare</uicontrol> view (or the external diff application <xref class="- topic/xref " href="preferences-svn.dita" type="topic"><?ditaot usertext?>set in Preferences</xref>) is opened with the <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit
+        Conflict</uicontrol> action, which is available on the contextual menus of <xref class="- topic/xref " href="working-copy-view.dita" type="topic"><?ditaot usertext?>the <uicontrol class="+ topic/ph ui-d/uicontrol ">Working Copy</uicontrol> view</xref> for files
+      in the conflicted state (an update operation was executed but the differences could not be
+      merged without conflicts). The external diff application is called with 3 parameters because
+      it is a 3-way diff operation between the local version of the file from the working copy and
+      the HEAD version from the SVN repository with the BASE version from the working copy as common
+      ancestor.</p>
+    <p class="- topic/p " id="p_jd3_dgk_54b">If the<xref class="- topic/xref " href="preferences-svn-messages.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Show warning dialog when edit
+          conflicts</uicontrol> option</xref> is selected, you will be warned at the beginning of
+      the operation that the operation will overwrite the conflict version of the file received from
+      the SVN server (the version that contains the conflict markers &lt;&lt;&lt;&lt;&lt;&lt;&lt;,
+      =======, &gt;&gt;&gt;&gt;&gt;&gt;&gt;) with the original local version of the file that
+      preceded the update operation. If you click the OK button the visual conflict editing will
+      proceed and a backup file of the conflict version received from the SVN server is created in
+      the same working copy folder as the file with the edited conflicts. The name of the backup
+      file is obtained by appending the extension <filepath class="+ topic/ph sw-d/filepath ">.sync.bak</filepath> to the file as
+      stored on the SVN server. If you click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Cancel</uicontrol> button the visual
+      editing will be aborted.</p>
+    <p class="- topic/p " id="p_kd3_dgk_54b">The usual actions on the differences between two versions of a file are available on the
+      toolbar of this view:</p>
+    <p class="- topic/p " id="p_ld3_dgk_54b">
+      <dl class="- topic/dl " id="dl_md3_dgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_nd3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DiffSave20.png" id="image_save_button_compare" placement="inline"/>Save</uicontrol></dt>
+          <dd class="- topic/dd ">Saves the modifications of the local version of the file displayed in the left side of
+            the view.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_od3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DiffPerform20.png" placement="inline"/>Perform Files
+              Differencing</uicontrol></dt>
+          <dd class="- topic/dd "><ph class="- topic/ph " id="files-perform-files-diff-ph">Looks for differences between the two files
+              displayed in the left and right side panels.</ph></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_pd3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DiffIgnoreWhitespaces20.png" id="image_gmn_wk3_tc" placement="inline"/>Ignore Whitespaces</uicontrol></dt>
+          <dd class="- topic/dd ">Enables or disables the whitespace ignoring feature. Ignoring whitespace means that
+            before performing the comparison, the application normalizes the content and trims its
+            leading and trailing whitespaces.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_qd3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DiffSynchronizeScroll20.png" id="image_ygw_yph_tc" placement="inline"/>Synchronized scrolling</uicontrol></dt>
+          <dd class="- topic/dd ">Toggles synchronized scrolling. When toggled on, a selected difference can be seen in
+            both panels.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_rd3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DiffPrettyPrint20.png" placement="inline"/>Format and Indent Both
+              Files</uicontrol> (<uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut " id="ctrl_shift_p_shortcut">Ctrl + Shift
+                    + P (Command + Shift + P on macOS)</shortcut></uicontrol>)</dt>
+          <dd class="- topic/dd "><ph class="- topic/ph " id="files-format-indent-ph">Formats and indents both files before comparing them.
+              Use this option for comparisons that contain long lines that make it difficult to spot
+              differences.</ph><note class="- topic/note " id="format-indent-note">When comparing two JSON files, the
+                <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Format and Indent Both Files</uicontrol> action will automatically sort
+              the keys in both files the same to make it easier to compare. </note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_sd3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DiffCopyRightToLeft20.png" placement="inline"/>Copy Change from Right
+              to Left</uicontrol></dt>
+          <dd class="- topic/dd "><ph class="- topic/ph " id="files-copy-right-left">Copies the selected difference from the file in the
+              right panel to the file in the left panel.</ph></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_td3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DiffCopyAllRightToLeft20.png" placement="inline"/>Copy All Changes from
+              Right to Left</uicontrol></dt>
+          <dd class="- topic/dd "><ph class="- topic/ph " id="files-copy-all-right-left-ph">Copies all changes from the file in the right
+              panel to the file in the left panel. If content is selected in the left panel, only
+              that selection is affected, copying only the corresponding changes from the right to
+              the selection on the left. The action name is also automatically updated to <b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">Copy
+                Changes in Selection from Right to Left</b> in this case.</ph></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_ud3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DiffNextBlock16.png" id="image_vrq_3k3_tc" placement="inline"/>Next
+              Block of Changes</uicontrol> (<uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut " id="ctrl_period_shortcut">Ctrl + Period
+                    (Command + Period on macOS)</shortcut></uicontrol>)</dt>
+          <dd class="- topic/dd ">Jumps to the next block of changes. This action is not available when the cursor is
+            positioned on the last change block or when there are no changes.<note class="- topic/note " id="note_qpk_bgk_54b">A change block
+              groups one or more consecutive lines that contain at least one change.</note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_vd3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DiffPreviousBlock16.png" id="image_lbz_hk3_tc" placement="inline"/>Previous Block of Changes</uicontrol> (<uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut " id="ctrl_comma_shortcut">Ctrl + Comma
+                    (Command + Comma on macOS)</shortcut></uicontrol>)</dt>
+          <dd class="- topic/dd ">Jumps to the previous block of changes. This action is not available when the cursor
+            is positioned on the first change block or when there are no changes.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_wd3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DiffNext16.png" id="image_lbp_jk3_tc" placement="inline"/>Next
+              Change</uicontrol> (<uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut " id="ctrl_shift_period_shortcut">Ctrl + Shift + Period (Command + Shift + Period on
+                  macOS)</shortcut></uicontrol>)</dt>
+          <dd class="- topic/dd ">Jumps to the next change from the current block of changes. When the last change from
+            the current block of changes is reached, it highlights the next block of changes. This
+            action is not available when the cursor is positioned on the last change or when there
+            are no changes.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_xd3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DiffPrevious16.png" id="image_vc1_hk3_tc" placement="inline"/>Previous
+              Change</uicontrol> (<uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut " id="ctrl_shift_comma_shortcut">Ctrl
+                    + Shift + Comma (Command + Shift + M on macOS)</shortcut></uicontrol>)</dt>
+          <dd class="- topic/dd ">Jumps to the previous change from the current block of changes. When the first change
+            from the current block of changes is reached, it highlights the previous block of
+            changes. This action is not available when the cursor is positioned on the first change
+            or when there are no changes.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_yd3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DiffFirst16.png" placement="inline"/>First Change</uicontrol>
+              (<uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut " id="ctrl_b_shortcut">Ctrl + B (Command + B on
+                    macOS)</shortcut></uicontrol>)</dt>
+          <dd class="- topic/dd ">Jumps to the first change.</dd>
+        </dlentry>
+      </dl>
+    </p>
+    <p class="- topic/p " id="p_zd3_dgk_54b">The operation begins by overwriting the conflict version of the file received from the SVN
+      server (the version that contains the conflict markers &lt;&lt;&lt;&lt;&lt;&lt;&lt;, =======,
+      &gt;&gt;&gt;&gt;&gt;&gt;&gt;) with the original local version of the file before running the
+      update action that created the conflict. After that the differences between this original
+      local version and the repository version are displayed in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Compare</uicontrol>
+      view.</p>
+    <p class="- topic/p " id="p_a23_dgk_54b">If you want to edit the conflict version of the file directly in a text editor instead of the
+      visual editing offered by the <uicontrol class="+ topic/ph ui-d/uicontrol ">Compare</uicontrol> view you should work on the local
+      working copy file after the update operation without running the action <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit
+        Conflict</uicontrol>. If you decide that you want to edit the conflict version directly
+      after running the action <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit Conflict</uicontrol> you have to work on the
+        <filepath class="+ topic/ph sw-d/filepath ">.sync.bak</filepath> file.</p>
+    <p class="- topic/p " id="p_b23_dgk_54b">If you did not finish editing the conflicts in a file at the first run of the action
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit Conflict</uicontrol> you can run the action again and you will be prompted
+      to choose between resuming the editing where the previous run left it and starting again from
+      the conflict file received from the SVN server.</p>
+    <p class="- topic/p " id="p_c23_dgk_54b">After the conflicts are edited and saved in the local version of the file you should run one
+      of the following:</p>
+    <ul class="- topic/ul " id="ul_d23_dgk_54b">
+      <li class="- topic/li " id="li_e23_dgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Mark Resolved</uicontrol> action on the file so that the result of the
+        conflict editing process can be committed to the SVN repository.</li>
+      <li class="- topic/li " id="li_f23_dgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Revert</uicontrol> action so that the repository version overwrites all the
+        local modifications.</li>
+    </ul>
+    <p class="- topic/p " id="p_g23_dgk_54b">Both actions remove the backup file and other temporary files created with the conflict
+      version of the local file.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="resolving-conflicts.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Conflicts</linktext></link><link class="- topic/link " format="dita" href="content-property-conflicts.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Content Conflicts vs Property Conflicts</linktext></link><link class="- topic/link " format="dita" href="revert-changes.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Revert Your Changes</linktext></link></linkpool></related-links></topic>

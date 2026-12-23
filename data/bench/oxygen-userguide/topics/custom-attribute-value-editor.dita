@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="custom-attribute-value-editor" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Customizing Attribute Value Editors</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Framework customization<indexterm class="- topic/indexterm ">Extensions<indexterm class="- topic/indexterm ">Custom Attribute Value
+              Editor</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_glb_dgk_54b">The <term class="- topic/term ">CustomAttributeValueEditor</term> extension point allows you
+      customize the attribute value editing mechanisms in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>. It changes the
+          <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Open16.png" placement="inline"/>Browse</uicontrol> button found in the
+      attribute editors to an <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/EditComment16.png" placement="inline"/> Edit</uicontrol>
+      button. When a user clicks that <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/EditComment16.png" placement="inline"/>Edit</uicontrol> button, your custom attribute value editor will be presented.</p>
+    <p class="- topic/p " id="p_hlb_dgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/EditComment16.png" placement="inline"/>Edit</uicontrol> button can be
+      accessed in the following attribute editors:<ul class="- topic/ul " id="ul_ilb_dgk_54b">
+        <li class="- topic/li " id="li_jlb_dgk_54b">The <xref class="- topic/xref " href="author-attributes-view.dita#author-attributes-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Attributes</uicontrol> view in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode</xref>
+          (when the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Collapsed16.png" placement="inline"/>Expand</uicontrol> button is
+          used to reveal an expanded panel).</li>
+        <li class="- topic/li " id="li_klb_dgk_54b">The <xref class="- topic/xref " href="attributes-panel.dita#attributes-panel" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Attributes</uicontrol> view in <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> mode</xref>
+          (when the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Collapsed16.png" placement="inline"/>Expand</uicontrol> button is
+          used to reveal an expanded panel).</li>
+        <li class="- topic/li " id="li_llb_dgk_54b">The <xref class="- topic/xref " href="author-attributes-view.dita#author-attributes-view/in-place-attr-editor" type="section"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">In-place Attributes Editor</b></xref> when invoked in
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode.</li>
+        <li class="- topic/li " id="li_mlb_dgk_54b">The <b class="+ topic/ph hi-d/b ">In-place Attributes Editor</b> invoked in the <xref class="- topic/xref " href="outliner-view.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Outline</uicontrol> view</xref>.</li>
+      </ul></p>
+    <section class="- topic/section " id="implement_an_editpropertieshandler">
+      <title class="- topic/title ">How to Implement a <term class="- topic/term ">CustomAttributeValueEditor</term></title>
+      <p class="- topic/p " id="p_nlb_dgk_54b">To implement your own <term class="- topic/term ">CustomAttributeValueEditor</term>, follow
+        this procedure:<ol class="- topic/ol " id="ol_olb_dgk_54b">
+          <li class="- topic/li " id="li_plb_dgk_54b">Extend the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/CustomAttributeValueEditor.html" scope="external"><?ditaot usertext?><term class="- topic/term ">ro.sync.ecss.extensions.api.CustomAttributeValueEditor</term></xref> abstract
+            class.</li>
+          <li class="- topic/li " id="li_qlb_dgk_54b">To instruct <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> to use this newly created
+            implementation, use either of the following methods:<ol class="- topic/ol " id="ol_rlb_dgk_54b">
+              <li class="- topic/li " id="li_slb_dgk_54b">If you have <xref class="- topic/xref " href="dg-extensions-bundle.dita#dg-extensions-bundle" type="task"><?ditaot usertext?>configured an extensions
+                  bundle</xref>, you can return the <term class="- topic/term ">CustomAttributeValueEditor</term>
+                implementation using the
+                  <term class="- topic/term ">ro.sync.ecss.extensions.api.ExtensionsBundle.createCustomAttributeValueEditor()</term>
+                method.</li>
+              <li class="- topic/li " id="li_tlb_dgk_54b">Specify the <term class="- topic/term ">CustomAttributeValueEditor</term> in the
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Author custom attribute value editor</uicontrol> individual extension
+                in the <xref class="- topic/xref " href="document-type-extensions-tab.dita#document-type-extensions-tab" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Extensions</uicontrol> tab</xref> of the <xref class="- topic/xref " href="the-document-type-dialog.dita#the-document-type-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document
+                    Type</uicontrol> configuration dialog box</xref> for your particular document
+                type.</li>
+            </ol></li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="example">
+      <title class="- topic/title ">Example</title>
+      <p class="- topic/p " id="p_ulb_dgk_54b">The following example creates a very simple custom attribute value editor:</p>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_vlb_dgk_54b" outputclass="language-java" xml:space="preserve">/**
+ * A custom attribute value editor.
+ */
+public class MyCustomAttributeValueEditor extends CustomAttributeValueEditor {
+
+  /**
+   * @see ro.sync.ecss.extensions.api.Extension#getDescription()
+   */
+  @Override
+  public String getDescription() {
+    return "My custom attribute value editor";
+  }
+
+  /**
+   * @see ro.sync.ecss.extensions.api.CustomAttributeValueEditor#getAttributeValue
+             (ro.sync.ecss.extensions.api.EditedAttribute, java.lang.Object)
+   */
+  @Override
+  public String getAttributeValue(EditedAttribute attribute, Object parentComponent)
+      throws CancelledByUserException {
+    // Show an input dialog for collecting the new value
+    return JOptionPane.showInputDialog
+                    ("Set a new value for " + attribute.getAttributeQName() + ":");
+  }
+
+  /**
+   * @see ro.sync.ecss.extensions.api.CustomAttributeValueEditor#shouldHandleAttribute
+                     (ro.sync.ecss.extensions.api.EditedAttribute)
+   */
+  @Override
+  public boolean shouldHandleAttribute(EditedAttribute attribute) {
+    // Handle all attributes
+    return true;
+  }
+}</codeblock>
+      <p class="- topic/p " id="p_wlb_dgk_54b"><b class="+ topic/ph hi-d/b ">Example result:</b> If a user were to click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/EditComment16.png" placement="inline"/>Edit</uicontrol> button in any of the attribute
+        editors, the following dialog box would be displayed that allows the user to insert a value
+        for the particular attribute:</p>
+      <p class="- topic/p " id="p_xlb_dgk_54b">
+        <image class="- topic/image " href="../img/customAttrEditor.png" placement="break"/>
+      </p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="customize-author-mode-with-sdk.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Framework Java Extensibility Guide</linktext></link><link class="- topic/link " format="dita" href="dg-styling-table-element.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Configuring Tables</linktext></link><link class="- topic/link " format="dita" href="dg-author-css-styles-filter.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing the CSS Styles Filter</linktext></link></linkpool></related-links></topic>

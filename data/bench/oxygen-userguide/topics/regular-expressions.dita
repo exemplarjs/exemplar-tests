@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="regular-expressions" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Regular Expressions Syntax</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Regular expressions syntax</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_u35_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> uses the <xref class="- topic/xref " format="html" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/regex/Pattern.html" scope="external"><?ditaot usertext?>Java regular expression syntax</xref>. It is <b class="+ topic/ph hi-d/b ">similar</b>
+      to that used in Perl 5, with several exceptions. Thus, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> does not support
+      the following constructs:<ul class="- topic/ul " id="ul_v35_bgk_54b">
+        <li class="- topic/li " id="li_w35_bgk_54b">The conditional constructs <codeph class="+ topic/ph pr-d/codeph ">(?{X})</codeph> and
+              <codeph class="+ topic/ph pr-d/codeph ">(?(<i class="+ topic/ph hi-d/i ">condition</i>)<i class="+ topic/ph hi-d/i ">X</i>|<i class="+ topic/ph hi-d/i ">Y</i>)</codeph>.</li>
+        <li class="- topic/li " id="li_x35_bgk_54b">The embedded code constructs <codeph class="+ topic/ph pr-d/codeph ">(?{code})</codeph> and
+            <codeph class="+ topic/ph pr-d/codeph ">(??{code})</codeph>.</li>
+        <li class="- topic/li " id="li_y35_bgk_54b">The embedded comment syntax <codeph class="+ topic/ph pr-d/codeph ">(?#comment)</codeph>.</li>
+        <li class="- topic/li " id="li_z35_bgk_54b">The preprocessing operations <codeph class="+ topic/ph pr-d/codeph ">\l</codeph>,
+            <codeph class="+ topic/ph pr-d/codeph ">\u</codeph>, <codeph class="+ topic/ph pr-d/codeph ">\L</codeph>, and <codeph class="+ topic/ph pr-d/codeph ">\U</codeph>.</li>
+      </ul></p>
+    <p class="- topic/p " id="p_aj5_bgk_54b">When using regular expressions, note that some sets of characters from
+        <xref class="- topic/xref " format="html" href="https://www.w3.org/TR/xmlschema-2/#dt-ccesN" scope="external"><?ditaot usertext?>XPath/XML Schema/Schematron</xref> are slightly different than the ones used by <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>/Java in the text searches<ph class="- topic/ph " product="author developer editor json"> from
+        the <xref class="- topic/xref " href="find-replace-dialog.dita#find-replace-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Find/Replace</uicontrol> dialog box</xref> and <xref class="- topic/xref " href="find-and-replace-text-in-files.dita#find-and-replace-text-in-files" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Find/Replace in Files</uicontrol> dialog box</xref></ph>. The most common
+      example is with the <codeph class="+ topic/ph pr-d/codeph ">\w</codeph> and <codeph class="+ topic/ph pr-d/codeph ">\W</codeph> set of characters. To ensure
+      consistent results between the two, it is recommended that you use the following constructs<ph class="- topic/ph " product="author developer editor json"> in the <xref class="- topic/xref " href="find-replace-dialog.dita#find-replace-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Find/Replace</uicontrol>
+          dialog box</xref> and <xref class="- topic/xref " href="find-and-replace-text-in-files.dita#find-and-replace-text-in-files" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Find/Replace in Files</uicontrol> dialog box</xref></ph>:<ul class="- topic/ul " id="ul_bj5_bgk_54b">
+        <li class="- topic/li " id="li_cj5_bgk_54b"><b class="+ topic/ph hi-d/b ">/w</b> - <codeph class="+ topic/ph pr-d/codeph ">[#x0000-#x10FFFF]-[\p{P}\p{Z}\p{C}]</codeph>
+          instead of <codeph class="+ topic/ph pr-d/codeph ">\w</codeph></li>
+        <li class="- topic/li " id="li_dj5_bgk_54b"><b class="+ topic/ph hi-d/b ">/W</b> - <codeph class="+ topic/ph pr-d/codeph ">[\p{P}\p{Z}\p{C}]</codeph> instead of
+            <codeph class="+ topic/ph pr-d/codeph ">\W</codeph></li>
+      </ul></p>
+    <p class="- topic/p " id="p_ej5_bgk_54b">There are some other notable differences that may cause unexpected results, including the following:<ul class="- topic/ul " id="ul_fj5_bgk_54b">
+        <li class="- topic/li " id="li_w1k_nq5_wdc">In Perl, the <codeph class="+ topic/ph pr-d/codeph ">^</codeph> character matches at the beginning
+          of the string, while in Java, it matches the beginning of a line.</li>
+        <li class="- topic/li " id="li_t51_tq5_wdc">In Perl, the <codeph class="+ topic/ph pr-d/codeph ">$</codeph> character matches at the end of the
+          string, while in Java, it matches the end of a line.</li>
+        <li class="- topic/li " id="li_gj5_bgk_54b">In Perl, <codeph class="+ topic/ph pr-d/codeph ">\1</codeph> through <codeph class="+ topic/ph pr-d/codeph ">\9</codeph> are always interpreted as back
+          references. A backslash-escaped number greater than 9 is treated as a back reference if at
+          least that many sub-expressions exist. Otherwise, it is interpreted, if possible, as an
+          octal escape. In this class octal escapes must always begin with a zero. In Java,
+            <codeph class="+ topic/ph pr-d/codeph ">\1</codeph> through <codeph class="+ topic/ph pr-d/codeph ">\9</codeph> are always interpreted as back
+          references, and a larger number is accepted as a back reference if at least that many
+          sub-expressions exist at that point in the regular expression. Otherwise, the parser will
+          drop digits until the number is smaller or equal to the existing number of groups or it is
+          one digit.</li>
+        <li class="- topic/li " id="li_hj5_bgk_54b">Perl uses the <codeph class="+ topic/ph pr-d/codeph ">g</codeph> flag to request a match that resumes where the last
+          match left off.</li>
+        <li class="- topic/li " id="li_ij5_bgk_54b">In Perl, embedded flags at the top level of an expression affect the whole expression.
+          In Java, embedded flags always take effect at the point where they appear, whether they
+          are at the top level or within a group. In the latter case, flags are restored at the end
+          of the group just as in Perl.</li>
+        <li class="- topic/li " id="li_jj5_bgk_54b">Perl is forgiving about malformed matching constructs, as in the expression
+            <codeph class="+ topic/ph pr-d/codeph ">*a</codeph>, as well as dangling brackets, as in the expression
+            <codeph class="+ topic/ph pr-d/codeph ">abc]</codeph>, and treats them as literals. This class also accepts dangling
+          brackets but is strict about dangling meta-characters such as <codeph class="+ topic/ph pr-d/codeph ">+</codeph>,
+            <codeph class="+ topic/ph pr-d/codeph ">?</codeph> and <codeph class="+ topic/ph pr-d/codeph ">*</codeph>.</li>
+      </ul></p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="searching-documents.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Search and Find/Replace Features</linktext></link><link class="- topic/link " format="dita" href="shortcuts-for-finding-next-previous-match.dita" mapclass="- map/topicref " product="author developer editor json author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Keyboard Shortcuts for Finding the Next and Previous Match</linktext></link></linkpool>
+      <link class="- topic/link " format="html" href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/regex/Pattern.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">Comparison between the Java and Perl 5 regular expression syntax</linktext></link>
+  </related-links>
+</topic>

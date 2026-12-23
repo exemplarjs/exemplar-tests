@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="wh-add-custom-html" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Insert Custom HTML Content</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">Inserting HTML</indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">Customizing output with HTML
+          content</indexterm></indexterm>
+        
+        
+      </keywords>
+      <keywords class="- topic/keywords ">
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_psn_cgk_54b">You can add custom HTML content in the WebHelp Responsive output by
+      inserting it in a well-formed XML file (or specifying it in a <b class="+ topic/ph hi-d/b ">well-formed</b> XHTML
+      fragment) that will be referenced in the transformation (either from an <xref class="- topic/xref " href="glossentry-wh-publishing-template.dita" keyref="glossentry-wh-publishing-template" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Oxygen Publishing Template</term></xref> or
+      using one of the <xref class="- topic/xref " href="webhelp-responsive-plugin-additional-parameters.dita#webhelp-responsive-plugin-additional-parameters/html_fragment_extension_parameters" type="section"><?ditaot usertext?>HTML fragment placeholder parameters</xref>). This content may include references to
+      additional JavaScript, CSS, and other types of resources, or such resources can be inserted
+      inline within the HTML content that is inserted in the XML file.</p>
+    <section class="- topic/section " id="the_xml_file">
+      <title class="- topic/title ">The XML File</title>
+      <p class="- topic/p " id="p-comments">There are several things to consider regarding this XML file:<ul class="- topic/ul " id="ul_qsn_cgk_54b">
+          <li class="- topic/li " id="li_v3w_qqt_s4b">
+            <p class="- topic/p " id="p_w3w_qqt_s4b"><b class="+ topic/ph hi-d/b ">Well-Formedness</b> - If the content of the file is not <xref class="- topic/xref " href="checking-xml-well-formedness.dita#checking-xml-well-formedness" product="author developer editor authorEclipse developerEclipse editorEclipse" type="topic"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">XML Well-formed</i></xref>, the transformation will automatically convert
+              non-well-formed HTML content to a well-formed XML equivalent (assuming the
+                <codeph class="+ topic/ph pr-d/codeph ">webhelp.enable.html.fragments.cleanup</codeph> transformation parameter is
+              set to <b class="+ topic/ph hi-d/b ">true</b>).</p>
+            <p class="- topic/p " id="p_x3w_qqt_s4b">For example, if the HTML content includes several
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">script</xmlelement> or <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">link</xmlelement> elements, the XML
+              fragment would have multiple root elements and to make it well-formed, it would be
+              wrapped it in an <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">html</xmlelement> element. This element tag will be
+              filtered out and only its children will be copied to the output documents. Similarly,
+              you can wrap your content in <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">head</xmlelement>,
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">body</xmlelement>, <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">html/head</xmlelement>, or
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">html/body</xmlelement> elements.</p>
+            <note class="- topic/note " id="note_hvz_2yb_t4b">The converted fragments are stored in a file located in the
+                <filepath class="+ topic/ph sw-d/filepath ">whr-html-fragments</filepath> subfolder of the  transformation's temporary
+              directory.</note>
+            <p class="- topic/p " id="p_k4m_kjt_s4b">
+              <note class="- topic/note " id="note_tkt_ljt_s4b" type="tip">If you do not want the transformation to
+                automatically convert non-well-formed content into well-formed XML content, you can
+                set the <codeph class="+ topic/ph pr-d/codeph ">webhelp.enable.html.fragments.cleanup</codeph> transformation
+                parameter to <b class="+ topic/ph hi-d/b ">false</b>. This will instead cause the transformation to fail if at
+                least one HTML fragment is not well-formed.</note>
+            </p>
+          </li>
+          <li class="- topic/li " id="li_rsn_cgk_54b" product="author developer editor authorEclipse developerEclipse editorEclipse webhelp-responsive ope">
+          <p class="- topic/p " id="p_bvk_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">Referencing Resources in the XML File</b> - You can include references to local
+            resources (such as JavaScript or CSS files) by using the built-in
+              <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">${oxygen-webhelp-output-dir}</codeph> macro to specify their paths relative to
+            the output
+            directory:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_cvk_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;html&gt;
+  &lt;script type="text/javascript" src="${oxygen-webhelp-output-dir}/js/test.js"/&gt;
+  &lt;link rel="stylesheet" type="text/css" 
+        href="${oxygen-webhelp-output-dir}/css/test.css" /&gt;
+&lt;/html&gt;</codeblock></p>
+          <p class="- topic/p " id="p_dvk_bgk_54b">If you want that the path of your resource to be relative to the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " collection-type="sequence" href="whr-publishing-template-2.dita" keyref="wh-publishing-template" type="topic"><?ditaot usertext?>templates directory</xref>, you can use the
+              <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">${oxygen-webhelp-template-dir}</codeph> macro.</p>
+          <p class="- topic/p " id="p_evk_bgk_54b">To copy the referenced resources to the output directory, follow the procedure in:
+              <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="whr-copy-additional-resources.dita" keyref="whr-copy-additional-resources" type="topic"><?ditaot gentext?>How to Copy Additional Resources to Output Directory</xref>.</p>
+        </li>
+          <li class="- topic/li " id="inline-js">
+            <p class="- topic/p " id="p_rqm_rqt_s4b"><b class="+ topic/ph hi-d/b ">Inline JavaScript or CSS Content</b>:</p>
+            <p class="- topic/p " id="p_sqm_rqt_s4b">JavaScript:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ssn_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;script type="text/javascript"&gt;
+    /* Include JavaScript code here. */
+ 
+    function myFunction() {
+      return true;
+    }
+&lt;/script&gt; </codeblock></p>
+            <p class="- topic/p " id="p_tqm_rqt_s4b">CSS:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_tsn_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;style&gt;
+    /* Include CSS style rules here. */
+
+    *{
+      color:red
+    } 
+&lt;/style&gt;</codeblock><note class="- topic/note " id="note_uqm_rqt_s4b">
+                <p class="- topic/p " id="p_cs3_b4s_t4b">If you have special characters (e.g. <codeph class="+ topic/ph pr-d/codeph ">&amp;</codeph>,
+                    <codeph class="+ topic/ph pr-d/codeph ">&lt;</codeph>) that break the well-formedness of the XML fragment, it is
+                  important to place the content inside an XML comment.</p>
+                <p class="- topic/p " id="p_vqm_rqt_s4b">Otherwise, the WebHelp transformation automatically wraps
+                  inline JavaScript or CSS content in an XML comment. Also, if the commented content
+                  contains constructs that are not allowed in an XML comment, those constructs are
+                  escaped.</p>
+                <p class="- topic/p " id="p_wqm_rqt_s4b"><b class="+ topic/ph hi-d/b ">[Important]</b> XML comment tags (both the start and end
+                  tags) must be on lines by themselves. If they are on the same line as any of the
+                  script's content, it will likely result in a JavaScript error.</p>
+                <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_usn_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;script type="text/javascript"&gt;
+  &lt;!--
+    /* Include JavaScript code here. */
+ 
+    function myFunction() {
+      return true;
+    }
+  --/&gt;
+&lt;/script&gt; </codeblock>
+              </note></p>
+          </li>
+        </ul></p>
+    </section>
+    <section class="- topic/section " id="using_webhelp_macros_inside_a_html_fragment_file">
+      <title class="- topic/title ">Using WebHelp Macros</title>
+      <p class="- topic/p " id="p_vsn_cgk_54b">The XML file can use WebHelp macros, which are variables that will be expanded when the
+        content of the HTML fragment file will be copied in the final output.</p>
+      <p class="- topic/p " id="p_wsn_cgk_54b">There are two possibilities for using macros:<ul class="- topic/ul " id="ul_xsn_cgk_54b">
+          <li class="- topic/li " id="li_ysn_cgk_54b"><b class="+ topic/ph hi-d/b ">Directly in attribute values</b> - For example, if you want to reference a
+            JavaScript file from the Publishing Template directory, you can use the following
+            construct:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_zsn_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;script type="text/javascript" src="${path(oxygen-webhelp-template-dir)}/"&gt;&lt;/script&gt;</codeblock></li>
+          <li class="- topic/li " id="li_atn_cgk_54b"><b class="+ topic/ph hi-d/b ">In text content</b> - Using the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">whc:macro</xmlelement> template
+              component:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_btn_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;script type="text/javascript"&gt; 
+    var outDirPath = '&lt;whc:macro value="${path(oxygen-webhelp-output-dir)}" 
+    xmlns:whc="http://www.oxygenxml.com/webhelp/components"/&gt;';
+    console.log("The output directory path is:", outDirPath);
+&lt;/script&gt;</codeblock><note class="- topic/note " id="note_ctn_cgk_54b">When using the <codeph class="+ topic/ph pr-d/codeph ">&lt;whc:macro&gt;</codeph> element,
+              you should also include the
+                <codeph class="+ topic/ph pr-d/codeph ">xmlns:whc="http://www.oxygenxml.com/webhelp/components"</codeph> namespace
+              declaration for the <codeph class="+ topic/ph pr-d/codeph ">whc</codeph> prefix. This is necessary for the XML
+              fragment to be well-formed. </note></li>
+        </ul></p>
+      <p class="- topic/p " id="p_dtn_cgk_54b">The following <i class="+ topic/ph hi-d/i ">macros</i> are supported: <dl class="- topic/dl " id="dl_ohl_bgk_54b">
+          <dlentry class="- topic/dlentry " id="macro_i18n">
+            <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">i18n</dt>
+            <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">For localizing a
+              string.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_phl_bgk_54b" outputclass="language-ini" xml:space="preserve">${i18n(string.id)}</codeblock></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="macro_param">
+            <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">param</dt>
+            <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Returns the value of a transformation
+              parameter.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qhl_bgk_54b" outputclass="language-ini" xml:space="preserve">${param(webhelp.show.main.page.tiles)}</codeblock></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="macro_env">
+            <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">env</dt>
+            <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Returns the value of an environment
+              variable.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rhl_bgk_54b" outputclass="language-ini" xml:space="preserve">${env(JAVA_HOME)}</codeblock></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="macro_system-property">
+            <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">system-property</dt>
+            <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Returns the value of a system
+              property.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_shl_bgk_54b" outputclass="language-ini" xml:space="preserve">${system-property(os.name)}</codeblock></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="macro_timestamp">
+            <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">timestamp</dt>
+            <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Can be used to format the current date and time. Accepts a string (as a parameter)
+              that determines how the date and time will be formatted (format string or
+                <term class="- topic/term ">picture string</term> as it is known in the XSLT specification). The format
+              string must comply with the <xref class="- topic/xref " format="html" href="https://www.w3.org/TR/xslt20/#date-picture-string" scope="external"><?ditaot usertext?>rules of the XSLT <codeph class="+ topic/ph pr-d/codeph ">format-dateTime</codeph> function
+                specification</xref>.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_thl_bgk_54b" outputclass="language-ini" xml:space="preserve">${timestamp([h1]:[m01] [P] [M01]/[D01]/[Y0001])}</codeblock></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="macro_path">
+            <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">path</dt>
+            <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd "> Returns the path associated with the specified path ID. The following paths IDs are
+              supported: <ul class="- topic/ul " id="ul_uhl_bgk_54b">
+                <li class="- topic/li " id="li_vhl_bgk_54b"><b class="+ topic/ph hi-d/b ">oxygen-webhelp-output-dir</b> - The path to the output directory. The path is
+                  relative to the current HTML file.</li>
+                <li class="- topic/li " id="li_whl_bgk_54b"><b class="+ topic/ph hi-d/b ">oxygen-webhelp-assets-dir</b> - The path to the
+                    <filepath class="+ topic/ph sw-d/filepath ">oxygen-webhelp</filepath> subdirectory from the output directory. The
+                  path is relative to the current HTML file.</li>
+                <li class="- topic/li " id="li_xhl_bgk_54b"><b class="+ topic/ph hi-d/b ">oxygen-webhelp-template-dir</b> - The path to the template directory. The
+                  path is relative to the current HTML
+                  file.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_yhl_bgk_54b" outputclass="language-ini" xml:space="preserve">${path(oxygen-webhelp-template-dir)}  </codeblock></li>
+              </ul><note class="- topic/note " id="note_zhl_bgk_54b">New paths IDs can be added by overriding the
+                  <codeph class="+ topic/ph pr-d/codeph ">wh-macro-custom-path</codeph> template from
+                  <filepath class="+ topic/ph sw-d/filepath ">com.oxygenxml.webhelp.responsive\xsl\template\macroExpander.xsl</filepath>:
+                <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_a3l_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;!-- Extension template for expanding a custom path macro. --&gt;
+&lt;xsl:template name="wh-macro-custom-path"&gt;
+    &lt;xsl:param name="pathId"/&gt;
+    &lt;xsl:value-of select="$pathId"/&gt;
+&lt;/xsl:template&gt;     </codeblock></note></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="macro_map-xpath">
+            <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">map-xpath</dt>
+            <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Can be used to execute an XPath expression over the DITA map file from the temporary
+              directory. <note class="- topic/note " id="note_b3l_bgk_54b" type="tip">Available in all template layout HTML pages.
+              </note><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_c3l_bgk_54b" outputclass="language-ini" xml:space="preserve">${map-xpath(/map/title)}</codeblock></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="macro_topic-xpath">
+            <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">topic-xpath</dt>
+            <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Can be used to execute an XPath expression over the current topic. <note class="- topic/note " id="note_d3l_bgk_54b" type="tip">
+                Available only in the topic HTML page template
+                (<filepath class="+ topic/ph sw-d/filepath ">wt_topic.html</filepath>).</note><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_e3l_bgk_54b" outputclass="language-ini" xml:space="preserve">${topic-xpath(string-join(//shortdesc//text(), ' '))}</codeblock></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="macro_oxygen-webhelp-build-number">
+            <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">oxygen-webhelp-build-number</dt>
+            <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd "> Returns the current WebHelp distribution ID (build
+              number).<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_f3l_bgk_54b" outputclass="language-ini" xml:space="preserve">${oxygen-webhelp-build-number} </codeblock></dd>
+          </dlentry>
+        </dl></p>
+    </section>
+    <section class="- topic/section " id="referencing_the_html_fragment_using_a_publishing_">
+      <title class="- topic/title ">Referencing the HTML fragment using a Publishing Template</title>
+      <p class="- topic/p " id="p_etn_cgk_54b">
+        <ol class="- topic/ol " id="ol_ftn_cgk_54b">
+          <li class="- topic/li " id="li_gtn_cgk_54b">If you have not already created a Publishing Template, see <xref class="- topic/xref " href="whr_publishing_templates.dita" type="topic"><?ditaot gentext?>Working with Publishing Templates</xref>.</li>
+          <li class="- topic/li " id="li_htn_cgk_54b">Insert the HTML content in a file that is XML well-formed (for example,
+              <filepath class="+ topic/ph sw-d/filepath ">custom-html.xml</filepath>).</li>
+          <li class="- topic/li " id="li_itn_cgk_54b">Using the <uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor webhelp-responsive ope">Project</uicontrol> view, copy your custom XML file in a folder inside publishing
+            the template root folder (for example, in the
+              <filepath class="+ topic/ph sw-d/filepath ">custom_footer_template/html-fragments</filepath> folder).</li>
+          <li class="- topic/li " id="li_jtn_cgk_54b">Open the <xref class="- topic/xref " href="whr_publishing_template_contents.dita#template_descritpor_file" type="topic"><?ditaot usertext?>template descriptor file</xref> associated with your publishing template and add a
+            reference to the custom HTML fragment in the <term class="- topic/term ">html-fragments</term>
+              section.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ktn_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+    ...    
+    &lt;webhelp&gt;
+      ...
+      &lt;html-fragments&gt;
+        &lt;fragment 
+          file="html-fragments/custom-html.xml" 
+          placeholder="webhelp.fragment.head"/&gt;</codeblock><note class="- topic/note " id="note_ltn_cgk_54b">If
+              you want to insert the content in another location within the output document, you can
+              reference the XML file from any other <xref class="- topic/xref " href="whr_publishing_template_contents.dita#html_fragment_extension_points" type="topic"><?ditaot usertext?>HTML
+                Fragment extension points</xref>.</note></li>
+          <li class="- topic/li " id="li_mtn_cgk_54b">Open the <term class="- topic/term ">DITA Map WebHelp Responsive</term> transformation scenario.</li>
+          <li class="- topic/li " id="li_ntn_cgk_54b">Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Choose Custom Publishing Template</uicontrol> link and select
+            your template.</li>
+          <li class="- topic/li " id="li_otn_cgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to save the changes to the transformation
+            scenario.</li>
+          <li class="- topic/li " id="li_ptn_cgk_54b">Run the transformation scenario.</li>
+        </ol>
+      </p>
+      <p class="- topic/p " id="p_qtn_cgk_54b"><b class="+ topic/ph hi-d/b ">Results:</b> Your additional content will be included at the end of the
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">head</xmlelement> element of your output document.</p>
+    </section>
+    <section class="- topic/section " id="referencing_the_html_fragment_using_a_transformat">
+      <title class="- topic/title ">Referencing the HTML Fragment using a Transformation Parameter</title>
+      <p class="- topic/p " id="p_rtn_cgk_54b">
+        <ol class="- topic/ol " id="ol_stn_cgk_54b">
+          <li class="- topic/li " id="li_ttn_cgk_54b">Insert the HTML content in a well-formed XML file.</li>
+          <li class="- topic/li " id="li_utn_cgk_54b">Edit the <term class="- topic/term ">DITA Map WebHelp Responsive</term> transformation scenario and open the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab.</li>
+          <li class="- topic/li " id="li_vtn_cgk_54b">Edit the value of the <codeph class="+ topic/ph pr-d/codeph ">webhelp.fragment.head</codeph> parameter and set it to
+            the absolute path of your XML file.<note class="- topic/note " id="note_wtn_cgk_54b">If you want to insert the content in another
+              location within the output document, you can reference the XML file from any other
+                <xref class="- topic/xref " href="whr_publishing_template_contents.dita#html_fragment_extension_points" type="topic"><?ditaot usertext?>HTML Fragment extension points</xref>.</note></li>
+          <li class="- topic/li " id="li_xtn_cgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to save the changes to the transformation
+            scenario.</li>
+          <li class="- topic/li " id="li_ytn_cgk_54b">Run the transformation scenario.</li>
+        </ol>
+      </p>
+      <p class="- topic/p " id="p_ztn_cgk_54b"><b class="+ topic/ph hi-d/b ">Results:</b> Your additional content will be included at the end of the
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">head</xmlelement> element of your output document.</p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr_layout.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Changing the Layout and Styles</linktext></link><link class="- topic/link " format="dita" href="webhelp-customizing-with-css.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Use CSS Styling to Customize the Output</linktext></link><link class="- topic/link " format="dita" href="whr-customization-image.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Change Image Styles</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="whr_publishing_template_contents.dita#html_fragment_extension_points" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">HTML Fragment Placeholders</linktext></link>
+      <link class="- topic/link " href="whr_publishing_template_contents.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Publishing Template Package Contents for WebHelp Responsive Customizations</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

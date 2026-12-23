@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="preferences-xml-instances-generator" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Sample XML Files Generator Preferences</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Preferences<indexterm class="- topic/indexterm ">Sample XML Files Generator</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Sample XML File Generator preferences</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_xyp_bgk_54b">The <xref class="- topic/xref " href="xml-schema-instance-generator.dita#xml-schema-instance-generator" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Generate Sample XML Files</uicontrol> tool</xref> (available on the <uicontrol class="+ topic/ph ui-d/uicontrol " product="developer editor">Tools</uicontrol> menu) allows you to generate
+      XML instance documents based on an XML Schema. There are various options that can be
+      configured within the tool and these options are also available in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Sample XML
+        Files Generator</uicontrol> preferences page. This allows you to set default values for
+      these options. To configure the options for generating the XML files, <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and go to <menucascade class="+ topic/ph ui-d/menucascade ">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">XML</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Sample XML Files Generator</uicontrol>
+      </menucascade>.</p>
+    <p class="- topic/p " id="p_yyp_bgk_54b">The following options are available:<dl class="- topic/dl " id="dl_zyp_bgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_azp_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Generate optional elements</uicontrol></dt>
+            <dd class="- topic/dd ">When selected, all elements are generated, including the optional ones (having the
+                <codeph class="+ topic/ph pr-d/codeph ">minOccurs</codeph> attribute set to 0 in the schema).</dd>
+          </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_bzp_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Generate optional attributes</uicontrol></dt>
+            <dd class="- topic/dd ">When selected, all attributes are generated, including the optional ones (having the
+                <codeph class="+ topic/ph pr-d/codeph ">use</codeph> attribute set to <codeph class="+ topic/ph pr-d/codeph ">optional</codeph> in the schema).</dd>
+          </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_czp_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Values of elements and attributes</uicontrol></dt>
+            <dd class="- topic/dd ">Controls the content of generated attribute and element values. The following
+              choices are available: <ul class="- topic/ul " id="ul_idj_bgk_54b">
+                <li class="- topic/li " id="li_jdj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">None</uicontrol> - No content is inserted.</li>
+                <li class="- topic/li " id="li_kdj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Default</uicontrol> - Inserts a default value
+                  depending on the data type descriptor of the particular element or attribute. The
+                  default value can be either the data type name or an incremental name of the
+                  attribute or element (according to the global option from the <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Sample
+                    XML Files Generator</uicontrol> preferences page). Note that type restrictions
+                  are ignored when this option is selected. For example, if an element is of a type
+                  that restricts an <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">xs:string</uicontrol> with the
+                    <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">xs:maxLength</uicontrol> facet to allow strings with a maximum length
+                  of 3, the XML instance generator tool may generate string element values longer
+                  than 3 characters.</li>
+                <li class="- topic/li " id="li_ldj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Random</uicontrol> - Inserts a random value
+                  depending on the data type descriptor of the particular element or attribute.<note class="- topic/note " id="note_mdj_bgk_54b" type="important">If all of the following are true, the
+                      <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Generate Sample XML Files</uicontrol> tool outputs invalid
+                      values:<ul class="- topic/ul " id="ul_ndj_bgk_54b">
+                      <li class="- topic/li " id="li_odj_bgk_54b">At least one of the restrictions is a
+                          <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">regexp</codeph>.</li>
+                      <li class="- topic/li " id="li_pdj_bgk_54b">The value generated after applying the regexp does not
+                        match the restrictions imposed by one of the facets.</li>
+                    </ul></note></li>
+              </ul></dd>
+          </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_dzp_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Preferred number of repetitions</uicontrol></dt>
+            <dd class="- topic/dd ">Allows you to set the preferred number of repeating elements related to
+                <codeph class="+ topic/ph pr-d/codeph ">minOccurs</codeph> and <codeph class="+ topic/ph pr-d/codeph ">maxOccurs</codeph> facets defined in the XML
+              Schema. <ul class="- topic/ul " id="ul_qdj_bgk_54b">
+                <li class="- topic/li " id="li_rdj_bgk_54b">If the value set here is between <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">minOccurs</codeph>
+                  and <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">maxOccurs</codeph>, then that value is used.</li>
+                <li class="- topic/li " id="li_sdj_bgk_54b">If the value set here is less than
+                    <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">minOccurs</codeph>, then the <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">minOccurs</codeph> value is
+                  used.</li>
+                <li class="- topic/li " id="li_tdj_bgk_54b">If the value set here is greater than
+                    <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">maxOccurs</codeph>, then <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">maxOccurs</codeph> is used.</li>
+              </ul></dd>
+          </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_ezp_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Maximum recursion level</uicontrol></dt>
+            <dd class="- topic/dd ">If a recursion is found, this option controls the maximum allowed depth of the same
+              element.</dd>
+          </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_fzp_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Type alternative strategy</uicontrol></dt>
+            <dd class="- topic/dd ">Used for the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xs:alternative</xmlelement> element from XML Schema 1.1.
+              The possible strategies are:<ul class="- topic/ul " id="ul_udj_bgk_54b">
+                <li class="- topic/li " id="li_vdj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">First</uicontrol> - The first valid alternative
+                  type is always used.</li>
+                <li class="- topic/li " id="li_wdj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Random</uicontrol> - A random alternative type is
+                  used.</li>
+              </ul></dd>
+          </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_gzp_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Choice strategy</uicontrol></dt>
+            <dd class="- topic/dd ">Used for <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xs:choice</xmlelement> or
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">substitutionGroup</xmlelement> elements. The possible strategies are:<ul class="- topic/ul " id="ul_xdj_bgk_54b">
+                <li class="- topic/li " id="li_ydj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">First</uicontrol> - The first branch of
+                    <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xs:choice</xmlelement> or the head element of
+                    <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">substitutionGroup</xmlelement> is always used.</li>
+                <li class="- topic/li " id="li_zdj_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Random</uicontrol> - A random branch of
+                    <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xs:choice</xmlelement> or a substitute element or the head element
+                  of a <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">substitutionGroup</xmlelement> is used.</li>
+              </ul></dd>
+          </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_hzp_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Generate the other options as comments</uicontrol></dt>
+            <dd class="- topic/dd ">If selected, generates the other possible choices or substitutions (for
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xs:choice</xmlelement> and <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">substitutionGroup</xmlelement>).
+              These alternatives are generated inside comments groups so you can uncomment and use
+              them later. Use this option with care (for example, on a restricted namespace and
+              element) as it may generate large result files.</dd>
+          </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_izp_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Use incremental attribute / element names as default</uicontrol></dt>
+            <dd class="- topic/dd ">If selected, the value of an element or attribute starts with the name of that
+              element or attribute. For example, for an <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">a</xmlelement> element the
+              generated values are: <codeph class="+ topic/ph pr-d/codeph ">a1</codeph>, <codeph class="+ topic/ph pr-d/codeph ">a2</codeph>, <codeph class="+ topic/ph pr-d/codeph ">a3</codeph>,
+              and so on. If not selected, the value is the name of the type of that element /
+              attribute (for example: <codeph class="+ topic/ph pr-d/codeph ">string</codeph>, <codeph class="+ topic/ph pr-d/codeph ">decimal</codeph>, etc.)</dd>
+          </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_jzp_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Maximum length</uicontrol></dt>
+            <dd class="- topic/dd ">The maximum length of string values generated for elements and attributes.</dd>
+          </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_kzp_bgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Discard optional elements after nested level</uicontrol></dt>
+            <dd class="- topic/dd ">The optional elements that exceed the specified nested level are discarded. This
+              option is useful for limiting deeply nested element definitions that can quickly
+              result in very large XML documents.</dd>
+          </dlentry>
+      </dl></p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="preferences-xml.dita" mapclass="- map/topicref " product="author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XML Preferences</linktext></link><link class="- topic/link " format="dita" href="preferences-xml-parser.dita" mapclass="- map/topicref " product="author developer editor author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XML Parser Preferences</linktext></link><link class="- topic/link " format="dita" href="preferences-xproc-engines.dita" mapclass="- map/topicref " product="author developer editor author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XProc Preferences</linktext></link></linkpool>
+      <link class="- topic/link " href="xml-schema-instance-generator.dita#xml-schema-instance-generator" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Generating Sample XML Files</linktext></link>
+  </related-links>
+</topic>

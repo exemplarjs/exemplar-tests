@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="eppo-variables" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Working with Variable Text in DITA</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Reusing content<indexterm class="- topic/indexterm ">Variable
+          text</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_asm_dgk_54b">You may often find that you want a certain piece of text in a topic to have a different value
+      in various circumstances. For example, if you are reusing a topic about a feature that is
+      shared between several products, you might want to make the name of the product a variable so
+      that the correct product name is used in the manual for each product.</p>
+    <p class="- topic/p " id="p_bsm_dgk_54b">For example, you might have a sentence like this:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_csm_dgk_54b" outputclass="language-ini" xml:space="preserve">The quick-heat feature allows [product-name] to come up to temperature quickly.</codeblock>
+    <p class="- topic/p " id="p_dsm_dgk_54b">You need a way to substitute the correct product name for each product. </p>
+    <p class="- topic/p " id="p_esm_dgk_54b">One way to do this would be to use conditional profiling to provide conditional values using
+      the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">product</xmlatt> profiling attribute, as in the following
+      example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_fsm_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;p&gt;The quick-heat feature allows 
+    &lt;ph product="basic"&gt;Basic Widget&lt;/ph&gt;
+    &lt;ph product="pro"&gt;Pro Widget&lt;/ph&gt;
+to come up to temperature quickly.&lt;/p&gt;</codeblock></p>
+    <p class="- topic/p " id="p_gsm_dgk_54b">However, this approach means that you are repeating the product names over and over again
+      everywhere the product name is mentioned. This is time consuming for authors and will create a
+      maintenance problem if the product names change. </p>
+    <p class="- topic/p " id="p_hsm_dgk_54b">The alternative is to use a key reference, as in the following
+      example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ism_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;p&gt;The quick-heat feature allows &lt;ph keyref="product"/&gt; 
+   to come up to temperature quickly.&lt;/p&gt;</codeblock></p>
+    <p class="- topic/p " id="p_jsm_dgk_54b">The definition of the key reference determines the name of the
+      product:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ksm_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;keydef keys="product" product="basic"&gt;
+    &lt;topicmeta&gt;
+      &lt;keywords&gt;
+        &lt;keyword&gt;Basic Widget&lt;/keyword&gt;
+      &lt;/keywords&gt;
+    &lt;/topicmeta&gt;
+  &lt;/keydef&gt;
+  &lt;keydef keys="product" product="pro"&gt;
+    &lt;topicmeta&gt;
+      &lt;keywords&gt;
+        &lt;keyword&gt;Pro Widget&lt;/keyword&gt;
+      &lt;/keywords&gt;
+    &lt;/topicmeta&gt;
+  &lt;/keydef&gt;</codeblock></p>
+    <p class="- topic/p " id="p_lsm_dgk_54b">When the content is published, the value defined in the <i class="+ topic/ph hi-d/i ">product</i> key will be
+      inserted for each product.</p>
+    <section class="- topic/section " id="inserting_a_keyref">
+      <title class="- topic/title ">Inserting a Keyref</title>
+      <p class="- topic/p " id="p_msm_dgk_54b">To insert a <xref class="- topic/xref " href="insert-define-keys.dita" type="topic"><?ditaot usertext?>defined key reference</xref> into a
+        document in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, use one of the following methods (the method you choose
+        simply depends on which <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> feature you prefer):<ul class="- topic/ul " id="ul_nsm_dgk_54b">
+          <li class="- topic/li " id="li_osm_dgk_54b">
+            <p class="- topic/p " id="p_psm_dgk_54b"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">DITA Reusable Components View Method</b></u></p>
+            <p class="- topic/p " id="p_qsm_dgk_54b">Use the <xref class="- topic/xref " href="dita-reusable-components-view.dita#dita-reusable-components-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Reusable Components</uicontrol> view</xref> to insert a
+                <i class="+ topic/ph hi-d/i ">variable reference</i> to the <xref class="- topic/xref " href="insert-define-keys.dita#insert-define-keys" type="topic"><?ditaot usertext?>defined key</xref>. For example,
+              in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Keys</uicontrol> tab, find a key defined as a variable and
+              double-click it. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will insert the variable as a
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">ph</xmlelement> element with a <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attribute that
+              references the specified key</p>
+          </li>
+          <li class="- topic/li " id="li_rsm_dgk_54b">
+            <p class="- topic/p " id="p_ssm_dgk_54b"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Code Template Method</b></u></p>
+            <p class="- topic/p " id="p_tsm_dgk_54b">Add the source code pattern of the <xref class="- topic/xref " href="insert-define-keys.dita#insert-define-keys" type="topic"><?ditaot usertext?>defined key</xref> to a <xref class="- topic/xref " href="preferences-editor-code-templates.dita#preferences-editor-code-templates" type="topic"><?ditaot usertext?>code
+                template</xref> so that it appears in the list of proposals in the <xref class="- topic/xref " href="../glossary/content-completion-assistant.dita" keyref="glossentry_content-completion-assistant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Content Completion
+                  Assistant</term></xref>. For example, the code pattern could be something like
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">ph keyref="product"</xmlelement> for defined <i class="+ topic/ph hi-d/i ">product</i> key.</p>
+          </li>
+          <li class="- topic/li " id="li_usm_dgk_54b">
+            <p class="- topic/p " id="p_vsm_dgk_54b"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Reuse Content Dialog Box Method</b></u></p>
+            <p class="- topic/p " id="p_wsm_dgk_54b">Use the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Conref20.png" id="image_jgl_grx_xr" placement="inline"/>Reuse
+                Content</uicontrol> action on the main toolbar to open the <xref class="- topic/xref " href="insert-dita-content-reference.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Reuse Content</uicontrol>
+                dialog box</xref>. Use the <uicontrol class="+ topic/ph ui-d/uicontrol ">Key</uicontrol> option to select a key that is
+              defined as a <xref class="- topic/xref " href="insert-dita-content-reference.dita#insert-dita-content-reference/key-ref-options-section" type="section"><?ditaot usertext?>variable (key reference to metadata)</xref> and <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will insert
+              the variable as a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">ph</xmlelement> element with a <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt>
+              attribute that references the specified key.</p>
+          </li>
+          <li class="- topic/li " id="li_xsm_dgk_54b">
+            <p class="- topic/p " id="p_ysm_dgk_54b"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Manual Method</b></u></p>
+            <p class="- topic/p " id="p_zsm_dgk_54b">Manually insert the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attribute using the attributes editor as
+                follows:<ol class="- topic/ol " id="ol_vzt_ljd_zp">
+                <li class="- topic/li " id="li_atm_dgk_54b">Press <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Enter</shortcut></uicontrol> and select a DITA
+                  element (for example, <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">ph</xmlelement>) that supports the
+                    <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attribute. </li>
+                <li class="- topic/li " id="li_btm_dgk_54b">Select <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Attribute16.gif" id="image_rt3_hnq_js" placement="inline"/>Edit Attributes</uicontrol> from the contextual menu <ph class="- topic/ph " product="author editor">(or simply press
+                        <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Alt+Enter</shortcut></uicontrol>)</ph> to bring up the
+                    <xref class="- topic/xref " href="author-attributes-view.dita#author-attributes-view/in-place-attr-editor" type="section"><?ditaot usertext?>attributes editor</xref>.</li>
+                <li class="- topic/li " id="li_ctm_dgk_54b">In the <uicontrol class="+ topic/ph ui-d/uicontrol ">Name</uicontrol> field, select
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">keyref</uicontrol>.</li>
+                <li class="- topic/li " id="li_dtm_dgk_54b">In the <uicontrol class="+ topic/ph ui-d/uicontrol ">Value</uicontrol> field, select or enter the name of the <xref class="- topic/xref " href="insert-define-keys.dita#insert-define-keys" type="topic"><?ditaot usertext?>defined key</xref>.</li>
+              </ol></p>
+          </li>
+        </ul></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="eppo-pathfinder-reuse.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Reusing DITA Content</linktext></link><link class="- topic/link " format="dita" href="dita-reusable-components.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working with Reusable Components</linktext></link><link class="- topic/link " format="dita" href="dita-keyscopes.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working with DITA 1.3 Key Scopes</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="dita-reusable-components-view.dita#dita-reusable-components-view" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">DITA Reusable Components View</linktext></link>
+      <link class="- topic/link " href="insert-define-keys.dita#insert-define-keys" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Defining Keys in DITA Maps</linktext></link>
+      <link class="- topic/link " format="html" href="https://stefan-jung.org/dita-introduction/topics/keyref.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">Doctales - Key Reference (keyref)</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

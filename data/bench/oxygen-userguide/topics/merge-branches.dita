@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="merge-branches" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Merging</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">SVN
+          Client<indexterm class="- topic/indexterm ">Branches/Tags<indexterm class="- topic/indexterm ">Merging</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_kl3_dgk_54b">At some stage during the development process, you will want to merge the changes made on a
+        <i class="+ topic/ph hi-d/i ">branch</i> back into the <i class="+ topic/ph hi-d/i ">trunk</i>, or vice-versa. The <i class="+ topic/ph hi-d/i ">merge</i> is accomplished by
+      comparing two points (branches or revisions) in the repository and applying the obtained
+      differences to your working copy. This process is closely related to the <i class="+ topic/ph hi-d/i ">diff</i>
+      concept.</p>
+    <note class="- topic/note " id="note_ll3_dgk_54b" type="note">A <i class="+ topic/ph hi-d/i ">branch</i> is a line of development that exists independently of another
+      line, yet still shares a common history if you look far enough back in time. A <i class="+ topic/ph hi-d/i ">branch</i>
+      always begins life as <i class="+ topic/ph hi-d/i ">a copy of something</i> (such as a trunk, another branch, or tag),
+      and moves on from there, generating its own history.</note>
+    <p class="- topic/p " id="p_ml3_dgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/SVNMerge16.png" id="image_lhq_gnq_4r" placement="inline"/>Merge</uicontrol>
+      action is available in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Tools</uicontrol> menu. The working copy item selected
+      when you issued the command will be the one receiving the generated changes. If there is no
+      item selected, the <i class="+ topic/ph hi-d/i ">merge</i> operation will be performed on the entire working copy.</p>
+    <p class="- topic/p " id="p_nl3_dgk_54b">
+      <fig class="- topic/fig " id="fig_qfn_cjl_4r">
+        <title class="- topic/title "><uicontrol class="+ topic/ph ui-d/uicontrol ">Merge</uicontrol> Wizard</title>
+        <image class="- topic/image " href="../img/svn_merge_wiz1.png" id="image_nmr_4jl_4r" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_ol3_dgk_54b">The four types of merging are as follows:</p>
+    <ul class="- topic/ul " id="ul_pl3_dgk_54b">
+      <li class="- topic/li " id="li_ql3_dgk_54b"><xref class="- topic/xref " href="merge-revisions-range.dita#merge-revisions-range" type="task"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Merge
+            revisions</uicontrol></xref> - Port changes from one branch to another. Note that the
+          <i class="+ topic/ph hi-d/i ">trunk</i> can also be considered a branch, in this context.</li>
+      <li class="- topic/li " id="li_rl3_dgk_54b"><xref class="- topic/xref " href="synchronize-branch.dita#synchronize-branch" type="task"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Synchronize
+            branch</uicontrol></xref> - Fetch all the changes made on a parent branch (or the
+          <i class="+ topic/ph hi-d/i ">trunk</i>) to a child branch.</li>
+      <li class="- topic/li " id="li_sl3_dgk_54b"><xref class="- topic/xref " href="merge-branch.dita#merge-branch" type="task"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Reintegrate a
+          branch</uicontrol></xref> - Merge a branch back to its parent branch (can also be the
+          <i class="+ topic/ph hi-d/i ">trunk</i>).</li>
+      <li class="- topic/li " id="li_tl3_dgk_54b"><xref class="- topic/xref " href="merge-trees.dita#merge-trees" type="task"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Merge two different
+          trees</uicontrol></xref> - Integrate the changes done on a branch to a different
+        branch.</li>
+    </ul>
+    <p class="- topic/p " id="p_ul3_dgk_54b">It is recommended that you enable the following pre-merge check:</p>
+    <p class="- topic/p " id="p_vl3_dgk_54b"><xref class="- topic/xref " href="pre-merge-checks.dita#pre-merge-checks" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Perform pre-merge best
+          practices checks of the working copy target</uicontrol></xref> - When selected, the SVN
+      Client checks if the working copy target item is ready for the merge operation and displays
+      the <uicontrol class="+ topic/ph ui-d/uicontrol ">pre-merge checks</uicontrol> wizard page.</p>
+    <note class="- topic/note " id="note_wl3_dgk_54b" type="remember">It is a good idea to perform a merge into an unmodified working copy. If
+      you have made changes to your working copy, commit them first. If the <i class="+ topic/ph hi-d/i ">merge</i> does not go
+      as you expect, you may want to revert the changes and revert cannot recover your uncommitted
+      modifications.</note>
+    <note class="- topic/note " id="note_xl3_dgk_54b" type="important">The above recommendation becomes mandatory when <xref class="- topic/xref " format="dita" href="#merge-branches" type="topic"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">reintegrating a branch</i></xref>.</note>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="creating-branch-tag.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Branches and Tags</linktext></link><link class="- topic/link " format="dita" href="branch-tag.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Create a Branch / Tag</linktext></link><link class="- topic/link " format="dita" href="switch-repository-location.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Switch the Repository Location</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="pre-merge-checks.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Pre-Merge Checks</linktext></link><link class="- topic/link " format="dita" href="merge-revisions-range.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Merge Revisions</linktext></link><link class="- topic/link " format="dita" href="synchronize-branch.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Synchronize a Branch</linktext></link><link class="- topic/link " format="dita" href="merge-branch.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Reintegrate a Branch</linktext></link><link class="- topic/link " format="dita" href="merge-trees.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Merge Two Different Trees</linktext></link><link class="- topic/link " format="dita" href="merge-options.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Merge Options</linktext></link><link class="- topic/link " format="dita" href="resolve-merge-conflicts.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Resolving Merge Conflicts</linktext></link><link class="- topic/link " format="dita" href="final-words-merge.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Additional Notes About the Merge Operation</linktext></link></linkpool></linkpool></related-links></topic>

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Concept//EN?><?doctype-system concept.dtd?><concept xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic concept/concept " ditaarch:DITAArchVersion="1.3" domains="(topic concept) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="oxygen-plugin" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">General Configuration of an <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> Plugin</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Oxygen SDK<indexterm class="- topic/indexterm ">Configuration</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Plugins<indexterm class="- topic/indexterm ">Configuration</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <conbody class="- topic/body  concept/conbody ">
+    <p class="- topic/p " id="p_hc2_dgk_54b">The <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> functionality can be extended with <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugins</term></xref> that implement a clearly specified
+      API. On the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> website, there is an <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_sdk.html" scope="external"><?ditaot usertext?>SDK</xref>
+      with sample <term class="- topic/term ">plugins</term> (source and compiled Java code) and the Javadoc API necessary
+      for developing custom <term class="- topic/term ">plugins</term>.</p>
+    <p class="- topic/p " id="p_ic2_dgk_54b">The minimal implementation of a <term class="- topic/term ">plugin</term> must provide:</p>
+    <ul class="- topic/ul " id="ul_jc2_dgk_54b">
+      <li class="- topic/li " id="li_kc2_dgk_54b">A Java class that extends the <term class="- topic/term ">ro.sync.exml.plugin.Plugin</term>
+        class.</li>
+      <li class="- topic/li " id="li_lc2_dgk_54b">A Java class that implements the
+          <term class="- topic/term ">ro.sync.exml.plugin.PluginExtension</term> interface.</li>
+      <li class="- topic/li " id="li_mc2_dgk_54b">A <term class="- topic/term ">plugin</term> descriptor file called <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath>.</li>
+    </ul>
+    <p class="- topic/p " id="p_nc2_dgk_54b">A <term class="- topic/term ">ro.sync.exml.plugin.PluginDescriptor</term> object is passed to
+      the constructor of the subclass of the <term class="- topic/term ">ro.sync.exml.plugin.Plugin</term> class. It
+      contains the following data items about the <term class="- topic/term ">plugin</term>:</p>
+    <ul class="- topic/ul " id="ul_oc2_dgk_54b">
+      <li class="- topic/li " id="li_pc2_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">basedir</uicontrol> (<term class="- topic/term ">File</term> object) - The base
+        directory of the <term class="- topic/term ">plugin</term>.</li>
+      <li class="- topic/li " id="li_qc2_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">description</uicontrol> (<term class="- topic/term ">String</term> object) - The
+        description of the <term class="- topic/term ">plugin</term>.</li>
+      <li class="- topic/li " id="li_rc2_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">name</uicontrol> (<term class="- topic/term ">String</term> object) - The name of
+        the <term class="- topic/term ">plugin</term>.</li>
+      <li class="- topic/li " id="li_sc2_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">vendor</uicontrol> (<term class="- topic/term ">String</term> object) - The
+        vendor name of the <term class="- topic/term ">plugin</term>.</li>
+      <li class="- topic/li " id="li_tc2_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">version</uicontrol> (<term class="- topic/term ">String</term> object) - The
+          <term class="- topic/term ">plugin</term> version. The allowed format is: <codeph class="+ topic/ph pr-d/codeph ">MAJOR.MINOR.PATCH</codeph>
+        (for example, <codeph class="+ topic/ph pr-d/codeph ">1.0.2</codeph>).</li>
+      <li class="- topic/li " id="li_uc2_dgk_54b"><ph class="- topic/ph " id="plugin-id"><uicontrol class="+ topic/ph ui-d/uicontrol ">id</uicontrol> (<term class="- topic/term ">String</term>
+          object) - A unique identifier.</ph></li>
+      <li class="- topic/li " id="li_vc2_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">classLoaderType</uicontrol> - You can choose between
+            <codeph class="+ topic/ph pr-d/codeph ">preferOxygenResources</codeph> (default value) and
+            <codeph class="+ topic/ph pr-d/codeph ">preferReferencedResources</codeph>. When choosing
+            <codeph class="+ topic/ph pr-d/codeph ">preferOxygenResources</codeph>, the libraries that are referenced in the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+          <filepath class="+ topic/ph sw-d/filepath ">lib</filepath> directory will have precedence over those referenced in the
+            <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath> configuration file, if they have the same package names.
+          When choosing <codeph class="+ topic/ph pr-d/codeph ">preferReferencedResources</codeph>, the libraries that are
+          referenced in the <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath> configuration file will have precedence
+          over those found in the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+          <filepath class="+ topic/ph sw-d/filepath ">lib</filepath> directory, if they have the same package names.</ph></li>
+    </ul>
+    <p class="- topic/p " id="p_wc2_dgk_54b">The <term class="- topic/term ">plugin</term> descriptor is an XML file that defines how the
+        <term class="- topic/term ">plugin</term> is integrated in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> and what libraries are loaded.
+      The structure of the <term class="- topic/term ">plugin</term> descriptor file is fully described in a DTD grammar
+      located in <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/plugins/plugin.dtd</filepath>. Here is a sample <term class="- topic/term ">plugin</term> descriptor used by
+      the <term class="- topic/term ">Capitalize Lines</term> sample <term class="- topic/term ">plugin</term>: </p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xc2_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE plugin SYSTEM "../plugin.dtd"&gt;
+&lt;plugin
+    name="Capitalize Lines"
+    description="Capitalize the first character on each line"
+    version="1.0.0"
+    vendor="SyncRO"
+    class="ro.sync.sample.plugin.caplines.CapLinesPlugin"&gt;
+    &lt;runtime&gt;
+        &lt;library name="lib/caplines.jar"/&gt;
+    &lt;/runtime&gt;
+    &lt;extension type="selectionProcessor" 
+    class="ro.sync.sample.plugin.caplines.CapLinesPluginExtension" 
+           keyboardShortcut="ctrl shift EQUALS"/&gt;
+&lt;/plugin&gt;</codeblock>
+    <p class="- topic/p " id="p_yc2_dgk_54b">If your <term class="- topic/term ">plugin</term> is of the <uicontrol class="+ topic/ph ui-d/uicontrol ">Selection</uicontrol>,
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Document</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">General</uicontrol> types, and thus
+      contributes an action either to the contextual menu or to the main menu of the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> editing mode, then you can assign a keyboard shortcut for it.
+      You can use the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyboardShortcut</xmlatt> attribute for each
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">extension</xmlelement> element to specify the desired shortcut.</p>
+    <note class="- topic/note " id="note_zc2_dgk_54b" type="tip">To compose string representations of the desired shortcut keys you can go to <menucascade class="+ topic/ph ui-d/menucascade ">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Menu Shortcut Keys</uicontrol>
+      </menucascade>, select an action, and click <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit</uicontrol>. Then choose the
+      desired key sequence and use the representation that appears in the resulting dialog
+      box.</note>
+    <section class="- topic/section " id="referencing_libraries">
+      <title class="- topic/title ">Referencing Libraries</title>
+      <p class="- topic/p " id="p_ad2_dgk_54b">To reference libraries, use either of the following elements:<ul class="- topic/ul " id="ul_bd2_dgk_54b">
+          <li class="- topic/li " id="li_cd2_dgk_54b"><xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">library name="path/libraryName"</xmlelement> - To
+            point to specific libraries. Notice that the value of <codeph class="+ topic/ph pr-d/codeph ">library name</codeph>
+            includes the path (relative or absolute) to the library.<note class="- topic/note " id="note_dd2_dgk_54b">You
+              can use the <xref class="- topic/xref " href="editor-variables.dita#editor-variables/edVar-oxygenInstallDir" type="li"><?ditaot usertext?><term class="- topic/term ">${oxygenInstallDir}</term> editor variable</xref> as part of the value of
+              the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">name</xmlatt> attribute. You can also use a system variable
+                (<codeph class="+ topic/ph pr-d/codeph ">${system(var.name)}</codeph>) or environment variable
+                (<codeph class="+ topic/ph pr-d/codeph ">${env(VAR_NAME)}</codeph>).</note></li>
+          <li class="- topic/li " id="li_ed2_dgk_54b"><xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">librariesFolder
+              name="path/libraryFolderPath"</xmlelement> - To point to multiple libraries located in
+            the specified folder. Notice that the value of <codeph class="+ topic/ph pr-d/codeph ">libraryFolder name</codeph>
+            includes the path (relative or absolute) to the library folder.</li>
+        </ul></p>
+      <p class="- topic/p " id="p_fd2_dgk_54b">Both elements support the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">scope</xmlatt> attribute that defines the loading
+        priority. It can have one of the following two values:<ul class="- topic/ul " id="ul_cw1_gd3_c4">
+          <li class="- topic/li " id="li_gd2_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">local</uicontrol> - The library is loaded in the
+              <term class="- topic/term ">plugin's</term> own class loader. This is the default behavior.</li>
+          <li class="- topic/li " id="li_hd2_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">global</uicontrol> - The library is loaded in the main
+            application class loader as the last library in the list (as if it would be present in
+            the application <filepath class="+ topic/ph sw-d/filepath ">lib</filepath> directory).</li>
+        </ul></p>
+    </section>
+    <section class="- topic/section " id="section_kg3_dbv_f5b">
+      <title class="- topic/title ">Dependency Injection for Plugins</title>
+      <p class="- topic/p " id="p_dys_dgk_54b">If you want to share a single instance of a certain class between plugin
+        extensions and custom operations (to prevent instances from being repeated), you can declare
+        a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">context</xmlelement> element in your <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath>
+        file:<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;context class="my.package.ContextClass"/&gt;</codeblock></p>
+      <note class="- topic/note " id="note_fcj_z3s_4qb" type="important">The <codeph class="+ topic/ph pr-d/codeph ">my.package.ContextClass</codeph>
+        class should have a no-arguments constructor that will be called when the class is
+        instantiated.</note>
+      <p class="- topic/p " id="p_mzc_f3s_4qb">This will result in an instance being automatically generated. You can
+        access this instance in an extension class by defining a field of that type and annotated
+        with the <codeph class="+ topic/ph pr-d/codeph ">ro.sync.exml.plugin.PluginContext</codeph>
+        annotation:<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-java" xml:space="preserve">@PluginContext
+ContextClass contextInstance;</codeblock></p>
+      <p class="- topic/p " id="p_gvj_r3s_4qb">The defined field is automatically populated with the single
+        instance.</p>
+      <note class="- topic/note " id="note_qjk_gkz_4wb" type="tip">By default, an instance of the
+          <codeph class="+ topic/ph pr-d/codeph ">PluginDescriptor</codeph> class is also injectable.</note>
+    </section>
+  </conbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="extend-oxygen-with-plugins.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Extending Oxygen XML Editor with Plugins</linktext></link><link class="- topic/link " format="dita" href="howto-install-plugins.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Installing an Oxygen XML Editor Plugin</linktext></link></linkpool></related-links></concept>

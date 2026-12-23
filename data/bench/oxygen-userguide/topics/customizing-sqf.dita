@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="customizing-sqf" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Defining Schematron Quick Fixes</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Schematron Quick Fixes<indexterm class="- topic/indexterm ">Defining</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Schematron Quick Fixes<indexterm class="- topic/indexterm ">Customizing</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">SQF<indexterm class="- topic/indexterm ">Defining</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">SQF<indexterm class="- topic/indexterm ">Customizing</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Add Schematron Quick Fix</indexterm>
+        <indexterm class="- topic/indexterm ">Create Schematron Quick Fix</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+    <p class="- topic/p " id="p_fhh_cgk_54b">You can define and customize Schematron <xref class="- topic/xref " href="../glossary/quick-fix.dita" keyref="glossentry_quick-fix" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Quick
+          Fixes</term></xref> directly in the current Schematron file or in a separate Schematron
+      file. The Schematron <term class="- topic/term ">Quick Fixes</term> are an extension of the Schematron language and
+      they allow you to define fixes for Schematron error messages. You can reference the
+        <term class="- topic/term ">Quick Fixes</term> using the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">sqf:fix</xmlatt> attribute inside the
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">assert</xmlelement> or <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">report</xmlelement> elements (for example:
+        <codeph class="+ topic/ph pr-d/codeph ">&lt;assert test="title" sqf:fix="removeComments"&gt;Remove
+        comments&lt;/assert&gt;</codeph>).</p>
+      <section class="- topic/section " id="defining_a_schematron_quick_fix">
+      <title class="- topic/title ">Defining a Schematron Quick Fix</title>
+      <p class="- topic/p " id="p_ghh_cgk_54b">The basics of a Schematron <term class="- topic/term ">Quick Fix</term> is defined by an ID, name, description,
+        and the operations to be executed.<ul class="- topic/ul " id="ul_ydb_tlz_hr">
+          <li class="- topic/li " id="li_hhh_cgk_54b"><b class="+ topic/ph hi-d/b ">ID</b> - Defined by the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">id</xmlatt> attribute from the
+              <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">sqf:fix</xmlelement> element and must be unique in the current context. It
+            is used to refer the <term class="- topic/term ">Quick Fix</term> from a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">report</xmlelement> or
+              <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">assert</xmlelement> element.</li>
+          <li class="- topic/li " id="li_ihh_cgk_54b"><b class="+ topic/ph hi-d/b ">Name</b> - The name of the <term class="- topic/term ">Quick Fix</term> is defined by the
+              <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">sqf:title</xmlelement> element.</li>
+          <li class="- topic/li " id="li_jhh_cgk_54b"><b class="+ topic/ph hi-d/b ">Description</b> - Defined by the text in the paragraphs
+              (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">sqf:p</xmlelement>) of the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">sqf:description</xmlelement>
+            element.</li>
+          <li class="- topic/li " id="li_khh_cgk_54b"><b class="+ topic/ph hi-d/b ">Operations</b> - The following basic types of <xref class="- topic/xref " href="sqf-operations.dita#sqf-operations" type="topic"><?ditaot usertext?>operations (elements)</xref> are
+              supported:<ul class="- topic/ul " id="ul_q2q_fc1_3r">
+              <li class="- topic/li " id="li_lhh_cgk_54b"><xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">sqf:add</xmlelement> Element - To add a new node or fragment in the
+                document.</li>
+              <li class="- topic/li " id="li_mhh_cgk_54b"><xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">sqf:delete</xmlelement> Element - To remove a node from the
+                document.</li>
+              <li class="- topic/li " id="li_nhh_cgk_54b"><xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">sqf:replace</xmlelement> Element - To replace a node with another node
+                or fragment.</li>
+              <li class="- topic/li " id="li_ohh_cgk_54b"><xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">sqf:stringReplace</xmlelement> Element - To replace text content with
+                other text or a fragment.</li>
+            </ul></li>
+        </ul></p>
+      <p class="- topic/p " id="p_phh_cgk_54b">
+        <fig class="- topic/fig " id="fig_qhh_cgk_54b">
+          <title class="- topic/title ">Schematron Quick Fix Components</title>
+          <image class="- topic/image " href="../img/sqf_Lang.png" id="image_wns_klz_hr" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_rhh_cgk_54b">The assertion message that generates the <term class="- topic/term ">Quick Fix</term> is added as the
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">sqf:description</xmlelement> of the problem to be fixed. The
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">sqf:title</xmlelement> is presented as the name of the <term class="- topic/term ">Quick Fix</term>.
+        The content of the paragraphs (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">sqf:p</xmlelement>) within the
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">sqf:description</xmlelement> element are presented in the tooltip message when
+        the <term class="- topic/term ">Quick Fix</term> is selected. </p>
+    </section>
+      <section class="- topic/section " id="additional_elements_supported_in_the_schematron_q">
+      <title class="- topic/title ">Additional Elements Supported in the Schematron Quick Fixes</title>
+      <p class="- topic/p " id="p_shh_cgk_54b">
+        <dl class="- topic/dl " id="dl_thh_cgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_uhh_cgk_54b">
+            <dt class="- topic/dt "><b class="+ topic/ph hi-d/b ">&lt;sqf:user-entry&gt;</b></dt>
+            <dd class="- topic/dd ">This element defines a value that must be set manually by the user. For more
+              information, see <xref class="- topic/xref " href="user-entry-sqf-operation.dita#user-entry-sqf-operation" type="topic"><?ditaot gentext?>User Entry SQF Operation</xref>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_vhh_cgk_54b">
+            <dt class="- topic/dt "><b class="+ topic/ph hi-d/b ">&lt;sqf:call-fix&gt;</b></dt>
+            <dd class="- topic/dd ">This element calls another <term class="- topic/term ">Quick Fix</term> within a <term class="- topic/term ">Quick Fix</term>.
+              The called <term class="- topic/term ">Quick Fix</term> must be defined globally or in the same Schematron
+              rule as the calling <term class="- topic/term ">Quick Fix</term>. A calling <term class="- topic/term ">Quick Fix</term> adopts
+              the activity elements of the called <term class="- topic/term ">Quick Fix</term> and should not include
+              other activity elements. You can also specify which parameters are sent by using the
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">sqf:with-param</xmlelement> child element.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_whh_cgk_54b">
+            <dt class="- topic/dt "><b class="+ topic/ph hi-d/b ">&lt;sqf:group&gt;</b></dt>
+            <dd class="- topic/dd ">Allows you to group multiple <term class="- topic/term ">Quick Fixes</term> and refer them from an
+              <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">assert</xmlelement> or <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">report</xmlelement> element.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_xhh_cgk_54b">
+            <dt class="- topic/dt "><b class="+ topic/ph hi-d/b ">&lt;sqf:fixes&gt;</b></dt>
+            <dd class="- topic/dd ">Is defined globally and contains global fixes and groups of fixes.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_yhh_cgk_54b">
+            <dt class="- topic/dt "><b class="+ topic/ph hi-d/b ">&lt;sqf:copy-of&gt;</b></dt>
+            <dd class="- topic/dd ">Used to copy the selected nodes that are specified by the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">select</xmlatt>
+              attribute. The element with its attribute is treated as an
+                <codeph class="+ topic/ph pr-d/codeph ">xsl:copy-of</codeph> with a <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">select</xmlatt> attribute, as defined in
+              the XSLT specification.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_zhh_cgk_54b">
+            <dt class="- topic/dt "><b class="+ topic/ph hi-d/b ">&lt;sqf:param&gt;</b></dt>
+            <dd class="- topic/dd ">Defines a parameter for a <term class="- topic/term ">Quick Fix</term>. If the parameter is defined as
+                <codeph class="+ topic/ph pr-d/codeph ">abstract</codeph> then the <codeph class="+ topic/ph pr-d/codeph ">type</codeph> and default value should
+              not be specified and the fix can be called from an abstract pattern that defines this
+              parameter.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="other_sqf_notes">
+      <title class="- topic/title ">Other SQF Notes</title>
+      <p class="- topic/p " id="p_znh_j53_2cc">The <codeph class="+ topic/ph pr-d/codeph ">sqf:default-fix</codeph> attribute is also supported and
+        taken into account when invoking the <uicontrol class="+ topic/ph ui-d/uicontrol ">Apply all default quick fix
+          proposals</uicontrol> action from:</p>
+      <ul class="- topic/ul " id="ul_a4h_j53_2cc">
+        <li class="- topic/li " id="li_b4h_j53_2cc">The <xref class="- topic/xref " href="text-mode-actions.dita" type="topic"><?ditaot usertext?>contextual menu in
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> mode</xref>.</li>
+        <li class="- topic/li " id="li_c4h_j53_2cc" product="editor editorEclipse">The <xref class="- topic/xref " href="author-contextual-menu.dita" type="topic"><?ditaot usertext?>contextual menu in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol>
+            mode</xref>.</li>
+        <li class="- topic/li " id="li_d4h_j53_2cc">The <xref class="- topic/xref " href="apply-all-default-quick-fixes-in-scope.dita#apply-all-default-quick-fixes-in-scope/li_mbp_dmn_lbc" type="li"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Tools</uicontrol> menu</xref>.</li>
+        <li class="- topic/li " id="li_e4h_j53_2cc">The <xref class="- topic/xref " href="apply-all-default-quick-fixes-in-scope.dita#apply-all-default-quick-fixes-in-scope/li_bwx_fmn_lbc" type="li"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Refactoring</uicontrol> sub-menu in the contextual menu of the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Project</uicontrol> view</xref>. </li>
+        <li class="- topic/li " id="li_f4h_j53_2cc" product="editor editorEclipse">The <xref class="- topic/xref " href="apply-all-default-quick-fixes-in-scope.dita#apply-all-default-quick-fixes-in-scope/li_vdv_4nn_lbc" type="li"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Refactoring</uicontrol> sub-menu in the contextual menu of the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol> view</xref>.</li>
+        <li class="- topic/li " id="li_g4h_j53_2cc">The contextual menu in the <xref class="- topic/xref " href="results-view.dita#results-view/dlentry_jkr_5ky_tbc" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Results</uicontrol>
+            view</xref>.</li>
+        <li class="- topic/li " id="li_h4h_j53_2cc">The <xref class="- topic/xref " href="../glossary/quick-fix.dita#quick-fix/li_jsx_dgk_54b" type="li"><?ditaot usertext?>Quick Fix menu</xref>.</li>
+      </ul>
+    </section>
+      <p class="- topic/p " id="p_b3h_cgk_54b">For more details on editing Schematron <term class="- topic/term ">Quick Fixes</term>, go to: <xref class="- topic/xref " format="html" href="http://schematron-quickfix.github.io/sqf/publishing-snapshots/April2015Draft/spec/SQFSpec.html" scope="external"><?ditaot usertext?>Schematron Quick Fix Specifications</xref></p>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="editing-schematron-quick-fixes.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing Schematron Quick Fixes</linktext></link><link class="- topic/link " format="dita" href="examples-schematron-sqf-x.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Examples of Schematron Rules and Quick Fixes</linktext></link><link class="- topic/link " format="dita" href="sqf-implementing-framework.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Integrating SQF in a Framework and Sharing Them</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="sqf-operations.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Basic Schematron Quick Fix Operations</linktext></link><link class="- topic/link " format="dita" href="user-entry-sqf-operation.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>User Entry SQF Operation</linktext></link><link class="- topic/link " format="dita" href="use-when-sqf-condition.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Restricting Quick Fix Operations</linktext></link><link class="- topic/link " format="dita" href="format-indent-sqf-content.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Formatting/Indenting Content Inserted by SQF Operations</linktext></link><link class="- topic/link " format="dita" href="executing-sqf-in-other-docs.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Executing Schematron Quick Fixes in Other Documents</linktext></link><link class="- topic/link " format="dita" href="sqf-dynamic-fixes.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Generate Multiple Similar Quick Fixes</linktext></link><link class="- topic/link " format="dita" href="localizing-sqf-messages.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Localizing SQF Messages</linktext></link></linkpool></linkpool></related-links></topic>

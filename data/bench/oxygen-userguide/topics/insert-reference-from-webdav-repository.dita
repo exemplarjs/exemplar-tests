@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Task//EN?><?doctype-system task.dtd?><task xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic task/task " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="insert-reference-from-webdav-repository" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Adding Support to Insert References from a WebDAV Connection </title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Oxygen XML Author Component<indexterm class="- topic/indexterm ">Insert references from a WebDAV
+            connection</indexterm>
+        </indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <taskbody class="- topic/body task/taskbody ">
+    <context class="- topic/section task/context ">
+      <p class="- topic/p " id="p_zgf_dgk_54b">Predefined actions that insert references, such as the <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Image</uicontrol>
+        action, includes a URL chooser field with a drop-down menu that allows you to select a
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Browse Data Source Explorer</uicontrol> action. This action opens the <xref class="- topic/xref " href="relational-database-explorer.dita#relational-database-explorer" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Data
+            Source Explorer</uicontrol></xref> that allows you to view a WebDAV connection.</p>
+      <p class="- topic/p " id="p_ahf_dgk_54b">To use a WebDAV connection in the <ph class="- topic/ph " keyref="authorComponent" product="author editor authorEclipse editorEclipse">Oxygen XML Author Component</ph>, follow these steps:</p>
+    </context>
+    <steps class="- topic/ol task/steps ">
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Open a standalone <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+          <ph class="- topic/ph " keyref="minorVersion" product="author developer editor authorEclipse developerEclipse editorEclipse chemistry pdf-css webhelp-responsive ope license-server json">29.0</ph> and <xref class="- topic/xref " href="configure-webdav-connection.dita#configure-webdav-connection" type="task"><?ditaot usertext?>configure a WebDAV
+            connection</xref>.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Pack the <xref class="- topic/xref " href="author_component_pack_options.dita" type="topic"><?ditaot usertext?>fixed set of options</xref>
+          from the standalone application to use them with the <ph class="- topic/ph " keyref="authorComponent" product="author editor authorEclipse editorEclipse">Oxygen XML Author Component</ph>
+          project.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">In the <ph class="- topic/ph " keyref="authorComponent" product="author editor authorEclipse editorEclipse">Oxygen XML Author Component</ph>, the defined connection still does not work when
+          expanded because the additional <term class="- topic/term ">JAR</term> libraries used to browse the WebDAV
+          repository are missing. By default, the <codeph class="+ topic/ph pr-d/codeph ">httpclient</codeph> dependency of the
+            <i class="+ topic/ph hi-d/i ">Oxygen SDK</i> artifact is excluded. You can enable it by commenting the following
+          lines:</cmd>
+        <info class="- topic/itemgroup task/info "><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_bhf_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;exclusion&gt;
+    &lt;artifactId&gt;httpclient&lt;/artifactId&gt;
+    &lt;groupId&gt;org.apache.httpcomponents&lt;/groupId&gt;
+&lt;/exclusion&gt; </codeblock>If you want to have multiple WebDAV connection URLs, user names,
+          and passwords (depending on the user who started the component), you can use a more
+          flexible approach by using the following
+          API:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_chf_dgk_54b" outputclass="language-java" xml:space="preserve">    //DBConnectionInfo(String id, String driverName, String url, String user, 
+String passwd, String host, String port) 
+    DBConnectionInfo info = new DBConnectionInfo("WEBDAV", "WebDAV FTP", 
+"http://host/webdav-user-root", "userName", "password", null, null);
+    AuthorComponentFactory.getInstance().setObjectProperty
+("database.stored.sessions1", new DBConnectionInfo[] {info}); </codeblock></info>
+      </step>
+    </steps>
+  </taskbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="author-component.dita" mapclass="- map/topicref " product="author editor author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Oxygen XML Author Component</linktext></link><link class="- topic/link " format="dita" href="mathml_support.dita" mapclass="- map/topicref " product="author editor author developer editor author developer editor" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Adding MathML support in the Oxygen XML Author Component</linktext></link><link class="- topic/link " format="dita" href="author-component-plugins.dita" mapclass="- map/topicref " product="author editor author developer editor author developer editor" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Using Plugins with the Oxygen XML Author Component</linktext></link></linkpool></related-links></task>

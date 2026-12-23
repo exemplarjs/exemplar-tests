@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="content-property-conflicts" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Content Conflicts vs Property Conflicts</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_uc3_dgk_54b">A <i class="+ topic/ph hi-d/i ">Content conflict</i> appears in the content of a file. A merge occurs for every inbound
+      change to a file that is also modified in the working copy. In some cases, if the local change
+      and the incoming change intersect each other, <tm class="- topic/tm " tmtype="tm">Apache Subversion</tm> cannot
+      merge these changes without intervention. So if the conflict is real when updating the file in
+      question the conflicting area is marked like this:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_vc3_dgk_54b" outputclass="language-ini" xml:space="preserve">
+              &lt;&lt;&lt;&lt;&lt;&lt;&lt; filename
+              your changes
+              ======
+              code merged from repository
+              &gt;&gt;&gt;&gt;&gt;&gt;&gt; revision
+              </codeblock>
+    <p class="- topic/p " id="p_wc3_dgk_54b">Also, for every conflicted file Subversion places three additional temporary files in your
+      directory:</p>
+    <ul class="- topic/ul " id="ul_xc3_dgk_54b">
+      <li class="- topic/li " id="li_yc3_dgk_54b"><filepath class="+ topic/ph sw-d/filepath ">filename.ext.mine</filepath> - This is your file as it existed in your working
+        copy before you updated your working copy, that is without conflict markers. This file has
+        your latest changes in it and nothing else.</li>
+      <li class="- topic/li " id="li_zc3_dgk_54b"><filepath class="+ topic/ph sw-d/filepath ">filename.ext.rOLDREV</filepath> - This is the file that was the BASE revision
+        before you updated your working copy, that is the file revision that you updated before you
+        made your latest edits.</li>
+      <li class="- topic/li " id="li_ad3_dgk_54b"><filepath class="+ topic/ph sw-d/filepath ">filename.ext.rNEWREV</filepath> - This is the file that Subversion client just
+        received from the server when you updated your working copy. This file corresponds to the
+        HEAD revision of the repository.</li>
+    </ul>
+    <p class="- topic/p " id="p_bd3_dgk_54b">OLDREV and NEWREV are revision numbers. If you have conflicts with binary files, Subversion does not attempt to merge the files by itself. The local file remains unchanged (exactly as you last changed it) and you will get <filepath class="+ topic/ph sw-d/filepath ">filename.ext.r*</filepath> files also.</p>
+    <p class="- topic/p " id="p_cd3_dgk_54b">A <i class="+ topic/ph hi-d/i ">Property conflict</i> is obtained when two people modify the same property of the same
+      file or folder. When updating such a resource a file named
+        <filepath class="+ topic/ph sw-d/filepath ">filename.ext.prej</filepath> is created in your working copy containing the nature
+      of the conflict. Your local file property that is in conflict will not be changed. After
+      resolving the conflict, you should use the <uicontrol class="+ topic/ph ui-d/uicontrol ">Mark resolved</uicontrol> action to
+      commit the file. Note that the <uicontrol class="+ topic/ph ui-d/uicontrol ">Mark resolved</uicontrol> action does not really
+      resolve the conflict. It just removes the conflicted flag of the file and deletes the
+      temporary files.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="resolving-conflicts.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Conflicts</linktext></link><link class="- topic/link " format="dita" href="real-pseudo-conflicts.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Real Conflicts vs Mergeable Conflicts</linktext></link><link class="- topic/link " format="dita" href="edit-conflict.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Edit Real Content Conflicts</linktext></link></linkpool></related-links></topic>

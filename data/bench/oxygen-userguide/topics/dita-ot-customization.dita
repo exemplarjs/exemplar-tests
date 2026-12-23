@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dita-ot-customization" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Customizing DITA Transformations</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Output<indexterm class="- topic/indexterm ">Customizing
+            Transformations</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Customizing DITA transformations</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_gdn_dgk_54b">You can customize the appearance of any of the output types by customizing the output
+      transformations. There are several ways to do this:<ul class="- topic/ul " id="ul_ftq_nmt_vp">
+        <li class="- topic/li " id="li_hdn_dgk_54b">Most transformations are configurable by passing parameters to the transformation
+          script. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> allows you to <xref class="- topic/xref " href="dita-map-edit-parameters.dita#dita-map-edit-parameters" type="topic"><?ditaot usertext?>set parameters</xref> on a
+          transformation scenario and you can <xref class="- topic/xref " href="transformation-scenarios-sharing.dita#transformation-scenarios-sharing" type="topic"><?ditaot usertext?>save and
+            share them with others</xref>. You can also use the <xref class="- topic/xref " href="editor-variables.dita#editor-variables/edVar-ask" type="li"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">${ask}</b> editor
+            variable</xref> in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab to instruct <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> to prompt you for a particular parameter whenever a transformation
+          scenario is run. You can set up multiple transformation scenarios for a given output type,
+          allowing you to maintain several customized transformation scenarios for multiple types of
+          output configurations.</li>
+        <li class="- topic/li " id="li_idn_dgk_54b">If you want to customize an output in a way not supported by the built-in customization
+          options, you can create a modified version of the transformation code and execute it <xref class="- topic/xref " href="dita-map-use-your-own-build-file.dita#dita-map-use-your-own-build-file" type="topic"><?ditaot usertext?>using a
+            custom build file</xref>. Sometimes the transformation code exports specific forms of
+          extensions or customizations. You should consult the DITA Open Toolkit for the
+          transformation type that you are interested in to see what customization options are
+          supported. <ph class="- topic/ph " product="editor editorEclipse"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> provides full editing
+            and <xref class="- topic/xref " href="debugging.dita#debugging" type="topic"><?ditaot usertext?>debugging support from XSLT and CSS
+              stylesheets</xref>, which you can use to modify transformation code.</ph></li>
+        <li class="- topic/li " id="li_jdn_dgk_54b">You can also write your own transformation code (and execute it <xref class="- topic/xref " href="dita-map-use-your-own-build-file.dita#dita-map-use-your-own-build-file" type="topic"><?ditaot usertext?>using a
+            custom build file</xref>) to produce a type of output not supported by the DITA Open
+          Toolkit. <ph class="- topic/ph " product="editor editorEclipse"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> provides a full source
+            editing environment for developing such transformations. </ph>You can create <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> transformation scenarios to run these scripts once they are
+          complete.</li>
+      </ul></p>
+    <p class="- topic/p " id="p_kdn_dgk_54b">There are also many other ways to customize specific types of output generated from DITA transformations:<ul class="- topic/ul " id="ul_ldn_dgk_54b">
+        <li class="- topic/li " id="li_mdn_dgk_54b"><b class="+ topic/ph hi-d/b ">WebHelp</b> - For information about customizing WebHelp output, see the <xref class="- topic/xref " href="wh_webhelp_output.dita#wh_webhelp_output" type="topic"><?ditaot usertext?>WebHelp Output section</xref>.</li>
+        <li class="- topic/li " id="li_ndn_dgk_54b"><b class="+ topic/ph hi-d/b ">PDF</b> - For information about customizing PDF output generated from DITA content,
+          see <xref class="- topic/xref " href="dita-pdf-output.dita#dita-pdf-output" type="topic"><?ditaot gentext?>XSL FO-based DITA to PDF Customization</xref>.</li>
+      </ul></p>
+    <section class="- topic/section " id="section_bzh_wjn_hdb">
+      <title class="- topic/title ">Publishing Customizations</title>
+      <p class="- topic/p " id="p_odn_dgk_54b">Some customizations (usually for HTML-based output), can be made simply by creating a
+        custom CSS and they do not involve modifying the DITA-OT engine in any way. Instead, most
+        customizations involve adding a new plugin to the DITA-OT. Here are some best practices to
+        follow before beginning your customization:<ol class="- topic/ol " id="ol_zbw_gkn_hdb">
+          <li class="- topic/li " id="li_pdn_dgk_54b">Copy the bundled DITA-OT folder (usually
+                <filepath class="+ topic/ph sw-d/filepath ">OXYGEN_INSTALL_DIR\frameworks\dita\<term class="- topic/term ">DITA-OT</term></filepath>) to a location where
+            you have full write access so that you have the ability to <xref class="- topic/xref " href="dita-ot-install-plugin.dita" type="topic"><?ditaot usertext?>install new DITA-OT plugins</xref>.</li>
+          <li class="- topic/li " id="li_qdn_dgk_54b">Go to <menucascade class="+ topic/ph ui-d/menucascade ">
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol>
+            </menucascade>, select <uicontrol class="+ topic/ph ui-d/uicontrol ">Custom</uicontrol> for the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Open
+              Toolkit</uicontrol> option and set the <uicontrol class="+ topic/ph ui-d/uicontrol ">Location</uicontrol> to be the path
+            to the location where you copied the bundled DITA-OT folder. This will allow you to
+            upgrade the version of <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> at anytime without affecting the
+            publishing system.</li>
+          <li class="- topic/li " id="li_rdn_dgk_54b">Share that external DITA-OT folder with the rest of the team. If you are using a
+            repository (such as Subversion or Git), you can commit the entire modified DITA-OT
+            publishing engine as part of your project. This will allow everyone in your team to use
+            the official changes that you made. This will also allow you to set up some kind of
+            automatic publishing system using an open-source integration server (such as <xref class="- topic/xref " format="html" href="https://travis-ci.org/" scope="external"><?ditaot usertext?>Travis CI</xref> or <xref class="- topic/xref " format="html" href="https://jenkins.io/" scope="external"><?ditaot usertext?>Jenkins</xref>).</li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="section_dtx_fmn_hdb">
+      <title class="- topic/title ">Customizing XHTML-based Output</title>
+      <p class="- topic/p " id="p_sdn_dgk_54b"><b class="+ topic/ph hi-d/b ">XHTML</b>-based output can be modified by using a custom CSS stylesheet to override
+        various styles. If you <xref class="- topic/xref " href="create-dita-ot-transformation.dita" type="topic"><?ditaot usertext?>edit an XHTML
+          transformation scenario</xref>, there is a parameter called <b class="+ topic/ph hi-d/b ">args.css</b> that can be
+        set to point to your custom CSS and a parameter called <b class="+ topic/ph hi-d/b ">args.copy.css</b> that as long as
+        it is set to <b class="+ topic/ph hi-d/b ">yes</b>, the CSS is copied to the output folder.</p>
+      <p class="- topic/p " id="p_tdn_dgk_54b">You can also create plugins to customize the XHTML-based output by adding an extra XSLT
+        stylesheet. For for information, see: <xref class="- topic/xref " format="html" href="https://blog.oxygenxml.com/topics/creating-simple-dita-open-toolkit.html" scope="external"/>. A list with all DITA-OT XSLT extension points can be
+        found here: <xref class="- topic/xref " format="html" href="http://www.dita-ot.org/dev/extension-points/plugin-extension-points-xslt-import.html" scope="external"/>.</p>
+    </section>
+    <section class="- topic/section " id="section_qwg_14n_hdb">
+      <title class="- topic/title ">Customizing WebHelp-based Output</title>
+      <p class="- topic/p " id="p_udn_dgk_54b">The <b class="+ topic/ph hi-d/b ">DITA-OT</b> that comes bundled in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes specific plugins
+        that provide the ability to publish DITA content to <xref class="- topic/xref " href="webhelp-responsive-output.dita" type="topic"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">WebHelp Responsive</b></xref> output.</p>
+      <p class="- topic/p " id="p_vdn_dgk_54b">For information about customizing <uicontrol class="+ topic/ph ui-d/uicontrol ">WebHelp Responsive</uicontrol> output, see
+          <xref class="- topic/xref " href="wh-responsive-customization-tips.dita" type="topic"><?ditaot gentext?>Customizing WebHelp Responsive Output</xref>.</p>
+    </section>
+    <section class="- topic/section " id="section_jdb_4pn_hdb">
+      <title class="- topic/title ">Customizing PDF-based Output</title>
+      <p class="- topic/p " id="p_wdn_dgk_54b"><b class="+ topic/ph hi-d/b ">DITA to PDF</b> output can be customized either by creating a PDF customization folder
+        (in this case, the DITA-OT folder will not be modified at all) or by creating a PDF
+        customization plugin. For information about customizing DITA to PDF output, see <xref class="- topic/xref " href="dita-pdf-output.dita" type="topic"><?ditaot gentext?>XSL FO-based DITA to PDF Customization</xref>.</p>
+      <p class="- topic/p " id="p_xdn_dgk_54b">There is also a book called <xref class="- topic/xref " format="html" href="https://xmlpress.net/publications/dita/dita-for-print/" scope="external"><?ditaot usertext?>DITA For Print</xref> that contains details about how to customize
+        various aspects.</p>
+    </section>
+    <section class="- topic/section " id="section_w2v_4pn_hdb">
+      <title class="- topic/title ">Customizing PDF Output with CSS</title>
+      <p class="- topic/p " id="p_ydn_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> also includes a transformation scenario called <xref class="- topic/xref " href="ditamap-pdf-css-html5.dita" type="topic"><?ditaot usertext?><b class="+ topic/ph hi-d/b "><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph></b></xref>
+        that is based on a <i class="+ topic/ph hi-d/i ">DITA-OT CSS-based PDF Publishing plugin</i> that allows you to convert
+          <xref class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA maps</term></xref> to PDF using a CSS layout
+        processor. For those who are familiar with CSS, this makes it very easy to style and
+        customize the PDF output of your DITA projects without having to work with <i class="+ topic/ph hi-d/i ">xsl:fo</i>
+        customizations. For more information about customizing PDF output using this transformation
+        scenario, see <xref class="- topic/xref " href="dcpp_the_customization_css.dita" type="topic"><?ditaot usertext?>Customization CSS</xref>.</p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dita-map-transform.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Publishing DITA Output</linktext></link><link class="- topic/link " format="dita" href="create-dita-ot-transformation.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating or Editing a DITA-OT Transformation</linktext></link><link class="- topic/link " format="dita" href="publishing_with_a_dita_ot_project_file.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Publishing with a DITA-OT Project File</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="dita-map-use-your-own-build-file.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Using a Custom Build File</linktext></link><link class="- topic/link " format="dita" href="add-watermark-xhtml-output.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="child" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Adding a Watermark in DITA Map to XHTML Output</linktext></link><link class="- topic/link " format="dita" href="add-syntax-highlights-codeblocks-x.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Add Syntax Highlights for Codeblocks in the Output</linktext></link></linkpool></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " format="html" href="http://www.dita-ot.org/" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">DITA Open Toolkit Documentation</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

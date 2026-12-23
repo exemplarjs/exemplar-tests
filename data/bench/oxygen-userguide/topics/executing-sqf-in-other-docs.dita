@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="executing-sqf-in-other-docs" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Executing Schematron Quick Fixes in Other Documents</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Schematron Quick Fixes<indexterm class="- topic/indexterm ">Executing SQF in Other
+          Documents</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">SQF<indexterm class="- topic/indexterm ">Executing SQF in Other Documents</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Executing SQF in Other Documents</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_llh_cgk_54b">You can apply Schematron <xref class="- topic/xref " href="../glossary/quick-fix.dita" keyref="glossentry_quick-fix" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Quick Fixes</term></xref>
+      over nodes from referenced documents (using XInclude or external entities), and you can access
+      them as nodes in your current document.</p>
+    <p class="- topic/p " id="p_mlh_cgk_54b">Also, you can apply the <term class="- topic/term ">Quick Fixes</term> over other documents
+      using the <codeph class="+ topic/ph pr-d/codeph ">doc()</codeph> function in the value of the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">match</xmlatt>
+      attribute. For example, you can add a new <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">Key</xmlelement> element with the value
+      of <i class="+ topic/ph hi-d/i ">newVal</i> as the last child in the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">KeyList</xmlelement> element from the
+      <filepath class="+ topic/ph sw-d/filepath ">keylist.xml</filepath> file using the following
+      operation:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_nlh_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;sqf:add match="doc('keylist.xml')/KeyList" target="Key" node-type="element" 
+    select="'newVal'" position="last-child"/&gt;</codeblock></p>
+    <p class="- topic/p ">The <filepath class="+ topic/ph sw-d/filepath ">keylist.xml</filepath> file can have a structure similar to
+      this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_x2p_prh_wtb" outputclass="language-xml" xml:space="preserve">&lt;KeyList&gt;
+    &lt;Key&gt;one&lt;/Key&gt;
+    &lt;Key&gt;two&lt;/Key&gt;
+&lt;/KeyList&gt;</codeblock></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="customizing-sqf.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Defining Schematron Quick Fixes</linktext></link><link class="- topic/link " format="dita" href="format-indent-sqf-content.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Formatting/Indenting Content Inserted by SQF Operations</linktext></link><link class="- topic/link " format="dita" href="sqf-dynamic-fixes.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Generate Multiple Similar Quick Fixes</linktext></link></linkpool></related-links></topic>

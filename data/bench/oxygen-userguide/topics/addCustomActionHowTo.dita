@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Task//EN?><?doctype-system task.dtd?><task xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic task/task " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="addCustomActionHowTo" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Adding a Custom Operation to an Existing Framework</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <taskbody class="- topic/body task/taskbody ">
+    <context class="- topic/section task/context ">
+      <p class="- topic/p " id="p_kp1_dgk_54b">This task explains how to add a custom <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode operation to an
+        existing <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref> (document
+        type).</p>
+    </context>
+    <steps class="- topic/ol task/steps ">
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Set up a sample project<ph class="- topic/ph " product="author editor"> by following the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_sdk.html" scope="external"><?ditaot usertext?>instructions for installing the SDK</xref></ph>.</cmd>
+        <info class="- topic/itemgroup task/info " product="author editor">
+          <note class="- topic/note " id="note_lp1_dgk_54b" type="tip">The SDK contains a sample <term class="- topic/term ">framework</term> project called
+              <filepath class="+ topic/ph sw-d/filepath ">oxygen-sample-framework</filepath>.</note>
+        </info>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">A variety of classes <ph class="- topic/ph " product="author editor">in the
+              <term class="- topic/term ">simple.documentation.framework.operations</term> package </ph>implement the
+            <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/AuthorOperation.html" scope="external"><?ditaot usertext?><term class="- topic/term ">ro.sync.ecss.extensions.api.AuthorOperation</term></xref> interface. Depending on
+          your use-case, modify one of these classes.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Pack the operation class inside a Java <term class="- topic/term ">JAR</term> library.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Copy the <term class="- topic/term ">JAR</term> library to your framework directory (for example,
+              <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/frameworks/[FRAMEWORK_DIR]</filepath>).</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd "><ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>Open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph>, go to
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type Association</uicontrol>, and edit the document type (you need
+          write access to the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term></filepath>) to open the <xref class="- topic/xref " href="the-document-type-dialog.dita#the-document-type-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document
+              Type</uicontrol> configuration dialog box</xref>.</cmd>
+        <substeps class="- topic/ol task/substeps " id="substeps_sme_tse_jb">
+          <substep class="- topic/li task/substep ">
+            <cmd class="- topic/ph task/cmd ">In the <uicontrol class="+ topic/ph ui-d/uicontrol ">Classpath</uicontrol> tab, add a reference to your JAR library
+              (for example, <filepath class="+ topic/ph sw-d/filepath ">${framework}/customAction.jar</filepath>).</cmd>
+          </substep>
+          <substep class="- topic/li task/substep ">
+            <cmd class="- topic/ph task/cmd ">Go to the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> tab, then go to the
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Actions</uicontrol> subtab.</cmd>
+          </substep>
+          <substep class="- topic/li task/substep ">
+            <cmd class="- topic/ph task/cmd ">Click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Add16.png" id="image_p55_2t4_5r" placement="inline"/>New</uicontrol> button and use the <xref class="- topic/xref " href="the-action-dialog.dita#the-action-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Action</uicontrol> dialog
+                box</xref> to create a new action that uses your custom operation.</cmd>
+          </substep>
+          <substep class="- topic/li task/substep ">
+            <cmd class="- topic/ph task/cmd ">Mount the action to the toolbars or menus. You can also define a shortcut
+              key.</cmd>
+          </substep>
+        </substeps>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd "><xref class="- topic/xref " href="author-document-type-extension-sharing.dita#author-document-type-extension-sharing" type="topic"><?ditaot usertext?>Share the modifications</xref> with your colleagues. The files that should be shared
+          are your <filepath class="+ topic/ph sw-d/filepath ">customAction.jar</filepath> library and the
+            <filepath class="+ topic/ph sw-d/filepath ">.framework</filepath> configuration file from the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/frameworks/[FRAMEWORK_DIR]</filepath> directory.</cmd>
+      </step>
+    </steps>
+  </taskbody>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-default-author-operations.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Built-in Author Mode Operations</linktext></link><link class="- topic/link " format="dita" href="dg-author-op-SurroundWithFragmentOperation-arguments.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Arguments of SurroundWithFragmentOperation</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/AuthorOperation.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext "><term class="- topic/term ">AuthorOperation</term> API</linktext></link>
+    </linklist>
+  </related-links>
+</task>

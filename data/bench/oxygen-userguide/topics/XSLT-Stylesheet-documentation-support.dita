@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="XSLT-Stylesheet-documentation-support" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">XSLT Stylesheet Component Documentation Support</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">XSLT<indexterm class="- topic/indexterm ">Component documentation</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_rz1_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> offers built-in support for documenting XSLT stylesheets. If the
+      expanded <xref class="- topic/xref " href="../glossary/qname.dita" keyref="glossentry_qname" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse" type="glossentry"><?ditaot usertext?><term class="- topic/term ">QName</term></xref> of the element has a
+      non-null namespace URI, the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:stylesheet</xmlelement> element may contain any element
+      not from the XSLT namespace. Such elements are referenced as user-defined data elements. Such
+      elements can contain the documentation for the stylesheet and its elements (top-level elements
+      whose names are in the XSLT namespace). <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> offers its own XML schema that
+      defines such documentation elements. The schema is named
+        <filepath class="+ topic/ph sw-d/filepath ">stylesheet_documentation.xsd</filepath> and can be found in <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/frameworks/stylesheet_documentation</filepath>. The user can also specify a custom schema
+      in <xref class="- topic/xref " href="preferences-content-completion-xsl.dita" type="topic"><?ditaot usertext?>XSL Content Completion
+      options</xref>.</p>
+    <section class="- topic/section " id="content_completion">
+      <title class="- topic/title ">Content Completion</title>
+      <p class="- topic/p " id="p_sz1_cgk_54b">When content completion is invoked inside an XSLT editor by pressing <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Ctrl +
+                Space</shortcut></uicontrol>, it offers elements from the XSLT
+        documentation schema (either the built-in one or one specified by user). </p>
+    </section>
+    <section class="- topic/section " id="adding_documentation_blocks">
+      <title class="- topic/title ">Adding Documentation Blocks</title>
+      <p class="- topic/p " id="p_tz1_cgk_54b">In <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> mode, to add documentation blocks, press <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut " id="ctrl_alt_d_shortcut">Ctrl + Alt + D
+                    (Command + Option + D on macOS)</shortcut></uicontrol> or select <uicontrol class="+ topic/ph ui-d/uicontrol ">Add component
+          documentation</uicontrol> from the contextual menu.</p>
+      <p class="- topic/p " id="p_uz1_cgk_54b" product="editor editorEclipse">In <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, the following
+        stylesheet documentation actions are available in the contextual menu, <uicontrol class="+ topic/ph ui-d/uicontrol ">Component
+          Documentation</uicontrol> submenu:<ul class="- topic/ul " id="ul_vz1_cgk_54b">
+          <li class="- topic/li " id="li_wz1_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Add component documentation</uicontrol> - Adds documentation blocks for the
+            component at the cursor position.</li>
+          <li class="- topic/li " id="li_xz1_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Paragraph</uicontrol> - Inserts a new documentation paragraph.</li>
+          <li class="- topic/li " id="li_yz1_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Bold</uicontrol> - Makes the selected documentation text bold.</li>
+          <li class="- topic/li " id="li_zz1_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Italic</uicontrol> - Makes the selected documentation text italic.</li>
+          <li class="- topic/li " id="li_a1b_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">List</uicontrol> - Inserts a new list.</li>
+          <li class="- topic/li " id="li_b1b_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">List Item</uicontrol> - Inserts a list item.</li>
+          <li class="- topic/li " id="li_c1b_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Reference</uicontrol> - Inserts a documentation reference.</li>
+        </ul></p>
+      <p class="- topic/p " id="p_d1b_cgk_54b">If the cursor is positioned inside the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:stylesheet</xmlelement> element context,
+        documentation blocks are generated for all XSLT elements. If the cursor is positioned inside
+        a specific XSLT element (such as a template or function), a documentation block is generated
+        for that element only.</p>
+      <p class="- topic/p " id="p_e1b_cgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Documentation Block Using <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> Built-in
+        Schema</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_f1b_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xd:doc&gt;
+  &lt;xd:desc&gt;
+    &lt;xd:p&gt;Search inside parameter &lt;xd:i&gt;string&lt;/xd:i&gt; 
+        for the last occurrence of parameter
+    &lt;xd:i&gt;searched&lt;/xd:i&gt;. The substring starting from the 0 position
+        to the identified last occurrence will be returned. 
+    &lt;xd:ref name="f:substring-after-last" type="function" 
+        xmlns:f="http://www.oxygenxml.com/doc/xsl/functions"&gt;See also
+    &lt;/xd:ref&gt;
+    &lt;/xd:p&gt;
+  &lt;/xd:desc&gt;
+  &lt;xd:param name="string"&gt;
+    &lt;xd:p&gt;String to be analyzed&lt;/xd:p&gt;
+    &lt;/xd:param&gt;
+  &lt;xd:param name="searched"&gt;
+    &lt;xd:p&gt;Marker string. Its last occurrence will be identified&lt;/xd:p&gt;
+    &lt;/xd:param&gt;
+  &lt;xd:return&gt;
+    &lt;xd:p&gt;A substring starting from the beginning of &lt;xd:i&gt;string&lt;/xd:i&gt;
+        to the last occurrence of &lt;xd:i&gt;searched&lt;/xd:i&gt;. 
+        If no occurrence is found an empty string will be returned.
+    &lt;/xd:p&gt;
+  &lt;/xd:return&gt;
+&lt;/xd:doc&gt;</codeblock></p>
+    </section>
+    <section class="- topic/section " id="xslt_documentation_links">
+      <title class="- topic/title ">XSLT Documentation Links</title>
+      <p class="- topic/p " id="p_g1b_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes support for links inside XSLT documentation blocks. Using a
+        construct like  <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xd:a docid="user-defined-id"&gt;TEXT&lt;/xd:a</xmlelement> will cause
+        the browser to scroll to the particular anchor (the defined ID) in the current document.
+        Using a construct like  <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xd:a
+          href="http://www.my-web-site"&gt;TEXT&lt;/xd:a</xmlelement> or <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xd:a
+          href="local-file-path/filename"&gt;TEXT&lt;/xd:a</xmlelement> will open the referenced link in a
+        new tab.</p>
+      <p class="- topic/p " id="p_h1b_cgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Documentation Links</u></b></p>
+      <p class="- topic/p " id="p_i1b_cgk_54b">
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_j1b_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xd:doc xmlns:xd="http://www.oxygenxml.com/ns/doc/xsl" id="thisDoc"&gt;
+   &lt;xd:desc&gt;
+      &lt;xd:p&gt;
+         &lt;xd:ref name="test" type="variable"&gt;My test variable&lt;/xd:ref&gt;
+            &lt;xd:a docid="thisDoc"&gt;Link to this documentation, see 
+the the id="thisDoc" above&lt;/xd:a&gt;
+            &lt;xd:a docid="otherDocID" href="included.xsl"&gt;Link to 
+otherDocID defined in included.xsl&lt;/xd:a&gt;
+      &lt;/xd:p&gt;
+   &lt;/xd:desc&gt;
+&lt;/xd:doc&gt;</codeblock>
+      </p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="editing-xslt-stylesheets.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing XSLT Stylesheets</linktext></link><link class="- topic/link " format="dita" href="find-xslt-references-and-declarations.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Finding XSLT References and Declarations</linktext></link><link class="- topic/link " format="dita" href="XSLT-text-value-tempates.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XSLT 3.0 Text Value Templates</linktext></link></linkpool>
+    <linklist class="- topic/linklist "><title class="- topic/title ">Related Information:</title><link class="- topic/link " href="documentation-XSLT-Stylesheet.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Generating Documentation for an XSLT Stylesheet</linktext></link></linklist>
+  </related-links>
+</topic>

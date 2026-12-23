@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="debugging-pdf-transformation" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Debugging DITA PDF Transformations</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Transformation Scenarios<indexterm class="- topic/indexterm ">Debugging PDF
+          transformations</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Debug PDF transformation</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    
+      <p class="- topic/p " id="p_a5v_cgk_54b">To debug the <xref class="- topic/xref " href="dita-pdf-transformation-2.dita" keyref="dita-pdf-transformation" type="topic"><?ditaot usertext?><b class="+ topic/ph hi-d/b "><ph class="- topic/ph " keyref="pdf-fo-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse">DITA Map PDF - based on XSL-FO</ph></b> transformation scenario</xref>, follow these
+        steps:</p>
+    
+    <ol class="- topic/ol ">
+      <li class="- topic/li "><ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>Open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph>, go to <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">XML</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">XML Catalog</uicontrol>
+        </menucascade>, click <uicontrol class="+ topic/ph ui-d/uicontrol ">Add</uicontrol>, and select the file located at
+            <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>\plugins\org.dita.pdf2\cfg\catalog.xml</filepath>. If there are other custom DITA-OT PDF
+        customization plugins that contain XML catalogs, references to those XML catalogs might need
+        to be added as well.</li>
+      <li class="- topic/li ">Open the map<ph class="- topic/ph " product="author editor authorEclipse editorEclipse"> in the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+            Manager</uicontrol></xref></ph> and create a <uicontrol class="+ topic/ph ui-d/uicontrol " keyref="pdf-fo-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse">DITA Map PDF - based on XSL-FO</uicontrol>
+        transformation scenario.</li>
+      <li class="- topic/li ">Edit the scenario, go to the <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab and change the value of
+        the <uicontrol class="+ topic/ph ui-d/uicontrol ">clean.temp</uicontrol> parameter to <uicontrol class="+ topic/ph ui-d/uicontrol ">no</uicontrol>.</li>
+      <li class="- topic/li ">Run the transformation scenario.</li>
+      <li class="- topic/li ">Open the <uicontrol class="+ topic/ph ui-d/uicontrol ">stage1.xml</uicontrol> file located in the temporary directory and
+          <xref class="- topic/xref " href="format-and-indent-xml.dita#format-and-indent-xml" type="topic"><?ditaot usertext?>format and
+          indent</xref> it.</li>
+      <li class="- topic/li ">Create a transformation scenario for this XML file by associating the
+          <filepath class="+ topic/ph sw-d/filepath ">topic2fo_shell_fop.xsl</filepath> stylesheet located at <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>\plugins\org.dita.pdf2.fop\xsl\fo\topic2fo_shell_fop.xsl</filepath>. If you are
+        specifically using the RenderX XEP or Antenna House FO processors to build the PDF output,
+        you should use the XSL stylesheets <filepath class="+ topic/ph sw-d/filepath ">topic2fo_shell_xep.xsl</filepath> or
+          <filepath class="+ topic/ph sw-d/filepath ">topic2fo_shell_axf.xsl</filepath> located in the corresponding plugin folders.<itemgroup class="- topic/itemgroup ">
+          <note class="- topic/note " id="note_b5v_cgk_54b">For validation purposes, you need to add the main debugged
+            stylesheet (usually <filepath class="+ topic/ph sw-d/filepath ">topic2fo_shell_fop.xsl</filepath>) to the <xref class="- topic/xref " href="adding-removing-a-main-file.dita" type="topic"><?ditaot usertext?>Main Files folder</xref> in the <uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor">Project</uicontrol>
+            view. </note>
+        </itemgroup></li>
+      <li class="- topic/li ">In the transformer drop-down menu, select the Saxon EE XSLT processor (the same processor
+        used when the DITA-OT transformation is executed).</li>
+      <li class="- topic/li ">Click the <b class="+ topic/ph hi-d/b ">Parameters</b> button:<ol class="- topic/ol ">
+          <li class="- topic/li "> Set the <codeph class="+ topic/ph pr-d/codeph ">locale</codeph> parameter (e.g. with the value of
+              <codeph class="+ topic/ph pr-d/codeph ">en_GB</codeph>). </li>
+          <li class="- topic/li "> Set the <codeph class="+ topic/ph pr-d/codeph ">work.dir.url</codeph> parameter with the value
+              <codeph class="+ topic/ph pr-d/codeph ">${cfdu}</codeph>. </li>
+          <li class="- topic/li "> Set the <codeph class="+ topic/ph pr-d/codeph ">customizationDir.url</codeph> parameter to point to either your
+            customization directory or to the default DITA-OT customization directory. Its value
+            should have a URL syntax like
+            this:<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-bourne" xml:space="preserve">file://c:/path/to/&lt;term keyref="glossentry_dita_ot_dir"/&gt;/plugins/org.dita.pdf2/cfg</codeblock></li>
+        </ol></li>
+      <li class="- topic/li ">You need to reference the extra commonly used JAR libraries by clicking the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Extensions</uicontrol> button and using wildcards to add a reference to all
+        libraries in this folder:
+        <filepath class="+ topic/ph sw-d/filepath ">DITA-OT\plugins\com.oxygenxml.common\lib\*</filepath>.</li>
+      <li class="- topic/li ">Apply the transformation to continue the debugging process.<itemgroup class="- topic/itemgroup ">
+          <note class="- topic/note " id="note_jxd_mdh_gvb">For externally configured DITA Open Toolkit installations or
+            when using custom plugins based on the base PDF2 plugin, the paths to resources
+            described above may need to be adjusted accordingly. </note>
+        </itemgroup></li>
+    </ol>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dita-pdf-output.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XSL FO-based DITA to PDF Customization</linktext></link><link class="- topic/link " format="dita" href="adding-libraries-fop-dita-ot.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Adding Libraries to the Built-in FO Processor (DITA-OT)</linktext></link></linkpool>
+      <link class="- topic/link " href="debugging.dita#debugging" product="developer editor developerEclipse editorEclipse" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Debugging XSLT Stylesheets and XQuery Documents</linktext></link>
+      <link class="- topic/link " href="enable-debugging-fop.dita#enable-debugging-fop" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">How to Enable Debugging for FO Processor Transformations</linktext></link>
+  </related-links>
+</topic>

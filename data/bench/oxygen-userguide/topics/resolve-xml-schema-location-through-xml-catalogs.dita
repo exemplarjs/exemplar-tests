@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="resolve-xml-schema-location-through-xml-catalogs" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Resolving Schema Locations Through XML Catalogs </title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">XML documents<indexterm class="- topic/indexterm ">Resolve schemas through XML
+          catalogs</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Resolve schemas through XML catalogs</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_qtz_bgk_54b">Schema locations can be mapped using an <xref class="- topic/xref " href="../glossary/xml-catalog.dita" keyref="glossentry_xml-catalog" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">XML
+          Catalog</term></xref>. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> resolves the location of a schema in the
+      following order:<ul class="- topic/ul " id="ul_rtz_bgk_54b">
+        <li class="- topic/li " id="li_stz_bgk_54b">First, it attempts to resolve the schema location as a URI (<codeph class="+ topic/ph pr-d/codeph ">uri</codeph>,
+            <codeph class="+ topic/ph pr-d/codeph ">uriSuffix</codeph>, <codeph class="+ topic/ph pr-d/codeph ">rewriteUri</codeph>, <codeph class="+ topic/ph pr-d/codeph ">delegateUri</codeph>
+          mappings from the <term class="- topic/term ">XML Catalog</term>). If this succeeds, the process end here.</li>
+        <li class="- topic/li " id="li_ttz_bgk_54b">If the <xref class="- topic/xref " href="preferences-xml-catalog.dita#preferences-xml-catalog/xml_catalog_resolve_schema" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Resolve schema locations also through system mappings</uicontrol>
+            option</xref>  is selected in the <uicontrol class="+ topic/ph ui-d/uicontrol ">XML Catalog</uicontrol> preferences page,
+          it attempts to resolve the schema location as a system ID (<codeph class="+ topic/ph pr-d/codeph ">system</codeph>,
+            <codeph class="+ topic/ph pr-d/codeph ">systemSuffix</codeph>, <codeph class="+ topic/ph pr-d/codeph ">rewriteSuffix</codeph>,
+            <codeph class="+ topic/ph pr-d/codeph ">rerwriteSystem</codeph> from the <term class="- topic/term ">XML Catalog</term>). If this succeeds,
+          the process ends here.</li>
+        <li class="- topic/li " id="li_utz_bgk_54b">If the <xref class="- topic/xref " href="preferences-xml-catalog.dita#preferences-xml-catalog/xml_catalog_process_ns" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Process "schemaLocation" namespaces through URI mappings for XML
+              Schema</uicontrol> option</xref> is selected in the <uicontrol class="+ topic/ph ui-d/uicontrol ">XML Catalog</uicontrol>
+          preferences page, the target namespace of the imported XML Schema is resolved through URI
+          mappings. If the schema specified in the <i class="+ topic/ph hi-d/i ">schemaLocation</i> attribute is not resolved
+          successfully, the namespace of the root element is taken into account. If this succeeds,
+          the process ends here.</li>
+        <li class="- topic/li " id="li_vtz_bgk_54b">If none of these succeeds, the actual <xref class="- topic/xref " href="associate-schema-to-document.dita#associate-schema-to-document/detecting_a_default_schema" type="section"><?ditaot usertext?>schema location</xref> is used.</li>
+      </ul></p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="using-XML-Catalogs.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working with XML Catalogs</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="using-XML-Catalogs.dita#using-XML-Catalogs" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Working with XML Catalogs</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

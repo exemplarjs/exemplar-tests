@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="floating-toolbar-property" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Floating Toolbar: -oxy-floating-toolbar Property</title>
+  <shortdesc class="- topic/shortdesc ">Used to display a configured floating toolbar in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol>
+    mode.</shortdesc>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">CSS extensions<indexterm class="- topic/indexterm ">Additional CSS
+              properties<indexterm class="- topic/indexterm ">-oxy-floating-toolbar CSS
+          property</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_ulc_dgk_54b">The <codeph class="+ topic/ph pr-d/codeph ">-oxy-floating-toolbar</codeph> property is used to configure and display a
+      floating toolbar in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode. It accepts a space-separated list of
+      the following functions:<ul class="- topic/ul " id="ul_fks_ksj_kmb">
+        <li class="- topic/li " id="li_vlc_dgk_54b"><codeph class="+ topic/ph pr-d/codeph ">oxy_button</codeph></li>
+        <li class="- topic/li "><codeph class="+ topic/ph pr-d/codeph ">oxy_buttonGroup</codeph></li>
+        <li class="- topic/li " id="li_cbl_kns_25b"><codeph class="+ topic/ph pr-d/codeph ">oxy_textfield</codeph></li>
+        <li class="- topic/li " id="li_ylc_dgk_54b"><codeph class="+ topic/ph pr-d/codeph ">oxy_combobox</codeph></li>
+        <li class="- topic/li " id="li_zlc_dgk_54b"><codeph class="+ topic/ph pr-d/codeph ">oxy_label</codeph></li>
+      </ul></p>
+    <note class="- topic/note " id="note_amc_dgk_54b">The <codeph class="+ topic/ph pr-d/codeph ">"|"</codeph> text value can be used to add a separator between elements of the
+      toolbar.  </note>
+    <p class="- topic/p " id="p_bmc_dgk_54b">It must be used in conjunction with the <codeph class="+ topic/ph pr-d/codeph ">-oxy-selected</codeph> and
+        <codeph class="+ topic/ph pr-d/codeph ">-oxy-selection-inside</codeph> pseudo-classes. The <codeph class="+ topic/ph pr-d/codeph ">-oxy-selected</codeph>
+      pseudo-class is automatically set on an element that is fully selected and the
+        <codeph class="+ topic/ph pr-d/codeph ">-oxy-selection-inside</codeph> pseudo-class is automatically set on an element that
+      has a selection inside.</p>
+    <p class="- topic/p " id="p_cmc_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example
+      1:</u></b><codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-css" xml:space="preserve">p:-oxy-selection-inside {
+    -oxy-floating-toolbar: 
+        oxy_button(actionID, 'bold')
+        oxy_button(actionID, 'italic')
+        oxy_button(actionID, 'underline')
+}</codeblock></p>
+    <p class="- topic/p " id="p_dmc_dgk_54b">This results in a floating toolbar that contains bold, italic, and underline actions
+      presented in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode every time text inside a paragraph element is
+      selected.</p>
+    <p class="- topic/p " id="p_emc_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example
+      2:</u></b><codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-css" xml:space="preserve">p:-oxy-selected {
+    -oxy-floating-toolbar: 
+        oxy_label(text, "Platform: ")
+        oxy_combobox(
+            edit, '@platform', 
+            editable, false, 
+            values, 'windows, mac, linux', 
+            labels, 'Windows, MacOS, Linux'
+            )
+}</codeblock></p>
+    <p class="- topic/p " id="p_fmc_dgk_54b">This results in a floating toolbar that contains a <term class="- topic/term ">Platform:</term>
+      label and a drop-down menu used to change the value of the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">platform</xmlatt> profiling
+      attribute. This is presented in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode every time a paragraph
+      element is fully selected.</p>
+    <p class="- topic/p " id="p_gmc_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example
+      3:</u></b><codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-css" xml:space="preserve">[conref]:-oxy-selected, [conkeyref]:-oxy-selected {
+    -oxy-floating-toolbar: 
+        oxy_button(actionID, 'add_edit_content_reference')
+        oxy_button(actionID, 'remove_content_reference')
+        "|"
+        oxy_button(actionID, 'conref.replace')
+}</codeblock></p>
+    <p class="- topic/p " id="p_hmc_dgk_54b">This results in a floating toolbar that contains <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit Content
+        Reference</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Remove Content Reference</uicontrol>, and
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Replace Reference with Content</uicontrol> actions presented in
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode every time an element with a <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt> or
+        <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt> attribute is fully selected.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-css-additional-properties.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Additional CSS Properties</linktext></link><link class="- topic/link " format="dita" href="dg-editable-css-extension.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editable: -oxy-editable Property</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">Used to inhibit editing the content of a particular element.</desc></link><link class="- topic/link " format="dita" href="dg-folding-elements.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Folding Elements: -oxy-foldable / -oxy-folded / -oxy-not-foldable-child</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">Used to configure whether or not the content of an element can be expanded or     collapsed.</desc></link></linkpool></related-links></topic>

@@ -1,23 +1,11 @@
 /** The part of sax 1.6's API the adapters use; sax ships no type declarations. */
 declare module 'sax' {
-  /** An attribute, as sax reports it with namespace processing. */
-  export interface Attribute {
-    name: string;
-    value: string;
-    prefix: string;
-    local: string;
-    uri: string;
-  }
-
   /** A start tag, as sax reports it with namespace processing. */
   export interface Tag {
     name: string;
-    prefix: string;
     local: string;
-    uri: string;
     /** Attributes are objects with namespace processing, and plain values without it. */
-    attributes: Record<string, Attribute | string>;
-    isSelfClosing: boolean;
+    attributes: Record<string, { value: string } | string>;
   }
 
   /** A processing instruction. */
@@ -38,8 +26,6 @@ declare module 'sax' {
     close(): SAXParser;
   }
 
-  const sax: {
-    parser(strict: boolean, options?: Record<string, unknown>): SAXParser;
-  };
+  const sax: { parser(strict: boolean, options?: Record<string, unknown>): SAXParser };
   export default sax;
 }

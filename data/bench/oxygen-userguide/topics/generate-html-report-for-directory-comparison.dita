@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="generate-html-report-for-directory-comparison" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Generate HTML Report for Directory Comparison</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Generate HTML report for directory comparison tool</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_w3v_bgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Generate HTML report for directory comparison</uicontrol>
+      tool can be used to generate a report in the form of an HTML file that contains the results of
+      a directory comparison (for either 2-way or 3-way comparisons). The <uicontrol class="+ topic/ph ui-d/uicontrol ">Generate HTML
+        report for directory comparison</uicontrol> action for invoking the tool can be found in the <menucascade class="+ topic/ph ui-d/menucascade ">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Tools</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Comparison Tools</uicontrol>
+      </menucascade> menu. It opens a dialog box where you can specify the directories to compare as
+      well as some other options.</p>
+    <p class="- topic/p " id="p_uh1_zfx_5pb">
+      <fig class="- topic/fig " id="fig_uwg_zfx_5pb">
+        <title class="- topic/title ">Generate HTML Report for Directory Comparison Dialog Box</title>
+        <image class="- topic/image " href="../img/html-report-dialog-box.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_x5d_hgx_5pb">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Generate HTML report for directory comparison</uicontrol>
+      dialog box contains the following options:</p>
+    <p class="- topic/p " id="p_p3d_5vj_vpb">
+      <dl class="- topic/dl " id="dl_q5g_5vj_vpb">
+        <dlentry class="- topic/dlentry " id="dlentry_r5g_5vj_vpb">
+          <dt class="- topic/dt ">Base directory</dt>
+          <dd class="- topic/dd ">Specifies the path of the base directory that the other two directories will be
+            compared against in a 3-way comparison. This field should be left empty for 2-way
+            comparisons.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_jv1_bwj_vpb">
+          <dt class="- topic/dt ">First directory</dt>
+          <dd class="- topic/dd ">Specifies the path of the first directory to be included in the comparison.</dd>
+        </dlentry>
+      </dl>
+      <dl class="- topic/dl ">
+        <dlentry class="- topic/dlentry " id="dlentry_owv_kwj_vpb">
+          <dt class="- topic/dt ">Second directory</dt>
+          <dd class="- topic/dd ">Specifies the path of the second directory to be included in the comparison.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_nkr_lwj_vpb">
+          <dt class="- topic/dt ">Diff options</dt>
+          <dd class="- topic/dd ">Specifies which option set to use for generating the comparison report. If you choose
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Use the current settings from Preferences</uicontrol>, the options set in
+            the <xref class="- topic/xref " href="preferences-diff-dirs.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Directories
+                Comparison</uicontrol> preferences page</xref> and the <xref class="- topic/xref " href="dir-compare-toolbar.dita#dir-compare-toolbar/dlentry_yhv_bgk_54b" type="dlentry"><?ditaot usertext?>include/exclude filter options in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Compare Directories</uicontrol>
+              tool</xref> are taken into account when generating the comparison result. You can also
+            click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ecvc-Settings16.png" placement="inline"/>Diff options</uicontrol>
+            button to open the <uicontrol class="+ topic/ph ui-d/uicontrol ">Directories Comparison</uicontrol> preferences page where
+            you can see or modify the current settings. If you choose <uicontrol class="+ topic/ph ui-d/uicontrol ">Use the default
+              settings</uicontrol>, the default values for all settings are used.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_esx_djc_kqb">
+          <dt class="- topic/dt ">Generate additional file comparison reports</dt>
+          <dd class="- topic/dd ">Generates further comparison reports for all non-binary modified file pairs and
+            provides links to them in the main report (in the middle cells of the results table).
+              <xref class="- topic/xref " format="dita" href="#generate-html-report-for-directory-comparison/p_additional-file-reports" type="p"><?ditaot usertext?>See the example below</xref>. These additional file comparison reports
+            are saved to a directory that will have the same parent directory and the same name as
+            the output file provided, suffixed by <uicontrol class="+ topic/ph ui-d/uicontrol ">"-OXY-FC-REPORTS"</uicontrol>. The
+            links created in the main report are relative to this directory. If the main HTML report
+            is later copied or moved to another location, to retain full functionality in the
+            browser, the directory with the additional file comparison reports must also be
+            copied/moved to the same location.<note class="- topic/note " id="note_s14_kjc_kqb">Generating additional file
+              comparison reports could significantly increase the execution time. A progress tracker
+              for the whole operation is available.</note><note class="- topic/note " id="note_o2l_x2b_4yb" type="tip">An
+              XPath expression specified in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Ignore nodes by XPath</uicontrol> text
+              field within the <xref class="- topic/xref " href="preferences-diff-files.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Files
+                  Comparison</uicontrol> preferences page</xref> is now taken into account if you
+              enable the <uicontrol class="+ topic/ph ui-d/uicontrol ">Generate additional file comparison reports</uicontrol>
+              option.</note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_zzs_4yj_vpb">
+          <dt class="- topic/dt ">Output file</dt>
+          <dd class="- topic/dd ">Specifies the path for an output file to save the comparison results file.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_e3v_bgk_54b">
+          <dt class="- topic/dt ">Open in Browser/System Application</dt>
+          <dd class="- topic/dd ">Opens the comparison results file in the browser or system application that is
+            associated with HTML files.</dd>
+        </dlentry>
+      </dl>
+    </p>
+    <p class="- topic/p " id="p_mzx_czj_vpb">After clicking the <uicontrol class="+ topic/ph ui-d/uicontrol ">Generate report</uicontrol> button, a report
+      in the form of an HTML file is generated with details about the comparison results.</p>
+    <p class="- topic/p " id="p_jnw_hgx_5pb">
+      <fig class="- topic/fig " id="fig_knw_hgx_5pb">
+        <title class="- topic/title ">HTML Report for Directory Comparison</title>
+        <image class="- topic/image " href="../img/html-report-results.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_additional-file-reports">
+      <fig class="- topic/fig " id="fig_sw1_jfg_kqb">
+        <title class="- topic/title ">Example of an Additional File Comparison Report</title>
+        <image class="- topic/image " href="../img/html-report-results-files.png" placement="inline"/>
+      </fig>
+    </p>
+    <section class="- topic/section " id="section_vvs_vvd_1rb">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_nll_dgk_54bc">For more information about how to generate HTML comparison reports,
+        watch our video demonstration:</p>
+      <p class="- topic/p " id="p_oll_dgk_54bd"><object class="- topic/object " data="https://www.youtube.com/embed/6jPccHKUNNk" height="250" outputclass="iframe" width="450">
+        <param class="- topic/param " name="allowfullscreen" value="true"/>
+      </object></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="comparing-and-merging-documents.dita" mapclass="- map/topicref " product="author developer editor json author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Compare Files or Directories</linktext></link><link class="- topic/link " format="dita" href="compare-directories-3-way.dita" mapclass="- map/topicref " product="author developer editor json author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Compare Directories Against a Base (3-Way) Tool</linktext></link><link class="- topic/link " format="dita" href="generate-hash-report-for-directory.dita" mapclass="- map/topicref " product="author developer editor json author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Generate Hash Report for Directory</linktext></link></linkpool>
+      <link class="- topic/link " href="directories-comparison.dita#directories-comparison" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Compare Directories Tool</linktext></link>
+    <link class="- topic/link " href="compare-directories-3-way.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Compare Directories Against a Base (3-Way) Tool</linktext></link>
+      <link class="- topic/link " href="file-comparison.dita#file-comparison" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Compare Files Tool</linktext></link>
+  </related-links>
+</topic>

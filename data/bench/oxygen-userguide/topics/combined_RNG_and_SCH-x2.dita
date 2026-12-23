@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="combined_RNG_and_SCH" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Embedding Schematron Rules in XML Schema or RELAX NG</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Schematron Schemas<indexterm class="- topic/indexterm ">Embedded</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XML documents<indexterm class="- topic/indexterm ">Validation<indexterm class="- topic/indexterm ">Against a schema with embedded
+              Schematron</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Validating XML Documents<indexterm class="- topic/indexterm ">Against a schema with embedded
+            Schematron</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_elz_bgk_54b">Schematron rules can be embedded into an XML Schema through annotations (using the
+      <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">appinfo</xmlelement> element), or in any element on any level of a RELAX NG Schema
+      (taking into account that the RELAX NG validator ignores all elements that are not in the
+      RELAX NG namespace).</p>
+    <p class="- topic/p " id="p_flz_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> supports Schematron validation schemas and it is able to extract and
+      use the embedded rules.</p>
+    <section class="- topic/section " id="xml_schema">
+      <title class="- topic/title ">Validating XML Documents with XML Schema and Embedded Schematron</title>
+      <p class="- topic/p " id="p_glz_bgk_54b">To validate an XML document with XML Schema and its embedded Schematron, you can associate
+        the document like
+        this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_hlz_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml-model href="percent.xsd" type="application/xml" 
+            schematypens="http://purl.oclc.org/dsdl/schematron"?&gt;</codeblock></p>
+    </section>
+    <section class="- topic/section " id="relax_ng">
+      <title class="- topic/title ">Validating XML Documents with Relax NG and Embedded Schematron</title>
+      <p class="- topic/p " id="p_ilz_bgk_54b">To validate an XML document with RELAX NG schema and its embedded Schematron rules, you
+        need to associate the document with both schemas like
+        this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jlz_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml-model href="percent.rng" type="application/xml" 
+            schematypens="http://relaxng.org/ns/structure/1.0"?&gt;
+&lt;?xml-model href="percent.rng" type="application/xml" 
+            schematypens="http://purl.oclc.org/dsdl/schematron"?&gt;</codeblock></p>
+      <p class="- topic/p " id="p_klz_bgk_54b">The second association validates your document with Schematron rules extracted from the
+        RELAX NG Schema.</p>
+    </section>
+    <p class="- topic/p " id="p_llz_bgk_54b">
+      <note class="- topic/note " id="note_mlz_bgk_54b">When you work with XML Schema or Relax NG documents that have embedded Schematron rules
+          <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> provides two built-in validation scenarios: <uicontrol class="+ topic/ph ui-d/uicontrol ">Validate XML
+          Schema with embedded Schematron</uicontrol> for XML schema, and <uicontrol class="+ topic/ph ui-d/uicontrol ">Validate Relax
+          NG with embedded Schematron</uicontrol> for Relax NG. You can use one of these scenarios
+        to validate the embedded Schematron rules.</note>
+    </p>
+    <section class="- topic/section " id="example_embedded_schematron_in_xml_schema">
+      <title class="- topic/title ">Example: Embedded Schematron in XML Schema</title>
+      <p class="- topic/p " id="p_nlz_bgk_54b">
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_olz_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xsd:appinfo&gt;
+  &lt;sch:pattern&gt;
+    &lt;sch:rule context="..."&gt;
+      &lt;sch:assert test="..."&gt;Message.&lt;/sch:assert&gt;
+    &lt;/sch:rule&gt;
+  &lt;/sch:pattern&gt;
+&lt;/xsd:appinfo&gt;</codeblock>
+      </p>
+    </section>
+    <section class="- topic/section " id="example_embedded_schematron_in_relax_ng_schema">
+      <title class="- topic/title ">Example: Embedded Schematron in Relax NG Schema</title>
+      <p class="- topic/p " id="p_plz_bgk_54b">
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qlz_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;grammar 
+    xmlns="http://relaxng.org/ns/structure/1.0"
+    xmlns:sch="http://purl.oclc.org/dsdl/schematron" &gt;
+    &lt;sch:pattern&gt;
+      &lt;sch:rule context="..."&gt;
+        &lt;sch:assert test="..."&gt;Message.&lt;/sch:assert&gt;
+      &lt;/sch:rule&gt;
+    &lt;/sch:pattern&gt;
+    &lt;start&gt;
+     ..............
+    &lt;/start&gt;
+&lt;/grammar&gt;</codeblock>
+      </p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links " product="developer editor developerEclipse editorEclipse"><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="validating-XML-documents.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Validating XML Documents</linktext></link><link class="- topic/link " format="dita" href="validating-XML-documents-against-schema.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Validating XML Documents Against a Schema</linktext></link><link class="- topic/link " format="dita" href="ignore-quick-fixes.dita" mapclass="- map/topicref " product="author developer editor author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Ignoring/Unignoring Validation Problems</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="embed-sqf-in-rng-xsd.dita#embed-sqf-in-rng-xsd" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Embedding Schematron Quick Fixes in Relax NG or XML Schema</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

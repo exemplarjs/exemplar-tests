@@ -1,0 +1,464 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="customizing-templates" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Customizing Document Templates</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Customize document templates</indexterm>
+        <indexterm class="- topic/indexterm ">Document templates<indexterm class="- topic/indexterm ">Customizing</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Document templates<indexterm class="- topic/indexterm ">Properties file</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">longDescriptionReference</indexterm>
+        <indexterm class="- topic/indexterm ">categoryPath</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_dbt_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> allows you to customize certain aspects of built-in or custom document
+      templates. For example, you can customize the icons or specify a prefix/suffix that will be
+      used for the proposed file name in the <xref class="- topic/xref " href="new-dialog-sa.dita#new-dialog-sa" product="author developer editor" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> document wizard</xref>.</p>
+    <section class="- topic/section " id="template_properties_reference">
+      <title class="- topic/title ">Template Properties File Reference</title>
+      <p class="- topic/p " id="p_template_props_intro">Each document, archive, or project template can have a sibling
+          <filepath class="+ topic/ph sw-d/filepath ">.properties</filepath> file with the <b class="+ topic/ph hi-d/b ">same base name</b> as the template file
+        (for example, <filepath class="+ topic/ph sw-d/filepath ">Concept.dita</filepath> and
+          <filepath class="+ topic/ph sw-d/filepath ">Concept.properties</filepath>). The properties file configures how the template
+        is displayed and behaves in the <xref class="- topic/xref " href="new-dialog-sa.dita#new-dialog-sa" product="author developer editor" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> document wizard</xref> and in other new-document dialog boxes.</p>
+      <p class="- topic/p " id="p_template_props_comments">You can add comments in a properties file by starting a line
+        with <codeph class="+ topic/ph pr-d/codeph ">#</codeph>. Comment lines are ignored when the file is read.</p>
+      <p class="- topic/p " id="p_template_props_table">The following table lists all supported properties:</p>
+      <table class="- topic/table " colsep="1" frame="all" id="table_template_properties" rowsep="1">
+        <title class="- topic/title ">Supported Template Properties</title>
+        <tgroup class="- topic/tgroup " cols="3">
+          <colspec class="- topic/colspec " colname="col1" colnum="1" colwidth="1.2*"/>
+          <colspec class="- topic/colspec " colname="col2" colnum="2" colwidth="2.2*"/>
+          <colspec class="- topic/colspec " colname="col3" colnum="3" colwidth="1.6*"/>
+          <thead class="- topic/thead ">
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="1">Property</entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="1">Description</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="1">Values / format</entry>
+            </row>
+          </thead>
+          <tbody class="- topic/tbody ">
+            <row class="- topic/row " id="prop_type">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2"><codeph class="+ topic/ph pr-d/codeph ">type</codeph></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2">Classifies the template and controls where it appears. For DITA topic and map
+                templates, this property also enables DITA-specific behavior when creating new
+                files.</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="2">See <xref class="- topic/xref " format="dita" href="#customizing-templates/type_property_values" type="p"><?ditaot usertext?>supported <codeph class="+ topic/ph pr-d/codeph ">type</codeph> values</xref> below.</entry>
+            </row>
+            <row class="- topic/row " id="prop_smallIcon">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="3"><codeph class="+ topic/ph pr-d/codeph ">smallIcon</codeph></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3">Icon shown next to the template in the <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> document
+                wizard tree and in the details area. The path is resolved relative to the template
+                file (or it can be absolute).</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="3">Image file path. Recommended size: <b class="+ topic/ph hi-d/b ">16×16</b> pixels. Supported formats: PNG,
+                GIF, JPEG. If omitted, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> looks for
+                  <filepath class="+ topic/ph sw-d/filepath ">&lt;TemplateName&gt;Small.gif</filepath> in the same folder.</entry>
+            </row>
+            <row class="- topic/row " id="prop_bigIcon">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="4"><codeph class="+ topic/ph pr-d/codeph ">bigIcon</codeph></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="4">Larger icon path, stored with the template definition. Built-in templates
+                conventionally define a <codeph class="+ topic/ph pr-d/codeph ">bigIcon</codeph> alongside
+                  <codeph class="+ topic/ph pr-d/codeph ">smallIcon</codeph>.</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="4">Image file path. Recommended size: <b class="+ topic/ph hi-d/b ">48×48</b> pixels (some project templates
+                use 64×64). Same supported formats as <codeph class="+ topic/ph pr-d/codeph ">smallIcon</codeph>. If omitted,
+                  <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> looks for
+                  <filepath class="+ topic/ph sw-d/filepath ">&lt;TemplateName&gt;Big.png</filepath> in the same folder.</entry>
+            </row>
+            <row class="- topic/row " id="prop_displayName">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="5"><codeph class="+ topic/ph pr-d/codeph ">displayName</codeph></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="5">Label shown in the <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> document wizard instead of the
+                template file name.</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="5">Plain text, or <codeph class="+ topic/ph pr-d/codeph ">${i18n(tag)}</codeph> to look up a key in the
+                  <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref>'s
+                  <filepath class="+ topic/ph sw-d/filepath ">translation.xml</filepath> file.</entry>
+            </row>
+            <row class="- topic/row " id="prop_filenamePrefix">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="6"><codeph class="+ topic/ph pr-d/codeph ">filenamePrefix</codeph></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="6">Prefix added to the file name proposed when creating a document from the
+                template.</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="6">Any string. Supports <xref class="- topic/xref " href="editor-variables.dita" type="topic"><?ditaot usertext?>editor
+                  variables</xref> that do not require user interaction (not
+                  <codeph class="+ topic/ph pr-d/codeph ">${ask()}</codeph> or <codeph class="+ topic/ph pr-d/codeph ">${answer()}</codeph>).</entry>
+            </row>
+            <row class="- topic/row " id="prop_filenameSuffix">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="7"><codeph class="+ topic/ph pr-d/codeph ">filenameSuffix</codeph></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="7">Suffix added to the file name proposed when creating a document from the
+                template.</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="7">Same rules as <codeph class="+ topic/ph pr-d/codeph ">filenamePrefix</codeph>.</entry>
+            </row>
+            <row class="- topic/row " id="prop_longDescriptionReference">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="8"><codeph class="+ topic/ph pr-d/codeph ">longDescriptionReference</codeph></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="8">Reference to an HTML file whose content is shown as a tooltip when you hover
+                over the template in the <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> document wizard. This is the
+                supported way to provide a long description for a template. There is <b class="+ topic/ph hi-d/b ">no</b>
+                property for writing the description directly inside the
+                  <filepath class="+ topic/ph sw-d/filepath ">.properties</filepath> file.</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="8">Relative path (for example,
+                  <filepath class="+ topic/ph sw-d/filepath ">../descriptions/topic/Concept.html</filepath>), absolute file path, or
+                URL. The referenced file typically contains a short HTML fragment (for example,
+                  <codeph class="+ topic/ph pr-d/codeph ">&lt;p&gt;...&lt;/p&gt;</codeph>). Built-in DITA templates store these
+                files under a <filepath class="+ topic/ph sw-d/filepath ">descriptions</filepath> folder next to the
+                  <filepath class="+ topic/ph sw-d/filepath ">templates</filepath> folders.</entry>
+            </row>
+            <row class="- topic/row " id="prop_tags">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="9"><codeph class="+ topic/ph pr-d/codeph ">tags</codeph></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="9">Comma-separated labels associated with the template. The value
+                  <codeph class="+ topic/ph pr-d/codeph ">popular</codeph> is interpreted by <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> to also show the
+                template in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Popular</uicontrol> category of the <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol>
+                wizard. Other tag values (for example, <codeph class="+ topic/ph pr-d/codeph ">advanced</codeph>) are stored but not
+                interpreted by the application.</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="9">For example: <codeph class="+ topic/ph pr-d/codeph ">popular</codeph>,
+                <codeph class="+ topic/ph pr-d/codeph ">popular,advanced</codeph>.</entry>
+            </row>
+            <row class="- topic/row " id="prop_categoryPath">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="10"><codeph class="+ topic/ph pr-d/codeph ">categoryPath</codeph></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="10">Overrides the folder path under which templates from a templates subfolder are
+                grouped in the <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> wizard. This property is <b class="+ topic/ph hi-d/b ">not</b> set in
+                individual template properties files. Instead, create a
+                  <filepath class="+ topic/ph sw-d/filepath ">category.properties</filepath> file inside the templates
+                subfolder.</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="10">Slash-separated path (for example, <codeph class="+ topic/ph pr-d/codeph ">DITA/Topics</codeph> or
+                  <codeph class="+ topic/ph pr-d/codeph ">DocBook/DocBook 5.1</codeph>). To include a literal slash in a segment,
+                escape it with a backslash.</entry>
+            </row>
+            <row class="- topic/row " id="prop_expandEditorVariablesIncludeFilter" product="author editor">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="11"><codeph class="+ topic/ph pr-d/codeph ">expandEditorVariablesIncludeFilter</codeph></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="11">For <xref class="- topic/xref " href="project-templates.dita" type="topic"><?ditaot usertext?>project templates</xref> only. Glob
+                patterns (relative to the new project directory) that select which copied project
+                files should have <xref class="- topic/xref " href="editor-variables.dita" type="topic"><?ditaot usertext?>editor variables</xref>
+                expanded after the project is created.</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="11">For example: <codeph class="+ topic/ph pr-d/codeph ">topics/*, *.ditamap</codeph></entry>
+            </row>
+            <row class="- topic/row " id="prop_expandEditorVariablesExcludeFilter" product="author editor">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="12"><codeph class="+ topic/ph pr-d/codeph ">expandEditorVariablesExcludeFilter</codeph></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="12">For <xref class="- topic/xref " href="project-templates.dita" type="topic"><?ditaot usertext?>project templates</xref> only. Glob
+                patterns that exclude files from editor-variable expansion. Applied after the
+                include filter.</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="12">For example: <codeph class="+ topic/ph pr-d/codeph ">topics/templates</codeph></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <p class="- topic/p " id="type_property_values"><b class="+ topic/ph hi-d/b ">Supported <codeph class="+ topic/ph pr-d/codeph ">type</codeph> values:</b></p>
+      <table class="- topic/table " colsep="1" frame="all" id="table_type_property_values" rowsep="1">
+        <title class="- topic/title ">Values for the <codeph class="+ topic/ph pr-d/codeph ">type</codeph> Property</title>
+        <tgroup class="- topic/tgroup " cols="2">
+          <colspec class="- topic/colspec " colname="col1" colnum="1" colwidth="1*"/>
+          <colspec class="- topic/colspec " colname="col2" colnum="2" colwidth="2.5*"/>
+          <thead class="- topic/thead ">
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="1">Value</entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="1">When to use</entry>
+            </row>
+          </thead>
+          <tbody class="- topic/tbody ">
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2"><codeph class="+ topic/ph pr-d/codeph ">dita</codeph></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2">DITA topic and map templates (<filepath class="+ topic/ph sw-d/filepath ">.dita</filepath>,
+                  <filepath class="+ topic/ph sw-d/filepath ">.ditamap</filepath>, <filepath class="+ topic/ph sw-d/filepath ">.bookmap</filepath>, and similar). <ph class="- topic/ph " product="author editor authorEclipse editorEclipse">Required for the template to
+                  appear in the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol></xref>
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> actions and in the <xref class="- topic/xref " href="fast-create-topics.dita#fast-create-topics" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Fast Create
+                      Topics</uicontrol></xref> dialog box</ph>.</entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="3"><codeph class="+ topic/ph pr-d/codeph ">general</codeph></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3">All non-DITA document templates (DocBook, TEI, XSLT, JSON, etc.).</entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="4"><codeph class="+ topic/ph pr-d/codeph ">ditaval</codeph></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="4">DITAVAL filter templates (<filepath class="+ topic/ph sw-d/filepath ">.ditaval</filepath>).</entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="5"><codeph class="+ topic/ph pr-d/codeph ">project</codeph></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="5">Generic project templates (<filepath class="+ topic/ph sw-d/filepath ">.zxpr</filepath> archives or
+                  <filepath class="+ topic/ph sw-d/filepath ">.dxpr</filepath> folders).</entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="6"><codeph class="+ topic/ph pr-d/codeph ">dita-ot-project</codeph></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="6">DITA Open Toolkit project descriptor templates.</entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="7"><codeph class="+ topic/ph pr-d/codeph ">dita-plugin</codeph></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="7">DITA-OT plugin templates.</entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <p class="- topic/p " id="p_template_props_example">The following example shows a typical properties file for a
+        custom DITA topic template:</p>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_template_properties_example" outputclass="language-ini" xml:space="preserve"># Icons (paths relative to the template file)
+smallIcon=../icons/MyTopic_16.png
+bigIcon=../icons/MyTopic_48.png
+
+# Required for DITA topic/map templates
+type=dita
+
+# Optional display name and file-name defaults
+displayName=My Custom Topic
+# filenamePrefix=prod_
+# filenameSuffix=_draft
+
+# Tooltip description (external HTML file, not inline text)
+longDescriptionReference=../descriptions/MyTopic.html
+
+# Optional tag; use "popular" to also show the template in the Popular category
+tags=advanced</codeblock>
+      <note class="- topic/note " id="note_template_props_category" type="tip">To change the category path for an entire
+        templates subfolder, create <filepath class="+ topic/ph sw-d/filepath ">category.properties</filepath> in that folder (not next
+        to an individual template) with a line such as
+          <codeph class="+ topic/ph pr-d/codeph ">categoryPath=My Company/DITA/Topics</codeph>.</note>
+    </section>
+    <section class="- topic/section " id="create-properties-file">
+      <title class="- topic/title ">How to Customize the Icons for a Document Template</title>
+      <p class="- topic/p " id="p_ebt_bgk_54b">If you want to customize the icons to be used for document templates, use a properties file
+        to specify the icons using the following procedure:<ol class="- topic/ol " id="ol_fbt_bgk_54b">
+          <li class="- topic/li " id="li_gbt_bgk_54b">Create a new properties file or edit an existing one following these guidelines:<ol class="- topic/ol " id="ol_hbt_bgk_54b">
+              <li class="- topic/li " id="li_ibt_bgk_54b">If you want to create a new properties file, you can use the <b class="+ topic/ph hi-d/b ">Properties</b>
+                template found in the <uicontrol class="+ topic/ph ui-d/uicontrol ">New Document</uicontrol> folder in the <xref class="- topic/xref " href="new-dialog-sa.dita#new-dialog-sa" product="author developer editor" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> document wizard</xref>. If you want to edit an existing template,
+                you can find them within the subfolders in the <filepath class="+ topic/ph sw-d/filepath ">templates</filepath> folder
+                for each framework (for example, the DITA topic properties file is located in:
+                  <filepath class="+ topic/ph sw-d/filepath ">OXYGEN_INSTALL_DIR/frameworks/dita/templates/topic/topic.properties</filepath>).</li>
+              <li class="- topic/li " id="li_jbt_bgk_54b">Use the same name as your custom template file except with a
+                  <filepath class="+ topic/ph sw-d/filepath ">.properties</filepath> extension (for example,
+                  <filepath class="+ topic/ph sw-d/filepath ">MyTemplate.properties</filepath>).</li>
+              <li class="- topic/li " id="li_kbt_bgk_54b">In this properties file, specify the paths to the icons that
+                will be used in the new file wizard. The properties file should look like
+                  this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_lbt_bgk_54b" outputclass="language-ini" xml:space="preserve">type=general
+smallIcon=../icons/Article_16.png
+bigIcon=../icons/Article_48.png</codeblock><note class="- topic/note " id="note_mbt_bgk_54b" type="tip">For DITA files, the <codeph class="+ topic/ph pr-d/codeph ">type</codeph> property must be set to <b class="+ topic/ph hi-d/b ">dita</b>.
+                  Otherwise, the template will not appear in the dialog box for creating new DITA
+                    topics<ph class="- topic/ph " product="author editor authorEclipse editorEclipse"> from the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+                        Manager</uicontrol></xref></ph>. For all other types of files, set it to
+                    <b class="+ topic/ph hi-d/b ">general</b>. The icons specified in this properties file will only be used
+                  for the new file wizards and not in any other part of the interface. Use PNG or
+                  GIF images (a size of 16×16 pixels is recommended for <codeph class="+ topic/ph pr-d/codeph ">smallIcon</codeph>
+                  and 48×48 pixels for <codeph class="+ topic/ph pr-d/codeph ">bigIcon</codeph>). For a complete list of properties,
+                  see <xref class="- topic/xref " format="dita" href="#customizing-templates/template_properties_reference" type="section"><?ditaot usertext?>Template Properties File Reference</xref>.</note><note class="- topic/note " id="note_nbt_bgk_54b" type="important">If you created a new template and chose to
+                  use a custom directory for the new template (in <xref class="- topic/xref " href="create-your-own-templates.dita#create-your-own-templates/step2" type="li"><?ditaot usertext?>step 2 of
+                    the new template procedure</xref>), make sure that the path to the icons is
+                  relative to that directory.</note></li>
+            </ol></li>
+          <li class="- topic/li " id="li_obt_bgk_54b">Save the properties file in the same directory as your custom template.</li>
+          <li class="- topic/li " id="li_pbt_bgk_54b">Open the new file wizard (<menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor">
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">File</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol>
+            </menucascade>) and you should see your custom icons next to the document template in
+            the appropriate folder.</li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="add_a_prefix_or_suffix_to_file_names_for_a_custom">
+      <title class="- topic/title ">How to Add a Prefix or Suffix to File Names for a Document Template</title>
+      <p class="- topic/p " id="p_qbt_bgk_54b">You can use a properties file for each document template to add a prefix or suffix to the
+        file name that is proposed in certain dialog boxes when you create a new file from that
+        template. This applies to the following new document dialog boxes: <ul class="- topic/ul " id="new-doc-dialog-boxes-ul">
+          <li class="- topic/li " id="li_rbt_bgk_54b" product="author developer editor">The new document dialog box that appears when you
+            click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/New16.png" id="image_hy1_zdp_sr" placement="inline"/>New</uicontrol> button on the toolbar (or <menucascade class="+ topic/ph ui-d/menucascade ">
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">File</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol>
+            </menucascade>). The prefix or suffix is added to the name of the file in the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Save as</uicontrol> field.</li>
+          
+          <li class="- topic/li " id="li_tbt_bgk_54b" product="author developer editor">The new document dialog box that appears when you
+            select <menucascade class="+ topic/ph ui-d/menucascade ">
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">File</uicontrol>
+            </menucascade> from the contextual menu in the <xref class="- topic/xref " href="using-the-project-view.dita#using-the-project-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Project</uicontrol> view</xref>. The prefix or suffix is added to the
+            name of the file in the <uicontrol class="+ topic/ph ui-d/uicontrol ">File name</uicontrol> field.</li>
+          
+          <li class="- topic/li " id="li_vbt_bgk_54b" product="author editor authorEclipse editorEclipse">For DITA files, it also applies to
+            the new document dialog box that appears when you select <menucascade class="+ topic/ph ui-d/menucascade ">
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Append Child</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol>
+            </menucascade>, <menucascade class="+ topic/ph ui-d/menucascade ">
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Before</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol>
+            </menucascade>, or <menucascade class="+ topic/ph ui-d/menucascade ">
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert After</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol>
+            </menucascade> from the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol></xref>. The prefix or suffix is added to
+            the name of the file in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Save as</uicontrol> field.</li>
+          <li class="- topic/li " id="li_wbt_bgk_54b" product="author editor authorEclipse editorEclipse">For DITA files, it also applies to
+            the <xref class="- topic/xref " href="fast-create-topics.dita#fast-create-topics" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Fast Create
+                Topics</uicontrol> dialog box</xref> that you can use to create multiple skeleton
+            topics at once. </li>
+        </ul></p>
+      <p class="- topic/p " id="p_xbt_bgk_54b">To add a prefix or suffix to the file names for a document template, follow these steps:<ol class="- topic/ol " id="ol_ybt_bgk_54b">
+          <li class="- topic/li " id="li_zbt_bgk_54b">
+            <p class="- topic/p " id="p_act_bgk_54b">Create a new properties file or edit an existing one.<ul class="- topic/ul " id="ul_b3c_hm1_x3b">
+                <li class="- topic/li " id="li_bct_bgk_54b">
+                  <p class="- topic/p " id="p_cct_bgk_54b">If you create a new properties file, use the same name as
+                    the template file except with a <filepath class="+ topic/ph sw-d/filepath ">.properties</filepath> extension (for
+                    example, <filepath class="+ topic/ph sw-d/filepath ">MyTemplate.properties</filepath>). This properties file
+                    specifies the prefix/suffix that will be used to propose the file name in the
+                    new file wizards.</p>
+                  <p class="- topic/p " id="define-pre-suf">When defining the prefix/suffix, the properties file should
+                    look something like
+                    this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_dct_bgk_54b" outputclass="language-ini" xml:space="preserve">type=general
+filenamePrefix=prod_
+filenameSuffix=_test</codeblock></p>
+                  <p class="- topic/p " id="p_ect_bgk_54b">
+                    <note class="- topic/note " id="note_fct_bgk_54b" type="important">For DITA files, the
+                        <codeph class="+ topic/ph pr-d/codeph ">type</codeph> property must be set to <b class="+ topic/ph hi-d/b ">dita</b>. For all other
+                      types of files, set it to <b class="+ topic/ph hi-d/b ">general</b>.</note>
+                  </p>
+                </li>
+                <li class="- topic/li " id="li_gct_bgk_54b">If you edit an existing template, simply define the prefix/suffix as specified
+                    <xref class="- topic/xref " format="dita" href="#customizing-templates/define-pre-suf" type="p"><?ditaot usertext?>above</xref>.</li>
+              </ul></p>
+          </li>
+          <li class="- topic/li " id="li_hct_bgk_54b">Save the properties file in the same directory as the document template.</li>
+          <li class="- topic/li " id="li_ict_bgk_54b">Open the new document wizard (<xref class="- topic/xref " format="dita" href="#customizing-templates/new-doc-dialog-boxes-ul" type="ul"><?ditaot usertext?>using the methods
+              described above</xref>) and when you select the appropriate template, you should see
+            your prefix or suffix in the file name that is proposed in that dialog box.</li>
+        </ol></p>
+      <note class="- topic/note " id="note_gws_qqv_gpb">The <codeph class="+ topic/ph pr-d/codeph ">filenamePrefix</codeph> and
+          <codeph class="+ topic/ph pr-d/codeph ">filenameSuffix</codeph> properties can also have <xref class="- topic/xref " href="editor-variables.dita" type="topic"><?ditaot usertext?>editor variables</xref> that do not require user interaction
+        (i.e. editor variables that have <codeph class="+ topic/ph pr-d/codeph ">${ask()}</codeph> and <codeph class="+ topic/ph pr-d/codeph ">${answer()}</codeph>
+        as values cannot be used).</note>
+    </section>
+    <section class="- topic/section " id="configure_the_displayed_names_for_document_templa">
+      <title class="- topic/title ">How to Configure the Displayed Names for Document Templates</title>
+      <p class="- topic/p " id="p_jct_bgk_54b">To change the name that is displayed for a document template, use the following procedure:<ol class="- topic/ol " id="ol_kct_bgk_54b">
+          <li class="- topic/li " id="li_lct_bgk_54b">Create a new properties file or edit an existing one. If you create a new properties
+            file, use the same name as the template file except with a
+              <filepath class="+ topic/ph sw-d/filepath ">.properties</filepath> extension (for example,
+              <filepath class="+ topic/ph sw-d/filepath ">MyTemplate.properties</filepath>).</li>
+          <li class="- topic/li " id="li_mct_bgk_54b">
+            <p class="- topic/p " id="p_nct_bgk_54b">Add a <codeph class="+ topic/ph pr-d/codeph ">displayName</codeph> property in the properties
+              file:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_oct_bgk_54b" outputclass="language-ini" xml:space="preserve">displayName=My Template Name</codeblock></p>
+            <p class="- topic/p " id="p_pct_bgk_54b">
+              <note class="- topic/note " id="note_qct_bgk_54b" type="tip">The names for <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref>-specific document templates (such as DITA
+                  <i class="+ topic/ph hi-d/i ">Topic</i> or DocBook <i class="+ topic/ph hi-d/i ">Article</i>, as you would see in the
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Framework templates</uicontrol> folder in the
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> file wizard) can be translated via the
+                internationalization support. In this case, the properties file should contain
+                something
+                  like:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rct_bgk_54b" outputclass="language-ini" xml:space="preserve">displayName=${i18n(tag)}</codeblock><p class="- topic/p " id="p_sct_bgk_54b">where
+                    <i class="+ topic/ph hi-d/i ">tag</i> refers to an entry in the <filepath class="+ topic/ph sw-d/filepath ">translation.xml</filepath> file
+                  for that specific framework (for example,
+                    <filepath class="+ topic/ph sw-d/filepath ">OXYGEN_INSTALL_DIR/frameworks/dita/i18n/translation.xml</filepath> for
+                  DITA).</p></note>
+            </p>
+          </li>
+          <li class="- topic/li " id="li_tct_bgk_54b">Save the properties file in the same directory as the document template.</li>
+          <li class="- topic/li " id="li_uct_bgk_54b">Open the new file wizard (<menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor">
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">File</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol>
+            </menucascade>) and you should see the new name for the template.</li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="configure_long_description_for_document_templates">
+      <title class="- topic/title ">How to Add a Long Description (Tooltip) for a Document Template</title>
+      <p class="- topic/p " id="p_long_desc_intro">You can provide additional information about a template that is
+        shown as a tooltip when users hover over the template in the <xref class="- topic/xref " href="new-dialog-sa.dita#new-dialog-sa" product="author developer editor" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> document wizard</xref>. The description is stored in a separate HTML file and referenced from the
+        properties file using the <codeph class="+ topic/ph pr-d/codeph ">longDescriptionReference</codeph> property. You cannot
+        write the description text directly in the <filepath class="+ topic/ph sw-d/filepath ">.properties</filepath> file.</p>
+      <p class="- topic/p " id="p_long_desc_steps">To add a long description for a document template, follow these
+        steps:<ol class="- topic/ol " id="ol_long_desc_steps">
+          <li class="- topic/li " id="li_long_desc_html">Create an HTML file that contains the description. A simple
+            HTML fragment is sufficient, for
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_long_desc_html" outputclass="language-xml" xml:space="preserve">&lt;p&gt;
+  The DITA Concept topic type provides conceptual information to support
+  the performance of tasks.
+&lt;/p&gt;</codeblock><p class="- topic/p " id="p_long_desc_html_location">Store the file in a folder
+              that is easy to reference from the template (for example, a
+                <filepath class="+ topic/ph sw-d/filepath ">descriptions</filepath> subfolder next to your
+                <filepath class="+ topic/ph sw-d/filepath ">templates</filepath> folder).</p></li>
+          <li class="- topic/li " id="li_long_desc_properties">In the sibling <filepath class="+ topic/ph sw-d/filepath ">.properties</filepath> file for
+            the template, add the <codeph class="+ topic/ph pr-d/codeph ">longDescriptionReference</codeph> property pointing to the
+            HTML
+              file:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_long_desc_properties" outputclass="language-ini" xml:space="preserve">type=dita
+longDescriptionReference=../descriptions/MyTopic.html</codeblock></li>
+          <li class="- topic/li " id="li_long_desc_test">Open the <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> document wizard, hover over
+            the template, and verify that the tooltip shows the HTML content.</li>
+        </ol></p>
+      <note class="- topic/note " id="note_long_desc_builtin" type="tip">Built-in DITA templates use this mechanism. For
+        example, <filepath class="+ topic/ph sw-d/filepath ">OXYGEN_INSTALL_DIR/frameworks/dita/templates/topic/Concept.properties</filepath>
+        references <filepath class="+ topic/ph sw-d/filepath ">../descriptions/topic/Concept.html</filepath>.</note>
+    </section>
+    <section class="- topic/section " id="configure_template_category_path">
+      <title class="- topic/title ">How to Customize the Category Path for Templates</title>
+      <p class="- topic/p " id="p_category_path_intro">By default, templates are grouped in the <xref class="- topic/xref " href="new-dialog-sa.dita#new-dialog-sa" product="author developer editor" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> document wizard</xref> according to the physical folder structure under the framework's
+          <filepath class="+ topic/ph sw-d/filepath ">templates</filepath> directory. You can override the displayed category path for
+        an entire templates subfolder by creating a <filepath class="+ topic/ph sw-d/filepath ">category.properties</filepath> file in
+        that folder.</p>
+      <p class="- topic/p " id="p_category_path_steps">To customize the category path:<ol class="- topic/ol " id="ol_category_path_steps">
+          <li class="- topic/li " id="li_category_path_file">In the templates subfolder whose category you want to
+            customize, create a file named <filepath class="+ topic/ph sw-d/filepath ">category.properties</filepath>.</li>
+          <li class="- topic/li " id="li_category_path_value">Add the <codeph class="+ topic/ph pr-d/codeph ">categoryPath</codeph> property with the
+            desired path, using slashes as
+              separators:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_category_path" outputclass="language-ini" xml:space="preserve">categoryPath=DITA/Topics</codeblock><p class="- topic/p " id="p_category_path_example">For example, built-in DITA topic templates use
+                <filepath class="+ topic/ph sw-d/filepath ">OXYGEN_INSTALL_DIR/frameworks/dita/templates/topic/category.properties</filepath>
+              with <codeph class="+ topic/ph pr-d/codeph ">categoryPath=DITA/Topics</codeph>, so the templates appear under
+                <i class="+ topic/ph hi-d/i ">DITA &gt; Topics</i> regardless of the physical folder name.</p></li>
+          <li class="- topic/li " id="li_category_path_test">Open the <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> wizard and verify that
+            the templates from that folder appear under the new category path.</li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="adding_placeholders_or_hints_in_a_document_templa">
+      <title class="- topic/title ">How to Add Placeholders or Hints in a Document Template</title>
+      <p class="- topic/p " id="p_vct_bgk_54b">If a document template contains empty elements, it may not be clear to
+        the Author what should be inserted in them. You can define placeholders in document
+        templates that provide hints for Authors to help them understand what type of content should
+        be added in any particular empty element within the document. The placeholder text is
+        specified using a processing instruction and the placeholders are removed when the Author
+        inserts content in the corresponding element.</p>
+      <p class="- topic/p " id="p_wct_bgk_54b">To define placeholders in a document template to provide authors with hints, follow this procedure:<ol class="- topic/ol " id="ol_xct_bgk_54b">
+          <li class="- topic/li " id="li_yct_bgk_54b">Edit the document template.</li>
+          <li class="- topic/li " id="li_zct_bgk_54b">Add placeholders in the form of processing instructions within the
+            elements where you want hints to be displayed when an Author creates a document from the
+            template. For
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_adt_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd"&gt;
+&lt;topic id="pi"&gt;
+  &lt;title&gt;&lt;?oxy-placeholder content="Enter a title"?&gt;&lt;/title&gt;
+    &lt;shortdesc&gt;&lt;?oxy-placeholder content="Writing short descriptions 
+         induces the writer to clarify the main thesis of the topic.
+         We recommended a 50 word limit."?&gt;&lt;/shortdesc&gt;
+  &lt;body&gt;
+    &lt;p&gt;&lt;?oxy-placeholder content="A paragraph element should be a self-contained
+         unit dealing with one idea or point."?&gt;&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/topic&gt;</codeblock><note class="- topic/note " id="note_abd_sd3_spb" type="important">The elements that
+              contain the placeholder processing instructions cannot contain other content/text, not
+              even whitespace used for indentation. Otherwise, the placeholder will not be rendered
+              properly.</note></li>
+          <li class="- topic/li " id="li_bdt_bgk_54b">Save the template file.</li>
+          <li class="- topic/li " id="li_cdt_bgk_54b">Use the <xref class="- topic/xref " href="new-dialog-sa.dita#new-dialog-sa" product="author developer editor" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> document
+              wizard</xref> to create a new document using your customized
+            template and you should see the hints in the open document.</li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="how_to_add_a_template_in_the_popular_category_of_">
+      <title class="- topic/title ">How to Add a Template in the Popular Category of the New Document Wizard</title>
+      <p class="- topic/p ">The <xref class="- topic/xref " href="new-dialog-sa.dita#new-dialog-sa" product="author developer editor" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> document wizard</xref> contains a <uicontrol class="+ topic/ph ui-d/uicontrol ">Popular</uicontrol> category that includes many of the
+        most common new document templates for various built-in document types (frameworks). It is
+        possible to add more templates to this <uicontrol class="+ topic/ph ui-d/uicontrol ">Popular</uicontrol> category.</p>
+      <p class="- topic/p ">The templates in this category are marked as <i class="+ topic/ph hi-d/i ">popular</i> using a properties file that
+        contains <codeph class="+ topic/ph pr-d/codeph ">popular</codeph> as one of the values for the <codeph class="+ topic/ph pr-d/codeph ">tags</codeph>
+        property. For example, for the
+          <filepath class="+ topic/ph sw-d/filepath ">OXYGEN_INSTALL_DIR/frameworks/dita/templates/topic/Topic.dita</filepath>
+        template, there is a <filepath class="+ topic/ph sw-d/filepath ">Topic.properties</filepath> sibling file that contains
+          <codeph class="+ topic/ph pr-d/codeph ">tags=popular,advanced</codeph>.</p>
+      <p class="- topic/p ">To add another template to the <uicontrol class="+ topic/ph ui-d/uicontrol ">Popular</uicontrol> category, create/edit the
+        sibling properties file for the particular template and include <codeph class="+ topic/ph pr-d/codeph ">popular</codeph> in
+        the <codeph class="+ topic/ph pr-d/codeph ">tags</codeph> property (for example,
+          <codeph class="+ topic/ph pr-d/codeph ">tags=popular</codeph> or <codeph class="+ topic/ph pr-d/codeph ">tags=popular,advanced</codeph>). For details about
+        all supported properties, see <xref class="- topic/xref " format="dita" href="#customizing-templates/template_properties_reference" type="section"><?ditaot usertext?>Template
+          Properties File Reference</xref>.</p>
+    </section>
+    <section class="- topic/section " id="section_v54_rr5_ypb">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_w54_rr5_ypb">To see a visual demonstration of how to customize document templates and
+        to get more ideas for other advanced customization possibilities, watch our Webinar: <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/events/2021/webinar_working_with_dita_in_oxygen_customizing_the_editing_experience.html" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Working with DITA in Oxygen - Customizing the Editing
+            Experience</b></xref>.</p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="creating-new-documents.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating New Documents and Templates</linktext></link><link class="- topic/link " format="dita" href="create-your-own-templates.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating New Document Templates</linktext></link><link class="- topic/link " format="dita" href="sharing-templates.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Sharing Custom Document Templates</linktext></link></linkpool>
+      <link class="- topic/link " href="create-your-own-templates.dita#create-your-own-templates" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Creating New Document Templates</linktext></link>
+      <link class="- topic/link " href="sharing-templates.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Sharing Custom Document Templates</linktext></link>
+  </related-links>
+</topic>

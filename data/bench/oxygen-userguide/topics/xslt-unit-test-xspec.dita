@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="xslt-unit-test-xspec" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">XSLT Unit Test (XSpec)</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">XSLT<indexterm class="- topic/indexterm ">Unit test (XSpec)</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_mdb_cgk_54b">XSpec is a behavior driven development (BDD) <term class="- topic/term ">framework</term> for
+        XSLT, XQuery, and Schematron. XSpec consists of syntax for describing the behavior of your
+        XSLT, XQuery, or Schematron code, and some code that enables you to test your code against
+        those descriptions.</p>
+    <section class="- topic/section " id="creating_an_xslt_unit_test">
+      <title class="- topic/title ">Creating an XSLT Unit Test</title>
+      <p class="- topic/p " id="p_ndb_cgk_54b">To create an XSLT Unit Test, go to <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">File</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">XSLT Unit Test</uicontrol>
+        </menucascade>. You can also create an XSLT Unit Test from the contextual menu of an XSL
+        file in the <xref class="- topic/xref " href="using-the-project-view.dita#using-the-project-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol " product="developer editor">Project</uicontrol> view</xref>. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> allows you to customize the XSpec document when you create it. In the
+        customization dialog box, you can enter the path to an XSL document or to a main XSL
+        document.</p>
+      <p class="- topic/p " id="p_odb_cgk_54b">When you create an XSpec document based on an XSL document, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> uses
+        information from the validation and transformation scenarios associated with the XSL file.
+        From the transformation scenario <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> uses extensions and properties of
+        Saxon <ph class="- topic/ph " keyref="saxon9FullVersion" product="author developer editor authorEclipse developerEclipse editorEclipse json">12.10</ph>, improving the Ant scenario associated with the XSpec
+        document. </p>
+      <p class="- topic/p " id="p_pdb_cgk_54b">
+        <fig class="- topic/fig " id="fig_qdb_cgk_54b" product="developer editor">
+          <title class="- topic/title ">New XSLT Unit Test Wizard</title>
+          <image class="- topic/image " href="../img/New_XSLT_Unit_Test_wizard.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_rdb_cgk_54b">
+        
+      </p>
+    </section>
+    <section class="- topic/section " id="running_an_xslt_unit_test">
+      <title class="- topic/title ">Running an XSLT Unit Test</title>
+      <p class="- topic/p " id="p_tdb_cgk_54b">To run a Unit Test, open the XSpec file in an editor and click
+            <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ApplyStyleSheet16.png" placement="inline"/>Apply Transformation
+          Scenario(s)</uicontrol> on the main toolbar. This will run the built-in <uicontrol class="+ topic/ph ui-d/uicontrol ">Run
+          XSpec Test</uicontrol> transformation scenario that is defined in the XSpec <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref>.</p>
+    </section>
+    <section class="- topic/section " id="testing_a_stylesheet">
+      <title class="- topic/title ">Testing a Stylesheet</title>
+      <p class="- topic/p " id="p_udb_cgk_54b">An XSpec file contains one or more test scenarios. You can test a stylesheet in one of the
+        following ways:<ul class="- topic/ul " id="ul_vdb_cgk_54b">
+          <li class="- topic/li " id="li_wdb_cgk_54b">
+            <p class="- topic/p " id="p_xdb_cgk_54b"><b class="+ topic/ph hi-d/b ">Test an entire stylesheet</b> - Testing is performed in a certain context. You can
+              define a context as follows:<ul class="- topic/ul " id="ul_gvx_yzk_tlb">
+                <li class="- topic/li " id="li_ydb_cgk_54b">Inline context, building the test based on a
+                  string.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_zdb_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;x:scenario label="when processing a para element"&gt;
+    &lt;x:context&gt;
+        &lt;para&gt;...&lt;/para&gt;
+    &lt;/x:context&gt;
+    ...
+&lt;/x:scenario&gt;  </codeblock></li>
+                <li class="- topic/li " id="li_a2b_cgk_54b">Based on an external file, or on a part of an external file extracted with an
+                  XPath
+                  expression.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_b2b_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;x:scenario label="when processing a para element"&gt;
+    &lt;x:context href="source/test.xml" select="/doc/body/p[1]" /&gt;
+    ...
+&lt;/x:scenario&gt;  </codeblock></li>
+              </ul></p>
+          </li>
+          <li class="- topic/li " id="li_c2b_cgk_54b">
+            <p class="- topic/p " id="p_d2b_cgk_54b"><b class="+ topic/ph hi-d/b ">Test a function</b>:</p>
+            <p class="- topic/p " id="p_e2b_cgk_54b">
+              <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_f2b_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;x:scenario label="when capitalising a string"&gt;
+  &lt;x:call function="eg:capital-case"&gt;
+    &lt;x:param select="'an example string'" /&gt;
+    &lt;x:param select="true()" /&gt;
+  &lt;/x:call&gt;
+  ...
+&lt;/x:scenario&gt;  </codeblock>
+            </p>
+          </li>
+          <li class="- topic/li " id="li_g2b_cgk_54b">
+            <p class="- topic/p " id="p_h2b_cgk_54b"><b class="+ topic/ph hi-d/b ">Test a template with a name</b>:</p>
+            <p class="- topic/p " id="p_i2b_cgk_54b">
+              <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_j2b_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;x:scenario label="when creating a table"&gt;
+  &lt;x:call template="createTable"&gt;
+    &lt;x:param name="nodes"&gt;
+      &lt;value&gt;A&lt;/value&gt;
+      &lt;value&gt;B&lt;/value&gt;
+    &lt;/x:param&gt;
+    &lt;x:param name="cols" select="2" /&gt;
+  &lt;/x:call&gt;
+&lt;/x:scenario&gt;</codeblock>
+            </p>
+          </li>
+        </ul></p>
+      <p class="- topic/p " id="p_k2b_cgk_54b">You can reference test files between each other, which allows you to define a suite of
+        tests. For further details about test scenarios, go to <xref class="- topic/xref " format="html" href="https://github.com/xspec/xspec/wiki/Writing-Scenarios" scope="external"/>.</p>
+    </section>
+    <section class="- topic/section " id="adding_a_catalog_to_an_xspec_transformation">
+      <title class="- topic/title ">Adding a Catalog to an XSpec Transformation</title>
+      <p class="- topic/p " id="p_l2b_cgk_54b">If your XSLT needs a catalog, you can add one to the XSpec transformation by doing one of
+        the following:<ul class="- topic/ul " id="ul_m2b_cgk_54b">
+        <li class="- topic/li " id="li_vxj_bgk_54b">If you are using a <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="grouping-documents-xml-projects.dita#grouping-documents-xml-projects" type="topic"><?ditaot usertext?>project</xref> in <ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, create a <filepath xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph sw-d/filepath ">catalog.xml</filepath>
+          file in the project directory. This catalog will then be loaded automatically.</li>
+        <li class="- topic/li " id="li_wxj_bgk_54b"><xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="edit-scenario-dialog.dita#edit-scenario-dialog" type="topic"><?ditaot usertext?>Edit</xref> the
+            <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Run XSpec Test</uicontrol> transformation scenario, go to the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="ant-transformation-parameters-tab.dita#ant-transformation-parameters-tab" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab</xref>, and set the value of the
+            <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">catalog</codeph> parameter to the location of your catalog file.</li>
+      </ul></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="editing-xslt-stylesheets.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing XSLT Stylesheets</linktext></link><link class="- topic/link " format="dita" href="xslt-quick-assist.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XSLT Quick Assist Support</linktext></link><link class="- topic/link " format="dita" href="documentation-XSLT-Stylesheet.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Generating Documentation for an XSLT Stylesheet</linktext></link></linkpool></related-links></topic>

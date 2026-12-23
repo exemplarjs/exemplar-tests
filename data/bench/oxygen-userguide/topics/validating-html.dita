@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="validating-html" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">HTML Validation</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">HTML documents<indexterm class="- topic/indexterm ">Validation</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_pxh_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes a built-in default validator used for
+      validating HTML documents. It is based upon the W3C HTML Validator and the HTML documents are
+      validated against the <xref class="- topic/xref " format="html" href="https://www.w3.org/TR/html53/" scope="external"><?ditaot usertext?>W3C HTML5 specification</xref>. The validator in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+      only supports HTML5 structure. It presents the errors in the editor similar to XML documents.
+      It also checks the embedded CSS content and the warnings and errors are presented similar to
+      the <xref class="- topic/xref " href="validating-css-stylesheets.dita" type="topic"><?ditaot usertext?>CSS editor</xref>.</p>
+    <section class="- topic/section " id="section_ant_dts_flb">
+      <title class="- topic/title ">Validating HTML Against a Schematron</title>
+      <p class="- topic/p " id="p_qxh_cgk_54b">It is also possible to validate HTML documents against a Schematron schema. Besides the
+        default HTML validator, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> also includes a built-in <i class="+ topic/ph hi-d/i ">HTML Schematron
+          Validator</i> engine. There are several ways to validate an HTML document against a
+          Schematron:<ul class="- topic/ul " id="ul_ck2_m5s_flb">
+          <li class="- topic/li " id="li_rxh_cgk_54b"><b class="+ topic/ph hi-d/b ">Configure a Validation Scenario</b> - You can create or edit a
+            validation scenario, change the <uicontrol class="+ topic/ph ui-d/uicontrol ">File type</uicontrol> column to <i class="+ topic/ph hi-d/i ">HTML
+              Document</i>, change the <uicontrol class="+ topic/ph ui-d/uicontrol ">Validation engine</uicontrol> column to <i class="+ topic/ph hi-d/i ">HTML
+              Schematron Validator</i>, and specify the Schematron document in the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Schema</uicontrol> column.</li>
+          <li class="- topic/li " id="li_sxh_cgk_54b"><b class="+ topic/ph hi-d/b ">Manually Validate a Single Document</b> - You can use the <uicontrol class="+ topic/ph ui-d/uicontrol ">Validate
+              with</uicontrol> action from the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ValidateDrop.png" id="image_ct1_cnd_w3b" placement="inline"/>Validation</uicontrol> drop-down menu on the toolbar. This
+            opens a dialog box where you can specify the Schematron document to validate the current
+            document against.</li>
+          <li class="- topic/li " id="li_txh_cgk_54b"><b class="+ topic/ph hi-d/b ">Batch Validate Multiple Documents</b> - You can select multiple
+            HTML documents in the <ph class="- topic/ph " product="author developer editor json"><uicontrol class="+ topic/ph ui-d/uicontrol ">Project</uicontrol></ph>
+             view, right-click, and use the <uicontrol class="+ topic/ph ui-d/uicontrol ">Validate with
+              schema</uicontrol> action from the <uicontrol class="+ topic/ph ui-d/uicontrol ">Validate</uicontrol> submenu. This opens
+            a dialog box where you can specify the Schematron document to validate the selected
+            documents against.</li>
+        </ul><note class="- topic/note " id="note_uxh_cgk_54b" othertype="Notes" type="other">
+          <ul class="- topic/ul " id="ul_zjg_r1t_flb">
+            <li class="- topic/li " id="li_vxh_cgk_54b">The Schematron must use the HTML5 namespace to reference the elements from the
+              instance.</li>
+            <li class="- topic/li " id="li_wxh_cgk_54b">Implicit HTML elements (i.e. <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">html</xmlelement>,
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">body</xmlelement>, <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">tbody</xmlelement>) must be included in
+              an XPath expression in the Schematron document, even if they are missing from the HTML
+              document.</li>
+          </ul>
+        </note></p>
+      <note class="- topic/note " id="note_xxh_cgk_54b" type="tip">The <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> installation directory includes a
+          <filepath class="+ topic/ph sw-d/filepath ">samples</filepath> folder that contains numerous sample files to help you learn
+        about features, certain file types, and XML technologies. For example, inside the
+          <filepath class="+ topic/ph sw-d/filepath ">samples</filepath> folder, there is an <filepath class="+ topic/ph sw-d/filepath ">html</filepath> folder with a
+          <filepath class="+ topic/ph sw-d/filepath ">schematron</filepath> subfolder where you can find some samples that illustrate
+        HTML validation against a Schematron schema.</note>
+    </section>
+    <section class="- topic/section " id="section_xmy_pts_flb">
+      <title class="- topic/title ">Validating HTML Against Other Types of Schema</title>
+      <p class="- topic/p " id="p_yxh_cgk_54b">If your HTML document is XML well-formed, you could also configure a
+        validation scenario to validate it as an XML document against other types of schemas. You
+        would create or edit a validation scenario, make sure the <uicontrol class="+ topic/ph ui-d/uicontrol ">File type</uicontrol>
+        column is set to <i class="+ topic/ph hi-d/i ">XML Document</i>, select the appropriate <uicontrol class="+ topic/ph ui-d/uicontrol ">Validation
+          engine</uicontrol>, and specify the schema document in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Schema</uicontrol>
+        column. </p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="edit-html-documents.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing HTML Documents</linktext></link><link class="- topic/link " format="dita" href="html-editor.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>HTML Editor</linktext></link><link class="- topic/link " format="dita" href="html-content-completion.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>HTML Content Completion Assistant</linktext></link></linkpool></related-links></topic>

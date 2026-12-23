@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="authentication" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Authentication</title>
+    <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords "><indexterm class="- topic/indexterm ">SVN Client<indexterm class="- topic/indexterm ">Authentication</indexterm></indexterm></keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+        <p class="- topic/p " id="p_hth_dgk_54b">Five protocols are supported: <i class="+ topic/ph hi-d/i ">HTTP</i>, <i class="+ topic/ph hi-d/i ">HTTPS</i>, <i class="+ topic/ph hi-d/i ">SVN</i>, <i class="+ topic/ph hi-d/i ">SVN + SSH</i> and
+        <i class="+ topic/ph hi-d/i ">FILE</i>. If the repository that you are trying to access is password protected, the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Enter authentication data</uicontrol> dialog box requests a user name and a
+      password. If the <uicontrol class="+ topic/ph ui-d/uicontrol ">Store authentication data</uicontrol> checkbox is selected, the
+      credentials are stored in the <tm class="- topic/tm " tmtype="tm">Apache Subversion</tm> default directory:</p>
+        <ul class="- topic/ul " id="ul_ith_dgk_54b">
+            <li class="- topic/li " id="li_jth_dgk_54b">Windows - <filepath class="+ topic/ph sw-d/filepath ">%HOME%\Application Data\Subversion\auth</filepath>. Example:
+          <filepath class="+ topic/ph sw-d/filepath ">C:\Documents and Settings\John\Application Data\Subversion\auth</filepath></li>
+            <li class="- topic/li " id="li_kth_dgk_54b">Linux and macOS - <filepath class="+ topic/ph sw-d/filepath ">$HOME/.subversion/auth</filepath>. Example:
+          <filepath class="+ topic/ph sw-d/filepath ">/home/John/.subversion/auth</filepath></li>
+        </ul>
+        <p class="- topic/p " id="p_lth_dgk_54b">There is one file for each server that you access. If you want to make Subversion forget
+      your credentials, you can use the <uicontrol class="+ topic/ph ui-d/uicontrol ">Reset authentication</uicontrol> command from the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol> menu. This causes Subversion to forget all your credentials.
+      When you reset the authentication data, restart <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> for the change to take
+      effect.</p>
+        <note class="- topic/note " id="note_mth_dgk_54b" type="tip">The <i class="+ topic/ph hi-d/i ">FILE</i> protocol is recommended if the SVN repository and <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> are located on the same computer as it ensures faster access to the SVN
+      repository compared with other protocols.</note>
+        <p class="- topic/p " id="p_nth_dgk_54b">For HTTPS connections where client authentication is required by your SSL server, you
+            must choose the certificate file and enter the corresponding certificate password that
+            is used to protect your certificate.</p>
+        <p class="- topic/p " id="p_oth_dgk_54b">When using a secure HTTP (HTTPS) protocol for accessing a repository, a
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Certificate Information</uicontrol> dialog box is displayed and asks you whether
+      you want to accept the certificate permanently, temporarily, or simply deny it.</p>
+        <p class="- topic/p " id="p_pth_dgk_54b">If the repository has SVN+SSH protocol, the SSH authentication can also be made with a
+            private key and a pass phrase.</p>
+    <p class="- topic/p " id="p_qth_dgk_54b">
+      <fig class="- topic/fig " id="figure-ssh-authentication-dialog-for-svn-ssh-protocol">
+        <title class="- topic/title ">SSH Authentication Dialog Box</title>
+        <image class="- topic/image " href="../img/sa_svn_ssh_auth_dialog.png" placement="inline"/>
+      </fig>
+    </p>
+        <p class="- topic/p " id="p_rth_dgk_54b">After the SSH authentication dialog box, another dialog box appears for entering the SVN
+      user name that accesses the SVN repository. The SVN user name is recorded as the
+        <i class="+ topic/ph hi-d/i ">committer</i> in SVN operations.</p>
+        <p class="- topic/p " id="p_sth_dgk_54b">When connecting for the first time to a Subversion repository through SVN+SSH protocol,
+            you will be asked to confirm if you trust the SSH host. The same dialog box is also
+            displayed when the server changed the SSH key or when the key was deleted from the local
+            Subversion cache folder.</p>
+    <p class="- topic/p " id="p_tth_dgk_54b">
+      <fig class="- topic/fig " id="figure-ssh-key-confirm-dialog">
+        <title class="- topic/title ">SSH server name and key fingerprint</title>
+        <image class="- topic/image " href="../img/sa_svn_ssh_key_fingerprint.png" placement="inline"/>
+      </fig>
+    </p>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="svn-repository-location.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>SVN Repository Location</linktext></link><link class="- topic/link " format="dita" href="add-edit-remove-repos-locations.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Add / Edit / Remove Repository Locations</linktext></link></linkpool></related-links></topic>

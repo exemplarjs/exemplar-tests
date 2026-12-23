@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="preferences-xquery" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">XQuery Preferences</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Preferences<indexterm class="- topic/indexterm ">XQuery</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XQuery preferences</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_kfq_bgk_54b">To configure the <uicontrol class="+ topic/ph ui-d/uicontrol ">XQuery</uicontrol> options, <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and go to <menucascade class="+ topic/ph ui-d/menucascade ">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">XML</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">XSLT-XQuery</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">XQuery</uicontrol>
+      </menucascade>.</p>
+    <p class="- topic/p " id="p_lfq_bgk_54b">The following generic XQuery preferences are available:<dl class="- topic/dl " id="dl_mfq_bgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_nfq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Validation engine</uicontrol></dt>
+          <dd class="- topic/dd ">Allows you to select the processor that will be used to validate XQuery documents. If
+            you are validating an XQuery file that has an associated validation scenario, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> uses the processor specified in the scenario. If no validation
+            scenario is associated, but the file has an associated transformation scenario, the
+            processor specified in the scenario is used. If the processor does not support
+            validation or if no scenario is associated, then the value from this combo box will be
+            used as validation processor.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="size-limit">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Size limit of Sequence view (MB)</uicontrol></dt>
+          <dd class="- topic/dd ">When the result of an XQuery transformation is set as a sequence (<xref class="- topic/xref " href="output-xml-xquery.dita#output-xml-xquery" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Present as a
+                sequence</uicontrol> option</xref>) in the transformation scenario, the size of one
+            chunk of the result that is fetched from the database in lazy mode in one step is set in
+            this option.<ph class="- topic/ph " product="developer editor developerEclipse editorEclipse"> If this limit
+              is exceeded, go to the <xref class="- topic/xref " href="transform-xquery-sequence-view.dita#transform-xquery-sequence-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Sequence</uicontrol> view</xref> and click <uicontrol class="+ topic/ph ui-d/uicontrol ">More results
+                available</uicontrol> to extract more data from the database.</ph></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_ofq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Format transformer output</uicontrol></dt>
+          <dd class="- topic/dd ">Specifies whether or not the output of the transformer is formatted and indented
+              (<xref class="- topic/xref " href="../glossary/pretty-print.dita" keyref="glossentry_pretty-print" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">pretty-print</term></xref>).<note class="- topic/note " id="note_pfq_bgk_54b">This
+              option is ignored if you choose <xref class="- topic/xref " href="output-xml-xquery.dita#output-xml-xquery" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Present as a sequence</uicontrol></xref> (lazy extract data from a
+              database) from the associated transformation scenario.</note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_qfq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Create structure indicating the type nodes</uicontrol></dt>
+          <dd class="- topic/dd ">If selected, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> takes the results of a query and creates an XML
+            document containing copies of all items in the sequence, suitably wrapped.<note class="- topic/note " id="note_rfq_bgk_54b">This
+              option is ignored if you choose <xref class="- topic/xref " href="output-xml-xquery.dita#output-xml-xquery" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Present as a sequence</uicontrol></xref> (lazy extract data from a
+              database) from the associated transformation scenario.</note></dd>
+        </dlentry>
+      </dl></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="preferences-xslt-xquery.dita" mapclass="- map/topicref " product="author developer editor author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XSLT/XQuery Preferences</linktext></link><link class="- topic/link " format="dita" href="preferences-xslt.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XSLT Preferences</linktext></link><link class="- topic/link " format="dita" href="preferences-debugger.dita" mapclass="- map/topicref " product="developer editor author developer editor author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Debugger Preferences</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="preferences-xquery-saxon.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Saxon-HE/PE/EE Preferences</linktext></link></linkpool></linkpool></related-links></topic>

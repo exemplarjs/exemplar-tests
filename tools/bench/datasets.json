@@ -1,8 +1,20 @@
 {
+  "docbook-xsl": {
+    "title": "DocBook XSL stylesheets",
+    "version": "docbook-xsl-nons 1.79.2",
+    "license": "DocBook XSL stylesheets license, an MIT-style license",
+    "sources": [
+      {
+        "kind": "archive",
+        "url": "https://github.com/docbook/xslt10-stylesheets/releases/download/release/1.79.2/docbook-xsl-nons-1.79.2.tar.bz2",
+        "include": "^(?:COPYING|VERSION\\.xsl|(?:common|html|lib|highlighting)/.*)$"
+      }
+    ]
+  },
   "freebsd-doc-source": {
     "title": "FreeBSD documentation sources",
     "version": "release/12.2.0 (6525fd04)",
-    "licence": "FreeBSD Documentation License; xmlcharent under its OASIS notice",
+    "license": "FreeBSD Documentation License; xmlcharent under its OASIS notice",
     "sources": [
       {
         "kind": "archive",
@@ -44,37 +56,37 @@
   },
   "freebsd-doc": {
     "title": "FreeBSD docs",
+    "summary": "The FreeBSD documentation as published: technical writing in DocBook 5, with DOCTYPEs, internal subsets and eight encodings. Most parsers cannot read all of it.",
     "about": [
-      "The FreeBSD documentation as published at release 12.2.0, with its LF line endings turned into CRLF, so that reading normalizes them.",
-      "Internal subsets, eight encodings including Japanese in EUC-JP, and documents of every size.",
-      "Read standalone, as every dataset is: no library reads the external DocBook and FreeBSD DTDs, so references to the entities they declare, such as `&os;`, are not expanded.",
-      "Where such a reference makes a document malformed, preparation leaves the document out; where an unread part of the DTD could declare it, the reference is skipped, as the XML specification allows."
+      "Every document of the FreeBSD documentation at release 12.2.0, from a few hundred bytes to several megabytes.",
+      "Eight encodings, Japanese in EUC-JP among them, and internal subsets that declare entities.",
+      "Line endings are turned from LF into CRLF, so that every parser has to normalize them.",
+      "Read without the DocBook and FreeBSD DTDs, as every dataset is. A reference to an entity that only those DTDs declare, such as `&os;`, is not expanded; where that makes a document malformed, preparation leaves the document out."
     ],
     "version": "release/12.2.0 (6525fd04), LF turned into CRLF",
-    "licence": "FreeBSD Documentation License",
-    "documents": "^(?!xmlcharent/).*\\.xml$",
-    "sources": [{ "kind": "derived", "from": "freebsd-doc-source", "transform": "crlf" }]
+    "license": "FreeBSD Documentation License",
+    "documentPattern": "^(?!xmlcharent/).*\\.xml$",
+    "sources": [{ "kind": "derived", "dataset": "freebsd-doc-source", "transform": "crlf" }]
   },
   "freebsd-doc-simplified": {
     "title": "FreeBSD docs (simplified)",
+    "summary": "The same FreeBSD documents rewritten as plain XML, so that every library reads the same content.",
     "about": [
-      "The FreeBSD docs documents rewritten by xmllint as plain XML, so that every library can read the same content. As published, they need DTDs that most libraries cannot read, so those libraries fail on most documents.",
-      "xmllint first checks each document with its DTDs, read through the DocBook and FreeBSD catalogs, and replaces every entity with its text.",
-      "The DOCTYPE, with its internal subset, is removed.",
-      "Every document is re-encoded as UTF-8, the Japanese ones in EUC-JP included.",
-      "Each namespace is declared once, where it comes into force, rather than on every element, as the DTDs' attribute defaults would give it.",
-      "Line endings are LF, as reading normalizes them.",
-      "Left out, and counted in preparation: documents xmllint finds malformed when read with their DTDs, or that use entities no DTD declares, or that need a DTD the archive does not hold, and documents with references Xerces cannot resolve once the DOCTYPE is gone. Documents without a DOCTYPE are not rewritten: most are parts of books that other documents include."
+      "As published, the documents need DTDs that most libraries cannot read, so those libraries fail on most of them. This copy compares every library on the same content.",
+      "xmllint reads each document with its DTDs, through the DocBook and FreeBSD catalogs, which checks it, and replaces every entity with its text.",
+      "The DOCTYPE is removed, every document is re-encoded as UTF-8, and each namespace is declared once, where it comes into force, rather than on every element.",
+      "Left out: documents xmllint finds malformed, that use entities no DTD declares, or that need a DTD the archive does not hold. Documents without a DOCTYPE are parts of books that other documents include, and are not used."
     ],
     "version": "release/12.2.0 (6525fd04), entities resolved and DOCTYPE removed by xmllint",
-    "licence": "FreeBSD Documentation License",
-    "documents": "^(?!xmlcharent/).*\\.xml$",
-    "sources": [{ "kind": "derived", "from": "freebsd-doc", "transform": "simplified" }]
+    "license": "FreeBSD Documentation License",
+    "stylesheet": "docbook5.xsl",
+    "documentPattern": "^(?!xmlcharent/).*\\.xml$",
+    "sources": [{ "kind": "derived", "dataset": "freebsd-doc", "transform": "simplified" }]
   },
   "postgresql-doc-source": {
     "title": "PostgreSQL documentation sources",
     "version": "REL_18_0",
-    "licence": "PostgreSQL Licence",
+    "license": "PostgreSQL Licence",
     "sources": [
       {
         "kind": "archive",
@@ -126,17 +138,29 @@
   },
   "postgresql-book": {
     "title": "PostgreSQL book",
+    "summary": "The whole PostgreSQL manual as one large DocBook 4.5 document, without namespaces.",
+    "about": [
+      "Assembled by xmllint from the about 400 files that its internal subset includes as external entities, as PostgreSQL's own build does.",
+      "It keeps its DOCTYPE, so every library reads an internal subset."
+    ],
     "version": "REL_18_0, assembled into one document by xmllint",
-    "licence": "PostgreSQL Licence",
-    "documents": "^doc/src/sgml/postgres\\.sgml$",
-    "sources": [{ "kind": "derived", "from": "postgresql-doc-source", "transform": "expanded" }]
+    "license": "PostgreSQL Licence",
+    "stylesheet": { "dataset": "docbook-xsl", "path": "html/docbook.xsl" },
+    "documentPattern": "^doc/src/sgml/postgres\\.sgml$",
+    "sources": [{ "kind": "derived", "dataset": "postgresql-doc-source", "transform": "expanded" }]
   },
   "openstack-manuals": {
     "title": "OpenStack manuals",
+    "summary": "Many small DocBook 5 documents from the OpenStack manuals.",
+    "about": [
+      "Short documents, so the fixed cost of starting each parse counts for more than in the larger datasets.",
+      "Half of them hold XInclude elements, which are read as ordinary elements."
+    ],
     "version": "juno-eol (304d14ff)",
-    "licence": "Apache-2.0, CC BY 3.0 and CC BY-SA 3.0, by book",
-    "workloads": ["walk", "read", "tree", "xdm", "xpath", "compile", "stream", "small", "write"],
-    "documents": "\\.xml$",
+    "license": "Apache-2.0, CC BY 3.0 and CC BY-SA 3.0, by book",
+    "stylesheet": { "dataset": "docbook-xsl", "path": "html/docbook.xsl" },
+    "workloads": ["read", "tree", "xdm", "xpath", "compile", "stream", "small", "write"],
+    "documentPattern": "\\.xml$",
     "sources": [
       {
         "kind": "archive",
@@ -146,19 +170,82 @@
       }
     ]
   },
+  "dita-ot": {
+    "title": "DITA Open Toolkit stylesheets",
+    "version": "DITA-OT 4.4.2",
+    "license": "Apache-2.0",
+    "sources": [
+      {
+        "kind": "archive",
+        "url": "https://github.com/dita-ot/dita-ot/releases/download/4.4.2/dita-ot-4.4.2.zip",
+        "include": "^(?!docsrc/)(?:LICENSE|NOTICES\\.txt|config/messages\\.xml|(?:.*/)?catalog(?:-dita)?\\.xml|plugins/org\\.dita\\.base/xsl/common/[^/]+|plugins/org\\.dita\\.html5/(?:xsl|resources)/[^/]+|plugins/org\\.lwdita/xsl/linebreak2html5\\.xsl|plugins/org\\.dita\\.pdf2/cfg/common/vars/[^/]+)$"
+      }
+    ]
+  },
+  "oxygen-userguide-source": {
+    "title": "Oxygen XML user guide sources",
+    "version": "master (fbb948f5)",
+    "license": "CC BY-SA 4.0",
+    "sources": [
+      {
+        "kind": "archive",
+        "url": "https://codeload.github.com/oxygenxml/userguide/tar.gz/fbb948f56348e4ba23fc3b20e9641684984c4751",
+        "include": "^DITA/(?:license\\.txt|(?!img/).*\\.(?:dita|ditamap|ditaval|xml))$"
+      }
+    ]
+  },
+  "oxygen-userguide": {
+    "title": "Oxygen XML user guide",
+    "summary": "About two thousand DITA topics of the Oxygen XML Editor user guide, as DITA Open Toolkit hands them to its HTML5 stylesheets.",
+    "about": [
+      "The guide's book map, filtered for Oxygen XML Editor, preprocessed by DITA-OT 4.4.2: keys and content references resolved, and each element's DITA class written out in a `class` attribute.",
+      "Topics of a few kilobytes each, so the fixed cost of each transform counts for much.",
+      "The XSLT tests run DITA-OT's HTML5 stylesheets, which import their modules by `plugin:` URIs that DITA-OT's catalog maps to files, so each library that reads catalogs resolves them through that catalog."
+    ],
+    "version": "master (fbb948f5), preprocessed by DITA-OT 4.4.2 for Oxygen XML Editor",
+    "license": "CC BY-SA 4.0",
+    "stylesheet": {
+      "dataset": "dita-ot",
+      "path": "plugins/org.dita.html5/xsl/dita2html5.xsl",
+      "catalog": "catalog-dita.xml"
+    },
+    "workloads": ["read", "tree", "xdm", "xpath", "compile", "stream", "small", "write"],
+    "documentPattern": "\\.dita$",
+    "sources": [
+      {
+        "kind": "dita",
+        "dataset": "oxygen-userguide-source",
+        "map": "DITA/UserManual.ditamap",
+        "filter": "DITA/ditaval/editor-sa.ditaval",
+        "toolkit": "https://github.com/dita-ot/dita-ot/releases/download/4.4.2/dita-ot-4.4.2.zip"
+      }
+    ]
+  },
   "xmark": {
     "title": "XMark",
+    "summary": "XMark, the standard XML benchmark: one large generated document describing an auction site.",
+    "about": [
+      "Generated by CWI's xmlgen at factor 1, from source pinned by its hash. Its license is unclear, so it is generated on each machine and never redistributed.",
+      "Long text, mixed content, and items, people and auctions that refer to one another by id, which its XPath queries and the XSLT stylesheet follow."
+    ],
     "version": "xmlgen from CWI, factor 1",
-    "licence": "Unclear; generated locally and never redistributed",
-    "workloads": ["walk", "read", "tree", "xdm", "xpath", "axes", "compile", "stream", "small", "write"],
-    "documents": "^xmark-1\\.xml$",
+    "license": "Unclear; generated locally and never redistributed",
+    "stylesheet": "xmark.xsl",
+    "workloads": ["read", "tree", "xdm", "xpath", "axes", "compile", "stream", "small", "write"],
+    "documentPattern": "^xmark-1\\.xml$",
     "sources": [{ "kind": "xmark", "url": "https://projects.cwi.nl/xmark/Assets/unix.c", "factors": [1] }]
   },
   "expat-largefiles": {
     "title": "Expat recordsets",
+    "summary": "Two large database recordsets from Expat's test files: long runs of rows that keep their fields in attributes.",
+    "about": [
+      "`recset.xml` and `ns_att_test.xml`, from libexpat's test data: ADO rowsets of newspaper advertisement placements.",
+      "Each row is one element with its 28 fields as attributes, so reading attributes takes most of the time. In `ns_att_test.xml` the fields have prefixed names, in the namespace of the table each came from."
+    ],
     "version": "libexpat b8fedbbf",
-    "licence": "MIT",
-    "documents": "^(?:ns_att_test|recset)\\.xml$",
+    "license": "MIT",
+    "stylesheet": "rowset.xsl",
+    "documentPattern": "^(?:ns_att_test|recset)\\.xml$",
     "sources": [
       {
         "kind": "files",
@@ -169,20 +256,21 @@
   },
   "dtd": {
     "title": "DocBook DTD with entity sets",
+    "summary": "Twenty copies of a one-element document with a large, real DTD: DocBook 5.0 with its entity sets.",
     "about": [
-      "Twenty copies of a one-element document whose DTD is large and real: DocBook 5.0, with FreeBSD's author and manual-page entity sets and the 19 ISO character entity sets of xmlcharent, 2.3 MB of declarations read from files. Nearly all the time goes to the DTD, so the `dtd` workload alone reads it, and the copies give V8 the parses it needs to optimize.",
-      "The element takes its namespace from DocBook's attribute defaults and holds an author's name and three characters, so a library that does not read the DTD expands nothing and counts differently.",
-      "Speeds count the DTD files with each copy, as the bytes each parse reads."
+      "The DTD is DocBook 5.0 with FreeBSD's author and manual-page entity sets and the 19 ISO character entity sets of xmlcharent: 2.3 MB of declarations, read from files.",
+      "The element takes its namespace from DocBook's attribute defaults and holds an author's name and three characters, so a library that skips the DTD reads it differently and is caught.",
+      "Only the DTD test runs on it. The copies give V8 the repeated parses it needs to optimize."
     ],
     "version": "release/12.2.0 (6525fd04); xmlcharent 0.3",
-    "licence": "FreeBSD Documentation License; xmlcharent under its OASIS notice",
-    "documents": "^document-\\d+\\.xml$",
+    "license": "FreeBSD Documentation License; xmlcharent under its OASIS notice",
+    "documentPattern": "^document-\\d+\\.xml$",
     "configuration": "external",
     "workloads": ["dtd"],
     "sources": [
       {
         "kind": "derived",
-        "from": "freebsd-doc-source",
+        "dataset": "freebsd-doc-source",
         "transform": "copy",
         "include": "^(share/xml/(docbook50\\.dtd|authors\\.ent|man-refs\\.ent)|xmlcharent/iso-[a-z0-9]+\\.ent)$"
       },

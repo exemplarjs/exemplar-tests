@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Troubleshooting//EN?><?doctype-system troubleshooting.dtd?><troubleshooting xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic troubleshooting/troubleshooting " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic troubleshooting++task) (topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="dcpp_glyph_not_available_in_font" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Glyph Not Available in Font</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Troubleshooting<indexterm class="- topic/indexterm ">Glyph not available in
+          font</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <troublebody class="- topic/body troubleshooting/troublebody ">
+        <condition class="- topic/section troubleshooting/condition " id="problem">
+      <title class="- topic/title ">Problem</title>
+      <p class="- topic/p ">A warning appears during the PDF transformation that is similar to
+          this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_c32_gfv_s2c" outputclass="language-java" xml:space="preserve">[CH] Glyph "?" (0x2192, arrowright) not available in font "Roboto-Bold".</codeblock><note class="- topic/note " id="note_v1t_bhv_s2c" type="warning">Even if the message is a warning, sometimes it can
+          lead to a failed transformation. This usually occurs for unique special characters
+          (different from letters or common characters).</note></p>
+    </condition>
+        <troubleSolution class="- topic/bodydiv troubleshooting/troubleSolution ">
+            <cause class="- topic/section troubleshooting/cause " id="cause">
+        <title class="- topic/title ">Cause</title>
+        <p class="- topic/p ">Some fonts lack specific characters, such as CJK characters or Greek symbols commonly
+          used in scientific publications. Those characters are replaced with the # symbol in the
+          PDF output.</p>
+      </cause>
+            <remedy class="- topic/section troubleshooting/remedy " id="solution">
+        <title class="- topic/title ">Solution</title>
+        <steps-informal class="- topic/section task/steps-informal " id="steps-informal_pq5_1gv_s2c">
+          <p class="- topic/p ">Specify one or more fallback font(s) in your customization
+              CSS:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_zgj_wfv_s2c" outputclass="language-css" xml:space="preserve">body{
+  font-family: Roboto, "Segoe UI", "Arial Unicode MS";
+}</codeblock><note class="- topic/note " id="note_vpq_4b5_msb" type="tip">
+              <ul class="- topic/ul " id="ul_ovz_qgv_s2c">
+                <li class="- topic/li "><ph class="- topic/ph ">It is possible to use a generic family name as fallback
+                    (like <codeph class="+ topic/ph pr-d/codeph ">serif</codeph>, <codeph class="+ topic/ph pr-d/codeph ">sans-serif</codeph> or
+                      <codeph class="+ topic/ph pr-d/codeph ">monospace</codeph>) to call upon the processor's default <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/doc/ug-chemistry/topics/ch_fallback_fonts.html" scope="external"><?ditaot usertext?>fallback fonts system</xref>.</ph></li>
+                <li class="- topic/li ">To determine the needed font, you can copy the text fragment from the DITA
+                  source document and paste it into any text editor (e.g. MS Word). Make sure there
+                  are no licensing restrictions on that particular font.</li>
+              </ul>
+            </note></p>
+        </steps-informal>
+      </remedy>
+        </troubleSolution>
+    </troublebody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_troubleshooting.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Troubleshooting</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Information about fixing publishing issues</desc></link><link class="- topic/link " format="dita" href="dcpp_damaged_pdf_file.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Damaged PDF File</linktext></link><link class="- topic/link " format="dita" href="dcpp_cannot_render_cgm_images.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Cannot Render CGM Images</linktext></link></linkpool></related-links></troubleshooting>

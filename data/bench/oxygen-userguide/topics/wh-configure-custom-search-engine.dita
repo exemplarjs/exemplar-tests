@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="wh-configure-custom-search-engine" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Replacing the Search Engine and Results Presentation</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">WebHelp Responsive<indexterm class="- topic/indexterm ">Custom search engine</indexterm></indexterm>
+      </keywords>
+      <keywords class="- topic/keywords ">
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_kt4_cgk_54b">It is possible to integrate a custom search engine and replace the search
+      results area into your WebHelp Responsive output. This is done by using the following
+      transformation parameters:</p>
+    <p class="- topic/p " id="p_lt4_cgk_54b">
+      <dl class="- topic/dl " id="dl_v43_bvc_p4b">
+        <dlentry class="- topic/dlentry " id="dlentry_mt4_cgk_54b">
+          <dt class="- topic/dt ">webhelp.fragment.custom.search.engine.results</dt>
+          <dd class="- topic/dd ">This parameter can be used to replace the search results area with custom XHTML
+            content. The value of the parameter is the path to an XHTML file that contains your
+            custom content.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_nt4_cgk_54b">
+          <dt class="- topic/dt ">webhelp.fragment.custom.search.engine.script</dt>
+          <dd class="- topic/dd ">This parameter can be used to replace WebHelp's built-in search engine with your own
+            custom search engine. The value of the parameter is the path to an XHTML file that
+            contains the scripts required for your custom search engine to run.</dd>
+        </dlentry>
+      </dl>
+    </p>
+    <p class="- topic/p " id="p_ot4_cgk_54b">To integrate a custom search engine into your WebHelp Responsive output, follow these steps: <ol class="- topic/ol " id="ol_pt4_cgk_54b">
+        <li class="- topic/li " id="li_qt4_cgk_54b">If you have not already created a Publishing Template, see <xref class="- topic/xref " href="ope-create-publishing-template.dita" type="topic"><?ditaot usertext?>How to Create a Publishing
+          Template</xref>.</li>
+        <li class="- topic/li " id="li_rt4_cgk_54b">Create the following items in the folder that contains your publishing descriptor file
+          (the <filepath class="+ topic/ph sw-d/filepath ">.opt</filepath> file):<itemgroup class="- topic/itemgroup ">
+            <ul class="- topic/ul " id="ul_st4_cgk_54b">
+              <li class="- topic/li " id="li_tt4_cgk_54b">A file named <filepath class="+ topic/ph sw-d/filepath ">custom-search-results-fragment.xml</filepath>. </li>
+              <li class="- topic/li " id="li_ut4_cgk_54b">A file named <filepath class="+ topic/ph sw-d/filepath ">custom-search-script-fragment.xml</filepath>.</li>
+              <li class="- topic/li " id="li_vt4_cgk_54b">A folder named <filepath class="+ topic/ph sw-d/filepath ">js</filepath>. </li>
+            </ul>
+          </itemgroup></li>
+        <li class="- topic/li " id="li_wt4_cgk_54b">In the <b class="+ topic/ph hi-d/b ">custom-search-results-fragment.xml</b> file, define the HTML structure that
+          will be used as the search results area. For example: <itemgroup class="- topic/itemgroup ">
+            <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xt4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;div id="cumstom-search-results"&gt;...&lt;/div&gt;</codeblock>
+            <note class="- topic/note " id="note_yt4_cgk_54b">The custom search engine script will need to find an HTML element from the HTML
+              structure that will be used as the search results area and write the search results
+              inside it. In this example, it is the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">div</xmlelement> element with the id
+                <i class="+ topic/ph hi-d/i ">custom-search-results</i>.</note>
+          </itemgroup></li>
+        <li class="- topic/li " id="li_zt4_cgk_54b">In the <b class="+ topic/ph hi-d/b ">js</b> folder, create a file named <b class="+ topic/ph hi-d/b ">custom-search.js</b>. </li>
+        <li class="- topic/li " id="li_a54_cgk_54b">As a starting point, you can copy the following content to the <b class="+ topic/ph hi-d/b ">custom-search.js</b>
+          file: <itemgroup class="- topic/itemgroup ">
+            <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_b54_cgk_54b" outputclass="language-javascript" xml:space="preserve">document.addEventListener('DOMContentLoaded', (event) =&gt; {
+    const params = new URLSearchParams(window.location.search);
+    const searchQuery = params.get('searchQuery');
+    // Implement your custom search engine
+    // Display the search results
+});</codeblock>
+            <note class="- topic/note " id="note_c54_cgk_54b" type="important">The value entered by the user in the search page will be
+              available in the URL's query parameters in a parameter named
+                <codeph class="+ topic/ph pr-d/codeph ">searchQuery</codeph>.</note>
+            <note class="- topic/note " id="note_d54_cgk_54b" type="attention"><i class="+ topic/ph hi-d/i ">URLSearchParams</i> is not supported on all browsers (it is
+              used as an example). A list with the supported browsers can be found <xref class="- topic/xref " format="html" href="https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams#browser_compatibility" scope="external"><?ditaot usertext?>here</xref>. A different solution should be used if
+              you need to support other browsers. </note>
+          </itemgroup></li>
+        <li class="- topic/li " id="li_e54_cgk_54b">Implement your custom search engine. <itemgroup class="- topic/itemgroup ">
+            <note class="- topic/note " id="note_f54_cgk_54b" type="note">The search results should be pushed into the
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">div</xmlelement> element created earlier with the id
+                <i class="+ topic/ph hi-d/i ">custom-search-results</i>.</note>
+          </itemgroup></li>
+        <li class="- topic/li " id="li_g54_cgk_54b">In the <b class="+ topic/ph hi-d/b ">custom-search-script-fragment.xml</b> file, define the scripts that are
+          required for your custom search engine to run. For example: <itemgroup class="- topic/itemgroup ">
+            <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_h54_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;div&gt;
+    &lt;script src="${oxygen-webhelp-template-dir}/js/custom-search.js"&gt;&lt;/script&gt;
+&lt;/div&gt;</codeblock>
+          </itemgroup></li>
+        <li class="- topic/li " id="li_i54_cgk_54b">Copy the <b class="+ topic/ph hi-d/b ">js</b> folder to the output folder during the transformation process. For
+          this, open the <filepath class="+ topic/ph sw-d/filepath ">.opt</filepath> file and add the following content in the
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">resources</xmlelement> section (see <xref class="- topic/xref " href="whr_publishing_template_contents.dita#template_resources" type="topic"><?ditaot usertext?>Template
+            Resources</xref> for more details):<itemgroup class="- topic/itemgroup ">
+            <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_j54_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;fileset&gt;
+  &lt;include name="js/**"/&gt;
+&lt;/fileset&gt;</codeblock>
+          </itemgroup></li>
+        <li class="- topic/li " id="li_k54_cgk_54b">Set the transformation parameters needed to enable the custom search engine. For this,
+          open the <filepath class="+ topic/ph sw-d/filepath ">.opt</filepath> file and add the following content inside the
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">webhelp</xmlelement> element: <itemgroup class="- topic/itemgroup ">
+            <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_l54_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;html-fragments&gt;
+  &lt;fragment file="custom-search-script-fragment.xml" 
+      placeholder="webhelp.fragment.custom.search.engine.script"/&gt;
+  &lt;fragment file="custom-search-results-fragment.xml" 
+      placeholder="webhelp.fragment.custom.search.engine.results"/&gt;
+&lt;/html-fragments&gt;</codeblock>
+          </itemgroup></li>
+        <li class="- topic/li " id="li_m54_cgk_54b"> Run the transformation with this publishing template selected.<note class="- topic/note " id="note_n54_cgk_54b" type="tip">A sample publishing template that overrides WebHelp's
+            default search engine is available to download <xref class="- topic/xref " format="html" href="https://github.com/oxygenxml/oxygen-publishing-template-samples/tree/master/templates/custom-search-engine" scope="external"><?ditaot usertext?> here</xref>. You can use it as a starting point for
+            your customization. </note>
+        </li>
+      </ol></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr_searching.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Searching the Output</linktext></link></linkpool></related-links></topic>

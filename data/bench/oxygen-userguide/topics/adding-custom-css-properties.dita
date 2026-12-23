@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Task//EN?><?doctype-system task.dtd?><task xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic task/task " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="adding-custom-css-properties" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Specify Custom CSS Properties</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">CSS stylesheets<indexterm class="- topic/indexterm ">Custom CSS properties</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <taskbody class="- topic/body task/taskbody ">
+        <context class="- topic/section task/context ">
+            <p class="- topic/p " id="p_tf2_cgk_54b">To specify custom CSS properties, follow these steps:</p>
+        </context>
+        <steps class="- topic/ol task/steps ">
+            <step class="- topic/li task/step ">
+                <cmd class="- topic/ph task/cmd ">Create a file named <filepath class="+ topic/ph sw-d/filepath ">CustomProperties.xml</filepath> that has the
+          following structure:</cmd>
+        <stepresult class="- topic/itemgroup task/stepresult ">
+          <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_uf2_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;css_keywords
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"   
+      xsi:schemaLocation="http://www.oxygenxml.com/ns/css
+ http://www.oxygenxml.com/ns/css/CssProperties.xsd"   
+      xmlns="http://www.oxygenxml.com/ns/css"&gt;
+      &lt;property name="custom"&gt;
+      &lt;summary&gt;Description for custom property.&lt;/summary&gt;
+        &lt;value name="customValue"/&gt;
+        &lt;value name="anotherCustomValue"/&gt;
+      &lt;/property&gt;
+&lt;/css_keywords&gt;</codeblock>
+        </stepresult>
+            </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Go to your desktop and create the <filepath class="+ topic/ph sw-d/filepath ">builtin/css-validator/</filepath> folder
+          structure.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Press and hold <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Shift</shortcut></uicontrol> and right-click
+          anywhere on your desktop. From the contextual menu, select <uicontrol class="+ topic/ph ui-d/uicontrol ">Open Command Window
+            Here</uicontrol>.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">In the command line, run the <codeph class="+ topic/ph pr-d/codeph ">jar cvf custom_props.jar builtin/</codeph>
+          command.</cmd>
+        <stepresult class="- topic/itemgroup task/stepresult ">The <filepath class="+ topic/ph sw-d/filepath ">custom_props.jar</filepath> file is created.</stepresult>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Go to <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/lib</filepath>
+          and create the <filepath class="+ topic/ph sw-d/filepath ">endorsed</filepath> folder. Copy the
+            <filepath class="+ topic/ph sw-d/filepath ">custom_props.jar</filepath> file to <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/lib/endorsed</filepath>.</cmd>
+      </step>
+        </steps>
+    </taskbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="validating-css-stylesheets.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Validating CSS Stylesheets</linktext></link></linkpool></related-links></task>

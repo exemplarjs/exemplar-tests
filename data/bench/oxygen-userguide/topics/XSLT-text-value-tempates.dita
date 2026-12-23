@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="XSLT-text-value-tempates" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">XSLT 3.0 Text Value Templates</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">XSLT<indexterm class="- topic/indexterm ">Text Value Templates</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_k1b_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> offers built-in support for <xref class="- topic/xref " format="html" href="https://www.w3.org/TR/xslt-30/#text-value-templates" scope="external"><?ditaot usertext?>XSLT 3.0 <term class="- topic/term ">Text Value Templates</term></xref>, including content completion to present
+      the variables, functions, and parameters from the current context and syntax highlighting.</p>
+    <p class="- topic/p " id="p_l1b_cgk_54b">A text node in the stylesheet is treated as a <term class="- topic/term ">text value template</term> if the
+      following things are true:<ul class="- topic/ul " id="ul_m1b_cgk_54b">
+        <li class="- topic/li " id="li_n1b_cgk_54b">It is part of a <xref class="- topic/xref " format="html" href="https://www.w3.org/TR/xslt-30/#dt-sequence-constructor" scope="external"><?ditaot usertext?>sequence constructor</xref> or a child of an <xref class="- topic/xref " format="html" href="https://www.w3.org/TR/xslt-30/#element-text" scope="external"><?ditaot usertext?><xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:text</xmlelement> instruction</xref>.</li>
+        <li class="- topic/li " id="li_o1b_cgk_54b">There is an ancestor element with an <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">[xsl:]expand-text</xmlatt> attribute and on
+          the innermost ancestor element that has such an attribute, the value of the attribute is
+            <codeph class="+ topic/ph pr-d/codeph ">yes</codeph>.</li>
+      </ul></p>
+    <p class="- topic/p " id="p_p1b_cgk_54b"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Example:</b></u><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_q1b_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+xmlns:xs="http://www.w3.org/2001/XMLSchema"
+expand-text="yes"
+version="3.0"&gt;
+
+  &lt;xsl:param name="seq" as="xs:string*" select="'c', 'a', 'b', 'z'"/&gt;
+  &lt;xsl:template name="main"&gt;
+    {sort($seq)}
+  &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;</codeblock></p>
+    <p class="- topic/p " id="p_r1b_cgk_54b">For more information, see: <xref class="- topic/xref " format="html" href="https://www.w3.org/TR/xslt-30/#text-value-templates" scope="external"><?ditaot usertext?>W3C XSLT Specifications: Text Value Templates</xref>.</p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="editing-xslt-stylesheets.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing XSLT Stylesheets</linktext></link><link class="- topic/link " format="dita" href="XSLT-Stylesheet-documentation-support.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XSLT Stylesheet Component Documentation Support</linktext></link><link class="- topic/link " format="dita" href="XSLT-packages.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XSLT 3.0 Packages (xsl:package Element)</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="content-completion-xpath-expressions.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Content Completion in XPath Expressions</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

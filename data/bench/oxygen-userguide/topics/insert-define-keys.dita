@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="insert-define-keys" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Defining Keys in DITA Maps</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Maps<indexterm class="- topic/indexterm ">Define keys</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_krl_dgk_54b">DITA uses <xref class="- topic/xref " href="eppo-background-keys.dita#eppo-background-keys" type="topic"><?ditaot usertext?>keys</xref> to insert
+      content that may have different values in various circumstances. <xref class="- topic/xref " format="html" href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part3-all-inclusive/archSpec/base/key-based-addressing.html" scope="external"><?ditaot usertext?>Keys provide the means for indirect referencing in
+        DITA</xref>. This can make it easier to manage and to reuse content. In DITA, keys are
+      defined in maps and can then be reused and referenced throughout the whole structure of the
+      map. It is considered best practice to create a separate submap that contains all of the key
+      definitions and reference that submap in the <xref class="- topic/xref " href="../glossary/root-map_glossentry.dita" keyref="glossentry_root-map" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webhelp-responsive ope" type="glossentry"><?ditaot usertext?><term class="- topic/term ">main
+          (root) map</term></xref>. This makes it easier to manage since they're all in one
+      location.</p>
+    <p class="- topic/p " id="p_lrl_dgk_54b">There are two types of key definitions that can be created in a map.<ul class="- topic/ul " id="ul_mrl_dgk_54b">
+        <li class="- topic/li " id="li_nrl_dgk_54b">Key with a value inside a <i class="+ topic/ph hi-d/i ">keyword</i>.</li>
+        <li class="- topic/li " id="li_orl_dgk_54b">Key with a target (for example, to target a resource such as an image or external
+          link).</li>
+      </ul></p>
+    <p class="- topic/p " id="p_prl_dgk_54b">The following example is a <xref class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA map</term></xref> (a
+        <i class="+ topic/ph hi-d/i ">key definition submap</i>) that contains some key definitions with various values for the
+        <i class="+ topic/ph hi-d/i ">product</i> key and some targets to external
+      URLs:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qrl_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd"&gt;
+&lt;map id="keydefs"&gt;
+  &lt;!-- product name --&gt;
+  &lt;title&gt;Key Definitions&lt;/title&gt;
+  &lt;keydef keys="product" product="basic"&gt;
+    &lt;topicmeta&gt;
+      &lt;keywords&gt;
+        &lt;keyword&gt;Basic Widget&lt;/keyword&gt;
+      &lt;/keywords&gt;
+    &lt;/topicmeta&gt;
+  &lt;/keydef&gt;
+  &lt;keydef keys="product" product="pro"&gt;
+    &lt;topicmeta&gt;
+      &lt;keywords&gt;
+        &lt;keyword&gt;Professional Widget&lt;/keyword&gt;
+      &lt;/keywords&gt;
+    &lt;/topicmeta&gt;
+  &lt;/keydef&gt;
+  &lt;keydef keys="url_eula" href="https://www.example.com/eula.html" format="html"
+     scope="external"/&gt;
+  &lt;keydef keys="url_eula2" href="https://www.example.com/eula2.html" format="html"
+     scope="external"/&gt;
+&lt;/map&gt;</codeblock></p>
+    <p class="- topic/p " id="p_rrl_dgk_54b">
+      <note class="- topic/note " id="note_srl_dgk_54b">The profiling of the names is now contained in the map, where it only has to occur once
+        to reuse throughout the whole map structure. </note>
+    </p>
+    <section class="- topic/section " id="key-def-section">
+      <title class="- topic/title ">Key Definition with a Keyword Value</title>
+      <p class="- topic/p " id="p_trl_dgk_54b">To define a key with a value inside a <i class="+ topic/ph hi-d/i ">keyword</i>, follow these steps:<ol class="- topic/ol " id="ol_url_dgk_54b">
+          <li class="- topic/li " id="li_vrl_dgk_54b"><b class="+ topic/ph hi-d/b ">[Optional but Recommended]</b>
+            <xref class="- topic/xref " href="eppo-submaps.dita" type="topic"><?ditaot usertext?>Create a submap</xref> that will contain all of your key
+            definitions and reference the submap in your <term class="- topic/term ">main (root) map</term> (if you don't
+            already have one created).</li>
+          <li class="- topic/li " id="li_wrl_dgk_54b">Open that map in the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol></xref>.</li>
+          <li class="- topic/li " id="li_xrl_dgk_54b">Right-click the map or an item in the map where you want to add the reference and
+            select <uicontrol class="+ topic/ph ui-d/uicontrol ">Key Definition with Keyword</uicontrol> from the <uicontrol class="+ topic/ph ui-d/uicontrol ">Append
+              Child</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Before</uicontrol>, or <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert
+              After</uicontrol> submenu (depending on where you want to insert the <i class="+ topic/ph hi-d/i ">key
+              definition</i>). This opens an <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Key Definition</uicontrol> dialog
+            box.</li>
+          <li class="- topic/li " id="li_yrl_dgk_54b">Enter the name of the key in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Key</uicontrol> field.</li>
+          <li class="- topic/li " id="li_zrl_dgk_54b">Enter the key's value in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Keyword</uicontrol> field.</li>
+          <li class="- topic/li " id="li_asl_dgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert and close</uicontrol>.<note class="- topic/note " id="note_bsl_dgk_54b" type="tip">If you need to profile
+              the key or add other attributes, you can right-click the key definition in the
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>, select <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DockableFrameProperties16.png" placement="inline"/>Edit properties</uicontrol>, and
+              configure them in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Profiling</uicontrol> tab or
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Attributes</uicontrol> tab, respectively.</note></li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="keydef-target-section">
+      <title class="- topic/title ">Key Definition with a Target</title>
+      <p class="- topic/p " id="p_csl_dgk_54b">To insert a <i class="+ topic/ph hi-d/i ">targeted key definition</i> (for example, to target a resource such as an
+        image or external link), follow these steps:<ol class="- topic/ol " id="ol_dsl_dgk_54b">
+          <li class="- topic/li " id="li_esl_dgk_54b"><b class="+ topic/ph hi-d/b ">[Optional but Recommended]</b>
+            <xref class="- topic/xref " href="eppo-submaps.dita" type="topic"><?ditaot usertext?>Create a submap</xref> that will contain all of your key
+            definitions and reference the submap in your <term class="- topic/term ">main (root) map</term> (if you don't
+            already have one created).</li>
+          <li class="- topic/li " id="li_fsl_dgk_54b">Open that map in the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol></xref>.</li>
+          <li class="- topic/li " id="li_gsl_dgk_54b">Right-click the map or an item in the map where you want to add the reference and
+            select <uicontrol class="+ topic/ph ui-d/uicontrol ">Key Definition</uicontrol> from the <uicontrol class="+ topic/ph ui-d/uicontrol ">Append
+              Child</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Before</uicontrol>, or <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert
+              After</uicontrol> submenu (depending on where you want to insert the <i class="+ topic/ph hi-d/i ">key
+              definition</i> in the <term class="- topic/term ">DITA map</term>). This opens an <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Key
+              Definition</uicontrol> dialog box.</li>
+          <li class="- topic/li " id="li_hsl_dgk_54b">Go to the <uicontrol class="+ topic/ph ui-d/uicontrol ">Keys</uicontrol> tab and enter the name of the key in the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Define keys</uicontrol> field.</li>
+          <li class="- topic/li " id="li_isl_dgk_54b">Go to the <uicontrol class="+ topic/ph ui-d/uicontrol ">Target</uicontrol> tab and select a target resource (such as an
+            image or external link).<note class="- topic/note " id="note_jsl_dgk_54b" type="tip">You can profile the key by using the
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Profiling</uicontrol> tab and other attributes can also be defined in the
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Attributes</uicontrol> tab.</note></li>
+          <li class="- topic/li " id="li_ksl_dgk_54b">Once you are done configuring the <i class="+ topic/ph hi-d/i ">targeted key definition</i>, click
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert and close</uicontrol>.</li>
+        </ol></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="eppo-manage-map.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Managing DITA Maps</linktext></link><link class="- topic/link " format="dita" href="dita-maps-inserting-references.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Inserting References in DITA Maps</linktext></link><link class="- topic/link " format="dita" href="dita-edit-properties.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Edit Properties Dialog Box</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="eppo-variables.dita" keyref="dita_variables" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Working with Variable Text in DITA</linktext></link>
+      <link class="- topic/link " href="eppo-background-keys.dita#eppo-background-keys" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Working with Keys in DITA</linktext></link>
+      <link class="- topic/link " format="html" href="http://docs.oasis-open.org/dita/dita/v1.3/errata02/os/complete/part3-all-inclusive/archSpec/base/key-based-addressing.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">DITA 1.3 Specification: Indirect Key-based Addressing</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

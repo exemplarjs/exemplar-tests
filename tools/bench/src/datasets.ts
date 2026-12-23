@@ -1,14 +1,37 @@
-import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempDisposableSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { gunzipSync } from 'node:zlib';
-import { type Configuration, type Workload, javaExecutable } from '@exemplarjs/adapters';
-import { download, readTar, sha256, writeBelow } from '@exemplarjs/conformance';
+import {
+  type Configuration,
+  type Input,
+  type Workload,
+  XMLLINT,
+  type XmlParser,
+  createXercesAdapter,
+  exemplarAdapter,
+} from '@exemplarjs/adapters';
+import {
+  BYTES_PER_GIB,
+  COMPLETE_MARKER,
+  Harness,
+  download,
+  filesBelow,
+  prepareOnce,
+  readJson,
+  readTar,
+  readZip,
+  sha256,
+  sum,
+  writeBelow,
+  writeJson,
+} from '@exemplarjs/test-common';
 import { byCodeUnit } from '@exemplarjs/xml/internal';
-import { DATA, PACKAGE } from './paths.ts';
-import { SCALING_SERIES, generate } from './synthetic.ts';
+import { canonicalOutput, differenceDetail } from './canonical-output.ts';
+import { DATA, PACKAGE, STYLESHEETS } from './paths.ts';
+import { SCALING_SERIES, generateSyntheticDocument } from './synthetic.ts';
 
-/** Files taken from a `.tar.gz`, with its top folder removed. */
+/** Files taken from a `.tar.gz`, a `.tar.bz2` or a `.zip`, with its top folder removed. */
 interface ArchiveSource {
   readonly kind: 'archive';
   readonly url: string;
@@ -42,38 +65,77 @@ interface XmarkSource {
 /** A copy of another dataset with one transformation applied; `copy` takes only the files `include` selects. */
 interface DerivedSource {
   readonly kind: 'derived';
-  readonly from: string;
+  readonly dataset: string;
   readonly transform: 'crlf' | 'expanded' | 'simplified' | 'copy';
   readonly include?: string;
 }
 
-type Source = ArchiveSource | FilesSource | GeneratedSource | XmarkSource | DerivedSource;
+/** The topics DITA-OT preprocesses from a map of another dataset, filtered by a DITAVAL file, as its HTML5 step reads them. */
+interface DitaSource {
+  readonly kind: 'dita';
+  readonly dataset: string;
+  readonly map: string;
+  readonly filter?: string;
+  /** The DITA-OT release zip that runs the preprocessing. */
+  readonly toolkit: string;
+}
 
-/** A dataset as `datasets.json` describes it. */
-interface DatasetSpec {
-  /** What the report calls the dataset, and what it explains about it, a point per entry. */
+/** A document of a number of elements, generated from a fixed seed. */
+interface SyntheticSource {
+  readonly kind: 'synthetic';
+  readonly elements: number;
+}
+
+type Source =
+  | ArchiveSource
+  | FilesSource
+  | GeneratedSource
+  | XmarkSource
+  | DerivedSource
+  | DitaSource
+  | SyntheticSource;
+
+/** The kinds of source whose files are fetched, and so pinned by a manifest; what a tool writes is not. */
+const PINNED: ReadonlySet<Source['kind']> = new Set(['archive', 'files', 'generated', 'xmark']);
+
+/** A stylesheet that is a file of another dataset, which fetches it with the modules it imports. */
+interface FetchedStylesheet {
+  readonly dataset: string;
+  readonly path: string;
+  /** The OASIS catalog in that dataset which the stylesheet's modules and the documents it loads are resolved through. */
+  readonly catalog?: string;
+}
+
+/** A dataset as `datasets.json` describes it, or the synthetic series. */
+export interface DatasetSpec {
+  /** What the report calls the dataset, what it stands for in a sentence, and what it explains about it, a point per entry. */
   readonly title: string;
+  readonly summary?: string;
   readonly about?: readonly string[];
   readonly version: string;
-  readonly licence: string;
+  readonly license: string;
   /** Selects, by relative path, the files the workloads read; a dataset without it only supplies files to others. */
-  readonly documents?: string;
+  readonly documentPattern?: string;
   /** How its documents are read: `external` reads the DTDs and entities they refer to, below the dataset's folder. */
   readonly configuration?: Configuration;
-  /** The workloads run on it; all but `dtd` and `compile` by default. */
+  /** The workloads run on it; all but `dtd`, `compile`, `axes` and the XSLT workloads by default. */
   readonly workloads?: readonly Workload[];
+  /** The stylesheet the XSLT workloads run on its documents: a file in `stylesheets/`, or one another dataset fetches; a dataset without one runs none of them. */
+  readonly stylesheet?: string | FetchedStylesheet;
   readonly sources: readonly Source[];
 }
 
 /** A dataset ready to run. */
-export interface Dataset extends Pick<DatasetSpec, 'title' | 'about' | 'version' | 'licence' | 'workloads'> {
+export interface Dataset extends Omit<DatasetSpec, 'configuration'> {
   readonly name: string;
   readonly configuration: Configuration;
   readonly directory: string;
   /** The absolute paths of the documents the workloads read. */
   readonly documents: readonly string[];
-  /** How many of the files `documents` selects were left out in preparation, by xmllint or Xerces. */
+  /** How many of the files `documentPattern` selects were left out in preparation, by xmllint or Xerces. */
   readonly leftOut: number;
+  /** What the XSLT workloads read beside each document, when it has a stylesheet. */
+  readonly xslt?: Pick<Input, 'stylesheet' | 'stylesheetRoot' | 'catalog' | 'documentRoot'> | undefined;
 }
 
 /** A document preparation left out, and why. */
@@ -82,82 +144,108 @@ interface Rejection {
   readonly error: string;
 }
 
-/** The documents preparation checked: those Xerces accepts, and the others with why they were left out. */
+/** The documents preparation checked: those Xerces accepts and reads as exemplar does, and the others with why they were left out. */
 interface Inventory {
   readonly documents: readonly string[];
   readonly rejected: readonly Rejection[];
 }
 
-/** Marks a dataset whose every file has been fetched and checked. */
-const COMPLETE = '.complete';
+/** How far into a document its DOCTYPE is looked for. */
+const DOCTYPE_SEARCH_LENGTH = 2000;
+
+/** How a tool is run whose output is kept and whose errors go into the message of a failure. */
+const PIPED = { stdio: 'pipe', maxBuffer: BYTES_PER_GIB } as const;
+
+/** How a synthetic dataset's size is written. */
+const THOUSAND = 1000;
+const MILLION = 1_000_000;
+
+/** How a dataset's documents are read unless its spec says otherwise. */
+const DEFAULT_CONFIGURATION: Configuration = 'standalone';
 
 /** The file, beside a dataset's own, that lists the documents preparation accepted. */
-const INVENTORY = '.inventory.json';
-
-/** The program that checks documents with the JDK's Xerces. */
-const CHECKER = path.join(PACKAGE, 'java', 'Inventory.java');
+const INVENTORY_FILE = '.inventory.json';
 
 /** The XMark generator's source file, kept with the dataset so its hash is checked. */
-const XMARK_SOURCE = 'unix.c';
+const XMLGEN_SOURCE = 'unix.c';
 
 /** The datasets `datasets.json` describes, by name. */
-const SPECS = JSON.parse(readFileSync(path.join(PACKAGE, 'datasets.json'), 'utf8')) as Record<string, DatasetSpec>;
+const SPECS = readJson<Readonly<Record<string, DatasetSpec>>>(PACKAGE, 'datasets.json');
+
+/** What the synthetic datasets' names start with, before their number of elements. */
+export const SYNTHETIC_PREFIX = 'synthetic-';
 
 /** Every dataset name: the public ones and the synthetic scaling series. */
 export function datasetNames(): string[] {
-  return [...Object.keys(SPECS), ...SCALING_SERIES.map((size) => `synthetic-${size}`)];
+  return [...Object.keys(SPECS), ...SCALING_SERIES.map((size) => `${SYNTHETIC_PREFIX}${size}`)];
 }
 
-/** Whether a dataset's documents include a file, by its relative path. */
-function selector(spec: DatasetSpec): (relative: string) => boolean {
-  const pattern = spec.documents === undefined ? undefined : new RegExp(spec.documents);
+/** The spec of a dataset, or undefined for one neither `datasets.json` nor the synthetic series knows. */
+export function specOf(name: string): DatasetSpec | undefined {
+  if (!name.startsWith(SYNTHETIC_PREFIX)) return SPECS[name];
+  const elements = Number(name.slice(SYNTHETIC_PREFIX.length));
+  const size = elements >= MILLION ? `${elements / MILLION} M` : `${elements / THOUSAND} K`;
+  return {
+    title: `Synthetic, ${size} elements`,
+    summary:
+      'A generated document shaped like technical documentation. The series runs at two sizes, and a library whose speed drops as documents grow shows it here.',
+    about: [
+      'Built by a generator with a fixed seed, so every run reads the same bytes.',
+      'On average 1.2 attributes per element, text in 60% of elements, an entity reference in 5% of text runs and a non-ASCII word in 1% of them.',
+    ],
+    version: 'seed 1',
+    license: 'generated',
+    documentPattern: String.raw`^document\.xml$`,
+    sources: [{ kind: 'synthetic', elements }],
+  };
+}
+
+/** The predicate for whether a dataset's documents include a file, by its relative path. */
+function documentPredicate(spec: DatasetSpec): (relative: string) => boolean {
+  const pattern = spec.documentPattern === undefined ? undefined : new RegExp(spec.documentPattern);
   return (relative) => pattern?.test(relative) === true;
 }
 
-/** Lists every file below a directory, as paths relative to it. */
-function filesBelow(directory: string): string[] {
-  return readdirSync(directory, { recursive: true, withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name !== COMPLETE && entry.name !== INVENTORY)
-    .map((entry) => path.relative(directory, path.join(entry.parentPath, entry.name)))
+/** Lists a dataset's files as relative paths, in order, without those preparation writes beside them. */
+function datasetFiles(directory: string): string[] {
+  return filesBelow(directory)
+    .filter((file) => path.basename(file) !== COMPLETE_MARKER && path.basename(file) !== INVENTORY_FILE)
     .toSorted(byCodeUnit);
 }
 
-/** Extracts the files an archive source selects. */
-async function fromArchive(source: ArchiveSource, directory: string): Promise<void> {
+/** Downloads an archive and extracts the files it selects. */
+async function fetchArchive(source: Omit<ArchiveSource, 'kind'>, directory: string): Promise<void> {
   const include = new RegExp(source.include);
   const exclude = source.exclude === undefined ? undefined : new RegExp(source.exclude);
-  for (const entry of readTar(gunzipSync(await download(source.url)))) {
+  const read = source.url.endsWith('.zip') ? readZip : readTar;
+  for (const entry of read(await download(source.url))) {
     const relative = entry.path.slice(entry.path.indexOf('/') + 1);
     if (include.test(relative) && !exclude?.test(relative)) writeBelow(directory, relative, entry.data);
   }
 }
 
 /** Fetches each file of a files source. */
-async function fromFiles(source: FilesSource, directory: string): Promise<void> {
+async function fetchFiles(source: FilesSource, directory: string): Promise<void> {
   for (const file of source.files) {
+    // eslint-disable-next-line no-await-in-loop -- one download at a time, sparing the servers
     writeBelow(directory, path.join(source.target ?? '', file), await download(new URL(file, source.base).href));
   }
 }
 
 /** Compiles CWI's xmlgen and generates one document per factor. */
-async function fromXmark(source: XmarkSource, directory: string): Promise<void> {
+async function generateXmark(source: XmarkSource, directory: string): Promise<void> {
   const tools = path.join(DATA, 'tools', 'xmark');
   mkdirSync(tools, { recursive: true });
-  writeBelow(directory, XMARK_SOURCE, await download(source.url));
+  writeBelow(directory, XMLGEN_SOURCE, await download(source.url));
   const binary = path.join(tools, 'xmlgen');
   // Fused multiply-add changes the output on some CPUs, so it is off to give every machine the same bytes.
-  const compiled = spawnSync('/usr/bin/cc', [
-    '-O2',
-    '-ffp-contract=off',
-    '-w',
-    '-o',
-    binary,
-    path.join(directory, XMARK_SOURCE),
-  ]);
-  if (compiled.status !== 0) throw new Error(`Compiling xmlgen failed: ${String(compiled.stderr)}`);
+  execFileSync(
+    '/usr/bin/cc',
+    ['-O2', '-ffp-contract=off', '-w', '-o', binary, path.join(directory, XMLGEN_SOURCE)],
+    PIPED
+  );
   for (const factor of source.factors) {
-    const generated = spawnSync(binary, ['-f', String(factor), '-o', path.join(directory, `xmark-${factor}.xml`)]);
-    if (generated.status !== 0) throw new Error(`xmlgen -f ${factor} failed: ${String(generated.stderr)}`);
+    execFileSync(binary, ['-f', String(factor), '-o', path.join(directory, `xmark-${factor}.xml`)], PIPED);
   }
 }
 
@@ -181,34 +269,29 @@ function rewrite(
   options: readonly string[],
   catalogs: readonly string[]
 ): string | undefined {
-  const run = spawnSync('/usr/bin/xmllint', [...options, '--output', target, file], {
+  const result = spawnSync(XMLLINT, [...options, '--output', target, file], {
     env: { ...process.env, XML_CATALOG_FILES: catalogs.join(' ') },
     encoding: 'latin1',
   });
-  if (run.error) throw new Error(`Running xmllint failed: ${run.error.message}`);
-  if (run.status === 0) {
+  if (result.error) throw new Error(`Running xmllint failed: ${result.error.message}`);
+  if (result.status === 0) {
     if (!existsSync(target)) throw new Error(`xmllint accepted ${file} but wrote nothing`);
     return undefined;
   }
   rmSync(target, { force: true });
-  return run.stderr;
+  return result.stderr;
 }
 
 /** Builds a derived copy of another dataset; returns the documents xmllint fails on, which it leaves out. */
-async function fromDerived(source: DerivedSource, spec: DatasetSpec, directory: string): Promise<Rejection[]> {
-  const original = await ensureDataset(source.from);
-  const selects = selector(spec);
-  if (source.transform === 'copy') {
+async function deriveCopy(source: DerivedSource, spec: DatasetSpec, directory: string): Promise<Rejection[]> {
+  const original = await ensureDataset(source.dataset);
+  const isDocument = documentPredicate(spec);
+  const files = datasetFiles(original.directory);
+  if (source.transform === 'copy' || source.transform === 'crlf') {
     const include = new RegExp(source.include ?? '');
-    for (const relative of filesBelow(original.directory).filter((name) => include.test(name))) {
-      writeBelow(directory, relative, readFileSync(path.join(original.directory, relative)));
-    }
-    return [];
-  }
-  if (source.transform === 'crlf') {
-    for (const relative of filesBelow(original.directory)) {
+    for (const relative of files.filter((name) => include.test(name))) {
       const bytes = readFileSync(path.join(original.directory, relative));
-      writeBelow(directory, relative, selects(relative) ? toCrlf(bytes) : bytes);
+      writeBelow(directory, relative, source.transform === 'crlf' && isDocument(relative) ? toCrlf(bytes) : bytes);
     }
     return [];
   }
@@ -217,30 +300,66 @@ async function fromDerived(source: DerivedSource, spec: DatasetSpec, directory: 
   // A simplified copy also drops the DOCTYPE, so that it is plain XML.
   if (source.transform === 'simplified') options.push('--dropdtd');
   const rejected: Rejection[] = [];
-  const files = filesBelow(original.directory);
   const catalogs = files.filter((relative) => path.basename(relative) === 'catalog.xml');
-  for (const relative of files.filter((name) => selects(name))) {
+  for (const relative of files.filter((name) => isDocument(name))) {
     const file = path.join(original.directory, relative);
     // Documents without a DOCTYPE are left out: most are fragments that other documents include.
-    if (!/<!DOCTYPE/.test(readFileSync(file, 'latin1').slice(0, 2000))) continue;
+    if (!/<!DOCTYPE/.test(readFileSync(file, 'latin1').slice(0, DOCTYPE_SEARCH_LENGTH))) continue;
     // The catalogs in the document's own top folder come first, so that a translation finds its own entities.
     const top = `${relative.split(path.sep)[0]}${path.sep}`;
-    const ordered = [...catalogs.filter((c) => c.startsWith(top)), ...catalogs.filter((c) => !c.startsWith(top))];
+    const ordered = [
+      ...catalogs.filter((catalog) => catalog.startsWith(top)),
+      ...catalogs.filter((catalog) => !catalog.startsWith(top)),
+    ];
     const target = path.join(directory, relative);
     mkdirSync(path.dirname(target), { recursive: true });
-    const failed = rewrite(
+    const stderr = rewrite(
       file,
       target,
       options,
-      ordered.map((c) => path.join(original.directory, c))
+      ordered.map((catalog) => path.join(original.directory, catalog))
     );
-    if (failed !== undefined) rejected.push({ document: relative, error: firstError(failed, original.directory) });
+    if (stderr !== undefined) rejected.push({ document: relative, error: firstError(stderr, original.directory) });
   }
   return rejected;
 }
 
+/** The processing instructions DITA-OT writes with the absolute path of its temporary folder, which nothing in the HTML5 step outputs. */
+const WORK_DIRECTORY_PIS = /<\?workdir(?:-uri)?\s[^?]*\?>/g;
+
+/** Preprocesses a map with DITA-OT and keeps the topics from its temporary folder, without their absolute paths. */
+async function preprocessDita(source: DitaSource, directory: string): Promise<void> {
+  const original = await ensureDataset(source.dataset);
+  // The DITA-OT release is unpacked below `tools/`, once.
+  const toolkit = path.join(DATA, 'tools', path.basename(source.toolkit, '.zip'));
+  await prepareOnce(toolkit, (stagingDirectory) =>
+    fetchArchive({ url: source.toolkit, include: '' }, stagingDirectory)
+  );
+  using tempDirectory = mkdtempDisposableSync(path.join(tmpdir(), 'dita-'));
+  const temp = path.join(tempDirectory.path, 'temp');
+  // An HTML5 build keeps, in its temporary folder, the topics as its HTML5 step reads them.
+  execFileSync(
+    '/bin/sh',
+    [
+      path.join(toolkit, 'bin', 'dita'),
+      `--input=${path.join(original.directory, source.map)}`,
+      '--format=html5',
+      ...(source.filter === undefined ? [] : [`--filter=${path.join(original.directory, source.filter)}`]),
+      `--output=${path.join(tempDirectory.path, 'out')}`,
+      `--temp=${temp}`,
+      '--clean.temp=no',
+      '--generate-debug-attributes=false',
+    ],
+    PIPED
+  );
+  for (const relative of filesBelow(temp).filter((name) => name.endsWith('.dita'))) {
+    const text = readFileSync(path.join(temp, relative), 'utf8').replaceAll(WORK_DIRECTORY_PIS, '');
+    writeBelow(directory, relative, text);
+  }
+}
+
 /** Where a generated source is written: its path, or its numbered copies, such as `document-1.xml`. */
-function copies(source: GeneratedSource): string[] {
+function generatedPaths(source: GeneratedSource): string[] {
   if (source.copies === undefined) return [source.path];
   const { name, ext } = path.parse(source.path);
   return Array.from({ length: source.copies }, (_, i) =>
@@ -248,78 +367,79 @@ function copies(source: GeneratedSource): string[] {
   );
 }
 
-/** Runs every source of a dataset into its directory; returns the documents a transform left out. */
-async function build(spec: DatasetSpec, directory: string): Promise<Rejection[]> {
-  const rejected: Rejection[] = [];
-  for (const source of spec.sources) {
-    if (source.kind === 'archive') await fromArchive(source, directory);
-    else if (source.kind === 'files') await fromFiles(source, directory);
-    else if (source.kind === 'xmark') await fromXmark(source, directory);
-    else if (source.kind === 'derived') rejected.push(...(await fromDerived(source, spec, directory)));
-    else for (const target of copies(source)) writeBelow(directory, target, new TextEncoder().encode(source.text));
-  }
-  return rejected;
+/** Runs one source of a dataset into its directory; returns the documents a transform left out. */
+async function prepareSource(source: Source, spec: DatasetSpec, directory: string): Promise<Rejection[]> {
+  const write = (file: string, text: string): void => writeBelow(directory, file, text);
+  if (source.kind === 'derived') return deriveCopy(source, spec, directory);
+  if (source.kind === 'archive') await fetchArchive(source, directory);
+  else if (source.kind === 'files') await fetchFiles(source, directory);
+  else if (source.kind === 'xmark') await generateXmark(source, directory);
+  else if (source.kind === 'dita') await preprocessDita(source, directory);
+  else if (source.kind === 'synthetic') write('document.xml', generateSyntheticDocument(source.elements));
+  else for (const target of generatedPaths(source)) write(target, source.text);
+  return [];
 }
 
 /** Checks every file against the dataset's manifest, or writes the manifest when pinning. */
 function verify(name: string, directory: string, pinning: boolean): void {
   const manifest = path.join(PACKAGE, 'datasets', `${name}.json`);
-  const hashes: Record<string, string> = {};
-  for (const relative of filesBelow(directory)) hashes[relative] = sha256(readFileSync(path.join(directory, relative)));
+  const hashes: Readonly<Record<string, string>> = Object.fromEntries(
+    datasetFiles(directory).map((file) => [file, sha256(readFileSync(path.join(directory, file)))])
+  );
   if (pinning) {
-    writeFileSync(manifest, `${JSON.stringify(hashes, undefined, 1)}\n`);
+    writeJson(manifest, hashes, 1);
     return;
   }
-  const pinned = JSON.parse(readFileSync(manifest, 'utf8')) as Record<string, string>;
+  const pinned = readJson<Record<string, string>>(manifest);
   const wrong = [...new Set([...Object.keys(pinned), ...Object.keys(hashes)])].filter(
     (file) => pinned[file] !== hashes[file]
   );
   if (wrong.length > 0) throw new Error(`${name}: ${wrong.length} files differ from the manifest, such as ${wrong[0]}`);
 }
 
-/** Checks each document a dataset selects with the JDK's Xerces, and writes the inventory of those it accepts. */
-function takeInventory(spec: DatasetSpec, directory: string, earlier: readonly Rejection[]): void {
-  const candidates = filesBelow(directory).filter(selector(spec));
-  if (candidates.length === 0 && earlier.length === 0) return;
-  const java = javaExecutable();
-  const checked = spawnSync(java, [CHECKER], {
-    input: candidates.map((relative) => path.join(directory, relative)).join('\n'),
-    encoding: 'utf8',
-    maxBuffer: 1 << 30,
-  });
-  const answers = checked.stdout.split('\n');
-  if (checked.status !== 0 || answers.length < candidates.length) {
-    throw new Error(`Checking documents with ${java} failed: ${checked.stderr || checked.error?.message}`);
-  }
-  const inventory: Inventory = {
-    documents: candidates.filter((_, i) => answers[i] === 'ok'),
-    rejected: [
-      ...earlier,
-      ...candidates.flatMap((document, i) => (answers[i] === 'ok' ? [] : [{ document, error: answers[i] ?? '' }])),
-    ],
-  };
-  writeFileSync(path.join(directory, INVENTORY), `${JSON.stringify(inventory, undefined, 1)}\n`);
+/** Where Xerces reads a document differently from exemplar; undefined when they agree, or when either rejects it. */
+async function parserDifference(
+  xerces: XmlParser,
+  file: string,
+  dataset: Pick<Dataset, 'configuration' | 'directory'>
+): Promise<string | undefined> {
+  const [actual, expected] = await Promise.all([
+    canonicalOutput(xerces, file, dataset),
+    canonicalOutput(exemplarAdapter, file, dataset),
+  ]);
+  if (actual === undefined || expected === undefined || actual === expected) return undefined;
+  return `Xerces reads it differently from exemplar ${differenceDetail(actual, expected)}`;
 }
 
-/** Builds a synthetic document of the scaling series, if it is not there yet. */
-function synthetic(name: string): Dataset {
-  const elements = Number(name.slice('synthetic-'.length));
-  const directory = path.join(DATA, name);
-  const file = path.join(directory, 'document.xml');
-  if (!existsSync(file)) {
-    mkdirSync(directory, { recursive: true });
-    writeFileSync(file, generate(elements));
+/** Checks documents, by relative path, with the JDK's Xerces: it must accept each one and read it as exemplar does. */
+export async function createInventory(
+  documents: readonly string[],
+  dataset: Pick<Dataset, 'configuration' | 'directory'>
+): Promise<Inventory> {
+  const verdicts = new Harness('bench.Inventory');
+  const xerces = createXercesAdapter();
+  const accepted: string[] = [];
+  const rejected: Rejection[] = [];
+  for (const document of documents) {
+    const file = path.join(dataset.directory, document);
+    // eslint-disable-next-line no-await-in-loop -- one document at a time, keeping one's output in memory
+    const verdict = await verdicts.ask<string>(file);
+    // eslint-disable-next-line no-await-in-loop -- as above
+    const error = verdict === 'ok' ? await parserDifference(xerces, file, dataset) : verdict;
+    if (error === undefined) accepted.push(document);
+    else rejected.push({ document, error });
   }
-  return {
-    name,
-    title: `Synthetic, ${elements >= 1_000_000 ? elements / 1_000_000 + ' M' : elements / 1000 + ' K'} elements`,
-    version: 'seed 1',
-    licence: 'generated',
-    configuration: 'standalone',
-    directory,
-    documents: [file],
-    leftOut: 0,
-  };
+  return { documents: accepted, rejected };
+}
+
+/** Writes the inventory of the documents a dataset selects, with those its transforms left out. */
+async function writeInventory(spec: DatasetSpec, directory: string, leftOut: readonly Rejection[]): Promise<void> {
+  const candidates = datasetFiles(directory).filter(documentPredicate(spec));
+  if (candidates.length === 0 && leftOut.length === 0) return;
+  const { configuration = DEFAULT_CONFIGURATION } = spec;
+  const { documents, rejected } = await createInventory(candidates, { configuration, directory });
+  const inventory: Inventory = { documents, rejected: [...leftOut, ...rejected] };
+  writeJson(path.join(directory, INVENTORY_FILE), inventory, 1);
 }
 
 /** The bytes a workload reads for a document: the document, and in a dataset read with its DTDs, the files that are not documents. */
@@ -327,40 +447,45 @@ export function inputBytes(dataset: Dataset, file: string): number {
   const own = statSync(file).size;
   if (dataset.configuration === 'standalone') return own;
   const documents = new Set(dataset.documents);
-  const others = filesBelow(dataset.directory)
+  const others = datasetFiles(dataset.directory)
     .map((relative) => path.join(dataset.directory, relative))
     .filter((other) => !documents.has(other));
-  return others.reduce((sum, other) => sum + statSync(other).size, own);
+  return own + sum(others.map((other) => statSync(other).size));
 }
 
 /** Returns a dataset, fetching or building it first if needed; pinning writes its manifest instead of checking it. */
 export async function ensureDataset(name: string, pinning = false): Promise<Dataset> {
-  if (name.startsWith('synthetic-')) return synthetic(name);
-  const spec = SPECS[name];
+  const spec = specOf(name);
   if (!spec) throw new Error(`No dataset named ${name} in datasets.json`);
   const directory = path.join(DATA, name);
-  const derived = spec.sources.some((source) => source.kind === 'derived');
-  if (pinning || !existsSync(path.join(directory, COMPLETE))) {
-    rmSync(directory, { recursive: true, force: true });
-    mkdirSync(directory, { recursive: true });
-    const rejected = await build(spec, directory);
-    if (!derived) verify(name, directory, pinning);
-    takeInventory(spec, directory, rejected);
-    writeFileSync(path.join(directory, COMPLETE), '');
-  }
-  // A dataset that only supplies files to others has no inventory, and so no documents.
-  const file = path.join(directory, INVENTORY);
-  const inventory = existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as Inventory) : undefined;
-  return {
-    name,
-    title: spec.title,
-    ...(spec.about !== undefined && { about: spec.about }),
-    version: spec.version,
-    licence: spec.licence,
-    configuration: spec.configuration ?? 'standalone',
-    ...(spec.workloads !== undefined && { workloads: spec.workloads }),
-    directory,
-    documents: (inventory?.documents ?? []).map((relative) => path.join(directory, relative)),
-    leftOut: inventory?.rejected.length ?? 0,
+  const prepare = async (stagingDirectory: string): Promise<void> => {
+    const rejected: Rejection[] = [];
+    // eslint-disable-next-line no-await-in-loop -- a derived source reads what the sources before it wrote
+    for (const source of spec.sources) rejected.push(...(await prepareSource(source, spec, stagingDirectory)));
+    if (spec.sources.every(({ kind }) => PINNED.has(kind))) verify(name, stagingDirectory, pinning);
+    await writeInventory(spec, stagingDirectory, rejected);
   };
+  await prepareOnce(directory, prepare, pinning);
+  // A dataset that only supplies files to others has no inventory, and so no documents.
+  const file = path.join(directory, INVENTORY_FILE);
+  const inventory: Inventory = existsSync(file) ? readJson(file) : { documents: [], rejected: [] };
+  return {
+    ...spec,
+    name,
+    configuration: spec.configuration ?? DEFAULT_CONFIGURATION,
+    directory,
+    documents: inventory.documents.map((relative) => path.join(directory, relative)),
+    leftOut: inventory.rejected.length,
+    xslt: await xsltInputOf(spec, directory),
+  };
+}
+
+/** What a dataset's XSLT workloads read: a stylesheet in `stylesheets/`, or in the dataset that fetches it, which is fetched first if needed. */
+async function xsltInputOf({ stylesheet }: DatasetSpec, documentRoot: string): Promise<Dataset['xslt']> {
+  if (stylesheet === undefined) return undefined;
+  if (typeof stylesheet === 'string')
+    return { stylesheet: path.join(STYLESHEETS, stylesheet), stylesheetRoot: STYLESHEETS, documentRoot };
+  const { directory } = await ensureDataset(stylesheet.dataset);
+  const catalog = stylesheet.catalog === undefined ? {} : { catalog: path.join(directory, stylesheet.catalog) };
+  return { stylesheet: path.join(directory, stylesheet.path), stylesheetRoot: directory, ...catalog, documentRoot };
 }

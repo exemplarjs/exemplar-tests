@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="preferences-svn" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">SVN Preferences</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Preferences<indexterm class="- topic/indexterm ">SVN</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">SVN preferences</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_swq_bgk_54b">To configure the options for the SVN client tool, <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and go to
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">SVN</uicontrol>. Some other preferences for the embedded SVN client tool can be
+      set in the global files called <filepath class="+ topic/ph sw-d/filepath ">config</filepath> and <filepath class="+ topic/ph sw-d/filepath ">servers</filepath>.
+      These files contain parameters that act as defaults applied to all the SVN client tools that
+      are used by the same user on their computer login account. To open these files for editing,
+      launch the embedded SVN client tool (<menucascade class="+ topic/ph ui-d/menucascade ">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Tools</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/SyncroSVNClient16.png" id="image_tsk_4k3_ls" placement="inline"/>SVN
+          Client</uicontrol>
+      </menucascade>) and select <menucascade class="+ topic/ph ui-d/menucascade ">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Global Runtime Configuration</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit 'config' file</uicontrol>
+      </menucascade> or <menucascade class="+ topic/ph ui-d/menucascade ">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Global Runtime Configuration</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit 'servers' file</uicontrol>
+      </menucascade> from the SVN client <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol> menu.</p>
+    <p class="- topic/p " id="p_twq_bgk_54b">
+      <fig class="- topic/fig " id="figure-svn-preferences">
+        <title class="- topic/title ">SVN Preferences Panel</title>
+        <image class="- topic/image " href="../img/sa_svn_options.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_uwq_bgk_54b">The following SVN options can be configured in this preferences page:<dl class="- topic/dl " id="dl_vwq_bgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_wwq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Enable symbolic link support</uicontrol> (<i class="+ topic/ph hi-d/i ">available only on macOS and
+              Linux</i>)</dt>
+          <dd class="- topic/dd "><tm class="- topic/tm " tmtype="tm">Apache Subversion</tm> can put a symbolic link under version control,
+            via the usual SVN <i class="+ topic/ph hi-d/i ">add</i> command. The Subversion repository has no internal concept
+            of a symbolic link. It stores a versioned symbolic link as an ordinary file with a
+              <codeph class="+ topic/ph pr-d/codeph ">svn:special</codeph> property attached. On Unix/Linux, the SVN client sees the
+            property and translates the file into a symbolic link in the working copy. If the
+            symbolic link support is disabled, the versioned symbolic links appear as a text file
+            instead of symbolic link.<note class="- topic/note " id="note_xwq_bgk_54b">Windows file systems have no symbolic links, so a Windows
+              client will not do any such translation and the object appears as a normal
+              file.</note><note class="- topic/note " id="note_ywq_bgk_54b" type="important">It is recommended to disable symbolic links support
+              if you do not have versioned symbolic links in your repository, since the SVN
+              operations will work faster. However, you should not disable this option when you do
+              have versioned symbolic links in repository. In that case a workaround would be to
+              reference the working copy by its real path, instead of a path that includes a
+              symbolic link.</note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="allow-unversioned-obstructions">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Allow unversioned obstructions</uicontrol></dt>
+          <dd class="- topic/dd ">Controls how to handle a situation where working copy resources are ignored /
+            unversioned when performing an update operation and incoming files (from the repository)
+            with the same name and location intersect with those being ignored / unversioned. If the
+            option is selected, the incoming items will become BASE revisions of the ones already
+            present in the working copy, and those present will be made versioned resources and will
+            be marked as modified (exactly as if the user first made the update operation and then
+            modified the files). If the option is not selected, the update operation will fail when
+            encountering files in this situation, possibly leaving other files not updated. By
+            default, this option is selected.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_zwq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Use unsafe copy operations</uicontrol></dt>
+          <dd class="- topic/dd ">Sometimes when the working copy is accessed through Samba and the SVN client cannot
+            make a safe copy of the committed file due to a delay in getting a write permission, the
+            result is that the committed file will be saved with zero length (the content is
+            removed) and an error will be reported. In this case, this option should be selected so
+            that the SVN client does not try to make the safe copy.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_axq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Results Console</uicontrol></dt>
+          <dd class="- topic/dd ">Specifies the maximum number of lines displayed in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Console</uicontrol>
+            view. The default value is 1000.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_bxq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Annotations View</uicontrol></dt>
+          <dd class="- topic/dd ">Sets the color used in the editor panel for highlighting all the changes contributed
+            to a resource by the revision selected in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Annotations</uicontrol>
+            view.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_cxq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Revision Graph</uicontrol></dt>
+          <dd class="- topic/dd ">Enables caching for the action of computing a revision graph. When a new revision
+            graph is requested, one of the caches from the previous actions may be used that will
+            avoid running the whole query again on the SVN server. If a cache is used, it will
+            finish the action much faster.</dd>
+        </dlentry>
+      </dl></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="preferences.dita" mapclass="- map/topicref " product="author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Preferences</linktext></link><link class="- topic/link " format="dita" href="preferences-data-sources.dita" mapclass="- map/topicref " product="author developer editor author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Data Sources Preferences</linktext></link><link class="- topic/link " format="dita" href="diff-preferences.dita" mapclass="- map/topicref " product="author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Diff Preferences</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="preferences-svn-working-copy.dita" mapclass="- map/topicref " product="author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working Copy Preferences</linktext></link><link class="- topic/link " format="dita" href="preferences-svn-diff.dita" mapclass="- map/topicref " product="author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Diff Preferences</linktext></link><link class="- topic/link " format="dita" href="preferences-svn-messages.dita" mapclass="- map/topicref " product="author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Messages Preferences</linktext></link></linkpool></linkpool></related-links></topic>

@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="sharepoint-ms-azure" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">MS Azure Active Directory Authentication</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Databases<indexterm class="- topic/indexterm ">Connections<indexterm class="- topic/indexterm ">SharePoint<indexterm class="- topic/indexterm ">MS Azure
+                authentication</indexterm></indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">MS Azure authentication</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_jm4_kz5_s4b">It is possible to use your MS Azure Active Directory credentials for
+      SharePoint authentication. To configure the application to use your <i class="+ topic/ph hi-d/i ">client ID</i> and
+        <i class="+ topic/ph hi-d/i ">client secret</i>, set the following <xref class="- topic/xref " href="custom-system-properties.dita" type="topic"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Oxygen</b> system properties</xref>:<ul class="- topic/ul " id="ul_yxw_2q3_t4b">
+        <li class="- topic/li " id="li_zxw_2q3_t4b"><codeph class="+ topic/ph pr-d/codeph ">com.oxygenxml.azure.active.directory.client.id</codeph> -
+          Specifies a custom <i class="+ topic/ph hi-d/i ">client ID</i>.</li>
+        <li class="- topic/li " id="li_tss_gq3_t4b"><codeph class="+ topic/ph pr-d/codeph ">com.oxygenxml.azure.active.directory.client.secret</codeph>
+          - Specifies a custom <i class="+ topic/ph hi-d/i ">client secret</i>.</li>
+      </ul></p>
+    <p class="- topic/p " id="p_iq5_3q3_t4b">Your application should allow the following API permissions:</p>
+    <p class="- topic/p " id="p_dbt_mq3_t4b">
+      <table class="- topic/table " colsep="1" frame="all" id="table_ab5_dmv_p4b" rowsep="1">
+        <title class="- topic/title ">API Permissions - Microsoft Graph</title>
+        <tgroup class="- topic/tgroup " cols="4">
+          <colspec class="- topic/colspec " colname="col1" colnum="1" colwidth="1*"/>
+          <colspec class="- topic/colspec " colname="col2" colnum="2" colwidth="1*"/>
+          <colspec class="- topic/colspec " colname="col3" colnum="3" colwidth="1*"/>
+          <colspec class="- topic/colspec " colname="col4" colnum="4" colwidth="1*"/>
+          <thead class="- topic/thead ">
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:morecols="3" dita-ot:x="1" dita-ot:y="1" nameend="col4" namest="col1">Microsoft Graph</entry>
+            </row>
+          </thead>
+          <tbody class="- topic/tbody ">
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2"><b class="+ topic/ph hi-d/b ">Name</b></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2"><b class="+ topic/ph hi-d/b ">Type</b></entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="2"><b class="+ topic/ph hi-d/b ">Description</b></entry>
+              <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="2"><b class="+ topic/ph hi-d/b ">Admin consent</b></entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="3"><term class="- topic/term ">email</term></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3">Delegated</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="3">View users' email address</entry>
+              <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="3">No</entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="4"><term class="- topic/term ">Files.ReadWrite.All</term></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="4">Delegated</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="4">Have full access to all files user can access</entry>
+              <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="4">No</entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="5"><term class="- topic/term ">offline_access</term></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="5">Delegated</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="5">Maintain access to data you have given it access to</entry>
+              <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="5">No</entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="6"><term class="- topic/term ">openid</term></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="6">Delegated</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="6">Sign users in</entry>
+              <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="6">No</entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="7"><term class="- topic/term ">profile</term></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="7">Delegated</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="7">View users' basic profile</entry>
+              <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="7">No</entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="8"><term class="- topic/term ">Sites.ReadWrite.All</term></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="8">Delegated</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="8">Edit or delete items in all site collections</entry>
+              <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="8">No</entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="9"><term class="- topic/term ">User.Read</term></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="9">Delegated</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="9">Sign in and read user profile</entry>
+              <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="9">No</entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <table class="- topic/table " colsep="1" frame="all" id="table_qdn_nmv_p4b" rowsep="1">
+        <title class="- topic/title ">API Permissions - SharePoint</title>
+        <tgroup class="- topic/tgroup " cols="4">
+          <colspec class="- topic/colspec " colname="col1" colnum="1" colwidth="1*"/>
+          <colspec class="- topic/colspec " colname="col2" colnum="2" colwidth="1*"/>
+          <colspec class="- topic/colspec " colname="col3" colnum="3" colwidth="1*"/>
+          <colspec class="- topic/colspec " colname="col4" colnum="4" colwidth="1*"/>
+          <thead class="- topic/thead ">
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:morecols="3" dita-ot:x="1" dita-ot:y="1" nameend="col4" namest="col1">SharePoint</entry>
+            </row>
+          </thead>
+          <tbody class="- topic/tbody ">
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2"><b class="+ topic/ph hi-d/b ">Name</b></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2"><b class="+ topic/ph hi-d/b ">Type</b></entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="2"><b class="+ topic/ph hi-d/b ">Description</b></entry>
+              <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="2"><b class="+ topic/ph hi-d/b ">Admin consent</b></entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="3"><term class="- topic/term ">AllSites.Read</term></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3">Delegated</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="3">Read items in all site collections</entry>
+              <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="3">No</entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="4"><term class="- topic/term ">AllSites.Write</term></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="4">Delegated</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="4">Read and write items in all site collections</entry>
+              <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="4">No</entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </p>
+    <note class="- topic/note " id="note_dcf_tr3_t4b" type="notice">The <i class="+ topic/ph hi-d/i ">Redirect URI</i> should be set to:
+        <codeph class="+ topic/ph pr-d/codeph ">http://localhost/oauth/redirect</codeph></note>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="sharepoint-connection.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Integration with Microsoft SharePoint</linktext></link><link class="- topic/link " format="dita" href="sharepoint-open-URL.dita" mapclass="- map/topicref " product="author developer editor editor editorEclipse author authorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Browsing for Remote Files with SharePoint Online</linktext></link></linkpool></related-links></topic>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Concept//EN?><?doctype-system concept.dtd?><concept xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic concept/concept " ditaarch:DITAArchVersion="1.3" domains="(topic concept) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="optionpage-plugin" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Option Page Plugin Extension</title>
+  <shortdesc class="- topic/shortdesc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin extension</term></xref>
+    allows you to add custom <b class="+ topic/ph hi-d/b ">Preferences</b> pages.</shortdesc>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Plugin extensions<indexterm class="- topic/indexterm ">Option Page</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Option Page plugin extension</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <conbody class="- topic/body  concept/conbody ">
+    <p class="- topic/p " id="p_in2_dgk_54b">The extension must implement the
+        <term class="- topic/term ">ro.sync.exml.plugin.option.OptionPagePluginExtension</term> class. The provided
+      callbacks allows you to create a custom <term class="- topic/term ">Swing</term> component that will be added to the
+      page and to react to various calls to persistently save the page settings using the
+        <codeph class="+ topic/ph pr-d/codeph ">OptionsStorage</codeph> API. </p>
+    <p class="- topic/p " id="p_jn2_dgk_54b">All preferences pages that are contributed by a <term class="- topic/term ">plugin</term> are listed in the
+        <b class="+ topic/ph hi-d/b ">Preferences</b> dialog box in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Plugins</uicontrol> category. As long as the
+      added preferences page has the same name as its <term class="- topic/term ">plugin</term>, it will be promoted to
+      the first level of the hierarchy within the <uicontrol class="+ topic/ph ui-d/uicontrol ">Plugins</uicontrol> category.</p>
+    <p class="- topic/p " id="p_kn2_dgk_54b">The <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath> configuration file can specify one or more such
+      extensions using constructs like
+      this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ln2_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;extension type="OptionPage" class="my.pack.CustomOptionPagePluginExtension"/&gt;</codeblock></p>
+    <section class="- topic/section " id="section_dcx_tgq_cpb">
+      <title class="- topic/title ">Sharing Options Through Project Files</title>
+      <p class="- topic/p ">To share options that are configured in certain plugin preferences pages, you can store
+        them in a project file (<filepath class="+ topic/ph sw-d/filepath ">.xpr</filepath> file extension) that can easily be shared
+        with others. To do this, perform these steps:<ol class="- topic/ol " id="ol_nyw_thq_cpb">
+          <li class="- topic/li ">Override
+              <codeph class="+ topic/ph pr-d/codeph ">ro.sync.exml.plugin.option.OptionPagePluginExtension.getProjectLevelOptionKeys()</codeph>
+            and return a set of options that need to be saved inside the project.</li>
+          <li class="- topic/li "><xref class="- topic/xref " href="howto-install-plugins.dita" type="topic"><?ditaot usertext?>Install the plugin in an <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> instance</xref>.</li>
+          <li class="- topic/li " id="li_emn_kcd_dpb">In the <xref class="- topic/xref " format="dita" href="using-the-project-view.dita#using-the-project-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Project</uicontrol> view</xref>, create a project or open an existing
+        one.</li>
+          <li class="- topic/li " id="li_tj2_lcd_dpb"><ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>Open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph>.</li>
+          <li class="- topic/li " id="li_tdx_lcd_dpb">Configure the options in each preferences page that you want to be
+        included in the project file and switch the storage preference to <xref class="- topic/xref " href="../glossary/project-options.dita" keyref="glossentry_project-options" linking="none" product="author developer editor json" type="glossentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Project Options</uicontrol></xref> in each
+          page.<note class="- topic/note " id="note_hvt_bgk_54b">Some pages do not have the <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Project
+            Options</uicontrol> button, since the options they host might contain sensitive data
+          (such as passwords, for example) that is unsuitable for sharing with other
+        users.</note></li>
+          <li class="- topic/li " id="li_ox2_ncd_dpb">
+        <p class="- topic/p " id="p_jvt_bgk_54b">Click <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> and close the
+            <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box.</p>
+        <p class="- topic/p " id="p_kvt_bgk_54b">All explicitly set values are now saved in the project file. You can
+          then share the project file so that your team will have the same option configuration that
+          you stored in the project file.<note xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/note " id="note_lvt_bgk_54b">The project file extension (<filepath class="+ topic/ph sw-d/filepath ">.xpr</filepath>) must be
+        preserved when the file is distributed to others.</note><note xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/note " id="note_mvt_bgk_54b" type="notice">When a
+              project is opened for the first time, a confirmation dialog box will be displayed that
+              asks you to confirm that the project came from a trusted source. This is meant to help
+              prevent potential security issues.</note></p>
+      </li>
+        </ol></p>
+    </section>
+  </conbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="pluginTypes.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Types of Plugin Extensions Available with the SDK</linktext></link><link class="- topic/link " format="dita" href="open-redirect-plugin.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="previous" scope="local" type="concept"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Open Redirect Plugin Extension</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> is useful for     opening multiple files with only one open action.</desc></link><link class="- topic/link " format="dita" href="optionpagegroup-plugin.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="next" scope="local" type="concept"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Option Page Group Plugin Extension</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin extension</term></xref>     allows you to add a group of custom <b class="+ topic/ph hi-d/b ">Preferences</b> pages from a plugin.</desc></link></linkpool></related-links></concept>

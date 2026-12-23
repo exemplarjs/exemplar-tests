@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="xquery-debugging-with-marklogic" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Debugging with MarkLogic</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Databases<indexterm class="- topic/indexterm ">Connections<indexterm class="- topic/indexterm ">MarkLogic<indexterm class="- topic/indexterm ">Debugging</indexterm></indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Databases<indexterm class="- topic/indexterm ">XQuery<indexterm class="- topic/indexterm ">Debugging<indexterm class="- topic/indexterm ">MarkLogic</indexterm></indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">MarkLogic debugging</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_ypx_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes support for debugging XQuery transformations that are
+      executed against a MarkLogic database.</p>
+    <p class="- topic/p " id="p_zpx_cgk_54b">To use a debugging session against the MarkLogic engine, follow these steps:<ol class="- topic/ol " id="ol_aqx_cgk_54b">
+        <li class="- topic/li " id="li_bqx_cgk_54b">Configure a <xref class="- topic/xref " href="configure-marklogic-datasource.dita" type="task"><?ditaot usertext?>MarkLogic data
+            source</xref> and a <xref class="- topic/xref " href="configure-marklogic-connection.dita" type="task"><?ditaot usertext?>MarkLogic
+            connection</xref>.</li>
+        <li class="- topic/li " id="li_cqx_cgk_54b">Make sure that the debugging support is enabled in the MarkLogic server that <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> accesses. On the server side, debugging must be activated in the XDBC
+          server and in the <i class="+ topic/ph hi-d/i ">Task Server</i> section of the server control console (the switch
+            <i class="+ topic/ph hi-d/i ">debug allow</i>). If the debugging is not activated, the MarkLogic server reports a
+            <b class="+ topic/ph hi-d/b ">DBG-TASKDEBUGALLOW</b> error.<note class="- topic/note " id="note_dqx_cgk_54b">An XDBC application server must be running to
+            connect to the MarkLogic server and this XDBC server will be used to process XQuery
+            expressions against the server. You can change the XDBC application server that <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> uses to process XQuery expressions by selecting the <xref class="- topic/xref " href="marklogic-contextual-actions.dita#marklogic-contextual-actions/use-it-to-execute-xquery" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Use it to execute queries</uicontrol> action</xref> from the contextual
+            menu in the <xref class="- topic/xref " href="relational-database-explorer.dita#relational-database-explorer" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Data Source Explorer</uicontrol> view</xref>.</note></li>
+        <li class="- topic/li " id="li_eqx_cgk_54b">Open the XQuery file and start the debugging process.<ul class="- topic/ul " id="ul_fqx_cgk_54b">
+            <li class="- topic/li " id="li_gqx_cgk_54b">If you want to debug an XQuery file stored on the MarkLogic server, it is
+              recommended to use the <xref class="- topic/xref " href="relational-database-explorer.dita#relational-database-explorer" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Data Source Explorer</uicontrol> view</xref> and open the file from
+              the application server that is involved in the debugging process. This improves the
+              resolving of any imported modules.</li>
+            <li class="- topic/li " id="li_hqx_cgk_54b">The MarkLogic XQuery debugger integrates seamlessly into the <xref class="- topic/xref " href="xquery-debugger-perspective.dita" type="topic"><?ditaot usertext?>XQuery Debugger
+                <term class="- topic/term ">perspective</term></xref>. If you have a MarkLogic validation scenario
+              configured for the XQuery file, you can choose to <xref class="- topic/xref " href="steps-in-typical-debug-process.dita" type="task"><?ditaot usertext?>debug the scenario</xref> directly.</li>
+            <li class="- topic/li " id="li_iqx_cgk_54b">
+              <p class="- topic/p " id="p_jqx_cgk_54b">Otherwise, switch to the <uicontrol class="+ topic/ph ui-d/uicontrol ">XQuery Debugger</uicontrol>
+                <xref class="- topic/xref " href="../glossary/perspective.dita" keyref="glossentry_perspective" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse" type="glossentry"><?ditaot usertext?><term class="- topic/term ">perspective</term></xref>, open the
+                XQuery file in the editor, and select the MarkLogic connection in the XQuery engine
+                selector from the <xref class="- topic/xref " href="debug-control-toolbar.dita" type="topic"><?ditaot usertext?>debug control
+                  toolbar</xref>.</p>
+              <p class="- topic/p " id="p_kqx_cgk_54b">For general information about how a debugging session is started and controlled,
+                see the <xref class="- topic/xref " href="steps-in-typical-debug-process.dita" type="task"><?ditaot usertext?>Working with the
+                  Debugger</xref> section.</p>
+            </li>
+          </ul></li>
+      </ol></p>
+    <p class="- topic/p " id="p_mqx_cgk_54b">In a MarkLogic debugging session, you can use step actions and <xref class="- topic/xref " href="using-breakpoints.dita#using-breakpoints" type="topic"><?ditaot usertext?><term class="- topic/term ">breakpoints</term></xref> to help
+      identify problems. When you <xref class="- topic/xref " href="using-breakpoints.dita#using-breakpoints/inserting_breakpoints" type="section"><?ditaot usertext?>add a
+          <term class="- topic/term ">breakpoint</term></xref> on a line where the debugger never stops, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> displays a warning message. These warnings are displayed for
+        <term class="- topic/term ">breakpoints</term> you add either in the main XQuery (which you can open locally or
+      from the server) or for <term class="- topic/term ">breakpoints</term> you add in any XQuery that is opened from the
+      connection that participates in the debugging session. For more information, see <xref class="- topic/xref " href="xquery-debugging-marklogic-import-modules.dita#xquery-debugging-marklogic-import-modules" type="topic"><?ditaot gentext?>Using Breakpoints for Debugging Queries that Import Modules with MarkLogic</xref>.</p>
+    <section class="- topic/section " id="remote_debugging_with_marklogic">
+      <title class="- topic/title ">Remote Debugging with MarkLogic</title>
+      <p class="- topic/p " id="p_nqx_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> allows you to debug remote applications that use XQuery (for
+        example, web applications that trigger XQuery executions). <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> connects
+        to a MarkLogic server, shows you the running XQuery scripts and allows you to debug them.
+        You can even pause the scripts so that you can start the debugging queries in the exact
+        context of the application. You can also switch a server to debug mode to intercept all
+        XQuery scripts.</p>
+      <p class="- topic/p " id="p_oqx_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> also supports collaborative debugging. This feature allows multiple
+        users to participate in the same debugging session. You can start a debugging session and at
+        a certain point, another user can continue it.</p>
+      <note class="- topic/note " id="note_pqx_cgk_54b" type="important">When using the remote debugging feature, the HTTP and the XDBC servers
+        involved in the debugging session must have the same module configuration.</note>
+    </section>
+    <section class="- topic/section " id="section_qkv_fv2_w5b">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_qqx_cgk_54b">For more information about the XQuery debugger for MarkLogic, watch our
+        video demonstration:</p>
+      <p class="- topic/p " id="p_rqx_cgk_54b"><object class="- topic/object " data="https://www.youtube.com/embed/eQ4ThDZq1bk" height="250" outputclass="iframe" width="450">
+          <param class="- topic/param " name="allowfullscreen" value="true"/>
+        </object></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="marklogic-connection.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse editor editorEclipse author authorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>MarkLogic Database Connections (Deprecated)</linktext></link><link class="- topic/link " format="dita" href="marklogic-development.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse editor editorEclipse author authorEclipse developer developerEclipse editor editorEclipse author authorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>MarkLogic Development in Oxygen XML Editor</linktext></link><link class="- topic/link " format="dita" href="marklogic-contextual-actions.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse editor editorEclipse author authorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>MarkLogic Contextual Menu Actions</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="xquery-debugging-marklogic-import-modules.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse editor editorEclipse author authorEclipse developer developerEclipse editor editorEclipse author authorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Using Breakpoints for Debugging Queries that Import Modules with MarkLogic</linktext></link><link class="- topic/link " format="dita" href="xquery-marklogic-debugger-limitations.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse editor editorEclipse author authorEclipse developer developerEclipse editor editorEclipse author authorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Peculiarities and Limitations of the MarkLogic Debugger</linktext></link></linkpool></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="marklogic-development.dita#marklogic-development" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">MarkLogic Development in Oxygen XML Editor</linktext></link>
+      <link class="- topic/link " href="how-to-marklogic.dita#how-to-marklogic" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Configuring a MarkLogic Database Connection</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

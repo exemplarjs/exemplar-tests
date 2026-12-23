@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dita-ot-install-plugin" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Installing a DITA-OT Plugin</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">DITA-OT Plugins<indexterm class="- topic/indexterm ">Install additional
+            plugins</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_z4n_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> comes bundled with various DITA-OT <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugins</term></xref>, but the architecture of the <b class="+ topic/ph hi-d/b ">DITA Open Toolkit</b> also
+      allows you to install additional <term class="- topic/term ">plugins</term> that can be found from various sources
+      (for example, <xref class="- topic/xref " format="html" href="https://github.com/oxygenxml/" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">Oxygen's</i> public GitHub repository includes some DITA-OT plugins</xref>).
+      <note class="- topic/note " id="note_njq_b4z_ctb" type="caution"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> support
+      engineers do not officially offer support and troubleshooting assistance for custom DITA-OT
+      distributions or custom installed DITA-OT plugins. If you discover any issues or inconsistent
+      behavior while using a custom DITA-OT or a DITA-OT that contains custom DITA-OT plugins, you
+      should revert to the default built-in DITA-OT.</note></p>
+    <section class="- topic/section " id="installing_a_ditaot_plugin">
+      <title class="- topic/title ">Installing a DITA-OT Plugin</title>
+      <p class="- topic/p " id="p_bpn_dgk_54b">To install a DITA-OT plugin, following this procedure:<ol class="- topic/ol " id="ol_uwz_kc4_l3">
+          <li class="- topic/li ">
+            <p class="- topic/p ">Locate the DITA Open Toolkit <filepath class="+ topic/ph sw-d/filepath ">plugins</filepath> directory where the plugin
+              will be installed. </p>
+            <p class="- topic/p ">To avoid making changes inside the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> installation folder, it is
+                <b class="+ topic/ph hi-d/b ">strongly recommended</b> to download the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/publishing_engine.html" scope="external"><?ditaot usertext?>Oxygen Publishing Engine</xref> that corresponds to your version of
+                <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, copy it somewhere on your disk where you have full write
+              access, and reference it in the <xref class="- topic/xref " href="preferences-dita.dita" type="topic"><?ditaot usertext?><menucascade class="+ topic/ph ui-d/menucascade ">
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol>
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol>
+                </menucascade> page</xref>.</p>
+            <p class="- topic/p ">The default <term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term> is bundled inside the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> installation folder. If you want to install it directly there,
+              the folder where the <b class="+ topic/ph hi-d/b ">DITA-OT</b> is located needs to have full write access
+              permissions set to it. For example, in <b class="+ topic/ph hi-d/b ">Windows</b>, if you are integrating
+                <term class="- topic/term ">plugins</term> in the <b class="+ topic/ph hi-d/b ">DITA-OT</b> folder bundled with <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> and your application is installed in the <b class="+ topic/ph hi-d/b ">Program Files</b> folder, you can start
+              the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> main executable with administrative rights for the
+              integrator process to be able to modify resources in the <b class="+ topic/ph hi-d/b ">DITA-OT</b> folder.</p>
+          </li>
+          <li class="- topic/li " id="li_cpn_dgk_54b">Copy the additional <term class="- topic/term ">plugin</term> to the location of the
+            DITA-OT version you are using (by default, <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>\plugins</filepath> directory).</li>
+          <li class="- topic/li " id="li_epn_dgk_54b">Select the <xref class="- topic/xref " href="configure-transformation-dialog.dita#configure-transformation-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/TransformConfig16.png" placement="inline"/>Configure Transformation
+                Scenario(s)</uicontrol></xref> action from the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+              Manager</uicontrol> toolbar (you could also use the same action on the main toolbar or
+            open the <xref class="- topic/xref " href="scenarios-view.dita#scenarios-view" type="topic"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Transformation Scenarios</b>
+              view</xref>).</li>
+          <li class="- topic/li " id="li_fpn_dgk_54b">Select the <xref class="- topic/xref " href="ditamap-run-dita-ot-integrator.dita#ditamap-run-dita-ot-integrator" type="topic"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Integrate/Install DITA-OT Plugins</b> transformation scenario</xref>. If the
+              <term class="- topic/term ">integrator</term> is not visible, select the <b class="+ topic/ph hi-d/b ">Show all scenarios</b> option
+            that is available in the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Settings16.png" id="image_km5_xrs_yq" placement="inline"/>Settings</uicontrol> drop-down menu.</li>
+          <li class="- topic/li " id="li_hpn_dgk_54b"><xref class="- topic/xref " href="apply-transformation-scenarios.dita#apply-transformation-scenarios" type="topic"><?ditaot usertext?>Apply
+              the scenario</xref>.</li>
+          <li class="- topic/li " id="li_ipn_dgk_54b">Check the <uicontrol class="+ topic/ph ui-d/uicontrol ">Results</uicontrol> panel at the bottom of the application to
+            make sure the build was successful.</li>
+        </ol></p>
+      <p class="- topic/p ">After the installation, you can open a DITA map and use the <uicontrol class="+ topic/ph ui-d/uicontrol ">Configure
+          Transformation Scenarios</uicontrol> dialog box to create a new
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA-OT</uicontrol> transformation scenario. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> detects
+        that transformation type declaration from the <b class="+ topic/ph hi-d/b ">DITA-OT</b>
+        <term class="- topic/term ">plugin</term> and presents descriptions in the <xref class="- topic/xref " href="dita-ot-transformation.dita#dita-ot-transformation" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Transformation
+            Type</uicontrol> dialog box<?ditaot genshortdesc?><desc class="- topic/desc ">This type of transformation specifies the parameters for an Ant transformation that     executes a DITA-OT build script. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes a built-in version of Ant and a     built-in version of DITA-OT, but other versions can be set in the scenario.</desc></xref>. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> also shows the contributed
+        parameters from the plugin in the <xref class="- topic/xref " href="dita-map-edit-parameters.dita#dita-map-edit-parameters" type="topic"><?ditaot usertext?>transformation scenario's
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab</xref>.</p>
+    </section>
+    <note class="- topic/note " id="note_kpn_dgk_54b" type="tip">You can declare the transformation type and allowed parameters by following the
+      procedure found in: <xref class="- topic/xref " href="dita-ot-define-transtype.dita" type="topic"><?ditaot gentext?>Defining the Transformation Type and Allowed Parameters in a DITA-OT Plugin</xref>.</note>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dita-ot-plugins-intro.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA-OT Plugins</linktext></link><link class="- topic/link " format="dita" href="simple-dita-ot-plugin.dita#simple-dita-ot-plugin" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating a DITA-OT Plugin</linktext></link><link class="- topic/link " format="dita" href="dita-ot-define-transtype.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Defining the Transformation Type and Allowed Parameters in a DITA-OT Plugin</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="simple-dita-ot-plugin.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Creating a DITA-OT Plugin</linktext></link>
+      <link class="- topic/link " format="html" href="http://www.dita-ot.org/" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">DITA Open Toolkit Documentation</linktext></link>
+      <link class="- topic/link " href="dita-ot-define-transtype.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Defining the Transformation Type and Allowed Parameters in a DITA-OT Plugin</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

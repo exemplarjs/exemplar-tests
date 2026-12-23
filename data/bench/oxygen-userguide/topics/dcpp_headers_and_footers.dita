@@ -1,0 +1,1234 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><dita xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" ditaarch:DITAArchVersion="2.0"><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_headers_and_footers" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Page Headers and Footers</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph><indexterm class="- topic/indexterm ">Header</indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph><indexterm class="- topic/indexterm ">Footer</indexterm></indexterm>
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_uqq_cgk_54b">The page headers and footers use string sets defined for publication,
+      part, chapter, and section titles. These string-sets are defined in the <xref class="- topic/xref " href="dcpp_numbering_intro.dita#dcpp_numbering_intro" type="topic"><?ditaot usertext?>numbering CSS</xref>: <dl class="- topic/dl " id="dl_vqq_cgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_wqq_cgk_54b">
+          <dt class="- topic/dt ">maptitle</dt>
+          <dd class="- topic/dd ">Set to the current map title (on both DITA maps and bookmaps).</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_tl1_fn3_y2c">
+          <dt class="- topic/dt ">parttitle</dt>
+          <dd class="- topic/dd ">Set to the current part number and title, prefixed with " | " (only for DITA bookmaps
+            that use parts).</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_fd3_fn3_y2c">
+          <dt class="- topic/dt ">parttitle-no-prefix</dt>
+          <dd class="- topic/dd ">Set to the current part number and title (only for DITA bookmaps that use parts).</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_xqq_cgk_54b">
+          <dt class="- topic/dt ">chaptertitle</dt>
+          <dd class="- topic/dd ">Set to the current chapter number and title, prefixed with " | " (on both Shallow and
+            Deep numbering).</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_jnw_fn3_y2c">
+          <dt class="- topic/dt ">chaptertitle-no-prefix</dt>
+          <dd class="- topic/dd ">Set to the current chapter number and title (on both Shallow and Deep numbering).</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_qdq_gn3_y2c">
+          <dt class="- topic/dt ">chaptertitle-only</dt>
+          <dd class="- topic/dd ">Set to the current chapter title (on both Shallow and Deep numbering).</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_yqq_cgk_54b">
+          <dt class="- topic/dt ">sectiontitle</dt>
+          <dd class="- topic/dd ">Set to the current section number and title, prefixed with " | " (Deep numbering
+            only).</dd>
+        </dlentry>
+      </dl></p>
+    <p class="- topic/p " id="p_zqq_cgk_54b">To see where the default page rules are defined, see: <xref class="- topic/xref " href="dcpp_default_page_definitions_css.dita" type="topic"><?ditaot gentext?>Default Page Definitions</xref>.</p>
+    <note class="- topic/note " id="note_my4_hvs_s2c" type="important">The <codeph class="+ topic/ph pr-d/codeph ">string-set</codeph> CSS property is not
+      additive. Matching the same elements will end up breaking the current definitions. A very
+      common use-case is to change one of the "<codeph class="+ topic/ph pr-d/codeph ">chaptertitle</codeph>" string-sets defined in
+      the default CSS (see <xref class="- topic/xref " href="dcpp_headers_and_footers.dita#dcpp_how_to_change_the_header_separators" type="topic"><?ditaot gentext?>How to Change the Header Separators</xref>). In this
+      case, the best approach is to copy the default rules into your <xref class="- topic/xref " href="dcpp_the_customization_css.dita" type="topic"><?ditaot usertext?>customization CSS</xref>, then alter the property
+      definition by adding your definition to the existing ones or changing the value of the
+      existing ones (without removing them).</note>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_the_customization_css.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing PDF Output Using CSS</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Numerous topics that provide instructions for how to customize your PDF
+        output</desc></link><link class="- topic/link " format="dita" href="dcpp_page_size.dita#dcpp_page_size" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Size</linktext></link><link class="- topic/link " format="dita" href="dcpp_page_breaking.dita#dcpp_page_breaking" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Breaks</linktext></link><linkpool class="- topic/linkpool "><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_headers_footers_built_in_css" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Headers and Footers - Built-in CSS</linktext></link><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_how_to_change_headers_and_footers_size" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Change the Size of Headers and Footers</linktext></link><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_how_to_change_the_font_for_the_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Change the Font of the Headers and Footers</linktext></link><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_how_to_display_chapter_header_on_first_page" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Display Chapter's Headers on First Page</linktext></link><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_how_to_position_text_in_the_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Position Text in the Headers and Footers</linktext></link><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_how_to_change_the_header_separators" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Change the Header Separators</linktext></link><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_how_to_display_only_the_chapter_title_in_the_header" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Simplify the Header (Keep Only the Chapter Title)</linktext></link><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#ch_how_to_style_a_part_of_the_header" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Style a Part of the Text from the Header</linktext></link><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_how_to_add_an_image_to_the_header" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Add a Background Image to the Header</linktext></link><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_how_to_simulate_the_header_and_footer_by_using_a_page_background_image" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Decorate the Header by Using a Background Image on the Entire Page</linktext></link><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_how_to_change_header_text_at_each_topic" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Change Header Text for Each Topic</linktext></link><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_how_to_change_header_images_at_each_chapter" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Change Header Images for Each Chapter</linktext></link><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_how_to_add_copyright_notice_to_the_footer" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Add a Multi-line Copyright Notice to the Footer</linktext></link><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_how_to_add_a_group_of_topics_to_the_footer" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Add a Group of Topics to the Footer</linktext></link><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#ch_how_to_add_a_link_in_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Add a Link in Headers and Footers</linktext></link><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_how_to_change_the_styling_of_the_page_numbering" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Change the Header Styling Depending on Page Side</linktext></link><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_how_to_use_in_headers_text_extracted_from_the_document__xpath" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Use XPath Computed Data or Images in the Header or Footer</linktext></link><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#how_to_add_a_line_under_the_header" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Add a Line Under the Header</linktext></link><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_parametrized_styling_how_to_change_the_headings_using_a_parameter" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Change the Headings Using a Parameter</linktext></link><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_how_to_change_the_headings_depending_on_the_language" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Change the Headings depending on the Language</linktext></link><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_how_to_display_the_chapter_and_the_page_number_in_the_footer" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Display the Chapter and the Page Number in the Footer</linktext></link></linkpool></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="dcpp_numbering_intro.dita#dcpp_numbering_intro" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Numbering</linktext></link>
+    </linklist>
+  </related-links>
+<topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_headers_footers_built_in_css" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Page Headers and Footers - Built-in CSS</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_krq_cgk_54b">The headers and footers are part of the page definitions. To see how the default page layouts
+      are defined, see: <xref class="- topic/xref " href="dcpp_default_page_definitions_css.dita" type="topic"><?ditaot gentext?>Default Page Definitions</xref>.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Headers and Footers</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_change_headers_and_footers_size" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Change the Size of Headers and Footers</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Header and Footer<indexterm class="- topic/indexterm ">Size</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_ssq_cgk_54b">This is directly related to the page margins and size. </p>
+    <p class="- topic/p " id="p_tsq_cgk_54b">The headers and footers are placed in the so-called <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/doc/ug-chemistry/topics/ch_page_margin_boxes.html" scope="external"><?ditaot usertext?>page margin boxes</xref>, a series of rectangular areas
+      residing in the page margins. </p>
+    <p class="- topic/p " id="p_usq_cgk_54b">To affect the margins of all page definitions, you may use the following rule:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_vsq_cgk_54b" outputclass="language-css" xml:space="preserve">@page {
+	margin-top:3cm !important;
+	margin-bottom:3cm !important;
+	margin-left:2cm !important;
+	margin-right:2cm !important;	
+}</codeblock>
+    <p class="- topic/p " id="p_wsq_cgk_54b">If you want to affect only a specific page, like the first page from chapters for instance,
+      you must use more specific page selectors. See the <xref class="- topic/xref " href="dcpp_default_page_definitions_css.dita" type="topic"><?ditaot gentext?>Default Page Definitions</xref> for details.</p>
+    <p class="- topic/p " id="p_xsq_cgk_54b">Note that the page margin boxes fill the entire page margin. This means the
+        <codeph class="+ topic/ph pr-d/codeph ">margin-top</codeph>, for example, dictates the height of the
+        <codeph class="+ topic/ph pr-d/codeph ">@top-left-corner</codeph>, <codeph class="+ topic/ph pr-d/codeph ">@top-left</codeph>, <codeph class="+ topic/ph pr-d/codeph ">@top-center</codeph>,
+        <codeph class="+ topic/ph pr-d/codeph ">@top-right</codeph>, <codeph class="+ topic/ph pr-d/codeph ">@top-right-corner</codeph> margin boxes. These cannot
+      have margins on themselves, so to change the position of the content inside them, you must use
+        <codeph class="+ topic/ph pr-d/codeph ">padding</codeph> properties:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ysq_cgk_54b" outputclass="language-css" xml:space="preserve">@page {
+	@top-left {
+		content:"..."
+		padding: 1cm;
+	}
+	..
+}</codeblock>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Headers and Footers</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_change_the_font_for_the_headers_and_footers" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Change the Font of the Headers and Footers</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Header and Footer<indexterm class="- topic/indexterm ">Font</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_itq_cgk_54b">To change the font for all the headers and footers, in your <xref class="- topic/xref " href="dcpp_the_customization_css.dita" type="topic"><?ditaot usertext?>customization CSS</xref>, add a CSS rule similar to
+      this:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jtq_cgk_54b" outputclass="language-css" xml:space="preserve">@page {
+    font-size: 12pt;
+    font-family: "Arial";
+}</codeblock>
+    <note class="- topic/note " id="note_ktq_cgk_54b" type="important">These settings apply to all page margin boxes, but not to the text inside
+      the page.</note>
+    <p class="- topic/p " id="p_ltq_cgk_54b">If you want to change the settings only for a specific page type (for example, the table of
+      contents), use the name of the page:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_mtq_cgk_54b" outputclass="language-css" xml:space="preserve">@page table-of-contents {
+    font-size: 12pt;
+    font-family: "Arial";
+}</codeblock>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Headers and Footers</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="dcpp_table_of_contents.dita#dcpp_how_to_change_toc_header" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">How to Change TOC Header</linktext></link>
+    </linklist>
+  </related-links>
+</topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_display_chapter_header_on_first_page" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">How to Display Chapter's Headers on First Page</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Header and Footer<indexterm class="- topic/indexterm ">Chapter first
+          page</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+        <p class="- topic/p ">By default, the header is not displayed on the first page of each
+      chapter:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ixr_kdp_bpb" outputclass="language-css" xml:space="preserve">/* No headers on the chapter first page. */
+@page chapter:first:left{
+  @top-left {
+    content: none;
+  }
+}
+@page chapter:first:right{
+  @top-right {
+    content: none;
+  }
+}</codeblock></p>
+    <p class="- topic/p ">If you want to display them on the first page, you just need to override the above default
+      rules with the following default
+      content:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_dr3_xdp_bpb" outputclass="language-css" xml:space="preserve">@page chapter:first:left{
+  @top-left {
+    content: string(maptitle) string(parttitle) string(chaptertitle) string(sectiontitle) " | " counter(page);
+  }
+}
+@page chapter:first:right{
+  @top-right {
+    content: string(maptitle) string(parttitle) string(chaptertitle) string(sectiontitle) " | " counter(page);
+  }
+}</codeblock></p>
+    <note class="- topic/note " id="note_vyg_gz4_3qb" type="tip">It is also possible to import the
+        <filepath class="+ topic/ph sw-d/filepath ">[PLUGIN_DIR]/css/print/p-optional-pages-and-headers.css</filepath> stylesheet into
+      your custom CSS. </note>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Headers and Footers</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_position_text_in_the_headers_and_footers" specializations="@props/deliveryTarget">
+	<title class="- topic/title ">How to Position Text in the Headers and Footers</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Header and Footer<indexterm class="- topic/indexterm ">Position</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+	<body class="- topic/body ">
+		<p class="- topic/p " id="p_zrq_cgk_54b">By default, the name of the publication and chapter titles are placed in the
+				<codeph class="+ topic/ph pr-d/codeph ">top-left</codeph> or <codeph class="+ topic/ph pr-d/codeph ">top-right</codeph> page margin boxes:</p>
+		<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_asq_cgk_54b" outputclass="language-css" xml:space="preserve">@page :left {
+  @top-left {
+    content: string(maptitle) string(parttitle) string(chaptertitle) string(sectiontitle) " | " counter(page);
+  }
+}
+
+@page :right{
+  @top-right {
+    content: string(maptitle) string(parttitle) string(chaptertitle) string(sectiontitle) " | " counter(page);
+  }
+}</codeblock>
+		<p class="- topic/p " id="p_bsq_cgk_54b">If you want to change this, you should use the <codeph class="+ topic/ph pr-d/codeph ">content</codeph> CSS properties of other
+      page margin boxes, and inhibit the ones in the above content. For example, to set the chapter
+      title in the page top left corner, you can use:</p>
+		<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_csq_cgk_54b" outputclass="language-css" xml:space="preserve">@page :left {
+  @top-left {
+    content: string(maptitle) string(parttitle) string(chaptertitle) string(sectiontitle) " | " counter(page);
+  }
+  @top-left-corner {
+    content: string(maptitle) string(parttitle) string(chaptertitle) string(sectiontitle) " | " counter(page);
+    white-space: nowrap;
+    text-align:left;
+  }
+}
+
+@page :right{
+  @top-right {
+    content: string(maptitle) string(parttitle) string(chaptertitle) string(sectiontitle) " | " counter(page);
+  }
+  @top-right-corner {
+    content: string(maptitle) string(parttitle) string(chaptertitle) string(sectiontitle) " | " counter(page);
+    white-space: nowrap;
+    text-align:right;
+  }
+}</codeblock>
+		<note class="- topic/note " id="note_dsq_cgk_54b">The corner page margin boxes are fixed and limited as the available space. Above, the
+        <codeph class="+ topic/ph pr-d/codeph ">text-align</codeph> and <codeph class="+ topic/ph pr-d/codeph ">white-space</codeph> properties are used to make the
+      text bleed out of these boxes towards the center of the page. If you plan to add an image or
+      artwork background, you should consider using the technique described in: <xref class="- topic/xref " href="dcpp_headers_and_footers.dita#dcpp_how_to_simulate_the_header_and_footer_by_using_a_page_background_image" type="topic"><?ditaot gentext?>How to Decorate the Header by Using a Background Image on the Entire Page</xref>.</note>
+	</body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Headers and Footers</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_change_the_header_separators" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Change the Header Separators</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph><indexterm class="- topic/indexterm ">Header<indexterm class="- topic/indexterm ">Change
+              separators</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_c1r_cgk_54b">There are some <codeph class="+ topic/ph pr-d/codeph ">strings</codeph> defined for parts, chapters, and
+      sections. Each of these strings start with the " | " character as a separator. For example, in
+      the header of a page, you may find a sequence of
+        strings:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_d1r_cgk_54b" outputclass="language-ini" xml:space="preserve">My Publication | Introduction | Getting Started </codeblock><ul class="- topic/ul " id="ol_ub3_s54_1db">
+        <li class="- topic/li " id="li_e1r_cgk_54b">"My Publication" is the value of the <codeph class="+ topic/ph pr-d/codeph ">maptitle</codeph>
+          string.</li>
+        <li class="- topic/li " id="li_f1r_cgk_54b">"Introduction" is the value of the <codeph class="+ topic/ph pr-d/codeph ">chaptertitle</codeph>
+          string.</li>
+        <li class="- topic/li " id="li_g1r_cgk_54b">"Getting Started" is the value of the <codeph class="+ topic/ph pr-d/codeph ">sectiontitle</codeph>
+          string.</li>
+      </ul></p>
+    <p class="- topic/p " id="p_h1r_cgk_54b">There might be cases where you want to change this separator. You will
+      need to recompose the header content using the above string sets. Suppose you want to use " -
+      " as the prefix separator. In your <xref class="- topic/xref " href="dcpp_the_customization_css.dita" type="topic"><?ditaot usertext?>customization
+        CSS</xref>, add the following CSS
+      rule:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_i1r_cgk_54b" outputclass="language-css" xml:space="preserve">*[class ~= "topic/topic"][is-part] &gt; *[class ~= "topic/title"] {
+    string-set: parttitle " - " counter(part, upper-roman) " - " content(), 
+    parttitle-no-prefix " " counter(part, upper-roman) " - " content(), 
+    chaptertitle "", 
+    chaptertitle-no-prefix "", 
+    chaptertitle-only ""; /* Avoid propagating a past chapter title on a new part */
+}
+*[class ~= "topic/topic"][is-chapter]:not([is-part]) &gt; *[class ~= "topic/title"] {
+  string-set: chaptertitle " - " counter(chapter) " - " content(), 
+  chaptertitle-no-prefix " " counter(chapter) " - " content(), 
+  chaptertitle-only " " content();
+}</codeblock></p>
+    <p class="- topic/p " id="p_j1r_cgk_54b">If you enabled the <xref class="- topic/xref " href="dcpp_numbering_intro.dita#dcpp_numbering_types" type="topic"><?ditaot usertext?>deep numbering
+        for chapters and subsections</xref>, then
+        use:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_k1r_cgk_54b" outputclass="language-css" xml:space="preserve">*[class ~= "map/map"][numbering ^= 'deep'] *[class ~= "topic/topic"][is-part] &gt; *[class ~= "topic/title"] {
+  string-set: parttitle " - " counter(part, upper-roman) " - " content(), 
+  parttitle-no-prefix " " counter(part, upper-roman) " - " content(), 
+  chaptertitle "", 
+  chaptertitle-no-prefix "", 
+  chaptertitle-only ""; /* Avoid propagating a past chapter title on a new part */
+}
+*[class ~= "map/map"][numbering ^= 'deep'] *[class ~= "topic/topic"][is-chapter]:not([is-part]) &gt; *[class ~= "topic/title"] {
+  string-set: chaptertitle " - " counters(chapter-and-sections, ".") " - " content(), 
+  chaptertitle-no-prefix " " counters(chapter-and-sections, ".") " - " content(), 
+  chaptertitle-only " " content(), 
+  sectiontitle ""; /* Avoid propagating a past section title on a new chapter */
+}
+*[class ~= "map/map"][numbering ^= 'deep'] *[class ~= "topic/topic"][is-chapter]:not([is-part]) &gt; *[class ~= "topic/topic"] &gt; *[class ~= "topic/title"] {
+  string-set: sectiontitle " - " counters(chapter-and-sections, ".") " - " content();
+}</codeblock><note class="- topic/note " id="note_uzq_34m_qdc">Always keep in mind that the
+          <codeph class="+ topic/ph pr-d/codeph ">string-set</codeph> property is not additive (like the majority of CSS properties)
+        so defining new string-sets using the same selector will override the default
+      values.</note></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Headers and Footers</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_display_only_the_chapter_title_in_the_header" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Simplify the Header (Keep Only the Chapter Title)</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Header<indexterm class="- topic/indexterm ">Only keep chapter title</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_mzq_cgk_54b">The headers display information such as <i class="+ topic/ph hi-d/i ">map title</i>, <i class="+ topic/ph hi-d/i ">part title</i>, <i class="+ topic/ph hi-d/i ">chapter
+        title</i>, and <i class="+ topic/ph hi-d/i ">section title</i>, ending in the page number. </p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_nzq_cgk_54b" outputclass="language-css" xml:space="preserve">content: string(maptitle) string(parttitle) string(chaptertitle) string(sectiontitle) " | " counter(page);</codeblock>
+    <p class="- topic/p " id="p_ozq_cgk_54b">This might be too much if you have long titles. The solution is to override the default
+      header content. </p>
+    <p class="- topic/p " id="p_pzq_cgk_54b"> In your <xref class="- topic/xref " href="dcpp_the_customization_css.dita" type="topic"><?ditaot usertext?>customization CSS</xref>, add the
+      following CSS rule:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qzq_cgk_54b" outputclass="language-css" xml:space="preserve">@page :left {
+    @top-left {
+        content: string(chaptertitle) " | " counter(page);
+    }
+}
+@page :right{
+    @top-right {
+        content: string(chaptertitle) " | " counter(page);
+    }
+}</codeblock>
+    <note class="- topic/note " id="note_rzq_cgk_54b" type="important">Some of the CSS default page rules are more important. If you see that
+      the content does not change:<ul class="- topic/ul " id="ul_sfv_ql1_jhb">
+        <li class="- topic/li " id="li_szq_cgk_54b"> Try to also specify the name of the page, to increase the specificity of the rules:
+          <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_tzq_cgk_54b" outputclass="language-css" xml:space="preserve">@page :left, table-of-contents:left, chapter:left{
+  ...
+}
+@page :right, table-of-contents:right, chapter:right{
+  ...
+}</codeblock></li>
+        <li class="- topic/li " id="li_uzq_cgk_54b">Add an <codeph class="+ topic/ph pr-d/codeph ">!important</codeph> classifier just before the
+          semi-colon.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_vzq_cgk_54b" outputclass="language-xml" xml:space="preserve">@top-right {
+    content: string(chaptertitle) " | " counter(page) !important;
+}</codeblock></li>
+      </ul></note>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Headers and Footers</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="ch_how_to_style_a_part_of_the_header" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Style a Part of the Text from the Header</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Header<indexterm class="- topic/indexterm ">Style text</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_xyq_cgk_54b">If you need to style a fragment of text (for example, a company slogan) with certain colors
+      or font styles, you have several options:<ul class="- topic/ul " id="ol_pn1_qcr_d2b">
+        <li class="- topic/li " id="li_yyq_cgk_54b">Use an SVG image as the background for a page margin box or for the entire page. <ph class="- topic/ph " product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css ope">See: <xref class="- topic/xref " href="dcpp_headers_and_footers.dita#dcpp_how_to_add_an_image_to_the_header" type="topic"><?ditaot gentext?>How to Add a Background Image to the Header</xref>. </ph></li>
+        <li class="- topic/li " id="li_fzq_cgk_54b">Use two adjacent page margin boxes, and style them
+          differently:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_gzq_cgk_54b" outputclass="language-css" xml:space="preserve">@page {
+  @top-center {
+    content: "First part";
+    color: red;
+    text-align:right;
+  }
+  @top-left {
+    content: "- Second part";
+    color: blue;
+    text-align:left;
+  }
+}</codeblock></li>
+        <li class="- topic/li " id="li_zyq_cgk_54b">Use the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/doc/ug-editor/topics/dg-oxy-label-function.html" scope="external"><?ditaot usertext?><codeph class="+ topic/ph pr-d/codeph ">oxy_label</codeph></xref> constructor. This is a
+          function that creates a text label with a set of
+            styles.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_azq_cgk_54b" outputclass="language-css" xml:space="preserve">@page {
+  @top-right {
+    content: oxy_label(text, "My Company", styles, "color:red; font-size: larger;") 
+             ' ' 
+             oxy_label(text, "Product", styles, "color:blue; text-decoration:underline;");
+  }
+}</codeblock><note class="- topic/note " id="note_d2p_xw1_43c" othertype="Notes" type="other">
+            <ul class="- topic/ul " id="ul_yzw_xw1_43c">
+              <li class="- topic/li ">These functions only work with the Chemistry CSS processor. </li>
+              <li class="- topic/li ">You can combine the <codeph class="+ topic/ph pr-d/codeph ">oxy_label</codeph> with <codeph class="+ topic/ph pr-d/codeph ">oxy_xpath</codeph>, to
+                extract and style a piece of text from the
+                document:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_bzq_cgk_54b" outputclass="language-css" xml:space="preserve">content: oxy_label(text, oxy_xpath("/some/xpath"), styles, "color:blue; "));</codeblock></li>
+              <li class="- topic/li ">You cannot use <codeph class="+ topic/ph pr-d/codeph ">string()</codeph> inside an <codeph class="+ topic/ph pr-d/codeph ">oxy_label()</codeph>.
+                As a workaround, define general styles for the page margin box to affect the dynamic
+                text from <codeph class="+ topic/ph pr-d/codeph ">string()</codeph> and use <codeph class="+ topic/ph pr-d/codeph ">oxy_label</codeph> to style the
+                static text
+                differently.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ezq_cgk_54b" outputclass="language-css" xml:space="preserve">@page {
+  @top-right {
+    color: red;
+    content: oxy_label(text, "My Company", styles, "color:black") 
+             ' ' 
+             string(chaptertitle); /* This inherits the styling from @top-right*/
+  }
+}</codeblock></li>
+            </ul>
+          </note></li>
+      </ul></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Headers and Footers</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_add_an_image_to_the_header" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Add a Background Image to the Header</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Header<indexterm class="- topic/indexterm ">Add background image</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <section class="- topic/section " id="section_cyl_tfr_hhc">
+      <title class="- topic/title ">Using Raster or Vector Images</title>
+      <p class="- topic/p " id="p_axq_cgk_54b">A common use-case is to add a company or a product logo to one of the
+        page corners.<note class="- topic/note " id="note_llq_dhr_hhc" type="important">Always specify a
+            <codeph class="+ topic/ph pr-d/codeph ">content</codeph> property. If not, the page margin box will not be generated.
+        </note><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_bxq_cgk_54b" outputclass="language-css" xml:space="preserve">@page {
+  @bottom-left-corner {
+    content: " ";
+    background-image: url('https://www.oxygenxml.com/img/resources/oxygen190x62.png');
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+    background-size: 90%;
+  }
+}</codeblock></p>
+      <p class="- topic/p ">Another use-case is to use the <codeph class="+ topic/ph pr-d/codeph ">@top-left</codeph> or <codeph class="+ topic/ph pr-d/codeph ">@top-right</codeph>
+        page margin boxes. These boxes have an automatic layout and they can be very small if they
+        have no content. If there is no text to be placed over the image, use a series of
+        non-breaking spaces (<codeph class="+ topic/ph pr-d/codeph ">\A0</codeph>) to increase the box width as in the following
+        example (alternatively, you can use the technique described in <xref class="- topic/xref " href="dcpp_headers_and_footers.dita#dcpp_how_to_simulate_the_header_and_footer_by_using_a_page_background_image" type="topic"><?ditaot gentext?>How to Decorate the Header by Using a Background Image on the Entire Page</xref>):<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_exq_cgk_54b" outputclass="language-css" xml:space="preserve">@page :left {
+  @top-left{
+      content: '\A0\A0\A0\A0\A0\A0\A0\A0\A0\A0';
+      background-image: url('https://www.oxygenxml.com/resellers/resources/OxygenXMLEditor_icon.svg');
+      background-repeat:no-repeat;
+      background-position:50% 50%;
+  }
+}</codeblock></p>
+      <note class="- topic/note " id="note_fxq_cgk_54b">You can use raster image formats (such as PNG or JPEG),
+                  but it is best to use vector images (such as SVG or PDF). They scale very well and
+                  produce better results when printed. In addition, the text from these images is
+                  searchable and can be selected (if the glyphs have not been converted to shapes)
+                  in the PDF viewer.</note>
+    </section>
+    <section class="- topic/section " id="section_jjf_ygr_hhc">
+      <title class="- topic/title ">Using SVG Templates</title>
+      <p class="- topic/p ">Additional requirements may present the need to insert dynamic content (such as version or
+        date). To achieve this, you can use <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/doc/ug-chemistry/topics/ch_graphics_svg_templates.html" scope="external"><?ditaot usertext?>SVG Templates</xref> (for example, if you need to display
+        the last version in a
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">bookmap</xmlelement>):<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qrd_qfr_hhc" outputclass="language-xml" xml:space="preserve">&lt;bookmap id="taskbook"&gt;
+    ...
+    &lt;bookmeta&gt;
+        ...
+        &lt;prodinfo&gt;
+            &lt;vrmlist&gt;
+                &lt;vrm version="1.0"/&gt;
+                &lt;vrm version="1.1"/&gt;
+            &lt;/vrmlist&gt;
+        &lt;/prodinfo&gt;
+        ...
+    &lt;/bookmeta&gt;
+    ...
+&lt;/bookmap&gt;</codeblock><ol class="- topic/ol " id="ol_zl2_rhr_hhc">
+          <li class="- topic/li ">Locate the node you want to extract in the <filepath class="+ topic/ph sw-d/filepath ">merged.html</filepath>
+            file:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_tvn_vhr_hhc" outputclass="language-xml" xml:space="preserve">&lt;div class="- front-page/front-page front-page"&gt;
+  &lt;div class="- map/topicmeta bookmap/bookmeta topicmeta bookmeta"&gt;
+    ...
+    &lt;div class="- topic/prodinfo prodinfo"&gt;
+      &lt;div class="- topic/prodname prodname"&gt;Product tasks&lt;/div&gt;
+      &lt;div class="- topic/vrmlist vrmlist"&gt;
+        &lt;div version="1.0" class="- topic/vrm vrm"&gt;&lt;/div&gt;
+        &lt;div version="1.1" class="- topic/vrm vrm"&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    ...
+  &lt;/div&gt;
+&lt;/div&gt;</codeblock></li>
+          <li class="- topic/li ">Create the template that will be set as footer
+              (<filepath class="+ topic/ph sw-d/filepath ">footer.template.svg</filepath> in our
+            example):<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jst_23r_hhc" outputclass="language-xml" xml:space="preserve">&lt;svg xmlns="http://www.w3.org/2000/svg" width="1in" height="1in"&gt;
+  &lt;text x="0.10in" y="0.70in"&gt;Version: 
+    ${//*[contains(@class, 'bookmap/bookmeta')]
+    //*[contains(@class, 'topic/vrmlist')]
+    /*[contains(@class, 'topic/vrm')][last()]/@version}&lt;/text&gt;
+&lt;/svg&gt;</codeblock></li>
+          <li class="- topic/li ">Reference the template in your CSS
+            customization:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_idm_jhr_hhc" outputclass="language-css" xml:space="preserve">@page {
+  @bottom-left-corner {
+    content: " ";
+    background-image: url("footer.template.svg");
+    background-repeat: no-repeat;
+    background-position: 0;
+  }
+}</codeblock></li>
+          <li class="- topic/li ">After the transformation processes, you will get <b class="+ topic/ph hi-d/b ">Version: 1.1</b> in the
+            footer.</li>
+        </ol></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Headers and Footers</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="dcpp_images.dita#dcpp_images" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Images and Figures</linktext></link>
+      <link class="- topic/link " href="dcpp_cover_page.dita#dcpp_how_to_change_the_cover_image" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">How to Add a Background Image for the Cover</linktext></link>
+      <link class="- topic/link " href="dcpp_headers_and_footers.dita#ch_how_to_add_a_link_in_headers_and_footers" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">How to Add a Link in Headers and Footers</linktext></link>
+      <link class="- topic/link " href="dcpp_how_to_use_xpath_expressions_in_css.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">How to Use XPath Expressions in CSS</linktext></link>
+    </linklist>
+  </related-links>
+</topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_simulate_the_header_and_footer_by_using_a_page_background_image" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Decorate the Header by Using a Background Image on the Entire Page</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_hyq_cgk_54b">If you want to precisely position artwork and the page margin boxes are not sufficient, it is
+      possible to use a background image for the entire page. </p>
+    <p class="- topic/p " id="p_iyq_cgk_54b">This technique consists of creating an image (SVG is the best since it is a vector image) as
+      wide as the page that would contain the logo and placing other decorations at the desired
+      locations. This offers the best results and the position of the artwork does not depend on the
+      page margin contents.</p>
+    <p class="- topic/p " id="p_jyq_cgk_54b"><b class="+ topic/ph hi-d/b ">Example:</b></p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_kyq_cgk_54b" outputclass="language-css" xml:space="preserve">@page :left, chapter:left, chapter:first:left {
+  background-image: url('img/page_background_image_with_logos_and_artwork_for_left_page.svg');
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  background-size: 8.5in 11in; /* Optional: Adapt to your page size. */
+}</codeblock>
+    <p class="- topic/p " id="p_lyq_cgk_54b">For a list of all the possible page names, see: <xref class="- topic/xref " href="dcpp_default_page_definitions_css.dita" type="topic"><?ditaot gentext?>Default Page Definitions</xref>.</p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Headers and Footers</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="dcpp_cover_page.dita#dcpp_how_to_change_the_cover_image" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">How to Add a Background Image for the Cover</linktext></link>
+    </linklist>
+  </related-links>
+</topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_change_header_text_at_each_topic" specializations="@props/deliveryTarget">
+	<title class="- topic/title ">How to Change Header Text for Each Topic</title>
+	<prolog class="- topic/prolog ">
+		<metadata class="- topic/metadata ">
+			<keywords class="- topic/keywords ">
+				<indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Header<indexterm class="- topic/indexterm ">Change header at each
+          chapter</indexterm></indexterm></indexterm>
+				
+			</keywords>
+		<prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+	</prolog>
+	<body class="- topic/body ">
+		<p class="- topic/p " id="p_c5q_cgk_54b">It is possible to dynamically change the header depending on the content in a topic. The
+      following example assumes that the data to be presented in the header is located in the
+      metadata section of each topic. One way is to specify it in the DITA map is by using the
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicmeta</xmlelement> element for the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement> topic
+      reference:</p>
+		<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_d5q_cgk_54b" outputclass="language-xml" xml:space="preserve">...
+ &lt;topicref href="topics/installing.dita"&gt;
+    &lt;topicmeta&gt;
+      &lt;data name="header-data" value="ID778-3211"/&gt;
+    &lt;/topicmeta&gt;
+    ...</codeblock>
+		<p class="- topic/p " id="p_e5q_cgk_54b">In the above example, there is set of key value pairs with the name
+				<codeph class="+ topic/ph pr-d/codeph ">header-data</codeph>. This information is automatically copied into the content in
+			the <xref class="- topic/xref " href="dcpp_debugging_the_css.dita#dcpp_debugging_the_css/merged_map_file" type="section"><?ditaot usertext?>merged map
+				file</xref>, like this:</p>
+		<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_f5q_cgk_54b" outputclass="language-css" xml:space="preserve">&lt;topic ... &gt;
+    &lt;title class="- topic/title "&gt;Installing&lt;/title&gt;
+    &lt;shortdesc class="- topic/shortdesc "&gt;You install components to make them available for your
+      solution.&lt;/shortdesc&gt;
+    &lt;prolog class="- topic/prolog "&gt;
+      ...
+      &lt;data class="- topic/data " name="header-data" value="ID778-3211"/&gt;
+      ...</codeblock>
+		<p class="- topic/p " id="p_g5q_cgk_54b">This information can be extracted from the CSS:</p>
+		<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_h5q_cgk_54b" outputclass="language-css" xml:space="preserve">/* Define the string set variable that contains the text extracted from the data element */
+*[class ~= "topic/topic"] *[class ~= "topic/data"][name="header-data"] {
+  string-set: hdrstr attr(value);
+}
+
+/* Using the value='none' stops applying the image. */
+*[class ~= "topic/topic"] *[class ~= "topic/data"][name="header-data"][value="none"] {
+  string-set: hdrstr "";
+}
+
+/* Use the string set variable in one of the page margin boxes. */
+@page chapter {  
+  @top-left-corner {
+    content: string(hdrstr);
+  }
+}</codeblock>
+		<note class="- topic/note " id="note_i5q_cgk_54b" othertype="Notes" type="other">The string set  is applied to all pages that follow the
+			data element, until another data element changes
+				it:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_j5q_cgk_54b" outputclass="language-xml" xml:space="preserve">...
+ &lt;topicref href="topics/installing.dita"&gt;
+    &lt;topicmeta&gt;
+      &lt;data name="header-data" value="ID778-3211"/&gt;
+    &lt;/topicmeta&gt;
+ &lt;/topicref&gt;
+ &lt;topicref href="..."&gt; &lt;!-- Uses the same value --&gt;
+ &lt;topicref href="..."&gt; &lt;!-- Uses the same value --&gt;
+ &lt;topicref href="..."&gt; &lt;!-- Uses the same value --&gt;
+ &lt;topicref href="topics/change.dita"&gt;
+    &lt;topicmeta&gt;
+      &lt;data name="header-data" value="ID990-3200"/&gt;
+    &lt;/topicmeta&gt;
+ &lt;/topicref&gt;
+ &lt;topicref href="..."&gt; &lt;!-- The string set is changed now --&gt;
+ &lt;topicref href="..."&gt; &lt;!-- The string set is changed now --&gt;
+ &lt;topicref href="..."&gt; &lt;!-- The string set is changed now --&gt;
+</codeblock><p class="- topic/p " id="p_k5q_cgk_54b">To
+				clear the text, use the <codeph class="+ topic/ph pr-d/codeph ">none</codeph>
+				value:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_l5q_cgk_54b" outputclass="language-xml" xml:space="preserve">...
+     &lt;topicref href="..."&gt; &lt;!-- The string set is void now --&gt;
+
+...</codeblock></p></note>
+	</body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Headers and Footers</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_change_header_images_at_each_chapter" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Change Header Images for Each Chapter</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Header<indexterm class="- topic/indexterm ">Change header at each
+          chapter</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_w5q_cgk_54b">It is possible to dynamically change an image in the header depending on the chapter. For
+      this, you need to define an image reference in the metadata section of each chapter. One way
+      is to specify it in the DITA map by using the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicmeta</xmlelement> element for
+      the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">chapter</xmlelement> topic reference:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_x5q_cgk_54b" outputclass="language-xml" xml:space="preserve">...
+ &lt;chapter href="topics/installing.dita"&gt;
+    &lt;topicmeta&gt;
+      &lt;data name="header-image" value="img/installing.png"/&gt;
+    &lt;/topicmeta&gt;
+    ...</codeblock>
+    <p class="- topic/p " id="p_y5q_cgk_54b">In the above example, there is set of key value pairs with the name
+        <codeph class="+ topic/ph pr-d/codeph ">header-image</codeph>. The <codeph class="+ topic/ph pr-d/codeph ">img/installing.png</codeph> is an image reference
+      relative to the DITA map URI. This information is automatically copied into the content in the
+        <xref class="- topic/xref " href="dcpp_debugging_the_css.dita#dcpp_debugging_the_css/merged_map_file" type="section"><?ditaot usertext?>merged map
+        file</xref>, like this:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_z5q_cgk_54b" outputclass="language-css" xml:space="preserve">&lt;topic is-chapter="true" ... &gt;
+    &lt;title class="- topic/title "&gt;Installing&lt;/title&gt;
+    &lt;shortdesc class="- topic/shortdesc "&gt;You install components to make them available for your
+      solution.&lt;/shortdesc&gt;
+    &lt;prolog class="- topic/prolog "&gt;
+      ...
+      &lt;data class="- topic/data " name="header-image" value="img/installing.png"/&gt;
+      ...</codeblock>
+    <p class="- topic/p " id="p_avq_cgk_54b">This information can be picked up from CSS:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_bvq_cgk_54b" outputclass="language-css" xml:space="preserve">/* Define the string set variable that contains an URL */
+*[class ~= "topic/topic"] *[class ~= "topic/data"][name="header-image"] {
+  string-set: imgst oxy_url(oxy_xpath('/*/@xtrf'), attr(value));
+}
+
+/* Using the value='none' stops applying the image. */
+*[class ~= "topic/topic"] *[class ~= "topic/data"][name="header-image"][value="none"] {
+  string-set: imgst "";
+}
+
+/* Use the string set variable in one of the page margin boxes. */
+@page chapter {  
+  @top-left-corner {
+    content: string(imgst);
+    font-size:0; /* remove the font ascent and descent */
+  }
+}</codeblock>
+    <p class="- topic/p " id="p_cvq_cgk_54b"><b class="+ topic/ph hi-d/b ">Details</b>: The <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">value</xmlatt> attribute is used to build a URL relative to the
+      URI of the DITA map. To determine the base URI of the DITA map, the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">xtrf</xmlatt>
+      attribute was used from the root element of the merged map document, extracted using the
+        <codeph class="+ topic/ph pr-d/codeph ">oxy_xpath</codeph> function. </p>
+    <note class="- topic/note " id="note_dvq_cgk_54b" othertype="Notes" type="other">
+      <ul class="- topic/ul " id="ul_evq_cgk_54b">
+        <li class="- topic/li " id="li_fvq_cgk_54b">The image is always aligned vertically to the middle of available space from the page
+          margin box.</li>
+        <li class="- topic/li " id="li_gvq_cgk_54b">Make sure you use an image of the correct size. For example, if you want to place the
+          image in the top-left corner of the page, assuming the top and left page margins are 1 in,
+          then make sure the image is a square having a size of 1 in.</li>
+        <li class="- topic/li " id="li_hvq_cgk_54b">
+          <p class="- topic/p " id="p_ivq_cgk_54b">The image is applied to all pages that follow the data element, until another data
+            element changes
+            it:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jvq_cgk_54b" outputclass="language-xml" xml:space="preserve">...
+ &lt;chapter href="topics/installing.dita"&gt;
+    &lt;topicmeta&gt;
+      &lt;data name="header-image" value="img/installing.png"/&gt;
+    &lt;/topicmeta&gt;
+ &lt;/chapter&gt;
+ &lt;chapter href="..."&gt; &lt;!-- Uses the same installing.png image --&gt;
+ &lt;chapter href="..."&gt; &lt;!-- Uses the same installing.png image --&gt;
+ &lt;chapter href="..."&gt; &lt;!-- Uses the same installing.png image --&gt;
+ &lt;chapter href="topics/change.dita"&gt;
+    &lt;topicmeta&gt;
+      &lt;data name="header-image" value="img/change.png"/&gt;
+    &lt;/topicmeta&gt;
+ &lt;/chapter&gt;
+ &lt;chapter href="..."&gt; &lt;!-- Uses the same change.png image --&gt;
+ &lt;chapter href="..."&gt; &lt;!-- Uses the same change.png image --&gt;
+ &lt;chapter href="..."&gt; &lt;!-- Uses the same change.png image --&gt;</codeblock></p>
+          <p class="- topic/p " id="p_kvq_cgk_54b">To clear the image, use the <codeph class="+ topic/ph pr-d/codeph ">none</codeph>
+            value:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_lvq_cgk_54b" outputclass="language-xml" xml:space="preserve">...
+      &lt;data name="header-image" value="none"/&gt;
+...</codeblock></p>
+        </li>
+      </ul>
+    </note>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Headers and Footers</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_add_copyright_notice_to_the_footer" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Add a Multi-line Copyright Notice to the Footer</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Footer<indexterm class="- topic/indexterm ">Add copyright</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_ovq_cgk_54b">Suppose you want to add a footer with the following two lines of text at the end of each page
+      that is shown on the right
+      side:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_pvq_cgk_54b" outputclass="language-ini" xml:space="preserve">© 2017 - My Company Ltd
+All rights reserved</codeblock></p>
+    <p class="- topic/p " id="p_qvq_cgk_54b">For this, you need to specify a rule that matches all the right pages and adds that content
+      in the <codeph class="+ topic/ph pr-d/codeph ">bottom-center</codeph>. In your <xref class="- topic/xref " href="dcpp_the_customization_css.dita" type="topic"><?ditaot usertext?>customization CSS</xref>, add the following CSS rule:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rvq_cgk_54b" outputclass="language-css" xml:space="preserve">@page :right{
+    @bottom-center {
+        content: "© 2017 - My Company Ltd \A All rights reserved";
+        font-size: 0.5em;
+        color: silver;
+    }    
+}</codeblock>
+    <note class="- topic/note " id="note_svq_cgk_54b">Other page rules (such as the <i class="+ topic/ph hi-d/i ">table-of-contents</i>) override the contents of the
+        <codeph class="+ topic/ph pr-d/codeph ">@bottom-center</codeph> because they are more specific. If you need to also print
+      the copyright in the TOC pages, then use this as the
+      selector:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_tvq_cgk_54b" outputclass="language-css" xml:space="preserve">@page :right, table-of-contents:right {
+  ...
+}</codeblock></note>
+    <note class="- topic/note " id="note_uvq_cgk_54b">To use new lines (<codeph class="+ topic/ph pr-d/codeph ">\n</codeph> characters) in your headers or footers, use the
+        <codeph class="+ topic/ph pr-d/codeph ">\A</codeph> notation, as in the example above.</note>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Headers and Footers</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_add_a_group_of_topics_to_the_footer" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Add a Group of Topics to the Footer</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Footer<indexterm class="- topic/indexterm ">Add topics</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_hwq_cgk_54b">To create a footer that contains the content of several topic files, but only on the last
+      page, there are two possible approaches:</p>
+    <section class="- topic/section " id="section_csz_kl3_1gb">
+      <title class="- topic/title ">Method 1: Using the position:fixed CSS Property</title>
+      <ol class="- topic/ol " id="ol_mcl_dm3_1gb">
+        <li class="- topic/li " id="li_iwq_cgk_54b">Group all the footer topics under a single parent topic, under the last topic from your
+          DITA map. For example, you can have the following map structure:
+          <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jwq_cgk_54b" outputclass="language-ini" xml:space="preserve">...
+End topic
+   Footer container topic
+      Footer content topic 1
+      Footer content topic 2</codeblock></li>
+        <li class="- topic/li " id="li_kwq_cgk_54b"> Add an <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">outputclass</xmlatt>=<codeph class="+ topic/ph pr-d/codeph ">footer</codeph> on the
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topic</xmlelement> root element of the footer container topic, or on its
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement> in the map. </li>
+        <li class="- topic/li " id="li_lwq_cgk_54b"> Use the CSS <codeph class="+ topic/ph pr-d/codeph ">position: fixed</codeph> property to position this topic to the
+          bottom of the
+          page:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_mwq_cgk_54b" outputclass="language-css" xml:space="preserve">*[outputclass ~= "footer"] {
+  position: fixed;
+  
+  bottom: 0.5in;
+  left: 0.5in;
+  
+  width:5in;
+  height:200pt;  
+}     </codeblock></li>
+      </ol>
+      <note class="- topic/note " id="note_nwq_cgk_54b"> Make sure the width and height are enough for the content of the footer to fit. Be
+        careful because the content might bleed out of the page. Use bottom and left values to
+        position the block in the page.</note>
+    </section>
+    <section class="- topic/section " id="section_hrk_vm3_1gb">
+      <title class="- topic/title ">Method 2: Using the float:footnote CSS Property</title>
+      <p class="- topic/p " id="p_owq_cgk_54b">The second approach would be to declare the footer block as a footnote. Assuming the same
+        DITA Map structure as above, you can use the following CSS fragment:</p>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_pwq_cgk_54b" outputclass="language-css" xml:space="preserve">*[outputclass ~= "footer"] {
+  float:footnote;
+}
+
+*[outputclass ~= "footer"]:footnote-call{
+  color:transparent;  
+  font-size:0;
+}
+
+*[outputclass ~= "footer"]:footnote-marker{
+  color:transparent;  
+  font-size:0;
+}</codeblock>
+      <note class="- topic/note " id="note_qwq_cgk_54b">Use transparent colors and/or zero size font to avoid the display of the footnote
+        counters.</note>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Headers and Footers</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="ch_how_to_add_a_link_in_headers_and_footers" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">How to Add a Link in Headers and Footers</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Header<indexterm class="- topic/indexterm ">Add links</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+    <section class="- topic/section " id="section_rt4_zqp_4jb">
+      <title class="- topic/title ">Method 1: Using an SVG Link Attribute</title>
+      <p class="- topic/p " id="p_rxq_cgk_54b">It is possible to add a link inside the document header (or footer) by
+        using the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">a</xmlelement> element inside an SVG document. For example, suppose
+        you have the following SVG document named
+        <i class="+ topic/ph hi-d/i ">custom.svg</i>:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_sxq_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;svg width="180" height="20" viewBox="0 0 180 20" xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"&gt;
+    &lt;a xlink:href="https://www.oxygenxml.com/chemistry-html-to-pdf-converter.html"&gt;
+        &lt;rect x="0" y="0" width="180" height="20" opacity="0"/&gt;
+        &lt;text x="5" y="15" fill="blue"&gt;Oxygen PDF Chemistry&lt;/text&gt;
+    &lt;/a&gt;
+&lt;/svg&gt;</codeblock></p>
+      <p class="- topic/p " id="p_txq_cgk_54b">This creates an SVG link with <b class="+ topic/ph hi-d/b ">Oxygen PDF Chemistry</b> displayed as
+        its text (the content of the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">text</xmlelement> element).<note class="- topic/note " id="note_uxq_cgk_54b">If you just want to add a link without text, you can define a
+          rectangle that contains the link instead of text.</note></p>
+      <p class="- topic/p " id="p_vxq_cgk_54b">To display the link, you just need to set your SVG file as the content of one of the page
+				margin
+				boxes:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_wxq_cgk_54b" outputclass="language-css" xml:space="preserve">@page {
+  @top-left {
+    content: url("custom.svg");
+  }
+}</codeblock></p>
+    </section>
+    <section class="- topic/section " id="section_hbp_brp_4jb">
+      <title class="- topic/title ">Method 2: Using the CSS <i class="+ topic/ph hi-d/i ">-oxy-link</i> Property</title>
+      <p class="- topic/p " id="p_xxq_cgk_54b">It is also possible to add a link inside the document header (or footer) by using the
+					<codeph class="+ topic/ph pr-d/codeph ">-oxy-link</codeph> property on the <codeph class="+ topic/ph pr-d/codeph ">@page</codeph> margin box declaration.
+				The entire page margin box will behave as a link and will be
+				clickable.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_yxq_cgk_54b" outputclass="language-css" xml:space="preserve">@page {
+  @top-left {
+    content: "Link";
+    -oxy-link: "https://www.oxygenxml.com/";
+    color:blue;
+  } 
+}</codeblock></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Headers and Footers</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_change_the_styling_of_the_page_numbering" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">How to Change the Header Styling Depending on Page Side</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+            <indexterm class="- topic/indexterm ">Header<indexterm class="- topic/indexterm ">Styling</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+        <p class="- topic/p " id="p_r1r_cgk_54b">To modify the styling of the default page headers, add the following CSS rule in your
+        <xref class="- topic/xref " href="dcpp_the_customization_css.dita" type="topic"><?ditaot usertext?>customization CSS</xref>:</p>
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_s1r_cgk_54b" outputclass="language-css" xml:space="preserve">@page :left {
+    @top-left {
+        color:navy;
+        font-style:italic;
+    }
+    @top-right {
+        color:red;
+    }
+}</codeblock>
+        <p class="- topic/p " id="p_t1r_cgk_54b">If you intend to modify <b class="+ topic/ph hi-d/b ">just the headers of the table of contents</b>, use the
+        <codeph class="+ topic/ph pr-d/codeph ">table-of-contents</codeph> page rule selector:</p>
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_u1r_cgk_54b" outputclass="language-css" xml:space="preserve">@page table-of-contents:left {
+    @top-left {
+        color:navy;
+        font-style:italic;
+    }
+    @top-right {
+        color:red;
+    }
+}</codeblock>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Headers and Footers</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_use_in_headers_text_extracted_from_the_document__xpath" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Use XPath Computed Data or Images in the Header or Footer</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Header<indexterm class="- topic/indexterm ">XPath</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_lbr_cgk_54b">A very simple approach is to use the <codeph class="+ topic/ph pr-d/codeph ">oxy_xpath</codeph> directly in the
+        <codeph class="+ topic/ph pr-d/codeph ">content</codeph> property:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_mbr_cgk_54b" outputclass="language-css" xml:space="preserve">@page front-page {
+     @top-center {
+          content: "Created: " oxy_xpath('//*[contains(@class, " topic/created "][1]');
+     }
+}</codeblock>
+    <section class="- topic/section " id="section_ydr_hxm_s3b">
+      <title class="- topic/title ">Example 1: Compute the Number of Words</title>
+      <p class="- topic/p " id="p_nbr_cgk_54b">The following example computes the number of words from the publication. It counts all the
+        words, including the ones from the TOC, but does not take the static labels into
+        account:</p>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_obr_cgk_54b" outputclass="language-css" xml:space="preserve">@page front-page {
+     @bottom-center {
+          content: "Number of words: " 
+                    oxy_xpath("string-length(normalize-space(/)) - \
+                               string-length(translate(normalize-space(/),' ','')) +1");
+     }
+}</codeblock>
+      <note class="- topic/note " id="note_pbr_cgk_54b">The XPath expression from the page rules is evaluated in the context of the
+      document root element, so you will need to use absolute expressions starting with
+        <codeph class="+ topic/ph pr-d/codeph ">/</codeph> or <codeph class="+ topic/ph pr-d/codeph ">//</codeph>. This is different from the case when the
+        <codeph class="+ topic/ph pr-d/codeph ">oxy_xpath</codeph> is used in CSS rules that match an element. In this case, the
+      XPath expressions are evaluated in the context of the matched element and you can use relative
+      paths.</note>
+      <note class="- topic/note " id="note_qbr_cgk_54b" type="tip">XPath 2.0 is supported (not schema aware). </note>
+    </section>
+    <section class="- topic/section " id="section_omd_kxm_s3b">
+      <title class="- topic/title ">Example 2: Retrieve Image from a Document and Insert it in the Header</title>
+      <p class="- topic/p " id="p_rbr_cgk_54b">Another example is to use an image from the document in the publication
+        header:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_sbr_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;bookmeta&gt;
+  &lt;metadata&gt;
+   ...
+    &lt;data name="cover"&gt;
+        &lt;image href="product-cover.png" outputclass="cover-image"/&gt;
+    &lt;/data&gt;
+   ...
+  &lt;/metadata&gt;
+&lt;/bookmeta&gt;</codeblock></p>
+      <p class="- topic/p " id="p_tbr_cgk_54b">
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ubr_cgk_54b" outputclass="language-css" xml:space="preserve">@page {
+   @top-center {
+        content: url("oxy_xpath('//*[contains(@outputclass, "cover-image")]/@href')");
+   }
+}</codeblock>
+      </p>
+      <p class="- topic/p " id="p_vbr_cgk_54b">If the URL returned by <codeph class="+ topic/ph pr-d/codeph ">oxy_xpath</codeph> is not absolute, it is considered to be
+        relative to the CSS file. To obtain an absolute URL from one relative to the XML document,
+        you can use in the XPath expression functions like <codeph class="+ topic/ph pr-d/codeph ">resolve-uri</codeph> and
+          <codeph class="+ topic/ph pr-d/codeph ">document-uri</codeph>:</p>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_wbr_cgk_54b" outputclass="language-css" xml:space="preserve">@page {
+   @top-center {
+        content: url(oxy_xpath("resolve-uri(//*[contains(@outputclass, 'cover-image')]/@href), document-uri(/))"));
+   }
+}</codeblock>
+    </section>
+    <section class="- topic/section " id="section_lqn_lxm_s3b">
+      <title class="- topic/title ">Example 3: Insert the Current Date in the Footer</title>
+      <p class="- topic/p " id="p_xbr_cgk_54b">Another example is to use the <codeph class="+ topic/ph pr-d/codeph ">oxy_xpath</codeph> function to compute the current
+        date and insert it in the publication footer:</p>
+      <p class="- topic/p " id="p_ybr_cgk_54b">
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_zbr_cgk_54b" outputclass="language-css" xml:space="preserve">@page {
+    @bottom-left {
+        content: oxy_xpath('current-date()');
+    }
+}</codeblock>
+      </p>
+    </section>
+    <section class="- topic/section " id="section_pnf_nxm_s3b">
+      <title class="- topic/title ">Example 4: Picking up Metadata from the Original Map</title>
+      <p class="- topic/p " id="p_acr_cgk_54b">Another example is to use the <codeph class="+ topic/ph pr-d/codeph ">oxy_xpath</codeph> function to extract the title, or
+        any other element text value from the original processed DITA map file. For this, you can
+        use the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">xtrf</xmlatt> attribute that is set on the root element of the merged map.
+        This attribute contains the URL of the input map.</p>
+      <p class="- topic/p " id="p_bcr_cgk_54b">
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ccr_cgk_54b" outputclass="language-css" xml:space="preserve">:root{
+        string-set: maptitle oxy_xpath('document(@xtrf)/*[contains(@class, " map/map ")]/*[contains(@class, " topic/title ")]/text()');
+}</codeblock>
+      </p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Headers and Footers</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " format="html" href="https://www.oxygenxml.com/doc/ug-chemistry/topics/ch_headers-and-footers.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">Oxygen PDF Chemistry User Guide: Headers and Footers</linktext></link>
+      <link class="- topic/link " format="html" href="http://zvon.org/xxl/XPathTutorial/General/examples.html" scope="external"/>
+      <link class="- topic/link " format="html" href="https://www.oxygenxml.com/doc/ug-editor/topics/dg-xpath-function.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">Oxygen User Guide: oxy_xpath() Function</linktext></link>
+    </linklist>
+  </related-links>
+</topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="how_to_add_a_line_under_the_header" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Add a Line Under the Header</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Header<indexterm class="- topic/indexterm ">Underlined header</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_hcr_cgk_54b">There are two ways to add a horizontal line under the header.</p>
+    <section class="- topic/section " id="method_1_add_a_border_in_the_page_margin_boxes">
+      <title class="- topic/title ">Method 1: Add a Border in the Page Margin Boxes</title>
+      <p class="- topic/p " id="p_icr_cgk_54b">To add a horizontal line that would stretch across the width of the page, add a bottom
+        border to each of the 5 margin boxes in the top side of the page
+          (<codeph class="+ topic/ph pr-d/codeph ">top-left-corner</codeph>, <codeph class="+ topic/ph pr-d/codeph ">top-left</codeph>, <codeph class="+ topic/ph pr-d/codeph ">top-center</codeph>,
+          <codeph class="+ topic/ph pr-d/codeph ">top-right</codeph>, <codeph class="+ topic/ph pr-d/codeph ">top-right-corner</codeph>).</p>
+      <p class="- topic/p " id="p_jcr_cgk_54b">If you consider that the space between the header and the bottom border is too large, you
+        could also change the alignment by adding a <codeph class="+ topic/ph pr-d/codeph ">vertical-align: bottom;</codeph>
+        declaration in the page margin boxes.</p>
+      <p class="- topic/p " id="p_kcr_cgk_54b">For example, if you need to set some text as a header in the top-left margin box and insert
+        a horizontal line under it, the customization CSS would look something like
+        this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_lcr_cgk_54b" outputclass="language-css" xml:space="preserve">@page chapter, chapter:first:left:right, front-page{
+
+   padding-top: 1em;
+ 
+  @top-left {
+    content: "Custom header";
+    color: gray;
+    border-bottom: 1px solid black;
+    vertical-align: bottom;
+  }
+
+  @top-center{
+    content:" ";
+    border-bottom: 1px solid black;
+    vertical-align: bottom;
+  }
+
+  @top-right{
+    content:" ";
+    border-bottom: 1px solid black;
+    vertical-align: bottom;
+  }
+
+  @top-right-corner{
+    content:" ";
+    border-bottom: 1px solid black;
+    vertical-align: bottom;
+  }
+
+  @top-left-corner{
+    content:" ";
+    border-bottom: 1px solid black;
+    vertical-align: bottom;
+  }</codeblock></p>
+      <p class="- topic/p " id="p_mcr_cgk_54b">
+        <note class="- topic/note " id="note_ncr_cgk_54b">The <codeph class="+ topic/ph pr-d/codeph ">padding-top: 1em;</codeph> is used to avoid the border at the bottom of
+          the header that joins with the page content.</note>
+      </p>
+    </section>
+    <section class="- topic/section " id="method_2_use_a_background_image">
+      <title class="- topic/title ">Method 2: Use a Background Image</title>
+      <p class="- topic/p " id="p_ocr_cgk_54b">An alternative method is to add a horizontal line/border under an existing header (or in
+        any other part of the page) using an SVG image, as described in <xref class="- topic/xref " href="dcpp_headers_and_footers.dita#dcpp_how_to_add_an_image_to_the_header" type="topic"><?ditaot gentext?>How to Add a Background Image to the Header</xref>.</p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Headers and Footers</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_parametrized_styling_how_to_change_the_headings_using_a_parameter" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Change the Headings Using a Parameter</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Header<indexterm class="- topic/indexterm ">Changing the heading</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_adr_cgk_54b">Suppose you need to change the headings of your publication by specifying a static text in a
+      parameter.</p>
+    <p class="- topic/p " id="p_bdr_cgk_54b">First, establish a name for your parameter (it must start with the
+        <codeph class="+ topic/ph pr-d/codeph ">args.css.param.</codeph> prefix). For example, you could name it
+        <codeph class="+ topic/ph pr-d/codeph ">args.css.param.heading.text</codeph>. It will have the text value that you will pass
+      when starting the transformation. This parameter does not have to be registered anywhere as it
+      will be automatically recognized and passed as an XML attribute on the root of the merged
+      file, as specified in <xref class="- topic/xref " href="dcpp_parametrized_styling.dita#dcpp_parametrized_styling" type="topic"><?ditaot gentext?>Styling Through Custom Parameters</xref>.</p>
+    <p class="- topic/p " id="p_cdr_cgk_54b">Next, alter your customization CSS to make use of the parameter value. In the example below,
+      the text is placed in the central part of the header:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ddr_cgk_54b" outputclass="language-css" xml:space="preserve">@page front-page, table-of-contents, chapter {
+    @top-center{
+        content: oxy_xpath("/*/@heading.text");
+    }    
+}</codeblock>
+    <note class="- topic/note " id="note_edr_cgk_54b">You can use any XPath 2.0 here. It will be executed in the context of the merged map
+      document, so you can collect data from it. You can use <i class="+ topic/ph hi-d/i ">if/then/else</i> expressions if your
+      parameter is a switch.</note>
+    <p class="- topic/p " id="p_fdr_cgk_54b">The text does not affect the first pages from the page sequences because <xref class="- topic/xref " href="dcpp_default_page_definitions_css.dita" type="topic"><?ditaot usertext?>the built-in CSS page rules </xref> clear the
+      content from the headers. If you need the text content on all pages, you might consider adding
+      an <codeph class="+ topic/ph pr-d/codeph ">!important</codeph> keyword after the <codeph class="+ topic/ph pr-d/codeph ">content</codeph> property value, or
+      increase the specificity of the page selectors, like this:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_gdr_cgk_54b" outputclass="language-css" xml:space="preserve">@page front-page, 
+      table-of-contents, 
+      table-of-contents:first:left, 
+      table-of-contents:first:right, 
+      chapter:first:left, 
+      chapter:first:right{
+    @top-center{
+        ...
+    }    
+}</codeblock>
+    <p class="- topic/p " id="p_hdr_cgk_54b">Another use case is to alter the string-sets that are used in the headers (not the headers
+      directly), as it is explained here: <xref class="- topic/xref " href="dcpp_headers_and_footers.dita#dcpp_how_to_use_in_headers_text_extracted_from_the_document__xpath" type="topic"><?ditaot gentext?>How to Use XPath Computed Data or Images in the Header or Footer</xref>. You can
+      use this technique to alter the chapter titles as in the following example:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_idr_cgk_54b" outputclass="language-css" xml:space="preserve">*[class ~= "map/map"][numbering^='deep'] 
+   *[class ~= "topic/topic"][is-chapter]:not([is-part]) &gt; 
+        *[class ~= "topic/title"] {
+    string-set: 
+            chaptertitle " | " counters(chapter-and-sections, "." ) " - " oxy_xpath("/*/@heading.text") content(), 
+            sectiontitle "";
+}</codeblock>
+    <note class="- topic/note " id="note_jdr_cgk_54b">This is a rule copied from <filepath class="+ topic/ph sw-d/filepath ">p-numbering-deep.css</filepath> and it may change if
+      future versions.</note>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Headers and Footers</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_change_the_headings_depending_on_the_language" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">How to Change the Headings depending on the Language</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Header<indexterm class="- topic/indexterm ">Language</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+    <section class="- topic/section " id="section_wbz_n2h_c3c">
+      <title class="- topic/title ">Example 1: Adjust the headings according to the publication’s language</title>
+      <p class="- topic/p ">It is possible to customize the text displayed in the headings depending on the language of
+        the publication (set by the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">xml:lang</xmlatt> attribute on the main Dita map).</p>
+      <p class="- topic/p ">For instance, you can display the page counter at the bottom of each page, prefixed by the
+        word 'Page' in the selected
+          language:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_wn5_vws_yqb" outputclass="language-css" xml:space="preserve">@page chapter {
+  @bottom-center {
+    content: oxy_xpath("if (@lang='es') then  'Página' \
+                        else if (@lang='it') then 'Pagina' \
+                        else 'Page'") " " counter(page);
+  }
+}</codeblock><note class="- topic/note " id="note_r5h_nys_yqb">Backslashes (<codeph class="+ topic/ph pr-d/codeph ">\</codeph>) are used to
+          split the XPath into multiple lines to make it easier to read.</note></p>
+    </section>
+    <section class="- topic/section " id="section_l52_x2h_c3c">
+      <title class="- topic/title ">Example 2: Adjust the headings according to each topic language</title>
+      <p class="- topic/p ">It is possible to customize the heading text depending on the language of each topic as
+        well (using the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">xml:lang</xmlatt> attribute).</p>
+      <p class="- topic/p ">For example, you can display the language code in the top-right corner of each page,
+        according to each topic
+        language:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_gdr_1fh_c3c" outputclass="language-css" xml:space="preserve">*[class ~= "topic/topic"] {
+  string-set: lang oxy_xpath("if (@lang) then upper-case(@lang) else 'EN'");
+}
+
+@page chapter {
+  @top-right-corner {
+    color: orange;
+    content: string(lang);
+  }
+}</codeblock></p>
+    </section>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Headers and Footers</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_display_the_chapter_and_the_page_number_in_the_footer" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">How to Display the Chapter and the Page Number in the Footer</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Footer<indexterm class="- topic/indexterm ">Chapter Number</indexterm><indexterm class="- topic/indexterm ">Page Number</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+        <p class="- topic/p ">It is possible to display the chapter number along with the page number in the footer of
+      each page. For example, a CC-PP (using a 2-digits numbering) display can be done using the
+      following CSS rules:
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_msx_srd_4tb" outputclass="language-css" xml:space="preserve">*[class ~= "map/map"] *[class ~= "topic/topic"][is-part] {
+  string-set: chapternumber "";
+}
+*[class ~= "map/map"] *[class ~= "topic/topic"][is-chapter]:not([is-part]) {
+  string-set: chapternumber counter(chapter, decimal-leading-zero);
+}
+*[class ~= "map/map"] *[class ~= "bookmap/frontmatter"]
+*[class ~= "map/map"] *[class ~= "bookmap/backmatter"]
+*[class ~= "map/map"] *[class ~= "topic/topic"][is-part] ~ *[class ~= "topic/topic"]:not([is-part]) {
+  string-set: chapternumber "";
+}
+...
+@page chapter {
+  @bottom-center {
+    content: string(chapternumber) "-" counter(page, decimal-leading-zero);
+  }
+}</codeblock></p>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_headers_and_footers.dita#dcpp_headers_and_footers" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Page Headers and Footers</linktext></link></linkpool></related-links></topic></topic></dita>

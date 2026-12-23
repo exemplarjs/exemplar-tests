@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="track-changes-limitations" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Track Changes Limitations</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_dmx_bgk_54b">There are some inherent limitations to the <xref class="- topic/xref " href="../glossary/track-changes.dita" keyref="glossentry_track-changes" linking="none" product="author editor authorEclipse editorEclipse webauthor waCustom" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Change Tracking</term></xref> feature. These limitations include the following:<ul class="- topic/ul " id="ul_emx_bgk_54b">
+        <li class="- topic/li " id="li_fmx_bgk_54b"><b class="+ topic/ph hi-d/b ">Limitations to rejected changes</b> - Recording changes has limitations and there is
+          no guarantee that rejecting all changes will return the document exactly to its original
+          state.</li>
+        <li class="- topic/li " id="li_gmx_bgk_54b"><b class="+ topic/ph hi-d/b ">Limitations to hierarchical changes</b> - Recorded changes are not hierarchical, a
+          change cannot contain other changes inside. For example, if you delete an insertion made
+          by another user, then reject the deletion, the information about the author who made the
+          previous insertion is not preserved.</li>
+        <li class="- topic/li " id="li_hmx_bgk_54b"><b class="+ topic/ph hi-d/b ">Limitations to using certain actions</b> - Some actions cannot be
+          implemented with the <xref class="- topic/xref " href="../glossary/track-changes.dita" keyref="glossentry_track-changes" linking="none" product="author editor authorEclipse editorEclipse webauthor waCustom" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Track Changes</term>
+            feature</xref> enabled. For example, some table-related actions (<uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DeleteRow16.png" placement="inline"/>Delete Row(s)</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DeleteColumn16.gif" placement="inline"/>Delete Column(s)</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/TableJoin16.png" placement="inline"/>Join Cells</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/TableSplitCell16.png" placement="inline"/>Split Cell</uicontrol>) ignore the <term class="- topic/term ">Track
+            Changes</term> feature. </li>
+        <li class="- topic/li " id="li_imx_bgk_54b"><b class="+ topic/ph hi-d/b ">Possible Serialization Limitation</b> - If you have equivalent
+          adjacent tracked changes, for example, you see two back-to-back changes in the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Review</uicontrol> pane that have identical properties (the same user,
+          timestamp, content, etc.), when you save the document, it is sometimes possible for the
+          document to only contain a single processing instruction.</li>
+      </ul></p>
+    <section class="- topic/section " id="section_er4_mtj_nwb">
+      <title class="- topic/title ">DITA-Specific Track Changes Limitations</title>
+      <ul class="- topic/ul " id="ul_ucn_ntj_nwb">
+        <li class="- topic/li ">When presenting cross references or related links in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol>
+          visual editing mode, if the link target element has a title that contains change tracking,
+          the presented link reference content is shown as if all tracked changes in the target
+          element's title have been accepted.</li>
+        <li class="- topic/li ">When presenting phrases with key references in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> visual
+          editing mode, if the defined key has a keyword that contains change tracking, the
+          presented referenced keyword reference content is shown as if all track changes inside it
+          have been accepted.</li>
+      </ul>
+    </section>
+    <section class="- topic/section " id="section_xpl_cxv_pxb">
+      <title class="- topic/title ">Publishing-Specific Track Changes Limitations</title>
+      <ul class="- topic/ul " id="ul_f43_dxv_pxb">
+        <li class="- topic/li "><b class="+ topic/ph hi-d/b ">Deletion Change Tracking Limitation</b> - When displaying tracked changes in
+          published outputs (for example, when enabling the
+            <codeph class="+ topic/ph pr-d/codeph ">show.changes.and.comments</codeph> DITA parameter in WebHelp and PDF
+          publications), the deleted content will be presented as plain XML with the tag names
+          serialized as plain text. Key references and content key references are also not resolved
+          in the presented deleted content.</li>
+      </ul>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="author-managing-changes.dita" mapclass="- map/topicref " product="author editor authorEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Managing Tracked Changes</linktext></link><link class="- topic/link " format="dita" href="track-changes-behaviour.dita" mapclass="- map/topicref " product="author editor authorEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Tracked Changes Behavior</linktext></link><link class="- topic/link " format="dita" href="track-changes-format.dita" mapclass="- map/topicref " product="author editor authorEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Tracked Changes XML Markup</linktext></link></linkpool></related-links></topic>

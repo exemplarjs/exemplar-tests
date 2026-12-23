@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-IDElementLocator-implem" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">ID Element Locator</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_qmb_dgk_54b">The <i class="+ topic/ph hi-d/i ">IDElementLocator</i> is an implementation of the abstract class <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/link/ElementLocator.html" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">ro.sync.ecss.extensions.api.link.ElementLocator</i></xref>
+      for links that use an <b class="+ topic/ph hi-d/b ">ID</b>.</p>
+    <p class="- topic/p " id="p_rmb_dgk_54b">The constructor only assigns field values and the method <i class="+ topic/ph hi-d/i ">endElement</i> is empty for this
+      implementation.</p>
+    <p class="- topic/p " id="p_smb_dgk_54b">The method <i class="+ topic/ph hi-d/i ">startElement</i> checks each of the element's attribute values and when one
+      matches the link, it considers the element found if one of the following conditions is
+      satisfied:</p>
+    <ul class="- topic/ul " id="ul_tmb_dgk_54b">
+      <li class="- topic/li " id="li_umb_dgk_54b">The qualified name of the attribute is <codeph class="+ topic/ph pr-d/codeph ">xml:id</codeph>.</li>
+      <li class="- topic/li " id="li_vmb_dgk_54b">The attribute type is ID.</li>
+    </ul>
+    <p class="- topic/p " id="p_wmb_dgk_54b">The attribute type is checked with the help of the method
+      <i class="+ topic/ph hi-d/i ">IDTypeVerifier.hasIDType</i>.</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xmb_dgk_54b" outputclass="language-java" xml:space="preserve">public boolean startElement(String uri, String localName, 
+        String name, Attr[] atts) {
+  boolean elementFound = false;
+  for (int i = 0; i &lt; atts.length; i++) {
+    if (link.equals(atts[i].getValue())) {
+      if("xml:id".equals(atts[i].getQName())) {
+        // xml:id attribute
+        elementFound = true;          
+      } else {
+        // check if attribute has ID type
+        String attrLocalName = 
+          ExtensionUtil.getLocalName(atts[i].getQName());
+        String attrUri = atts[i].getNamespace();
+        if (idVerifier.hasIDType(localName, uri, attrLocalName, attrUri)) {
+          elementFound = true;
+        }
+      }
+    }
+  }
+  
+  return elementFound;
+}</codeblock>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-DefaultElementLocatorProvider-implem.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Default Link Target Reference Finder</linktext></link><link class="- topic/link " format="dita" href="dg-XPointerElementLocator-implem.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XPointer Element Locator</linktext></link></linkpool></related-links></topic>

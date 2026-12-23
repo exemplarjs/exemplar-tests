@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="apply-all-default-quick-fixes-in-scope" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Applying All Default Quick Fix Proposals</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Apply all default quick fix proposals</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_w2w_fb1_p1c">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Apply all default quick fix proposals</uicontrol> tool can
+      be used to apply quick fix proposals for all reported validation errors in one or more
+      documents when one or more quick fix proposals have been detected for reported validation
+      errors. If multiple quick fixes are available for the same validation error, the default quick
+      fix defined in the Schematron validation schema using the <codeph class="+ topic/ph pr-d/codeph ">sqf:default-fix</codeph>
+      attribute is automatically selected to be applied. If no default quick fix is explicitly
+      specified, the first quick fix proposal in the list is considered. All quick fix proposals are
+      then automatically executed in bulk, one after the other.<note class="- topic/note " id="note_pdd_kb1_p1c" othertype="Important Notes to Consider" type="other">
+        <ul class="- topic/ul " id="ul_afw_fb1_p1c">
+          <li class="- topic/li " id="li_bfw_fb1_p1c">To maintain the accuracy of the initially calculated error
+            validation ranges, the quick fix proposals are applied in the reverse order of their
+            selection.</li>
+          <li class="- topic/li " id="li_cfw_fb1_p1c">If two or more quick fixes act on the same "area" within the
+            document, only one is applied (no changes can be made to changes already made).</li>
+          <li class="- topic/li " id="li_dfw_fb1_p1c">Quick fixes that involve "user-entered values" that normally
+            present a dialog box to facilitate data entry will not be executed (the automatic
+            process of applying all selected quick fixes cannot be interrupted by the presence of
+            the respective dialog boxes).</li>
+        </ul>
+      </note></p>
+    <p class="- topic/p " id="p_eqn_4ln_lbc">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Apply all default quick fix proposals</uicontrol> tool can
+      be accessed from the following interface locations:<ul class="- topic/ul " id="ul_lbp_dmn_lbc">
+        <li class="- topic/li " id="li_jl1_lmn_lbc"><b class="+ topic/ph hi-d/b ">[Single Document]</b> The contextual menu when you right-click
+          anywhere in <xref class="- topic/xref " href="text-mode-actions.dita" product="author developer editor authorEclipse developerEclipse editorEclipse" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> mode</xref><ph class="- topic/ph " product="author editor authorEclipse editorEclipse"> or <xref class="- topic/xref " href="author-contextual-menu.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode</xref></ph> when
+          there is a detected quick fix proposal in the current document.</li>
+        <li class="- topic/li " id="li_mbp_dmn_lbc"><b class="+ topic/ph hi-d/b ">[One or More Documents]</b> The <uicontrol class="+ topic/ph ui-d/uicontrol ">Tools</uicontrol>
+          menu.</li>
+        <li class="- topic/li " id="li_bwx_fmn_lbc"><b class="+ topic/ph hi-d/b ">[One or More Documents]</b> The
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Refactoring</uicontrol> submenu when you right-click one or more files in the
+            <xref class="- topic/xref " href="using-the-project-view.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Project</uicontrol>
+          view</xref>.</li>
+        <li class="- topic/li " id="li_vdv_4nn_lbc" product="author editor authorEclipse editorEclipse"><b class="+ topic/ph hi-d/b ">[One or More
+            Documents]</b> The <uicontrol class="+ topic/ph ui-d/uicontrol ">Refactoring</uicontrol> submenu when you right-click one
+          or more files in the <xref class="- topic/xref " href="dita-maps-manager.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+              Manager</uicontrol> view</xref>.</li>
+      </ul></p>
+    <p class="- topic/p " id="p_yr5_5yz_jbc">Invoking the tool opens the <uicontrol class="+ topic/ph ui-d/uicontrol ">Apply all default quick fix
+        proposals</uicontrol> dialog box where you can choose the scope for the operation and
+      optionally specify a filter to narrow the scope. </p>
+    <p class="- topic/p " id="p_f3w_bgk_54b">
+      <fig class="- topic/fig " id="fig_n32_1xg_wr">
+        <title class="- topic/title ">Apply All Default Quick Fix Proposals Dialog Box</title>
+        <image class="- topic/image " href="../img/Apply-all-default-qf.png" id="image_pg4_pxg_wr" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_g3w_bgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Scope</uicontrol> section allows you to choose from the
+      following scopes:</p>
+    <ul class="- topic/ul " id="ul_mbw_tvg_wr">
+      <li class="- topic/li " id="li_nrx_mzz_jbc"><uicontrol class="+ topic/ph ui-d/uicontrol ">Current File</uicontrol> - The quick fix proposals are
+        applied on the current file only.</li>
+      <li class="- topic/li " id="li_ejf_qzz_jbc"><uicontrol class="+ topic/ph ui-d/uicontrol ">Project</uicontrol> - The quick fix proposals are applied
+        on the current project. </li>
+      <li class="- topic/li " id="li_k3w_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Selected project resources</uicontrol> - The quick fix
+        proposals are applied on the selected files from the current project.</li>
+      <li class="- topic/li " id="li_h3w_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">All opened files</uicontrol> - The quick fix proposals are
+        applied on all opened files.</li>
+      <li class="- topic/li " id="li_i3w_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Entire DITA map hierarchy</uicontrol> (for DITA documents)
+        - The quick fix proposals are applied on current DITA map along with all of its referenced
+        topics and submaps (and topics referenced in those submaps).</li>
+      <li class="- topic/li " id="li_j3w_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Working sets</uicontrol> - The quick fix proposals are
+        applied on a user-defined set of resources, referred to as a <xref class="- topic/xref " href="../glossary/working-set.dita" keyref="glossentry_working-set" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">working set</term></xref>.</li>
+    </ul>
+    <p class="- topic/p " id="p_m3w_bgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Include files</uicontrol> option in the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Filters</uicontrol> section can be used to narrow the scope of the operation by
+      filtering the selected resources using a file pattern. For example, to restrict the operation
+      to only parse and update XML documents from the selected files, you could use
+        <codeph class="+ topic/ph pr-d/codeph ">{*}.xml</codeph> for the file pattern.</p>
+    <p class="- topic/p " id="p_ffw_fb1_p1c">You can click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Preview</uicontrol> button to see a
+      comparison preview that provides an overview of the content changes that will be made,
+      according to the quick fixes that will be applied. <ph class="- topic/ph " product="author editor authorEclipse editorEclipse">You can preview the changes in
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode. </ph>The comparison
+      panel also informs you of any problems encountered. While previewing the changes, you can also
+      choose to exclude certain files from having the quick fixes be applied if you do not agree
+      with the changes for the particular files. If you agree with the changes presented, click
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Apply</uicontrol> to trigger the quick fixes and update the content.</p>
+    <note class="- topic/note " id="note_dqg_bpn_lbc" type="trouble">If a quick fix did not apply, a notification with
+      some information about the error will be displayed in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Results</uicontrol> view
+      at the bottom of the application.</note>
+    <note class="- topic/note " id="note_k2k_fpn_lbc" type="tip">If the operation takes longer than expected, you can use
+      the <uicontrol class="+ topic/ph ui-d/uicontrol ">Stop</uicontrol> button in the progress bar to cancel the operation.</note>
+    <section class="- topic/section " id="section_xqr_cpr_fdc">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_yqr_cpr_fdc">For more information about the <uicontrol class="+ topic/ph ui-d/uicontrol ">Apply all default quick fix
+          proposals</uicontrol> tool, see our video: <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/demo/apply_qf.html" scope="external"><?ditaot usertext?>Introducing the Apply All Default Quick Fix Proposals Tool</xref>.</p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="editing-xml-documents.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing XML Documents</linktext></link><link class="- topic/link " format="dita" href="refactoring-xml-documents.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Refactoring XML Documents</linktext></link><link class="- topic/link " format="dita" href="digital-signature.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XML Digital Signatures</linktext></link></linkpool></related-links></topic>

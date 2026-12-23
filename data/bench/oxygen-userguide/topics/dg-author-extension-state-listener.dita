@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-author-extension-state-listener" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Configuring a State Listener for Author Mode</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Framework customization<indexterm class="- topic/indexterm ">Extensions<indexterm class="- topic/indexterm ">Author Extension State
+              Listener</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_t3b_dgk_54b">The <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/AuthorExtensionStateListener.html" scope="external"><?ditaot usertext?><term class="- topic/term ">ro.sync.ecss.extensions.api.AuthorExtensionStateListener</term></xref>
+      implementation is notified when the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode extension (where the
+      listener is defined) is activated or deactivated in the document type detection process.</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_u3b_dgk_54b" outputclass="language-java" xml:space="preserve">import ro.sync.ecss.extensions.api.AuthorAccess;
+import ro.sync.ecss.extensions.api.AuthorExtensionStateListener;
+
+public class SDFAuthorExtensionStateListener implements
+  AuthorExtensionStateListener {
+  private AuthorListener sdfAuthorDocumentListener;
+  private AuthorMouseListener sdfMouseListener;
+  private AuthorCaretListener sdfCaretListener;
+  private OptionListener sdfOptionListener;</codeblock>
+    <p class="- topic/p " id="p_v3b_dgk_54b">When the association rules of the <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref> (document type) configuration match that of a document open
+      in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> editing mode, the <term class="- topic/term ">activation</term> event received
+      by this listener should be used to perform custom initializations and to register listeners
+      such as <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/AuthorListener.html" scope="external"><?ditaot usertext?><term class="- topic/term ">ro.sync.ecss.extensions.api.AuthorListener</term></xref>, <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/AuthorMouseListener.html" scope="external"><?ditaot usertext?><term class="- topic/term ">ro.sync.ecss.extensions.api.AuthorMouseListener</term></xref>, or <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/AuthorCaretListener.html" scope="external"><?ditaot usertext?><term class="- topic/term ">ro.sync.ecss.extensions.api.AuthorCaretListener</term></xref>. </p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_w3b_dgk_54b" outputclass="language-java" xml:space="preserve">public void activated(AuthorAccess authorAccess) {
+  // Get the value of the option.
+  String option = authorAccess.getOptionsStorage().getOption(
+               "sdf.custom.option.key", "");
+  // Use the option for some initializations...
+  
+  // Add an OptionListener.
+  authorAccess.getOptionsStorage().addOptionListener(sdfOptionListener);
+  
+  // Add author DocumentListeners.
+  sdfAuthorDocumentListener = new SDFAuthorListener();
+  authorAccess.getDocumentController().addAuthorListener(
+               sdfAuthorDocumentListener);
+
+  // Add MouseListener.
+  sdfMouseListener = new SDFAuthorMouseListener();
+  authorAccess.getEditorAccess().addAuthorMouseListener(sdfMouseListener);
+
+  // Add CaretListener.
+  sdfCaretListener = new SDFAuthorCaretListener();
+  authorAccess.getEditorAccess().addAuthorCaretListener(sdfCaretListener);
+
+  // Other custom initializations...
+
+}</codeblock>
+    <p class="- topic/p " id="p_x3b_dgk_54b">The <codeph class="+ topic/ph pr-d/codeph ">authorAccess</codeph> parameter received by the
+        <term class="- topic/term ">activated</term> method can be used to gain access to specific
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode actions and informations related to components such as
+      the editor, document, workspace, tables, or the <term class="- topic/term ">change tracking</term> manager.</p>
+    <p class="- topic/p " id="p_y3b_dgk_54b">If options specific to the custom developed <term class="- topic/term ">Author Extension</term>
+      need to be stored or retrieved, a reference to the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/OptionsStorage.html" scope="external"><?ditaot usertext?><term class="- topic/term ">ro.sync.ecss.extensions.api.OptionsStorage</term></xref> can be obtained by calling
+      the <term class="- topic/term ">getOptionsStorage</term> method from the <uicontrol class="+ topic/ph ui-d/uicontrol ">authorAccess</uicontrol>. The
+      same object can be used to register <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/OptionListener.html" scope="external"><?ditaot usertext?><term class="- topic/term ">ro.sync.ecss.extensions.api.OptionListener</term></xref> listeners. An option
+      listener is registered in relation with an option <b class="+ topic/ph hi-d/b ">key</b> and will be notified about the
+      value changes of that option.</p>
+    <p class="- topic/p " id="p_z3b_dgk_54b">An <term class="- topic/term ">AuthorListener</term> can be used if events related to the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode document modifications are of interest. The listener can
+      be added to the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/AuthorDocumentController.html" scope="external"><?ditaot usertext?><term class="- topic/term ">ro.sync.ecss.extensions.api.AuthorDocumentController</term></xref>. A reference to
+      the document controller is returned by the <term class="- topic/term ">getDocumentController</term> method from the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">authorAccess</uicontrol>. The document controller can also be used to perform
+      operations involving document modifications.</p>
+    <p class="- topic/p " id="p_ajb_dgk_54b">To provide access to the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode
+      component-related functionality and information, the <uicontrol class="+ topic/ph ui-d/uicontrol ">authorAccess</uicontrol> has a
+      reference to the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/access/AuthorEditorAccess.html" scope="external"><?ditaot usertext?><term class="- topic/term ">ro.sync.ecss.extensions.api.access.AuthorEditorAccess</term></xref> that can be
+      obtained when calling the <term class="- topic/term ">getEditorAccess</term> method. At this level,
+        <term class="- topic/term ">AuthorMouseListener</term> and <term class="- topic/term ">AuthorCaretListener</term> can be added to
+      provide notification of mouse and cursor events that occur in the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> editor mode.</p>
+    <p class="- topic/p " id="p_bjb_dgk_54b">The <term class="- topic/term ">deactivation</term> event is received when another
+        <term class="- topic/term ">framework</term> is activated for the same document, the user switches to another
+      editor mode or the editor is closed. The <term class="- topic/term ">deactivate</term> method is typically used to
+      unregister the listeners previously added on the <term class="- topic/term ">activate</term> method and to perform
+      other actions. For example, options related to the deactivated <term class="- topic/term ">Author Extension</term>
+      can be saved at this point.</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_cjb_dgk_54b" outputclass="language-java" xml:space="preserve">public void deactivated(AuthorAccess authorAccess) {
+  // Store the option.
+  authorAccess.getOptionsStorage().setOption(
+               "sdf.custom.option.key", optionValue);
+  
+  // Remove the OptionListener.
+  authorAccess.getOptionsStorage().removeOptionListener(sdfOptionListener);
+    
+  // Remove DocumentListeners.
+  authorAccess.getDocumentController().removeAuthorListener(
+               sdfAuthorDocumentListener);
+    
+  // Remove MouseListener.
+  authorAccess.getEditorAccess().removeAuthorMouseListener(sdfMouseListener);
+
+  // Remove CaretListener.
+  authorAccess.getEditorAccess().removeAuthorCaretListener(sdfCaretListener);
+    
+  // Other actions...
+    
+}</codeblock>
+    <note class="- topic/note " id="note_djb_dgk_54b">The complete source code for <term class="- topic/term ">framework</term> customization
+      examples can be found in the <b class="+ topic/ph hi-d/b ">oxygen-sample-framework</b> module of the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_sdk.html" scope="external"><?ditaot usertext?>Oxygen
+        SDK</xref>, available as a Maven archetype <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/developer.html" scope="external"><?ditaot usertext?>on the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> website</xref>. </note>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="customize-author-mode-with-sdk.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Framework Java Extensibility Guide</linktext></link><link class="- topic/link " format="dita" href="dg-author-references-resolver.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Configuring a Reference Resolver</linktext></link><link class="- topic/link " format="dita" href="dg-styling-table-element.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Configuring Tables</linktext></link></linkpool></related-links></topic>

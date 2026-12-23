@@ -2,81 +2,77 @@
 import { parseArgs } from 'node:util';
 import { XPathException } from '@exemplarjs/xpath';
 import { parseXPath } from '@exemplarjs/xpath/internal';
-import { notApplicable } from './applicability.ts';
-import { type TestCase, readQt3 } from './catalog.ts';
-import { suiteRoot } from './processors.ts';
-import type { XmlElement } from './xml-element.ts';
+import { suiteRoot } from '../suites.ts';
+import { isMet, specExclusionReason } from './applicability.ts';
+import { type Qt3Test, readQt3Tests } from './catalog.ts';
 
-/** The features the parser's grammar covers; the others, such as static typing, change what a test expects. */
-const GRAMMAR_CAPABILITIES: ReadonlySet<string> = new Set(['feature:higherOrderFunctions', 'feature:namespace-axis']);
+/** How many disagreements are printed, unless all are asked for. */
+const MAX_SHOWN_DISAGREEMENTS = 50;
 
-/** What a test may give: a value, or an error with one of these codes (`*` for any). */
-interface Expected {
-  readonly value: boolean;
-  readonly errors: ReadonlySet<string>;
-}
+/** How much of an expression is printed with its disagreement. */
+const EXPRESSION_LENGTH = 160;
 
-/** The outcomes a test's assertion accepts: each branch of an `any-of`, an `error` its code, anything else a value. */
-function expectedOutcomes(assertion: XmlElement): Expected {
-  const branches = assertion.name === 'any-of' ? assertion.children : [assertion];
-  const errorBranches = branches.filter((branch) => branch.name === 'error');
-  return {
-    value: errorBranches.length < branches.length,
-    errors: new Set(errorBranches.map((branch) => branch.attributes.get('code') ?? '*')),
-  };
+/** The features the parser's grammar covers, or that say nothing of grammar; the others, such as static typing, change what a test expects. */
+const GRAMMAR_FEATURES = [
+  'feature:higherOrderFunctions',
+  'feature:namespace-axis',
+  'feature:infoset-dtd',
+  'feature:advanced-uca-fallback',
+];
+
+/** What a test may give when it may give a value. */
+const VALUE = 'a value';
+
+/** The outcomes a test's assertion accepts: the code of each `error` branch of an `any-of`, `*` for any, and a value for any other. */
+function expectedOutcomes({ result }: Qt3Test): Set<string> {
+  const branches = result.name === 'any-of' ? result.children : [result];
+  return new Set(branches.map(({ name, attributes }) => (name === 'error' ? (attributes.get('code') ?? '*') : VALUE)));
 }
 
 /** Whether a test accepts nothing but a syntax error. */
-function syntaxErrorOnly(expected: Expected): boolean {
-  return !expected.value && expected.errors.size === 1 && expected.errors.has('XPST0003');
+function acceptsOnlySyntaxError(test: Qt3Test): boolean {
+  return [...expectedOutcomes(test)].every((outcome) => outcome === 'XPST0003');
 }
 
 /** Whether a test is for XPath 3.1, judged by its spec and grammar features alone. */
-function forXPath31(test: TestCase): boolean {
-  const grammarDependencies = test.dependencies.filter(
-    (dependency) => dependency.type === 'spec' || dependency.type === 'feature'
+function isForXPath31({ dependencies }: Qt3Test): boolean {
+  const features = dependencies.filter((dependency) => dependency.type === 'feature');
+  return (
+    specExclusionReason(dependencies) === undefined && features.every((feature) => isMet(feature, GRAMMAR_FEATURES))
   );
-  const environment = { ...test.environment, sources: [] };
-  return notApplicable({ ...test, dependencies: grammarDependencies, environment }, GRAMMAR_CAPABILITIES) === undefined;
-}
-
-/** The error parsing raises, or undefined when the expression parses. */
-function parseError(expression: string): XPathException | undefined {
-  try {
-    parseXPath(expression);
-    return undefined;
-  } catch (error) {
-    if (error instanceof XPathException) return error;
-    throw error;
-  }
 }
 
 /** Why parsing disagrees with what a test expects, or undefined when it agrees. */
-function disagreement(test: TestCase): string | undefined {
-  const expected = expectedOutcomes(test.result);
-  const raised = parseError(test.expression);
-  if (raised === undefined) {
-    return syntaxErrorOnly(expected) ? 'parsed, but XPST0003 was expected' : undefined;
+function disagreementReason(test: Qt3Test): string | undefined {
+  try {
+    parseXPath(test.expression);
+    return acceptsOnlySyntaxError(test) ? 'parsed, but XPST0003 was expected' : undefined;
+  } catch (error) {
+    if (!(error instanceof XPathException)) throw error;
+    const expected = expectedOutcomes(test);
+    if (expected.has(error.code) || expected.has('*')) return undefined;
+    return `${error.message}; expected ${[...expected].join(' or ')}`;
   }
-  if (expected.errors.has(raised.code) || expected.errors.has('*')) return undefined;
-  const accepted = [...(expected.value ? ['a value'] : []), ...expected.errors].join(' or ');
-  return `${raised.message}; expected ${accepted}`;
 }
 
 const { values } = parseArgs({ options: { 'test-sets': { type: 'string' }, all: { type: 'boolean' } } });
-const testSets = values['test-sets'] === undefined ? undefined : new Set(values['test-sets'].split(','));
-const tests = readQt3(await suiteRoot(), testSets).filter((test) => forXPath31(test));
-const failures = tests.flatMap((test) => {
-  const reason = disagreement(test);
+const testSets = values['test-sets']?.split(',');
+const tests = readQt3Tests(await suiteRoot('qt3'), (name) => testSets?.includes(name) ?? true).filter((test) =>
+  isForXPath31(test)
+);
+const disagreements = tests.flatMap((test) => {
+  const reason = disagreementReason(test);
   return reason === undefined ? [] : [{ test, reason }];
 });
-const shown = values.all === true ? failures : failures.slice(0, 50);
+const shown = values.all === true ? disagreements : disagreements.slice(0, MAX_SHOWN_DISAGREEMENTS);
 for (const { test, reason } of shown) {
-  console.log(`${test.testSet} ${test.name}\n  ${test.expression.replaceAll(/\s+/g, ' ').slice(0, 160)}\n  ${reason}`);
+  console.log(
+    `${test.testSet} ${test.name}\n  ${test.expression.replaceAll(/\s+/g, ' ').slice(0, EXPRESSION_LENGTH)}\n  ${reason}`
+  );
 }
-const syntaxErrors = tests.filter((test) => syntaxErrorOnly(expectedOutcomes(test.result))).length;
+const syntaxErrorCount = tests.filter((test) => acceptsOnlySyntaxError(test)).length;
 console.log(
-  `${tests.length - failures.length} of ${tests.length} XPath 3.1 test expressions parse as QT3 expects, ${syntaxErrors} of them syntax errors; ${failures.length} disagree`
+  `${tests.length - disagreements.length} of ${tests.length} XPath 3.1 test expressions parse as QT3 expects, ${syntaxErrorCount} of them syntax errors; ${disagreements.length} disagree`
 );
 // Any disagreement fails the run, so CI catches it.
-if (failures.length > 0) process.exitCode = 1;
+if (disagreements.length > 0) process.exitCode = 1;

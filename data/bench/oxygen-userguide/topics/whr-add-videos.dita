@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr-add-videos" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Add Video and Audio Objects in DITA WebHelp Output</title>
+  
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">Adding videos</indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">Adding audio objects</indexterm></indexterm>
+        
+        
+      </keywords>
+      <keywords class="- topic/keywords ">
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_ic4_cgk_54b">You can insert references to video and audio media resources (such as videos, audio clips, or
+      embedded HTML frames) in your DITA topics and then publish them to WebHelp output. The media
+      objects can be played directly in all HTML5-based outputs, including WebHelp systems.</p>
+    <p class="- topic/p " id="p_jc4_cgk_54b">To add media objects in the WebHelp output generated from DITA documents, follow the
+      procedures below.</p>
+    <section class="- topic/section " id="adding_videos_to_webhelp_generated_from_dita_maps">
+      <title class="- topic/title ">Adding Videos to DITA WebHelp Output</title>
+      <ol class="- topic/ol " id="ul_htk_g1y_cr">
+        <li class="- topic/li " id="li_kc4_cgk_54b" product="author editor authorEclipse editorEclipse">Edit the DITA topic and insert a
+          reference to the video through one of the following methods:<ul class="- topic/ul " id="ul_lc4_cgk_54b">
+            <li class="- topic/li " id="li_mc4_cgk_54b">Use the <xref class="- topic/xref " href="dita-adding-media.dita#dita-adding-media" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/InsertMedia16.png" placement="inline"/>Insert Media Object</uicontrol> toolbar
+                action</xref>.</li>
+            <li class="- topic/li " id="li_nc4_cgk_54b">Drag (or copy) the video file from your system explorer or the <xref class="- topic/xref " format="dita" href="using-the-project-view.dita#using-the-project-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol " product="author editor">Project</uicontrol> view</xref> and drop
+              (or paste) it into your document.</li>
+            <li class="- topic/li " id="li_oc4_cgk_54b">Manually add an <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">object</xmlelement> element, as in one of the following
+              examples:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_pc4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;object outputclass="video" type="video/mp4" data="MyVideo.mp4"/&gt;</codeblock>or,
+              instead of the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">data</xmlatt> attribute, you can specify the video using a
+              parameter like
+              this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qc4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;object outputclass="video"&gt;
+  &lt;param name="src" value="videos/MyVideo.mp4"/&gt;
+&lt;/object&gt;</codeblock></li>
+          </ul></li>
+        
+        <li class="- topic/li " id="li_uc4_cgk_54b">Apply a <b class="+ topic/ph hi-d/b ">DITA to WebHelp</b> transformation to obtain the output.</li>
+      </ol>
+      <p class="- topic/p " id="p_vc4_cgk_54b"><b class="+ topic/ph hi-d/b ">Result:</b> The transformation converts the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">object</xmlelement> element to
+        an HTML5 <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">video</xmlelement>
+        element.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_wc4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;video controls="controls"&gt;&lt;source type="video/mp4" src="MyVideo.mp4"&gt;&lt;/source&gt;
+&lt;/video&gt;</codeblock></p>
+    </section>
+    <section class="- topic/section " id="adding_audio_clips_to_webhelp_responsive_output">
+      <title class="- topic/title ">Adding Audio Clips to DITA WebHelp Output</title>
+      <ol class="- topic/ol " id="ol_xc4_cgk_54b">
+        <li class="- topic/li " id="li_yc4_cgk_54b" product="author editor authorEclipse editorEclipse">Edit the DITA topic and insert a
+          reference to the audio clip through one of the following methods:<ul class="- topic/ul " id="ul_zc4_cgk_54b">
+            <li class="- topic/li " id="li_ad4_cgk_54b">Use the <xref class="- topic/xref " href="dita-adding-media.dita#dita-adding-media" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/InsertMedia16.png" placement="inline"/>Insert Media Object</uicontrol> toolbar
+                action</xref>.</li>
+            <li class="- topic/li " id="li_bd4_cgk_54b">Drag (or copy) the audio file from your system explorer or the <xref class="- topic/xref " format="dita" href="using-the-project-view.dita#using-the-project-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol " product="author editor">Project</uicontrol> view</xref> and drop
+              (or paste) it into your document.</li>
+            <li class="- topic/li " id="li_cd4_cgk_54b">Manually add an <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">object</xmlelement> element, as in one of the following
+              examples:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_dd4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;object outputclass="audio" type="audio/mpeg" data="MyClip.mp3"/&gt;</codeblock>or,
+              instead of the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">data</xmlatt> attribute, you can specify the video using a
+              parameter like
+              this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ed4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;object outputclass="audio"&gt;
+  &lt;param name="src" value="audio/MyClip.mp3"/&gt;
+&lt;/object&gt;</codeblock></li>
+          </ul></li>
+        
+        <li class="- topic/li " id="li_id4_cgk_54b">Apply a <b class="+ topic/ph hi-d/b ">DITA to WebHelp</b> transformation to obtain the output.</li>
+      </ol>
+      <p class="- topic/p " id="p_jd4_cgk_54b"><b class="+ topic/ph hi-d/b ">Result:</b> The transformation converts the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">object</xmlelement> element to
+        an HTML5 <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">audio</xmlelement>
+        element.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_kd4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;audio controls="controls"&gt;&lt;source type="audio/mpeg" src="MyClip.mp3"&gt;&lt;/source&gt;
+&lt;/audio&gt;</codeblock></p>
+    </section>
+    <section class="- topic/section " id="adding_embedded_html_frames_such_as_youtube_video">
+      <title class="- topic/title ">Adding Embedded HTML Frames (such as YouTube videos) to DITA WebHelp Output</title>
+      <ol class="- topic/ol " id="ol_ld4_cgk_54b">
+        <li class="- topic/li " id="li_md4_cgk_54b">Edit the DITA topic and insert a reference to the embedded object <ph class="- topic/ph " product="author editor authorEclipse editorEclipse">by using the <xref class="- topic/xref " href="dita-adding-media.dita#dita-adding-media" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/InsertMedia16.png" placement="inline"/>Insert Media Object</uicontrol> toolbar
+              action</xref> or </ph>by manually adding an <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">object</xmlelement> element,
+          as in one of the following
+          examples:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_nd4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;object outputclass="iframe" data="https://www.youtube.com/embed/m_vv2s5Trn4"/&gt;</codeblock>or,
+          instead of the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">data</xmlatt> attribute, you can specify the object using a
+          parameter like
+          this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_od4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;object outputclass="iframe"&gt;
+  &lt;param name="src" value="http://www.youtube.com/embed/m_vv2s5Trn4"/&gt;
+&lt;/object&gt;</codeblock></li>
+        <li class="- topic/li " id="li_pd4_cgk_54b">If you want the video to be allowed to play in full screen mode once the document is
+          converted to XHTML output, also add an <codeph class="+ topic/ph pr-d/codeph ">allowfullscreen</codeph> parameter and set
+          its value to
+            <b class="+ topic/ph hi-d/b ">true</b>:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qd4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;object outputclass="iframe" data="https://www.youtube.com/embed/m_vv2s5Trn4"/&gt;
+  &lt;param name="allowfullscreen" value="true"/&gt;
+&lt;/object&gt;</codeblock><note class="- topic/note " id="note_rd4_cgk_54b" product="author editor authorEclipse editorEclipse" type="tip">If you copy the embed
+            code from the source and paste it into the <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Media</uicontrol> dialog
+            box (see the specific instructions: <xref class="- topic/xref " href="dita-adding-media.dita#dita-adding-media/copy-embed-code-tip" type="note"><?ditaot usertext?>here</xref>), the
+              <codeph class="+ topic/ph pr-d/codeph ">allowfullscreen</codeph> parameter will automatically be added and all you
+            have to do is set the value to <b class="+ topic/ph hi-d/b ">true</b>.</note></li>
+        <li class="- topic/li " id="li_sd4_cgk_54b">Apply a <b class="+ topic/ph hi-d/b ">DITA to WebHelp</b> transformation to obtain the output.</li>
+      </ol>
+      <p class="- topic/p " id="p_td4_cgk_54b"><b class="+ topic/ph hi-d/b ">Result:</b> The transformation converts the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">object</xmlelement> element to
+        an HTML5 <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">iframe</xmlelement>
+        element.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ud4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;iframe controls="controls" src="https://www.youtube.com/embed/m_vv2s5Trn4"&gt;
+&lt;/iframe&gt;</codeblock></p>
+    </section>
+    <section class="- topic/section " id="section_j5y_gx2_w5b" product="author editor authorEclipse editorEclipse">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_vd4_cgk_54b">For more information, see the following video demonstration:</p>
+      <p class="- topic/p " id="p_wd4_cgk_54b"><object class="- topic/object " data="https://www.youtube.com/embed/llX11gS4WaU" height="250" outputclass="iframe" width="450">
+          <param class="- topic/param " name="allowfullscreen" value="true"/>
+        </object></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links " product="author editor authorEclipse editorEclipse"><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr-media-resources.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Adding Graphics and Media Resources</linktext></link><link class="- topic/link " format="dita" href="add-favicon-webhelp.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Add a Favicon in WebHelp Systems</linktext></link><link class="- topic/link " format="dita" href="mathjax-webhelp2-x.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Add MathML Equations in WebHelp Output</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="dita-adding-media.dita#dita-adding-media" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Adding Video, Audio, and Embedded HTML Resources in DITA Topics</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

@@ -4,18 +4,14 @@
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
-  "exports": {
-    ".": "./src/index.ts"
-  },
   "scripts": {
     "clean:output": "rimraf .turbo .vitest coverage reports",
     "typecheck": "tsc --noEmit",
-    "conformance": "vitest run --passWithNoTests",
-    "qt3": "node src/qt3/cli.ts",
-    "differential": "node src/differential.ts",
     "lint": "oxlint",
-    "fuzz": "node src/fuzz.ts",
+    "conformance": "node src/cli.ts",
     "conformance:browser": "vitest run --config vitest.browser.config.ts",
+    "differential": "node src/cli.ts c14n catalog --report",
+    "fuzz": "node src/xmlts/fuzz.ts",
     "qt3:parse": "node src/qt3/parse-check.ts"
   },
   "dependencies": {
@@ -24,17 +20,19 @@
     "@exemplarjs/catalog": "catalog:",
     "@exemplarjs/dom": "catalog:",
     "@exemplarjs/encodings-cjk": "catalog:",
+    "@exemplarjs/test-common": "workspace:*",
     "@exemplarjs/validation": "catalog:",
+    "@exemplarjs/xdm": "catalog:",
     "@exemplarjs/xinclude": "catalog:",
     "@exemplarjs/xml": "catalog:",
     "@exemplarjs/xpath": "catalog:",
+    "@exemplarjs/xslt": "catalog:",
     "stax-xml": "catalog:"
   },
   "devDependencies": {
     "@exemplarjs/build-config": "workspace:*",
     "@fast-check/vitest": "catalog:",
     "@vitest/browser-playwright": "catalog:",
-    "fast-check": "catalog:",
     "playwright": "catalog:"
   }
 }

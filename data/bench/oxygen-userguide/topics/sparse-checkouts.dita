@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="sparse-checkouts" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Sparse Checkout</title><prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords "><indexterm class="- topic/indexterm ">SVN Client<indexterm class="- topic/indexterm ">Sparse checkouts</indexterm></indexterm></keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_l1j_dgk_54b">Sometimes you only need to check out certain parts of a directory tree. In this case, you can
+      check out the top directory (using the<xref class="- topic/xref " href="repos-menu.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Check
+          out</uicontrol> action from the <uicontrol class="+ topic/ph ui-d/uicontrol ">Repositories</uicontrol> view</xref>) and then
+      recursively update only the needed directories (using the <xref class="- topic/xref " format="dita" href="working-copy-menu.dita#working-copy-menu" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Update</uicontrol>
+        action from the <uicontrol class="+ topic/ph ui-d/uicontrol ">Working Copy</uicontrol> view</xref>). Each directory then has a
+      depth set to it, with four possible values:</p>
+    <ul class="- topic/ul " id="ul_m1j_dgk_54b">
+      <li class="- topic/li " id="li_n1j_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Recursive (infinity)</uicontrol> - Updates all descendant directories and files
+        recursively.</li>
+      <li class="- topic/li " id="li_o1j_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Immediate children (immediates)</uicontrol> - Updates the directory, including
+        direct child directories and files, but does not populate the child directories.</li>
+      <li class="- topic/li " id="li_p1j_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">File children only (files)</uicontrol> - Updates the directory, including only
+        child files without the child directories.</li>
+      <li class="- topic/li " id="li_q1j_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">This folder only (empty)</uicontrol> - Updates only the selected directory,
+        without updating any children.</li>
+    </ul>
+    <p class="- topic/p " id="p_r1j_dgk_54b">For some operations, you can use as depth the current depth registered on the directories
+      from the working copy (the value <uicontrol class="+ topic/ph ui-d/uicontrol ">Current depth</uicontrol>). This is the depth
+      value defined in a previous check out or update operation.</p>
+    <p class="- topic/p " id="p_s1j_dgk_54b">The sparse checked out directories are presented in the <xref class="- topic/xref " format="dita" href="working-copy-view.dita#working-copy-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Working
+          Copy</uicontrol> view</xref> with a marker corresponding to each depth value, in the top
+      left corner, as follows: </p>
+    <ul class="- topic/ul " id="ul_t1j_dgk_54b">
+      <li class="- topic/li " id="li_u1j_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/SVNDepthInfinity16.png" id="image_ikw_1np_5r" placement="inline"/>Recursive
+          (infinity)</uicontrol> - This is the default value and it is has no mark. The directory
+        has no limiting depth.</li>
+      <li class="- topic/li " id="li_v1j_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/SVNDepthImmediates16.png" id="image_npp_cnp_5r" placement="inline"/>Immediate
+          children (immediates)</uicontrol> - The directory is limited to direct child directories
+        (without contents) and files.</li>
+      <li class="- topic/li " id="li_w1j_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/SVNDepthFiles16.png" id="image_ckd_cnp_5r" placement="inline"/>File children
+          only (files)</uicontrol> - The directory is limited to direct child files only.</li>
+      <li class="- topic/li " id="li_x1j_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/SVNDepthEmpty16.png" id="image_emq_bnp_5r" placement="inline"/>This folder
+          only (empty)</uicontrol> - The directory has <i class="+ topic/ph hi-d/i ">empty</i> depth set.</li>
+    </ul>
+    <p class="- topic/p " id="p_y1j_dgk_54b">A depth set on a directory means that some operations process only items within the specified
+      depth range. For example, <uicontrol class="+ topic/ph ui-d/uicontrol ">Synchronize</uicontrol> on a working copy directory
+      reports the repository modified items within the depth set on the directory and those existing
+      in the working copy outside of this depth.</p>
+    <p class="- topic/p " id="p_z1j_dgk_54b">The depth information is also presented in the <uicontrol class="+ topic/ph ui-d/uicontrol ">SVN Information</uicontrol> dialog
+      box and in the tooltip displayed when hovering a directory in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Working
+        Copy</uicontrol> view.</p>
+  </body>
+  
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="svn-getting-started.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Getting Started</linktext></link><link class="- topic/link " format="dita" href="working-with-repositories.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working with Repositories</linktext></link></linkpool></related-links></topic>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Concept//EN?><?doctype-system concept.dtd?><concept xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic concept/concept " ditaarch:DITAArchVersion="1.3" domains="(topic concept) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="refactoring-plugin-extension" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">XML Refactoring Operations Plugin Extension</title>
+  <shortdesc class="- topic/shortdesc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> allows you to
+    specify one or more directories where the XML Refactoring operation resources are
+    loaded.</shortdesc>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Plugin extensions<indexterm class="- topic/indexterm ">Refactoring Operations</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Refactoring Operations plugin extension</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <conbody class="- topic/body  concept/conbody ">
+    <p class="- topic/p " id="p_jp2_dgk_54b">The <codeph class="+ topic/ph pr-d/codeph ">RefactoringOperationsProvider</codeph> extension can be used to specify the
+      location where custom XML Refactoring operation resources (XQuery Update script or XSLT
+      stylesheet and Operation Descriptor files) are stored. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will scan the
+      specified locations to load the custom operations when the XML Refactoring tool is opened, and
+      allows you to share your custom refactoring operations.</p>
+    <p class="- topic/p " id="p_kp2_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: XML Refactoring Operations Plugin
+      Extension</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_lp2_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE plugin PUBLIC "-//Oxygen Plugin" "../plugin.dtd"&gt;
+
+&lt;plugin
+ id="refactoring.operations"
+ name="Refactoring operations plugin"
+ description="Contains operation descriptors and related scripts"
+ version="1.0"&gt;
+ &lt;extension type="RefactoringOperationsProvider"&gt;
+  &lt;folder path="customDir/"/&gt;
+  &lt;folder path="customDir2"/&gt;
+ &lt;/extension&gt;
+&lt;/plugin&gt;</codeblock></p>
+  </conbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="pluginTypes.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Types of Plugin Extensions Available with the SDK</linktext></link><link class="- topic/link " format="dita" href="targeted-url-handler-plugin.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="previous" scope="local" type="concept"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Targeted URL Stream Handler Plugin Extension</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> can be used     when it is necessary to impose custom URL stream handlers for specific URLs. </desc></link><link class="- topic/link " format="dita" href="xslt-transformer-plugin-extension.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XSLT Transformer Plugin Extension</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> allows you to     add an external XSLT transformer <term class="- topic/term ">plugin</term>.</desc></link></linkpool></related-links></concept>

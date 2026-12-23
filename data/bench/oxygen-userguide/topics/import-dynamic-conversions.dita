@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="import-dynamic-conversions" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Import Content Dynamically</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Import data dynamically</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_l1z_cgk_54b">Along with the built-in support for various useful URL protocols (such as
+      HTTPS or SFTP), <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> also provides special support for a <i class="+ topic/ph hi-d/i ">convert</i>
+      protocol that can be used to chain predefined processors to dynamically import content from
+      various sources.</p>
+    <note class="- topic/note " type="important">Starting with version 26, the dynamic conversion protocol is disabled by
+      default. To enable it, you must set the
+        <codeph class="+ topic/ph pr-d/codeph ">com.oxygenxml.enable.convert.url.protocol</codeph>
+      <xref class="- topic/xref " href="511fc75d5104c2ec8e40a9b65ba337bda4a744e9.dita#set-parameters-for-application-launchers/setting-a-system-property" product="author developer editor"><?ditaot usertext?>system property</xref> to the value of
+        <codeph class="+ topic/ph pr-d/codeph ">true</codeph>.</note>
+    <p class="- topic/p " id="p_m1z_cgk_54b">A <i class="+ topic/ph hi-d/i ">dynamic conversion URL</i> chains various processors that can be applied, in
+      sequence, on a target resource and has the following general syntax:</p>
+    <p class="- topic/p " id="p_n1z_cgk_54b">
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_o1z_cgk_54b" outputclass="language-ini" xml:space="preserve">convert:/processor=xslt;ss=urn:processors:excel2d.xsl/processor=excel!/urn:files:my.xls</codeblock>
+    </p>
+    <p class="- topic/p " id="p_p1z_cgk_54b">The previous example first applies a processor (<codeph class="+ topic/ph pr-d/codeph ">excel</codeph>) on a target
+      identified by the identifier (<filepath class="+ topic/ph sw-d/filepath ">urn:files:sample.xls</filepath>) and converts the <tm class="- topic/tm " tmtype="tm">Excel</tm> resource to XML. The second applied processor (<codeph class="+ topic/ph pr-d/codeph ">xslt</codeph>)
+      applies an XSLT stylesheet identified using the identifier
+        (<filepath class="+ topic/ph sw-d/filepath ">urn:processors:excel2d.xsl</filepath>) over the resulting content from the first
+      applied processor. These identifiers are all mapped to real resources on disk via an <term class="- topic/term ">XML
+        catalog</term> that is configured in the application, as in the following
+      example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_q1z_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog"&gt;
+  &lt;rewriteURI uriStartString="urn:files:" rewritePrefix="./resources/"/&gt;
+  &lt;rewriteURI uriStartString="urn:processors:" rewritePrefix="./processors/"/&gt;
+&lt;/catalog&gt;</codeblock></p>
+    <p class="- topic/p " id="p_r1z_cgk_54b">The target resource part of the conversion URL must always follow the <codeph class="+ topic/ph pr-d/codeph ">!/</codeph>
+      pattern. It can be any of the following:<ul class="- topic/ul " id="ul_hbw_t3j_25">
+        <li class="- topic/li " id="li_s1z_cgk_54b">An absolute URL that points to a resource.</li>
+        <li class="- topic/li " id="li_t1z_cgk_54b">An identifier that will be resolved to an actual resource via the <xref class="- topic/xref " href="../glossary/xml-catalog.dita" keyref="glossentry_xml-catalog" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">XML Catalog</term></xref> support in the
+          application. In the example above, the <b class="+ topic/ph hi-d/b ">urn:files:sample.xls</b> target resource is
+          resolved via the <term class="- topic/term ">XML catalog</term>.</li>
+        <li class="- topic/li " id="li_u1z_cgk_54b">
+          <p class="- topic/p " id="p_v1z_cgk_54b">A relative location. This location can only be resolved to an actual resource URL when
+            the application has enough information about the location where the URL is
+            referenced.</p>
+          <p class="- topic/p " id="p_w1z_cgk_54b"><i class="+ topic/ph hi-d/i ">For example</i>, for a <xref class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA
+              map</term></xref> with a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement> such
+            as:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_x1z_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;topicref href="convert:/.../processor=excel!/resources/sample.xls"/&gt;</codeblock>the
+              <filepath class="+ topic/ph sw-d/filepath ">resources/sample.xls</filepath> path will be resolved relative to the
+              <term class="- topic/term ">DITA map</term> location.</p>
+        </li>
+      </ul></p>
+    <p class="- topic/p " id="p_y1z_cgk_54b">This type of URL can be opened in the application by using the <uicontrol class="+ topic/ph ui-d/uicontrol ">Open
+        URL</uicontrol> action from the <uicontrol class="+ topic/ph ui-d/uicontrol ">File</uicontrol> menu. It can also be referenced
+      from existing XML resources via <i class="+ topic/ph hi-d/i ">xi:include</i> or as a topic reference from a
+        <term class="- topic/term ">DITA map</term>.</p>
+    <p class="- topic/p " id="p_z1z_cgk_54b">A <i class="+ topic/ph hi-d/i ">GitHub</i> project that contains various dynamic conversion samples for producing DITA
+      content from various sources (and then publishing it) can be found here: <xref class="- topic/xref " format="html" href="https://github.com/oxygenxml/dita-glass" scope="external"/>.</p>
+    <section class="- topic/section " id="conversion_processors">
+      <title class="- topic/title ">Conversion Processors</title>
+      <p class="- topic/p " id="p_abz_cgk_54b">A set of predefined conversion processors is provided in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>. Each
+        processor has its own parameters that can be set to control the behavior of the conversion
+        process. All parameters that are resolved to resources are passed through the <term class="- topic/term ">XML
+          catalog</term> mapping.</p>
+      <p class="- topic/p " id="p_bbz_cgk_54b">The following predefined conversion processors are included:<ul class="- topic/ul " id="ul_r4y_5x2_mr">
+          <li class="- topic/li " id="li_cbz_cgk_54b"><b class="+ topic/ph hi-d/b "><codeph class="+ topic/ph pr-d/codeph ">xslt</codeph> Processor</b> - Converts an XML input using the Saxon EE XSLT
+            processor. The <codeph class="+ topic/ph pr-d/codeph ">ss</codeph> parameter indicates the stylesheet resource to be
+            loaded. All other specified parameters will be set as parameters to the XSLT
+            transformation.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_dbz_cgk_54b" outputclass="language-ini" xml:space="preserve">convert:/processor=xslt;ss=urn:processors:convert.xsl;p1=v1!/urn:files:sample.xml</codeblock></li>
+          <li class="- topic/li " id="li_ebz_cgk_54b"><b class="+ topic/ph hi-d/b "><codeph class="+ topic/ph pr-d/codeph ">xquery</codeph> Processor</b> - Converts an XML input using the Saxon EE
+            XQuery processor. The <codeph class="+ topic/ph pr-d/codeph ">ss</codeph> parameter indicates the XQuery script to be
+            loaded. All other specified parameters will be set as parameters to the XSLT
+            transformation.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_fbz_cgk_54b" outputclass="language-ini" xml:space="preserve">convert:/processor=xquery;ss=urn:processors:convert.xquery;p1=v1!/urn:files:sample.xml</codeblock></li>
+          <li class="- topic/li " id="li_gbz_cgk_54b"><b class="+ topic/ph hi-d/b "><codeph class="+ topic/ph pr-d/codeph ">excel</codeph> Processor</b> - Converts an <tm class="- topic/tm " tmtype="tm">Excel</tm> input
+            to an XML format that can later be converted by other piped processors. It has a single
+            parameter <codeph class="+ topic/ph pr-d/codeph ">sn</codeph>, which indicates the name of the sheet that needs to be
+            converted. If this parameter is missing, the XML will contain the combined content of
+            all sheets included in the <tm class="- topic/tm " tmtype="tm">Excel</tm> document.
+            <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_hbz_cgk_54b" outputclass="language-ini" xml:space="preserve">convert:/processor=excel;sn=test!/urn:files:sample.xls</codeblock></li>
+          <li class="- topic/li " id="li_ibz_cgk_54b"><b class="+ topic/ph hi-d/b "><codeph class="+ topic/ph pr-d/codeph ">java</codeph> Processor</b> - Converts an input to another format by
+            applying a specific Java method. The <codeph class="+ topic/ph pr-d/codeph ">jars</codeph> parameter is a
+            comma-separated list of <xref class="- topic/xref " href="../glossary/jar.dita" keyref="glossentry_jar" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse waCustom fusion fusion-cloud chemistry json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">JAR</term></xref> libraries,
+            or folders that libraries will be loaded from. The <codeph class="+ topic/ph pr-d/codeph ">ccn</codeph> parameter is the
+            fully qualified name of the conversion class that will be instantiated. The conversion
+            class needs to have a method with the following
+            signature:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jbz_cgk_54b" outputclass="language-java" xml:space="preserve">  public void convert(String systemID, String originalSourceSystemID,
+ InputStream is, OutputStream os, LinkedHashMap&lt;String, String&gt; properties)
+ throws IOException </codeblock><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_kbz_cgk_54b" outputclass="language-ini" xml:space="preserve">convert:/processor=java;jars=libs;ccn=test.JavaToXML!/
+urn:files:java/WSEditorBase.java</codeblock></li>
+          <li class="- topic/li " id="li_lbz_cgk_54b"><b class="+ topic/ph hi-d/b "><codeph class="+ topic/ph pr-d/codeph ">js</codeph> Processor</b> - Converts an input to another format by applying
+            a JavaScript method. The <codeph class="+ topic/ph pr-d/codeph ">js</codeph> parameter indicates the script that will be
+            used. The <codeph class="+ topic/ph pr-d/codeph ">fn</codeph> parameter is the name of the method that will be called
+            from the script. The method must take a string as an argument and return a string. If
+            any of the parameters are missing, an error is thrown and the conversion
+            stops.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_mbz_cgk_54b" outputclass="language-ini" xml:space="preserve">convert:/processor=js;js=urn:processors:md.js;fn=convertExternal!/urn:files:sample.md</codeblock></li>
+          <li class="- topic/li " id="li_nbz_cgk_54b"><b class="+ topic/ph hi-d/b "><codeph class="+ topic/ph pr-d/codeph ">json</codeph> Processor</b> - Converts a JSON input to XML. It has no
+            parameters.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_obz_cgk_54b" outputclass="language-ini" xml:space="preserve">convert:/processor=json!/urn:files:personal.json</codeblock></li>
+          <li class="- topic/li " id="li_pbz_cgk_54b"><b class="+ topic/ph hi-d/b "><codeph class="+ topic/ph pr-d/codeph ">xhtml</codeph> Processor</b> - Converts HTML content to well-formed XHTML.
+            It has no
+            parameters.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qbz_cgk_54b" outputclass="language-ini" xml:space="preserve">convert:/processor=xhtml!/urn:files:test.html</codeblock></li>
+          <li class="- topic/li " id="li_rbz_cgk_54b"><b class="+ topic/ph hi-d/b "><codeph class="+ topic/ph pr-d/codeph ">wrap</codeph> Processor</b> - Wraps content in a tag name making it
+            well-formed XML. The <codeph class="+ topic/ph pr-d/codeph ">rn</codeph> parameter indicates the name of the root tag to
+            use. By default, it is <codeph class="+ topic/ph pr-d/codeph ">wrapper</codeph>. The <codeph class="+ topic/ph pr-d/codeph ">encoding</codeph> parameter
+            specifies the encoding that should be used to read the content. By default, it is
+              <codeph class="+ topic/ph pr-d/codeph ">UTF8</codeph>. As an example, this processor can be used if you want to
+            process a comma-separated values file with an XSLT stylesheet to produce XML content.
+            The CSV file is first wrapped as well-formed XML, which is then processed with an
+              <codeph class="+ topic/ph pr-d/codeph ">xslt</codeph>
+            processor.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_sbz_cgk_54b" outputclass="language-ini" xml:space="preserve">convert:/processor=wrap!/urn:files:test.csv</codeblock></li>
+          <li class="- topic/li " id="li_tbz_cgk_54b"><b class="+ topic/ph hi-d/b "><codeph class="+ topic/ph pr-d/codeph ">cache</codeph> Processor</b> - Caches the converted content obtained from
+            the original document to a temporary file. The cache will be used on subsequent uses of
+            the same URL, thus increasing the speed for the application returning the converted
+            content. If the original URL points to the local disk, the cache will be automatically
+            invalidated when the original file content gets modified. Otherwise, if the original URL
+            points to a remote resource, the cache will need to be invalidated by reloading
+                (<uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Reload16.png" id="image_ckc_xr1_2nb" placement="inline"/>Reload
+              (F5)</uicontrol> from the toolbar) the URL content that is opened in the editor.
+            <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ubz_cgk_54b" outputclass="language-ini" xml:space="preserve">convert:/processor=cache/processor=xslt;…..!/urn:files:test.csv</codeblock></li>
+        </ul></p>
+    </section>
+    <section class="- topic/section " id="reverse_conversion_processors">
+      <title class="- topic/title ">Reverse Conversion Processors</title>
+      <p class="- topic/p " id="p_vbz_cgk_54b">All processors defined above can also be used for saving content back to the target
+        resource if they are defined in the URL as reverse processors. Reverse processors are
+        evaluated right to left. These reverse processors allow <i class="+ topic/ph hi-d/i ">round-tripping</i> content
+        to and from the target resource.</p>
+      <p class="- topic/p " id="p_wbz_cgk_54b">As an example, the following URL converts HTML to DITA when the URL is opened using the
+          <filepath class="+ topic/ph sw-d/filepath ">h2d.xsl</filepath> stylesheet and converts DITA to HTML when the content is
+        saved in the application using the <filepath class="+ topic/ph sw-d/filepath ">d2h.xsl</filepath> stylesheet.</p>
+      <p class="- topic/p " id="p_xbz_cgk_54b">
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ybz_cgk_54b" outputclass="language-ini" xml:space="preserve">convert:/processor=xslt;ss=h2d.xsl/rprocessor=xslt;ss=d2h.xsl!/urn:files:sample.html</codeblock>
+      </p>
+      <note class="- topic/note " id="note_zbz_cgk_54b" type="important">If you are publishing a <term class="- topic/term ">DITA map</term> that has such conversion
+        URL references inside, you need to edit the transformation scenario and set the value of the
+        parameter <i class="+ topic/ph hi-d/i ">fix.external.refs.com.oxygenxml</i> to <b class="+ topic/ph hi-d/b ">true</b>. This will instruct <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> to resolve such references during a special pre-processing stage.
+        Depending on the conversion, you may also require additional libraries to be added using the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Libaries</uicontrol> button in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Advanced</uicontrol> tab of the
+        transformation scenario.</note>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="import-introduction.dita" mapclass="- map/topicref bookmap/chapter " product="author authorEclipse developer developerEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Importing Data</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Information about how to import data from external sources into XML
+        documents</desc></link><link class="- topic/link " format="dita" href="import-html.dita" mapclass="- map/topicref " product="author authorEclipse developer developerEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Import from HTML Files</linktext></link></linkpool>
+    <linklist class="- topic/linklist "><title class="- topic/title ">Related Information:</title><link class="- topic/link " format="html" href="https://github.com/oxygenxml/dita-glass" scope="external"/></linklist>
+  </related-links>
+</topic>

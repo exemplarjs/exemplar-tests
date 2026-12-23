@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="license-server-events-endpoint" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Licensing Events in XML Format</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">License server<indexterm class="- topic/indexterm ">Licensing events in XML format</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_ev_intro_54b">The license server also reports individual licensing events at <codeph class="+ topic/ph pr-d/codeph ">http://hostName:port/oXygenLicenseServlet/license-events</codeph>. Each
+      event shows which user was granted, rejected, released, or timed out a license, when this
+      happened, and from which computer.</p>
+    <p class="- topic/p " id="p_ev_use_54b">Use this report to see who was denied a license and how often. For
+      example, it can help you determine whether a single user retried many times or whether several
+      different users were affected. The <xref class="- topic/xref " href="license-server-xml-report.dita#license-server-xml-report" type="topic"><?ditaot usertext?>XML report</xref> reports
+      only the total number of rejected requests, as a single counter.</p>
+    <note class="- topic/note " id="note_ev_scope_54b">The report does not include license rejections that happen because
+      the user was deactivated in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Users Management</uicontrol> page, or because the
+      user is missing from the <xref class="- topic/xref " href="allowed-users.dita#allowed-users" type="topic"><?ditaot usertext?>allowed users
+        list</xref>.</note>
+    <note class="- topic/note " id="note_ev_auth_54b">This report is protected in the same way as the other license server
+      management pages. You must use a user configured with the <codeph class="+ topic/ph pr-d/codeph ">admin</codeph> role, or with
+      the <codeph class="+ topic/ph pr-d/codeph ">manager</codeph> role if you configured one.</note>
+    <section class="- topic/section " id="parameters">
+      <title class="- topic/title ">Query Parameters</title>
+      <p class="- topic/p " id="p_ev_params_54b">All parameters are optional:</p>
+      <table class="- topic/table " colsep="1" frame="all" id="table_ev_params_54b" rowsep="1">
+        <title class="- topic/title ">Parameters of the Licensing Events Report</title>
+        <tgroup class="- topic/tgroup " cols="3">
+          <colspec class="- topic/colspec " colname="col1" colnum="1" colsep="1" colwidth="1.2*" rowsep="1"/>
+          <colspec class="- topic/colspec " colname="col2" colnum="2" colsep="1" colwidth="1.4*" rowsep="1"/>
+          <colspec class="- topic/colspec " colname="col3" colnum="3" colsep="1" colwidth="5*" rowsep="1"/>
+          <thead class="- topic/thead ">
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="1">Parameter</entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="1">Default Value</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="1">Description</entry>
+            </row>
+          </thead>
+          <tbody class="- topic/tbody ">
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2"><codeph class="+ topic/ph pr-d/codeph ">type</codeph></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2"><codeph class="+ topic/ph pr-d/codeph ">rejected</codeph></entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="2">The type of the events to report: <codeph class="+ topic/ph pr-d/codeph ">rejected</codeph>,
+                  <codeph class="+ topic/ph pr-d/codeph ">granted</codeph>, <codeph class="+ topic/ph pr-d/codeph ">released</codeph>, <codeph class="+ topic/ph pr-d/codeph ">timeout</codeph>, or
+                  <codeph class="+ topic/ph pr-d/codeph ">all</codeph>.</entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="3"><codeph class="+ topic/ph pr-d/codeph ">since</codeph></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3">The oldest recorded event</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="3">Reports only events recorded at or after this time.</entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="4"><codeph class="+ topic/ph pr-d/codeph ">until</codeph></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="4">None</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="4">Reports only events recorded before this time.</entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="5"><codeph class="+ topic/ph pr-d/codeph ">after</codeph></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="5">None</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="5">Reports only the events that follow the event with this identifier. Use it to
+                read the next page of a truncated report. It cannot be combined with
+                  <codeph class="+ topic/ph pr-d/codeph ">groupBy</codeph>.</entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="6"><codeph class="+ topic/ph pr-d/codeph ">groupBy</codeph></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="6"><codeph class="+ topic/ph pr-d/codeph ">none</codeph></entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="6">Set it to <codeph class="+ topic/ph pr-d/codeph ">user</codeph> to report one row per user instead of one row
+                per event.</entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="7"><codeph class="+ topic/ph pr-d/codeph ">limit</codeph></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="7"><codeph class="+ topic/ph pr-d/codeph ">1000</codeph></entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="7">The maximum number of rows to report. It must be at least <codeph class="+ topic/ph pr-d/codeph ">1</codeph>,
+                and values larger than <codeph class="+ topic/ph pr-d/codeph ">10000</codeph> are reduced to
+                <codeph class="+ topic/ph pr-d/codeph ">10000</codeph>.</entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+      <p class="- topic/p " id="p_ev_time_54b">The <codeph class="+ topic/ph pr-d/codeph ">since</codeph> and <codeph class="+ topic/ph pr-d/codeph ">until</codeph> parameters accept
+        either a number of milliseconds since the Unix epoch (<codeph class="+ topic/ph pr-d/codeph ">1755162723000</codeph>) or a
+        date in the ISO-8601 format (<codeph class="+ topic/ph pr-d/codeph ">2026-08-14T09:12:03Z</codeph>).</p>
+    </section>
+    <section class="- topic/section " id="events_report">
+      <title class="- topic/title ">Reported Events</title>
+      <p class="- topic/p " id="p_ev_sample_54b">For example, if the current moment is <b class="+ topic/ph hi-d/b ">14 August 2026, 09:00
+        UTC</b>, the following request reports users who were denied a license in the last day:
+          <codeph class="+ topic/ph pr-d/codeph ">/license-events?since=2026-08-13T09:00:00Z</codeph>:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ev_events_54b" outputclass="language-xml" xml:space="preserve">&lt;licenseEvents type="rejected" returned="2" hasMore="true"
+               oldest="2026-02-11T08:00:01Z" nextAfter="10230"&gt;
+  &lt;event id="10229" time="2026-08-14T09:12:03Z" type="rejected" user="jdoe"
+         hostname="jdoe-mbp" ip="10.1.2.3" mac="00:11:22:33:44:55"
+         sessionId="node01ab7x9k2m" usedLicenses="50"/&gt;
+  &lt;event id="10230" time="2026-08-14T09:12:04Z" type="rejected" user="asmith"
+         hostname="asmith-pc" ip="10.1.2.9" mac="00:11:22:33:44:66"
+         sessionId="node01qq2z8p4d" usedLicenses="50"/&gt;
+&lt;/licenseEvents&gt;</codeblock></p>
+      <p class="- topic/p " id="p_ev_root_54b">The <codeph class="+ topic/ph pr-d/codeph ">licenseEvents</codeph> element shows the query result:<ul class="- topic/ul " id="ul_ev_root_54b">
+          <li class="- topic/li " id="li_ev_returned_54b"><codeph class="+ topic/ph pr-d/codeph ">returned</codeph> - The number of reported rows.</li>
+          <li class="- topic/li " id="li_ev_hasmore_54b"><codeph class="+ topic/ph pr-d/codeph ">hasMore</codeph> - Whether more events match the query
+            than were reported. When the events are grouped by user, it reports whether more users
+            were left out.</li>
+          <li class="- topic/li " id="li_ev_next_54b"><codeph class="+ topic/ph pr-d/codeph ">nextAfter</codeph> - The value to pass as the
+              <codeph class="+ topic/ph pr-d/codeph ">after</codeph> parameter to read the next page. It is missing when no event was
+            reported.</li>
+          <li class="- topic/li " id="li_ev_oldest_54b"><codeph class="+ topic/ph pr-d/codeph ">oldest</codeph> - The moment of the oldest event of this
+            type that the license server still has. It is missing when it has none. This lets you
+            distinguish an interval in which nothing happened from an interval that is older than
+            the recorded history.</li>
+        </ul></p>
+      <p class="- topic/p " id="p_ev_attrs_54b">Each <codeph class="+ topic/ph pr-d/codeph ">event</codeph> element reports the identifier and moment
+        of the event, its type, the user name, the host name, the IP address, and the MAC address of
+        the computer where <uicontrol class="+ topic/ph ui-d/uicontrol ">Oxygen</uicontrol> runs, the identifier of the session, and
+        the number of licenses that were in use when the event was recorded. Attributes that the
+        license server does not know are omitted rather than left empty. For example, events recorded
+        by a license server older than version 29 have no <codeph class="+ topic/ph pr-d/codeph ">sessionId</codeph>.</p>
+      <p class="- topic/p " id="p_ev_user_54b">The <codeph class="+ topic/ph pr-d/codeph ">user</codeph> attribute is the only one that is always
+        present. When the client did not specify the user for whom it requested a license, the event
+        is reported for the user <codeph class="+ topic/ph pr-d/codeph ">(unknown-name)</codeph>, and the events of all such clients
+        are counted together. For events recorded by a license server older than version 29, it is
+        the word <codeph class="+ topic/ph pr-d/codeph ">user</codeph> followed by the internal identifier of the user, because the
+        name itself was not recorded at that time.</p>
+      <note class="- topic/note " id="note_ev_poll_54b" type="tip">The server never merges events, and each event has an
+        identifier larger than the identifiers of the events before it. To follow the events from a
+        monitoring script, store the <codeph class="+ topic/ph pr-d/codeph ">nextAfter</codeph> value of a report and pass it as the
+          <codeph class="+ topic/ph pr-d/codeph ">after</codeph> parameter of the next request. This way, each event is reported to
+        you exactly once.</note>
+    </section>
+    <section class="- topic/section " id="events_grouped_by_user">
+      <title class="- topic/title ">Events Grouped by User</title>
+      <p class="- topic/p " id="p_ev_group_54b">The <codeph class="+ topic/ph pr-d/codeph ">groupBy=user</codeph> parameter counts each user's events
+        instead of reporting them one by one, with the users who have the most events listed
+        first:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ev_groups_54b" outputclass="language-xml" xml:space="preserve">&lt;licenseEvents type="rejected" groupBy="user" returned="2" hasMore="false"
+               oldest="2026-02-11T08:00:01Z"&gt;
+  &lt;group user="jdoe" count="37"/&gt;
+  &lt;group user="asmith" count="4"/&gt;
+&lt;/licenseEvents&gt;</codeblock></p>
+      <p class="- topic/p " id="p_ev_group_use_54b">In the example above, a single user accounts for 37 of the 41
+        denials, so the license server was most likely short of licenses for one person who retried,
+        rather than for the whole team. The <codeph class="+ topic/ph pr-d/codeph ">type</codeph>, <codeph class="+ topic/ph pr-d/codeph ">since</codeph>, and
+          <codeph class="+ topic/ph pr-d/codeph ">until</codeph> parameters select the events before they are counted, and
+          <codeph class="+ topic/ph pr-d/codeph ">limit</codeph> caps the number of reported users.</p>
+    </section>
+    <section class="- topic/section " id="limitations">
+      <title class="- topic/title ">Limitations</title>
+      <p class="- topic/p " id="p_ev_limits_54b">
+        <ul class="- topic/ul " id="ul_ev_limits_54b">
+          <li class="- topic/li " id="li_ev_activated_54b">Events are reported only after a license key is activated on
+            the license server, and only the events of the currently active type of license key
+            are reported.</li>
+          <li class="- topic/li " id="li_ev_retention_54b">All recorded events are removed when the kind of the
+            activated license key changes.</li>
+          <li class="- topic/li " id="li_ev_retention_user_54b">On a license server that uses a named-user license key,
+            a user's events are also removed together with the user itself, that is when the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Oxygen</uicontrol> application reports that it did not use the license that
+            it was granted, or when the user is no longer allowed to request a license. A floating
+            license server never removes them.</li>
+        </ul>
+      </p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="license-server-management.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Managing License Servers</linktext></link><link class="- topic/link " format="dita" href="license-server-xml-report.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>License Server Report in XML Format</linktext></link><link class="- topic/link " format="dita" href="replace-floating-license.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Replacing or Removing a License Key in a License Server</linktext></link></linkpool></related-links></topic>

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="preferences-xml-catalog" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">XML Catalog Preferences</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Preferences<indexterm class="- topic/indexterm ">XML Catalog</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XML catalog preferences</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_xtp_bgk_54b">To configure options that pertain to <xref class="- topic/xref " href="../glossary/xml-catalog.dita" keyref="glossentry_xml-catalog" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">XML
+          Catalogs</term></xref>, <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and go to <menucascade class="+ topic/ph ui-d/menucascade ">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">XML</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">XML Catalog</uicontrol>
+      </menucascade>.</p>
+    <p class="- topic/p " id="p_ytp_bgk_54b">The following options are available:<dl class="- topic/dl " id="dl_ztp_bgk_54b">
+        <dlentry class="- topic/dlentry " id="xml_catalog_prefer">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Prefer</uicontrol></dt>
+          <dd class="- topic/dd ">Determines whether public identifiers specified in the catalog are used in favor of
+            system identifiers supplied in the document. Suppose you have an entity in your document
+            that has both a public identifier and a system identifier specified, and the
+            catalog only contains a mapping for the public identifier (for example, a matching
+            public catalog entry). You can choose between the following:<ul class="- topic/ul " id="ul_a5p_bgk_54b">
+              <li class="- topic/li " id="li_b5p_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">system</uicontrol> - If selected, the system identifier in the document
+                is used.</li>
+              <li class="- topic/li " id="li_c5p_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">public</uicontrol> - If selected, the URI supplied in the matching
+                public catalog entry is used. Generally, the purpose of catalogs is to override the
+                system identifiers in XML documents, so <uicontrol class="+ topic/ph ui-d/uicontrol ">public</uicontrol> should usually
+                be used for your catalogs.</li>
+            </ul><note class="- topic/note " id="note_d5p_bgk_54b">If the catalog contains a matching system catalog entry giving a mapping for
+              the system identifier, that mapping would have been used, the public identifier would
+              never have been considered, and this setting would be irrelevant.</note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_e5p_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Verbosity</uicontrol></dt>
+          <dd class="- topic/dd ">When using catalogs, it is sometimes useful to see what catalog files are parsed, if
+            they are valid, and what identifiers are resolved by the catalogs. This option selects
+            the detail level of such logging messages of the <term class="- topic/term ">XML catalog</term> resolver that
+            will be displayed in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Catalogs</uicontrol> table at the bottom of the
+            window. You can choose between the following:<ul class="- topic/ul " id="ul_f5p_bgk_54b">
+              <li class="- topic/li " id="li_g5p_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">None</uicontrol> - No message is displayed by the catalog resolver when
+                it tries to resolve a URI reference, a SYSTEM one or a PUBLIC one with the <term class="- topic/term ">XML
+                  catalogs</term> specified in this panel.</li>
+              <li class="- topic/li " id="li_h5p_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Unresolved entities</uicontrol> - Only the logging messages that track
+                the failed attempts to resolve references are displayed.</li>
+              <li class="- topic/li " id="li_i5p_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">All messages</uicontrol> - The messages of both failed attempts and
+                successful ones are displayed.</li>
+            </ul></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="xml_catalog_resolve_schema">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Resolve schema locations also through system mappings</uicontrol></dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_j5p_bgk_54b">If selected, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> analyzes both <i class="+ topic/ph hi-d/i ">uri</i> and <i class="+ topic/ph hi-d/i ">system</i>
+              mappings to resolve the location of schema.<note class="- topic/note " id="note_k5p_bgk_54b">This option is not applicable for DTD
+                schemas since the public and system catalog mappings are always
+              considered.</note></p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="xml_catalog_process_ns">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Process "schemaLocation" namespaces through URI mappings for XML
+              Schema</uicontrol></dt>
+          <dd class="- topic/dd ">If selected, the target namespace of the imported XML Schema is resolved through the
+              <i class="+ topic/ph hi-d/i ">uri</i> mappings. The namespace is taken into account only when the schema
+            specified in the <i class="+ topic/ph hi-d/i ">schemaLocation</i> attribute was not resolved successfully. If not
+            selected, the system IDs are used to resolve the schema location.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_l5p_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Use default catalog</uicontrol></dt>
+          <dd class="- topic/dd ">If this option is selected and <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> cannot resolve the catalog
+            mapping with any other means, the default global catalog (listed below this checkbox) is
+              used.<ph class="- topic/ph " product="author developer editor authorEclipse developerEclipse editorEclipse"> For
+              more information, see <xref class="- topic/xref " href="using-XML-Catalogs.dita#using-XML-Catalogs/catalog-order" type="section"><?ditaot gentext?>How Oxygen XML Editor Determines which Catalog to Use</xref>.</ph></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_m5p_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Catalogs</uicontrol> table</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_n5p_bgk_54b">You can use this table to add or manage global user-defined catalogs. The following
+              actions are available at the bottom of the table:</p>
+            <p class="- topic/p " id="p_o5p_bgk_54b">
+              <dl class="- topic/dl " id="dl_p5p_bgk_54b">
+                <dlentry class="- topic/dlentry " id="dlentry_q5p_bgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor">Add</uicontrol></dt>
+                  <dd class="- topic/dd ">Opens a dialog box that allows you to add a catalog to the list. <ph class="- topic/ph " product="author developer editor authorEclipse developerEclipse editorEclipse json">You can
+        specify the path by using the text field, its history drop-down, the <xref class="- topic/xref " href="editor-variables.dita#editor-variables" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/InsertEditorVariables16.png" placement="inline"/>Insert Editor
+          Variables</uicontrol></xref> button, or the browsing actions in the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/BrowseDrop.png" placement="inline"/>Browse</uicontrol> drop-down list.</ph></dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_r5p_bgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor">Edit</uicontrol></dt>
+                  <dd class="- topic/dd ">Opens a dialog box that allows you to edit an existing catalog. <ph class="- topic/ph " product="author developer editor authorEclipse developerEclipse editorEclipse json">You can
+        specify the path by using the text field, its history drop-down, the <xref class="- topic/xref " href="editor-variables.dita#editor-variables" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/InsertEditorVariables16.png" placement="inline"/>Insert Editor
+          Variables</uicontrol></xref> button, or the browsing actions in the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/BrowseDrop.png" placement="inline"/>Browse</uicontrol> drop-down list.</ph></dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_s5p_bgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor">Delete</uicontrol></dt>
+                  <dd class="- topic/dd ">Deletes the currently selected catalog from the list.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_t5p_bgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor">Up</uicontrol></dt>
+                  <dd class="- topic/dd ">Moves the selection to the previous resource.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_u5p_bgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor">Down</uicontrol></dt>
+                  <dd class="- topic/dd ">Moves the selection to the following resource.</dd>
+                </dlentry>
+              </dl>
+            </p>
+            <p class="- topic/p " id="p_v5p_bgk_54b" product="author developer editor authorEclipse developerEclipse editorEclipse">
+              <note class="- topic/note " id="note_w5p_bgk_54b">When you add, delete, or edit a catalog in this table, you
+                need to reopen the currently edited files that use the modified catalog or run <xref class="- topic/xref " format="dita" href="validation-actions-in-user-interface.dita#validation-actions-in-user-interface" type="topic"><?ditaot usertext?>a manual <uicontrol class="+ topic/ph ui-d/uicontrol ">Validate</uicontrol> action </xref> so that the
+                changes take full effect.</note>
+            </p>
+            <p class="- topic/p " id="p_x5p_bgk_54b">You can also add or configure catalogs at <term class="- topic/term ">framework</term> level from the <xref class="- topic/xref " href="document-type-catalogs-tab.dita#document-type-catalogs-tab" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Catalogs</uicontrol> tab</xref> in the <xref class="- topic/xref " href="the-document-type-dialog.dita#the-document-type-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document
+                  Type</uicontrol> configuration dialog box</xref>.</p>
+          </dd>
+        </dlentry>
+      </dl></p>
+  </body>
+  <related-links class="- topic/related-links " product="author developer editor authorEclipse developerEclipse editorEclipse"><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="preferences-xml.dita" mapclass="- map/topicref " product="author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XML Preferences</linktext></link><link class="- topic/link " format="dita" href="preferences-xml-parser.dita" mapclass="- map/topicref " product="author developer editor author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XML Parser Preferences</linktext></link></linkpool>
+    <link class="- topic/link " format="html" href="http://xerces.apache.org/xml-commons/components/resolver/resolver-article.html#ctrlresolver" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">Controlling the Catalog Resolver</linktext></link>
+    <link class="- topic/link " href="using-XML-Catalogs.dita#using-XML-Catalogs" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Working with XML Catalogs</linktext></link>
+  </related-links>
+</topic>

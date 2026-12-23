@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="marklogic-development" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">MarkLogic Development in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Databases<indexterm class="- topic/indexterm ">Connections<indexterm class="- topic/indexterm ">MarkLogic
+            development</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">MarkLogic for the developer</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_cpx_cgk_54b">The <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> support for MarkLogic includes features designed for developers,
+      such as debugging XQuery transformations, remote and collaborative debugging, XQuery editing
+      and validation, and an <xref class="- topic/xref " href="xquery-builder-view.dita#xquery-builder-view" type="topic"><?ditaot usertext?>XQuery
+        builder</xref> that helps to improve productivity.</p>
+    <section class="- topic/section " id="working_with_xquery_files">
+      <title class="- topic/title ">Working with XQuery Files</title>
+      <p class="- topic/p " id="p_dpx_cgk_54b">MarkLogic supports working with XQuery files to create queries over stored XML content. You
+        can open an XQuery file, configure a transformation scenario to match your MarkLogic
+        connection, write the XQuery, and then execute it.</p>
+      <p class="- topic/p " id="p_epx_cgk_54b">When editing XQuery modules stored on the MarkLogic server, the <xref class="- topic/xref " href="xquery-outline.dita#xquery-outline" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Outline</uicontrol> view</xref>
+        collects and displays all the functions from all imported modules. The <xref class="- topic/xref " href="../glossary/content-completion-assistant.dita" keyref="glossentry_content-completion-assistant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Content Completion
+          Assistant</term></xref> also presents all of these functions along with the latest
+        built-in XQuery functions in accordance with the server version. </p>
+      <p class="- topic/p " id="p_fpx_cgk_54b">When developing queries for MarkLogic, it is best to open the resources from the <xref class="- topic/xref " href="relational-database-explorer.dita#relational-database-explorer" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Data
+            Source Explorer</uicontrol> view</xref>. When you execute or debug XQuery files opened
+        from this view, imported modules can be resolved better by the MarkLogic server. Another
+        advantage is that validation is automatically performed on the MarkLogic server, including
+        any imported modules.</p>
+    </section>
+    <section class="- topic/section " id="xquery_debugging">
+      <title class="- topic/title ">XQuery Debugging</title>
+      <p class="- topic/p " id="p_gpx_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> allows you to use MarkLogic connections to debug real applications
+        that use XQuery (for example, web applications that trigger XQuery executions). By setting
+        the server in debug mode, you can intercept all the XQuery scripts that run on that server.
+          <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> connects to the MarkLogic server, shows you the running XQuery
+        scripts, and allows you to debug them. The remote debugging support also allows you to debug
+        collaboratively. Multiple users can participate in the same debugging session. You can start
+        a debugging session and another user can continue it, and vice versa.</p>
+    </section>
+    <section class="- topic/section " id="working_with_modules">
+      <title class="- topic/title ">Working with Modules</title>
+      <p class="- topic/p " id="p_hpx_cgk_54b">MarkLogic has a concept of two types of XQuery modules, <i class="+ topic/ph hi-d/i ">library</i> and
+          <i class="+ topic/ph hi-d/i ">main</i> modules. A <i class="+ topic/ph hi-d/i ">library</i> module is used to define functions.
+        Library modules cannot be evaluated directly. They are imported, either from other library
+        modules or from main modules. A <i class="+ topic/ph hi-d/i ">main</i> module is used as an entry point that can
+        be executed as an XQuery program. For more information on these types of modules, see <xref class="- topic/xref " format="html" href="https://docs.marklogic.com/guide/app-dev/import_modules#id_45509" scope="external"><?ditaot usertext?>XQuery Library Modules and Main Modules</xref>.</p>
+      <p class="- topic/p " id="p_ipx_cgk_54b">When working with <i class="+ topic/ph hi-d/i ">library</i> modules, you need to create a validation scenario
+        and associate it with the module. In the validation scenario you need to specify a main
+        module as the entry point for validation. The modules need to be deployed on a MarkLogic
+        server because <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will request the server to validate the modules.</p>
+      <p class="- topic/p " id="p_jpx_cgk_54b">To validate <i class="+ topic/ph hi-d/i ">library</i> modules stored on a MarkLogic server, follow these steps:<ol class="- topic/ol " id="ol_kpx_cgk_54b">
+          <li class="- topic/li " id="li_lpx_cgk_54b"><xref class="- topic/xref " href="how-to-marklogic.dita#how-to-marklogic" type="topic"><?ditaot usertext?>Configure a MarkLogic database
+              connection</xref>.</li>
+          <li class="- topic/li " id="li_mpx_cgk_54b">Expand the MarkLogic connection in the <xref class="- topic/xref " href="relational-database-explorer.dita#relational-database-explorer" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Data
+                Source Explorer</uicontrol> view</xref> and open the <i class="+ topic/ph hi-d/i ">library</i> modules.
+            The <i class="+ topic/ph hi-d/i ">main</i> module must also be opened from the <xref class="- topic/xref " href="relational-database-explorer.dita#relational-database-explorer" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Data Source Explorer</uicontrol> view</xref>.</li>
+          <li class="- topic/li " id="li_npx_cgk_54b">
+            <p class="- topic/p " id="p_opx_cgk_54b"><xref class="- topic/xref " href="create-validation-scenario.dita#create-validation-scenario" type="task"><?ditaot usertext?>Configure a
+                validation scenario</xref> for each <i class="+ topic/ph hi-d/i ">library</i> module. Specify the <i class="+ topic/ph hi-d/i ">main</i>
+              module in the <uicontrol class="+ topic/ph ui-d/uicontrol ">URL of the file to validate</uicontrol> field.</p>
+            <p class="- topic/p " id="p_ppx_cgk_54b"><b class="+ topic/ph hi-d/b ">Result:</b> Validation is done on the server that contains the <i class="+ topic/ph hi-d/i ">main</i> module.
+              The <i class="+ topic/ph hi-d/i ">main</i> module and all other <i class="+ topic/ph hi-d/i ">library</i> modules involved in the validation
+              must be saved. Otherwise, the server will validate what was saved on the server,
+              without the uncommitted changes. Also, the <xref class="- topic/xref " href="../glossary/content-completion-assistant.dita" keyref="glossentry_content-completion-assistant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Content Completion
+                  Assistant</term></xref> and the <xref class="- topic/xref " href="xquery-outline.dita#xquery-outline" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Outline</uicontrol> view</xref> should now present the functions from
+              all the modules.</p>
+          </li>
+        </ol></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="marklogic-connection.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse editor editorEclipse author authorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>MarkLogic Database Connections (Deprecated)</linktext></link><link class="- topic/link " format="dita" href="how-to-marklogic.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse editor editorEclipse author authorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Configuring a MarkLogic Database Connection</linktext></link><link class="- topic/link " format="dita" href="xquery-debugging-with-marklogic.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse editor editorEclipse author authorEclipse developer developerEclipse editor editorEclipse author authorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Debugging with MarkLogic</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="xquery-debugging-with-marklogic.dita#xquery-debugging-with-marklogic" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Debugging with MarkLogic</linktext></link>
+      <link class="- topic/link " href="how-to-marklogic.dita#how-to-marklogic" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Configuring a MarkLogic Database Connection</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

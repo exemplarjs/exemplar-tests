@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr-set-welcome-message" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Add a Welcome Message in the WebHelp Responsive Main Page</title>
+  <titlealts class="- topic/titlealts ">
+    <navtitle class="- topic/navtitle ">How to Add a Welcome Message</navtitle>
+  </titlealts>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">Adding welcome message</indexterm></indexterm>
+        
+      </keywords>
+      <keywords class="- topic/keywords ">
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_vxn_cgk_54b">The main page of the WebHelp Responsive output contains a set of <xref class="- topic/xref " href="whr_publishing_template_contents.dita#html_fragment_extension_points" type="topic"><?ditaot usertext?>empty
+        placeholders</xref> that can be used to display customized text fragments. These
+      placeholders are available to you through WebHelp Responsive transformation scenario
+      parameters. For example, the placeholder identified through the
+        <codeph class="+ topic/ph pr-d/codeph ">webhelp.fragment.welcome</codeph> parameter displays text content above the search
+      box in the main page.</p>
+    <section class="- topic/section " id="using_oxygen_xml_editorauthor">
+      <title class="- topic/title ">Using a Publishing Template</title>
+      <p class="- topic/p " id="p_wxn_cgk_54b">To add a customized welcome message in the main page of the WebHelp Responsive output using
+        an <xref class="- topic/xref " collection-type="sequence" href="whr-publishing-template-2.dita" keyref="wh-publishing-template" type="topic"><?ditaot usertext?><term class="- topic/term ">Oxygen Publishing Template</term></xref>,
+        follow this procedure:<ol class="- topic/ol " id="ol_xxn_cgk_54b">
+          <li class="- topic/li " id="li_yxn_cgk_54b">If you have not already created a Publishing Template, see <xref class="- topic/xref " href="ope-create-publishing-template.dita" type="topic"><?ditaot usertext?>How to Create a Publishing
+            Template</xref>.</li>
+          <li class="- topic/li " id="li_zxn_cgk_54b">Open the <xref class="- topic/xref " href="whr_publishing_template_contents.dita#template_descritpor_file" type="topic"><?ditaot usertext?>template
+              descriptor file</xref> associated with your publishing template and add the
+              <codeph class="+ topic/ph pr-d/codeph ">webhelp.fragment.welcome</codeph> parameter in the <term class="- topic/term ">parameters</term>
+            section with its value set to one of the following:<ul class="- topic/ul " id="ul_ayn_cgk_54b">
+              <li class="- topic/li " id="li_byn_cgk_54b">A small well-formed XHTML fragment (such as:
+                  <codeph class="+ topic/ph pr-d/codeph ">&lt;i&gt;Welcome to the User Guide&lt;/i&gt;</codeph>).</li>
+              <li class="- topic/li " id="li_cyn_cgk_54b">A path to a file that contains well-formed XHTML content.</li>
+            </ul><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_dyn_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+    ...
+    &lt;webhelp&gt;
+        ...                
+        &lt;parameters&gt;
+            &lt;parameter name="webhelp.fragment.welcome"
+                value="path/to/welcome.xhtml" type="filePath"/&gt;
+        &lt;/parameters&gt;
+    &lt;/webhelp&gt;</codeblock></li>
+          <li class="- topic/li " id="li_eyn_cgk_54b">Open the <term class="- topic/term ">DITA Map WebHelp Responsive</term> transformation scenario.</li>
+          <li class="- topic/li " id="li_fyn_cgk_54b">Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Choose Custom Publishing Template</uicontrol> link and select
+            your template.</li>
+          <li class="- topic/li " id="li_gyn_cgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to save the changes to the transformation
+            scenario.</li>
+          <li class="- topic/li " id="li_hyn_cgk_54b">Run the transformation scenario.</li>
+        </ol></p>
+      <p class="- topic/p " id="p_iyn_cgk_54b"><b class="+ topic/ph hi-d/b ">Result:</b> In the WebHelp output, your custom message will be displayed above the
+        search box in the main page.</p>
+    </section>
+    <section class="- topic/section " id="using_a_script_outside_of_oxygen_xml_editorauthor">
+      <title class="- topic/title ">Using a Transformation Scenario in Oxygen XML Editor/Author</title>
+      <note class="- topic/note " id="note_jyn_cgk_54b" product="author developer editor authorEclipse developerEclipse editorEclipse" type="important">Running WebHelp transformations from a script outside of <b class="+ topic/ph hi-d/b ">Oxygen XML
+        Editor/Author</b> requires an additional license and some additional setup:<ul class="- topic/ul " id="ul_fvk_bgk_54b">
+        <li class="- topic/li " id="li_gvk_bgk_54b">You must have a valid license for the <b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">Oxygen XML WebHelp Plugin</b> (<xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="html" href="https://www.oxygenxml.com/buy_webhelp.html" scope="external"/>).</li>
+        <li class="- topic/li " id="li_hvk_bgk_54b">The <b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">Oxygen XML WebHelp Plugin</b> must be installed and integrated.</li>
+      </ul></note>
+      <p class="- topic/p " id="p_kyn_cgk_54b">To add a customized welcome message in the main page of the WebHelp Responsive output using
+        a transformation scenario from within <b class="+ topic/ph hi-d/b ">Oxygen XML Editor/Author</b>, follow this procedure:<ol class="- topic/ol " id="ol_lyn_cgk_54b">
+          <li class="- topic/li " id="li_myn_cgk_54b">Edit the <term class="- topic/term ">DITA Map WebHelp Responsive</term> transformation scenario and choose a
+              <i class="+ topic/ph hi-d/i ">template</i>.</li>
+          <li class="- topic/li " id="li_nyn_cgk_54b">Open the <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab and set the
+              <codeph class="+ topic/ph pr-d/codeph ">webhelp.fragment.welcome</codeph> parameter with its value set to one of the following:<ul class="- topic/ul " id="ul_oyn_cgk_54b">
+              <li class="- topic/li " id="li_pyn_cgk_54b">A small well-formed XHTML fragment (such as: <codeph class="+ topic/ph pr-d/codeph ">&lt;i&gt;Welcome to the User
+                  Guide&lt;/i&gt;</codeph>).</li>
+              <li class="- topic/li " id="li_qyn_cgk_54b">A path to a file that contains well-formed XHTML content.</li>
+            </ul></li>
+          <li class="- topic/li " id="li_ryn_cgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to save the changes to the transformation
+            scenario.</li>
+          <li class="- topic/li " id="li_syn_cgk_54b">Run the transformation scenario.</li>
+        </ol></p>
+      <p class="- topic/p " id="p_tyn_cgk_54b"><b class="+ topic/ph hi-d/b ">Result:</b> In the WebHelp output, your custom message will be displayed above the
+        search box in the main page.</p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr_how_to_change_an_html_layout_page.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Change the Main Page Layout</linktext></link><link class="- topic/link " format="dita" href="whr-customize-menu.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Customize the Menu</linktext></link><link class="- topic/link " format="dita" href="whr-custom-footer.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Create a Custom Footer</linktext></link></linkpool>
+    <link class="- topic/link " href="wh-add-custom-html.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">How to Insert Custom HTML Content</linktext></link>
+  </related-links>
+</topic>

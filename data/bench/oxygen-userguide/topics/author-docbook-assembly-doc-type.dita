@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="author-docbook-assembly-doc-type" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">DocBook Assembly (5.1 and Later)</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Built-in frameworks<indexterm class="- topic/indexterm ">DocBook Assembly</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">DocBook Assembly</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_o2j_cgk_54b">The DocBook <i class="+ topic/ph hi-d/i ">Assembly</i> document type was introduced with DocBook 5.1 and it is used to
+      define the hierarchy and relationships for a collection of resources. It is especially helpful
+      for topic-oriented authoring scenarios since it assembles a set of resources (such as <xref class="- topic/xref " href="author-docbook-topic-doc-type.dita#author-docbook-topic-doc-type" type="topic"><?ditaot usertext?>DocBook 5.1
+          <i class="+ topic/ph hi-d/i ">topics</i></xref>) to form a hierarchical structure for a larger publication.</p>
+    <p class="- topic/p " id="p_p2j_cgk_54b">An <i class="+ topic/ph hi-d/i ">Assembly</i> document usually has four major parts:<ul class="- topic/ul " id="ul_q2j_cgk_54b">
+        <li class="- topic/li " id="li_r2j_cgk_54b"><b class="+ topic/ph hi-d/b ">Resources</b> - Identifies a collection of resources (such as topics). An
+            <i class="+ topic/ph hi-d/i ">Assembly</i> may identify one or more collections.</li>
+        <li class="- topic/li " id="li_s2j_cgk_54b"><b class="+ topic/ph hi-d/b ">Structure</b> - Identifies an artifact to be assembled. A document in this case is
+          the particular collection of resources (such as topics) that forms the documentation.
+          Within the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">structure</xmlelement> element, an <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">output</xmlelement> element can be
+          used to identify the type of output to be generated and <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">module</xmlelement> elements
+          can be used to identify the resources to be included. An <i class="+ topic/ph hi-d/i ">Assembly</i> may identify one
+          or more <i class="+ topic/ph hi-d/i ">structures</i>.</li>
+        <li class="- topic/li " id="li_t2j_cgk_54b"><b class="+ topic/ph hi-d/b ">Relationships</b> - Identifies relationships between resources. These relationships
+          may be manifested in any number of <i class="+ topic/ph hi-d/i ">structures</i> during assembly. An <i class="+ topic/ph hi-d/i ">Assembly</i>
+          may identify any number of relationships.</li>
+        <li class="- topic/li " id="li_u2j_cgk_54b"><b class="+ topic/ph hi-d/b ">Transformations</b> - Identifies transformations that can be applied during assembly.
+          An <i class="+ topic/ph hi-d/i ">Assembly</i> may identify any number of transformations.</li>
+      </ul></p>
+    <p class="- topic/p " id="p_v2j_cgk_54b">For detailed information about the DocBook <i class="+ topic/ph hi-d/i ">Assembly</i> document type,
+      see <xref class="- topic/xref " format="html" href="http://tdg.docbook.org/tdg/5.2/ch06.html" scope="external"><?ditaot usertext?>The
+        Definitive Guide - DocBook Assemblies</xref>.</p>
+    <section class="- topic/section " id="file_definition">
+      <title class="- topic/title ">File Definition</title>
+      <p class="- topic/p " id="p_w2j_cgk_54b">A file is considered to be an <i class="+ topic/ph hi-d/i ">Assembly</i> when the root name is
+          <codeph class="+ topic/ph pr-d/codeph ">assembly</codeph>.</p>
+    </section>
+    <section class="- topic/section " id="document_templates">
+      <title class="- topic/title ">Default Document Templates</title>
+      <p class="- topic/p " id="p_x2j_cgk_54b">A default <uicontrol class="+ topic/ph ui-d/uicontrol ">Assembly</uicontrol> document template is available when creating
+          <xref class="- topic/xref " href="new-dialog-sa.dita#new-dialog-sa" product="author developer editor" type="topic"><?ditaot usertext?>new
+          documents from templates</xref>
+        and it can be found in: <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Framework Templates</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">DocBook 5</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">DocBook 5.1</uicontrol>
+        </menucascade>.</p>
+      <p class="- topic/p " id="p_y2j_cgk_54b">The default template for DocBook Assembly documents is located in the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/frameworks/docbook/templates/Docbook5.1</filepath> folder. </p>
+    </section>
+    <section class="- topic/section " id="default_schema">
+      <title class="- topic/title ">Default Schema for Validation and Content Completion</title>
+      <p class="- topic/p " id="p_z2j_cgk_54b">The default schema that is used if one is not detected is
+          <filepath class="+ topic/ph sw-d/filepath ">docbookxi.rng</filepath> and it is stored in <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/frameworks/docbook/5.1/rng/</filepath>.</p>
+    </section>
+    <section class="- topic/section " id="transformation_scenarios">
+      <title class="- topic/title ">Transformation Scenarios</title>
+      <p class="- topic/p " id="p_afj_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes a built-in transformation scenario that can be applied on
+        an <i class="+ topic/ph hi-d/i ">Assembly</i> file to generate an <i class="+ topic/ph hi-d/i ">assembled</i> (merged) DocBook file. The scenario
+        is called <uicontrol class="+ topic/ph ui-d/uicontrol ">DocBook Assembly</uicontrol> and is found in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DocBook
+          5</uicontrol> section in the <xref class="- topic/xref " href="configure-transformation-dialog.dita#configure-transformation-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Configure Transformation Scenario(s)</uicontrol> dialog box</xref>.</p>
+    </section>
+    <section class="- topic/section " id="resources">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_bfj_cgk_54b">
+        <ul class="- topic/ul " id="ul_cfj_cgk_54b">
+          <li class="- topic/li " id="li_dfj_cgk_54b"><xref class="- topic/xref " format="html" href="http://tdg.docbook.org/tdg/5.2/ch06.html" scope="external"><?ditaot usertext?>The Definitive Guide - DocBook Assemblies</xref></li>
+          <li class="- topic/li " id="li_qfj_cgk_54b"><xref class="- topic/xref " format="html" href="http://docbook.org/specs/" scope="external"><?ditaot usertext?>DocBook Specifications</xref></li>
+          <li class="- topic/li " id="li_ffj_cgk_54b">Sample files: <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/samples/docbook/v5/assembly/</filepath></li>
+        </ul>
+      </p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="doc-type.dita" mapclass="- map/topicref bookmap/chapter " product="author developer editor authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Built-in Frameworks (Document Types)</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">The editing frameworks that are supported in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></desc></link><link class="- topic/link " format="dita" href="author-docbook5-doc-type.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DocBook 5 Document Type (Framework)</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">An enhanced (version 5) document type standard designed for a variety of
+          documents (particularly technical documentation)</desc></link><link class="- topic/link " format="dita" href="author-docbook-topic-doc-type.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DocBook Topic (5.1 and Later)</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">A document type standard used as a modular unit of DocBook
+          documentation</desc></link></linkpool></related-links></topic>

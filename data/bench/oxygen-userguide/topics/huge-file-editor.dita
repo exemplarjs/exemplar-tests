@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="huge-file-editor" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Optimize Loading for Huge Files</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Huge files</indexterm>
+        <indexterm class="- topic/indexterm ">Huge file editor</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_n55_bgk_54b">If you open a document that exceeds the limit configured in <xref class="- topic/xref " href="preferences-editor-open.dita#preferences-editor-open/performance-section" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Open</uicontrol> preferences</xref> (the default limit is 30 MB), a <xref class="- topic/xref " href="editing-large-documents.dita" type="topic"><?ditaot usertext?>dialog box will be displayed</xref> prompting you to
+      choose whether you want to optimize the loading of the document for large files or for huge
+      files. If you choose the <uicontrol class="+ topic/ph ui-d/uicontrol ">Optimize loading for huge files</uicontrol> option
+      (typically recommended for files larger than 300 MB), the file is split in multiple pages
+      (each approximately 1MB in size). Each page is individually loaded (and edited) in
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> mode by using a special horizontal slider located at the top of
+      the editing area.</p>
+    <p class="- topic/p " id="p_o55_bgk_54b">
+      <fig class="- topic/fig " id="fig_p55_bgk_54b">
+        <title class="- topic/title ">Huge File Editor Horizontal Slider</title>
+        <image class="- topic/image " href="../img/huge-file-editor-top-stripe.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_q55_bgk_54b">When opening a file in this special huge file editor, some editing features are disabled, including:<ul class="- topic/ul " id="ul_r55_bgk_54b">
+        <li class="- topic/li " id="li_s55_bgk_54b">For XML files, the UTF-8, UTF-16, ASCII, Windows-1252, and ISO 8859-1 encodings are
+          supported. No other encoding is supported.</li>
+        <li class="- topic/li " id="li_t55_bgk_54b">The file can only be opened in <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> editing mode.</li>
+        <li class="- topic/li " id="li_u55_bgk_54b">The automatic validation is disabled.</li>
+        <li class="- topic/li " id="li_v55_bgk_54b">The XPath filter is disabled in the <xref class="- topic/xref " href="find-replace-dialog.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Find/Replace</uicontrol> dialog box</xref>.</li>
+        <li class="- topic/li " id="li_w55_bgk_54b">The bidirectional Unicode support (right-to-left writing) is disabled.</li>
+        <li class="- topic/li " id="li_x55_bgk_54b">The <xref class="- topic/xref " href="preferences-editor-format.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Format
+              and indent the document on open</uicontrol> option</xref> is automatically deselected
+          for non-XML documents. For XML documents, the formatting uses less memory by ignoring the
+          options set in <xref class="- topic/xref " href="preferences-editor-format.dita" type="topic"><?ditaot usertext?>the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Format</uicontrol> preferences page</xref>.</li>
+        <li class="- topic/li " id="li_y55_bgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Outline</uicontrol> view is not supported.</li>
+        <li class="- topic/li " id="li_z55_bgk_54b">The file content is soft wrapped by default.</li>
+        <li class="- topic/li " id="li_av5_bgk_54b">The <xref class="- topic/xref " href="find-replace-dialog.dita#find-replace-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Find/Replace</uicontrol> dialog box</xref> only supports the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Find</uicontrol> action.</li>
+        <li class="- topic/li " id="li_bv5_bgk_54b">Saving changes is only possible if the <xref class="- topic/xref " href="preferences-editor-save.dita#preferences-editor-save/safe-save" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Safe
+              save</uicontrol> option</xref> (in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Save</uicontrol> preferences page)
+          is enabled.</li>
+        <li class="- topic/li " id="li_cv5_bgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">undo</uicontrol> operation is not available if you go to other pages and
+          come back to the modified page.</li>
+      </ul></p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="editing-large-documents.dita" mapclass="- map/topicref " product="author developer editor json author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Loading Large Documents</linktext></link><link class="- topic/link " format="dita" href="large-file-editor.dita" mapclass="- map/topicref " product="author developer editor json author developer editor json author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Optimize Loading for Large Files</linktext></link></linkpool>
+      <link class="- topic/link " href="large-file-editor.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Optimize Loading for Large Files</linktext></link>
+  </related-links>
+</topic>

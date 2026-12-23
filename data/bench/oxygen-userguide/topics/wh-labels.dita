@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="wh-labels" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Add Searchable Labels in WebHelp Output</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        
+        
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p ">It is possible to add <i class="+ topic/ph hi-d/i ">searchable labels</i> in WebHelp Responsive output that can be
+      clicked to search for topics with that exact same label. Labels are textual words attached to
+      a DITA topic that enables it to be easily found using the search function. These labels can
+      help you organize your topics, making it more accessible to retrieve topics for a specific
+      text. </p>
+    <section class="- topic/section " id="section_v3h_23v_fzb">
+      <title class="- topic/title ">Configure Oxygen Feedback as an External Search Engine</title>
+      <p class="- topic/p ">To enable <i class="+ topic/ph hi-d/i ">searchable labels</i>, you need to have a search engine that supports this
+        functionality. The <b class="+ topic/ph hi-d/b ">Oxygen Feedback</b> search engine implements <i class="+ topic/ph hi-d/i ">searchable labels</i>
+        and can be easily configured as a search engine for WebHelp. See <xref class="- topic/xref " href="whr-feedback-system.dita" type="topic"><?ditaot gentext?>Adding Oxygen Feedback to WebHelp Responsive Documentation</xref> for more details.<note class="- topic/note " id="note_p5z_p3v_fzb" type="attention">The default search engine that comes embedded in the WebHelp Responsive
+          output does not support searchable labels. It will simply perform a standard search using
+          the content within the label.</note></p>
+    </section>
+    <section class="- topic/section " id="section_as2_xjv_fzb">
+      <title class="- topic/title ">How to Add Searchable Labels in a DITA Topic</title>
+      <p class="- topic/p ">The generation of <i class="+ topic/ph hi-d/i ">searchable labels</i> in the WebHelp Responsive output is activated by
+        default. You need to insert the desired text (to be displayed in the label in the output) in
+        a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">keyword</xmlelement> element with an <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">outputclass</xmlatt> attribute
+        set to <b class="+ topic/ph hi-d/b ">label</b> within the prolog of each topic that you want to have that label
+        displayed in the output.<note class="- topic/note " id="note_jw3_kkv_fzb">You can right-click anywhere within the
+          topic in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode and select <menucascade class="+ topic/ph ui-d/menucascade ">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Label</uicontrol>
+          </menucascade> to quickly insert the needed structure in the prolog.</note></p>
+      <p class="- topic/p ">For example:
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_sqq_lkv_fzb" outputclass="language-xml" xml:space="preserve">&lt;prolog&gt;
+      &lt;metadata&gt;
+          &lt;keywords&gt;
+              &lt;keyword outputclass="label"&gt;Customization&lt;/keyword&gt;
+          &lt;/keywords&gt;
+      &lt;/metadata&gt;
+  &lt;/prolog&gt;</codeblock></p>
+      <p class="- topic/p ">This would add a label that contains the text "Customization" in the output for the
+        particular topic. If the user clicks that label, the search engine will search for all
+        topics that have this same label defined.</p>
+    </section>
+    <section class="- topic/section " id="section_bqg_wkv_fzb">
+      <title class="- topic/title ">Transformation Parameters for Generating Searchable Labels</title>
+      <p class="- topic/p ">You can have more control over how the labels are generated in the WebHelp Responsive
+        output by using the <b class="+ topic/ph hi-d/b ">webhelp.labels.generation.mode</b> transformation parameter. The
+        possible values for this parameter are: <ul class="- topic/ul " id="webhelp-responsive-plugin-additional-parameters_ul_mhm_w1h_bzb">
+          <li class="- topic/li " id="webhelp-responsive-plugin-additional-parameters_li_nhm_w1h_bzb"><b class="+ topic/ph hi-d/b ">keywords-label</b> - Generates labels for each defined
+              <codeph class="+ topic/ph pr-d/codeph ">&lt;keyword&gt;</codeph> element that has the <codeph class="+ topic/ph pr-d/codeph ">@outputclass</codeph>
+            attribute value set to <b class="+ topic/ph hi-d/b ">label</b>.</li>
+          <li class="- topic/li " id="webhelp-responsive-plugin-additional-parameters_li_okv_kbh_bzb"><b class="+ topic/ph hi-d/b ">keywords</b> -
+            Generates labels for each defined <codeph class="+ topic/ph pr-d/codeph ">&lt;keyword&gt;</codeph> element. If the topic
+            contains <codeph class="+ topic/ph pr-d/codeph ">&lt;keyword&gt;</codeph> elements with the <codeph class="+ topic/ph pr-d/codeph ">@outputclass</codeph>
+            attribute value set to <b class="+ topic/ph hi-d/b ">label</b>, then only these elements will have labels generated
+            for them in the output.</li>
+          <li class="- topic/li " id="webhelp-responsive-plugin-additional-parameters_li_zvf_4bh_bzb"><b class="+ topic/ph hi-d/b ">disable</b> -
+            Disables the generation of labels in the WebHelp Responsive output.</li>
+        </ul><note class="- topic/note " id="note_xd5_tlv_fzb">The default value for the
+            <b class="+ topic/ph hi-d/b ">webhelp.labels.generation.mode</b> transformation parameter is
+          <b class="+ topic/ph hi-d/b ">keywords-label</b>.</note></p>
+    </section>
+    <section class="- topic/section " id="section_epq_xmv_fzb">
+      <title class="- topic/title ">Searchable Labels in WebHelp Responsive Output</title>
+      <p class="- topic/p ">The WebHelp Responsive transformation will generate a component that renders the text value
+        of the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">keyword</xmlelement> element. When the user clicks that component, they
+        will be redirected to the search page with the search query populated for them and the
+        search engine will display all topics that have the same text value defined in the
+        prolog.</p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr_searching.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Searching the Output</linktext></link></linkpool></related-links></topic>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="packing-and-deploying-plugins-as-addons" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Packing and Deploying Plugins as Add-ons</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Oxygen SDK<indexterm class="- topic/indexterm ">Deploying plugins as add-ons</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Plugins<indexterm class="- topic/indexterm ">Deploying plugins as add-ons</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_ox2_dgk_54b">In <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, a <term class="- topic/term ">plugin</term> can be packed and deployed as an
+        <term class="- topic/term ">add-on</term> to provide additional functionality to the application.</p>
+    <section class="- topic/section " id="packing_a_plugin_or_framework_as_an_addon">
+      <title class="- topic/title ">Packing a Plugin as an Add-on</title>
+      <p class="- topic/p " id="p_px2_dgk_54b">This procedure is suitable for developers who want a better control over the <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">add-on</term></xref> package or those who want to
+        automate some of the steps:<ol class="- topic/ol " id="ol_qx2_dgk_54b">
+          <li class="- topic/li " id="li_rx2_dgk_54b">Pack the <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> as a ZIP file or
+            a <xref class="- topic/xref " href="../glossary/jar.dita" keyref="glossentry_jar" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse waCustom fusion fusion-cloud chemistry json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Java Archive</term></xref>. Note that you should
+            pack the entire root directory not just its contents.</li>
+          <li class="- topic/li " id="li_sx2_dgk_54b"><b class="+ topic/ph hi-d/b ">[Optional]</b> If you created a <term class="- topic/term ">Java Archive</term> at the previous
+        step, digitally sign the package. You will need a certificate signed by a trusted authority.
+        To sign the <term class="- topic/term ">JAR</term>, you can either use the <i class="+ topic/ph hi-d/i ">jarsigner</i> command-line tool
+        inside Oracle's Java Development Kit (<filepath class="+ topic/ph sw-d/filepath ">[JDK_DIR]/bin/jarsigner.exe</filepath>) or
+        if you are working with <xref class="- topic/xref " href="../glossary/ant.dita" keyref="glossentry_ant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Apache Ant</term></xref>, you
+        can use the <i class="+ topic/ph hi-d/i ">signjar</i> task (a front for the <i class="+ topic/ph hi-d/i ">jarsigner</i> command-line tool). The
+        benefit of having a signed add-on is that you can verify the integrity of the add-on issuer.
+        If you do not have such a certificate, you can generate one yourself using the
+          <i class="+ topic/ph hi-d/i ">keytool</i> command-line utility.<note class="- topic/note " id="note_ark_bgk_54b">This approach is recommended for tests since
+          anyone can create a self-signed certificate.</note></li>
+          <li class="- topic/li " id="li_tx2_dgk_54b">Create a descriptor file. You can use a template that <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        provides by going to <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">File</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol>
+        </menucascade> and selecting the <uicontrol class="+ topic/ph ui-d/uicontrol ">Oxygen add-ons update site</uicontrol> template.
+        The products the add-on is compatible with can be specified in the template. Once deployed,
+        this descriptor file is referenced as <i class="+ topic/ph hi-d/i ">update site</i>.</li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="d1045e62">
+      <title class="- topic/title ">Deploying an Add-on</title>
+      <p class="- topic/p " id="p_vx2_dgk_54b">To deploy an add-on, copy the <codeph class="+ topic/ph pr-d/codeph ">ZIP</codeph> or <xref class="- topic/xref " href="../glossary/jar.dita" keyref="glossentry_jar" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse waCustom fusion fusion-cloud chemistry json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Java Archive</term></xref> file and the descriptor file to an HTTP server. The
+        URL to this location serves as the <i class="+ topic/ph hi-d/i ">Update Site URL</i>.</p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="extend-oxygen-with-plugins.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Extending Oxygen XML Editor with Plugins</linktext></link><link class="- topic/link " format="dita" href="share-classloader-between-framework-and-plugin.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Share a Class Loader Between a Framework and Plugin</linktext></link><link class="- topic/link " format="dita" href="testing-plugins-extensions.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Testing Plugins and Java Extensions</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="packing-and-deploying-addons.dita" product="author editor" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Packing and Deploying Frameworks as Add-ons</linktext></link>
+      <link class="- topic/link " format="html" href="https://www.oxygenxml.com/oxygen_sdk/community.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">Oxygen XML Add-on Repositories</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

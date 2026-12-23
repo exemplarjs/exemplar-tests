@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp-contribute-css-from-plugin" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Contribute a Custom CSS to the Transformation from a DITA-OT Plugin</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_vhq_cgk_54b">This topic is intended for publishing architects/developers that need to deploy a customized
+      DITA-OT.</p>
+    <p class="- topic/p " id="p_whq_cgk_54b">Usually, the CSS styles can be passed to the transformation by referencing the CSS files
+      using the <codeph class="+ topic/ph pr-d/codeph ">args.css</codeph> parameter. However, there are cases where you want to add
+      some sort of "built-in" CSS that is applied in conjunction with the publishing template or CSS
+      files referenced in the transformation.</p>
+    <p class="- topic/p " id="p_xhq_cgk_54b">For this, you need to use the <b class="+ topic/ph hi-d/b ">com.oxygenxml.pdf.css.init</b> extension point and set the
+      value of the <b class="+ topic/ph hi-d/b ">extension.css</b> ANT property to the path of the custom CSS file:<ol class="- topic/ol " id="ol_nvw_mvm_cfb">
+        <li class="- topic/li " id="li_yhq_cgk_54b">In your <b class="+ topic/ph hi-d/b ">plugin.xml</b> file,
+          add:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_zhq_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;feature extension="com.oxygenxml.pdf.css.init" file="init.xml"/&gt;</codeblock></li>
+        <li class="- topic/li " id="li_a3q_cgk_54b">Create a file named <b class="+ topic/ph hi-d/b ">init.xml</b> with the following ANT
+            content:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_b3q_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;root&gt;
+  &lt;property name="extension.css" 
+            value="${dita.plugin.[com.my.plugin.id].dir}/css/my-custom.css"/&gt;
+  &lt;!-- add here more init stuff if needed --&gt;
+&lt;/root&gt;</codeblock><note class="- topic/note " id="note_c3q_cgk_54b">The
+            name of the root element does not matter. The content of this element will be copied in
+            an initialization template.</note><note class="- topic/note " id="note_d3q_cgk_54b" type="important">Make sure all file references
+            begin with the ANT variable that is expanded to the base directory of your
+            plugin.</note></li>
+      </ol></p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp-dita-ot-extensions.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA-OT Extension Points</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Information about expanding the functionality through DITA-OT
+        Extensions</desc></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="pdf-xslt-extensions-plugin.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">How to Use XSLT Extension Points for PDF Output from a DITA-OT Plugin</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">The examples in this section demonstrate how to use XSLT extension points from a <xref class="- topic/xref " format="html" href="http://www.dita-ot.org/dev/topics/custom-plugins.html" keyref="dot-custom-plugins" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css ope" scope="external"><?ditaot usertext?>DITA-OT plugin</xref>.</desc></link>
+    </linklist>
+  </related-links>
+</topic>

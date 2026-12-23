@@ -1,0 +1,1350 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-default-author-operations" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Built-in Author Mode Operations</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Author mode default operations</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_b21_dgk_54b">This topic lists the default operations for the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode.</p>
+    <section class="- topic/section " id="changeattributeoperation">
+      <title class="- topic/title ">ChangeAttributeOperation</title>
+      <p class="- topic/p " id="p_c21_dgk_54b">This operation allows you to add/modify/remove an attribute. You can use this operation in
+        your own custom <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode action to modify the value for a certain
+        attribute on a specific XML element. The arguments of the operation are:</p>
+      <p class="- topic/p " id="p_d21_dgk_54b">
+        <dl class="- topic/dl " id="dl_e21_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_f21_dgk_54b">
+            <dt class="- topic/dt ">name</dt>
+            <dd class="- topic/dd ">The attribute local name.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_g21_dgk_54b">
+            <dt class="- topic/dt ">namespace</dt>
+            <dd class="- topic/dd ">The attribute namespace.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_h21_dgk_54b">
+            <dt class="- topic/dt ">elementLocation</dt>
+            <dd class="- topic/dd ">The XPath location that identifies the element.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_i21_dgk_54b">
+            <dt class="- topic/dt ">value</dt>
+            <dd class="- topic/dd ">The new value for the attribute. If empty or null the attribute will be
+              removed.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_j21_dgk_54b">
+            <dt class="- topic/dt ">editAttribute</dt>
+            <dd class="- topic/dd ">If an in-place editor exists for this attribute, it will automatically activate the
+              in-place editor and start editing.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_k21_dgk_54b">
+            <dt class="- topic/dt ">removeIfEmpty</dt>
+            <dd class="- topic/dd ">The possible values are <codeph class="+ topic/ph pr-d/codeph ">true</codeph> and <codeph class="+ topic/ph pr-d/codeph ">false</codeph>. True means
+              that the attribute should be removed if an empty value is provided. The default
+              behavior is to remove it.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="changeattributesoperation">
+      <title class="- topic/title ">ChangeAttributesOperation</title>
+      <p class="- topic/p " id="p_l21_dgk_54b">This operation allows you to add/modify/remove multiple attributes. You can use this
+        operation in your own custom <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode action to modify the value
+        for one or more attributes for one or more XML elements. The arguments of the operation
+        are:</p>
+      <p class="- topic/p " id="p_m21_dgk_54b">
+        <dl class="- topic/dl " id="dl_n21_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_o21_dgk_54b">
+            <dt class="- topic/dt ">elementLocations</dt>
+            <dd class="- topic/dd ">The XPath location that identifies the elements whose attributes will be affected.
+              If not defined, the element at the cursor location will be used.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_p21_dgk_54b">
+            <dt class="- topic/dt ">attributeNames</dt>
+            <dd class="- topic/dd ">The names of the attributes to add, modify, or remove, separated by the new-line
+              character (<codeph class="+ topic/ph pr-d/codeph ">\n</codeph>). The values can be local names or Clark
+              notations.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_q21_dgk_54b">
+            <dt class="- topic/dt ">values</dt>
+            <dd class="- topic/dd ">The new attributes values, each on a new line, separated by the new-line character
+                (<codeph class="+ topic/ph pr-d/codeph ">\n</codeph>). An empty value will remove the attribute if
+                <codeph class="+ topic/ph pr-d/codeph ">removeIfEmpty</codeph> is set to <codeph class="+ topic/ph pr-d/codeph ">true</codeph>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_r21_dgk_54b">
+            <dt class="- topic/dt ">removeIfEmpty</dt>
+            <dd class="- topic/dd ">The possible values are <codeph class="+ topic/ph pr-d/codeph ">true</codeph> (default) and <codeph class="+ topic/ph pr-d/codeph ">false</codeph>.
+                <b class="+ topic/ph hi-d/b ">True</b> means that the attribute will be removed if an empty value is
+              provided.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="changepseudoclassesoperation">
+      <title class="- topic/title ">ChangePseudoClassesOperation</title>
+      <p class="- topic/p " id="p_s21_dgk_54b">Operation that sets a list of pseudo-class values to nodes identified by an XPath
+        expression. It can also remove a list of values from nodes identified by an XPath
+        expression. The operation accepts the following parameters:</p>
+      <p class="- topic/p " id="p_t21_dgk_54b">
+        <dl class="- topic/dl " id="dl_u21_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_v21_dgk_54b">
+            <dt class="- topic/dt ">setLocations</dt>
+            <dd class="- topic/dd ">An XPath expression indicating a list of nodes that will have the specified list of
+              pseudo-classes set. If it is not defined, then the element at the cursor
+              position will be used.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_w21_dgk_54b">
+            <dt class="- topic/dt ">setPseudoClassNames</dt>
+            <dd class="- topic/dd ">A space-separated list of pseudo-class names that will be set on the matched
+              nodes.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_x21_dgk_54b">
+            <dt class="- topic/dt ">removeLocations</dt>
+            <dd class="- topic/dd ">An XPath expression indicating a list of nodes that will have the specified list of
+              pseudo-classes removed. If it is not defined, then the element at the cursor
+              position will be used.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_y21_dgk_54b">
+            <dt class="- topic/dt ">removePseudoClassNames</dt>
+            <dd class="- topic/dd ">A space-separated list of pseudo-class names that will be removed from the matched
+              nodes.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_z21_dgk_54b">
+            <dt class="- topic/dt ">includeAllNodes</dt>
+            <dd class="- topic/dd ">The possible values are <codeph class="+ topic/ph pr-d/codeph ">yes</codeph> and <codeph class="+ topic/ph pr-d/codeph ">no</codeph>. If set to
+                <codeph class="+ topic/ph pr-d/codeph ">yes</codeph>, comments, CDATA, and text nodes are included when evaluating
+              XPath expressions. If set to <codeph class="+ topic/ph pr-d/codeph ">no</codeph>, they are ignored.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="deleteelementoperation">
+      <title class="- topic/title ">DeleteElementOperation</title>
+      <p class="- topic/p " id="p_af1_dgk_54b">Deletes the node indicated by the <codeph class="+ topic/ph pr-d/codeph ">elementLocation</codeph> parameter XPath
+        expression. If missing, the operation will delete the node at the cursor location.</p>
+    </section>
+    <section class="- topic/section " id="deleteelementsoperation">
+      <title class="- topic/title ">DeleteElementsOperation</title>
+      <p class="- topic/p " id="p_bf1_dgk_54b">Deletes the nodes indicated by the <codeph class="+ topic/ph pr-d/codeph ">elementLocations</codeph> parameter XPath
+        expression. If missing, the operation will delete the node at the cursor location.</p>
+    </section>
+    <section class="- topic/section " id="executecommandlineoperation">
+      <title class="- topic/title ">ExecuteCommandLineOperation</title>
+      <p class="- topic/p " id="p_cf1_dgk_54b">This operation allows you to start a process executing a given command line. It has the
+        following arguments:</p>
+      <p class="- topic/p " id="p_df1_dgk_54b">
+        <dl class="- topic/dl " id="dl_ef1_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_ff1_dgk_54b">
+            <dt class="- topic/dt ">name</dt>
+            <dd class="- topic/dd ">The name of the operation (or name of the console panel that corresponds to the
+              process run by an action built over this operation).</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_gf1_dgk_54b">
+            <dt class="- topic/dt ">workingDirectory</dt>
+            <dd class="- topic/dd ">The path to the directory where the command line is executed. The default value is
+                <codeph class="+ topic/ph pr-d/codeph ">"."</codeph> (current directory).</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_hf1_dgk_54b">
+            <dt class="- topic/dt ">cmdLine</dt>
+            <dd class="- topic/dd ">The command line to be executed (accepts <xref class="- topic/xref " format="dita" href="#dg-default-author-operations/editor_variables_in_author_mode_operations" type="section"><?ditaot usertext?>editor variables</xref>).</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_if1_dgk_54b">
+            <dt class="- topic/dt ">showConsole</dt>
+            <dd class="- topic/dd ">If set to <codeph class="+ topic/ph pr-d/codeph ">true</codeph>, the console panel will be displayed in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>. The default value is <codeph class="+ topic/ph pr-d/codeph ">false</codeph>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_kny_mwn_sqb">
+            <dt class="- topic/dt ">wait</dt>
+            <dd class="- topic/dd ">If set to <codeph class="+ topic/ph pr-d/codeph ">true</codeph>, the command line will wait for the operation to
+              finish. The default value is <codeph class="+ topic/ph pr-d/codeph ">false</codeph>.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="section_rfm_z5n_5tb">
+      <title class="- topic/title ">ExecuteCustomizableTransformationScenarioOperation</title>
+      <p class="- topic/p " id="p_iwx_zqw_5tb">Allows you to run a publishing transformation scenario configured at
+        framework level with a specified set of parameters.<note class="- topic/note " id="note_sfm_z5n_5tb" type="notice">This operation is not applicable to the <ph class="- topic/ph " keyref="authorComponent" product="author editor authorEclipse editorEclipse">Oxygen XML Author Component</ph> or the <ph class="- topic/ph " keyref="webappProduct" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud webhelp-responsive ope">Oxygen XML Web Author</ph>.</note></p>
+      <p class="- topic/p " id="p_jwx_zqw_5tb">It supports the following arguments:</p>
+      <p class="- topic/p " id="p_kwx_zqw_5tb">
+        <dl class="- topic/dl " id="dl_tfm_z5n_5tb">
+          <dlentry class="- topic/dlentry " id="dlentry_lwx_zqw_5tb">
+            <dt class="- topic/dt ">scenarioName</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_mwx_zqw_5tb">The name of the transformation scenario to execute.</p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_nwx_zqw_5tb">
+            <dt class="- topic/dt ">scenarioParameters</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_owx_zqw_5tb">Provided parameters for the transformation scenario. The
+                parameters are inserted as <codeph class="+ topic/ph pr-d/codeph ">name=value</codeph> pairs separated by line
+                breaks. The set parameters are taken into account for <b class="+ topic/ph hi-d/b ">XSLT</b>, <b class="+ topic/ph hi-d/b ">DITA</b>,
+                  <b class="+ topic/ph hi-d/b ">Chemistry</b>, and <b class="+ topic/ph hi-d/b ">ANT</b> transformation scenario types.</p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_pwx_zqw_5tb">
+            <dt class="- topic/dt ">markInProgressXPathLocation</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_qwx_zqw_5tb">XPath expression that identifies the element(s) on which a
+                specific <codeph class="+ topic/ph pr-d/codeph ">-oxy-transformation-in-progress</codeph> pseudo class is set before
+                transformation is started. The pseudo class is reset when the transformation ends or
+                is cancelled. If this XPath expression is not defined, the current node is used.</p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_rwx_zqw_5tb">
+            <dt class="- topic/dt ">markOthersInProgressXPathLocation</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_swx_zqw_5tb">XPath expression that identifies other elements on which a
+                specific <codeph class="+ topic/ph pr-d/codeph ">-oxy-transformation-in-progress-others</codeph> pseudo class is set
+                before the transformation is started. The pseudo class is reset when the
+                transformation ends.</p>
+            </dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="executemultipleactionsoperation">
+      <title class="- topic/title ">ExecuteMultipleActionsOperation</title>
+      <p class="- topic/p " id="p_jf1_dgk_54b">This operation allows the execution of a sequence of actions, defined as a list of action
+        IDs. The actions must be defined by the corresponding <term class="- topic/term ">framework</term>, or one of the
+        common actions for all <term class="- topic/term ">frameworks</term> supplied by <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.</p>
+      <p class="- topic/p " id="p_kf1_dgk_54b">
+        <dl class="- topic/dl " id="dl_lf1_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_mf1_dgk_54b">
+            <dt class="- topic/dt ">actionIDs</dt>
+            <dd class="- topic/dd ">The action IDs list that will be executed in sequence, the list must be a string
+              sequence containing the IDs separated by commas or new lines.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="executemultiplewebappcompatibleactionsoperation">
+      <title class="- topic/title ">ExecuteMultipleWebappCompatibleActionsOperation</title>
+      <p class="- topic/p " id="p_nf1_dgk_54b">An implementation of an operation that runs a sequence of <ph class="- topic/ph " keyref="webappProduct" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud webhelp-responsive ope">Oxygen XML Web Author</ph>-compatible actions, defined as a list of IDs.</p>
+    </section>
+    <section class="- topic/section " id="executetransformationscenariosoperation">
+      <title class="- topic/title ">ExecuteTransformationScenariosOperation</title>
+      <p class="- topic/p " id="p_of1_dgk_54b">This operation allows running one or more transformation scenarios defined in the current
+          <xref class="- topic/xref " href="../glossary/document-type-association.dita" keyref="glossentry_document_type_association" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">document type
+          association</term></xref>, in the project options, or in the global options. A use case
+        would be to add a toolbar button that triggers publishing to various output formats. The
+        argument of the operation is:</p>
+      <p class="- topic/p " id="p_pf1_dgk_54b">
+        <dl class="- topic/dl " id="dl_qf1_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_rf1_dgk_54b">
+            <dt class="- topic/dt ">scenarioNames</dt>
+            <dd class="- topic/dd ">The list of scenario names that will be executed, separated by new lines.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="section_drt_5ml_plb">
+      <title class="- topic/title ">ExecuteValidationScenariosOperation</title>
+      <p class="- topic/p " id="p_sf1_dgk_54b">This operation allows running one or more validation scenarios defined in the current <xref class="- topic/xref " href="../glossary/document-type-association.dita" keyref="glossentry_document_type_association" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">document type
+          association</term></xref>, in the project options, or in the global options. The single
+        argument for the operation is:</p>
+      <p class="- topic/p " id="p_tf1_dgk_54b">
+        <dl class="- topic/dl " id="dl_uf1_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_vf1_dgk_54b">
+            <dt class="- topic/dt ">scenarioNames</dt>
+            <dd class="- topic/dd ">The list of scenario names that will be executed, separated by new lines.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="insertequationoperation">
+      <title class="- topic/title ">InsertEquationOperation</title>
+      <p class="- topic/p " id="p_wf1_dgk_54b">Inserts a fragment containing a MathML equation at the cursor offset. The argument of this
+        operation is:</p>
+      <p class="- topic/p " id="p_xf1_dgk_54b">
+        <dl class="- topic/dl " id="dl_yf1_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_zf1_dgk_54b">
+            <dt class="- topic/dt ">fragment</dt>
+            <dd class="- topic/dd ">The XML fragment containing the MathML content that should be inserted.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="insertfragmentoperation">
+      <title class="- topic/title ">InsertFragmentOperation</title>
+      <p class="- topic/p " id="p_ag1_dgk_54b">Inserts an XML fragment at the current cursor position. The selection, if there is one,
+        remains unchanged. The fragment will be inserted in the current context of the cursor
+        position meaning that if the current XML document uses some namespace declarations then the
+        inserted fragment must use the same declarations. The namespace declarations of the inserted
+        fragment will be adapted to the existing namespace declarations of the XML document. For
+        more details about its list of parameters, see <xref class="- topic/xref " href="dg-author-op-InsertFragmentOperation-arguments.dita" type="topic"><?ditaot gentext?>Arguments of InsertFragmentOperation</xref>.</p>
+    </section>
+    <section class="- topic/section " id="insertorreplacefragmentoperation">
+      <title class="- topic/title ">InsertOrReplaceFragmentOperation</title>
+      <p class="- topic/p " id="p_bg1_dgk_54b">Similar to <xref class="- topic/xref " format="dita" href="#dg-default-author-operations/insertfragmentoperation" type="section"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">InsertFragmentOperation</b></xref>, except it removes the selected content before
+        inserting the fragment. Also, the <b class="+ topic/ph hi-d/b ">insertPosition</b> parameter has another possible
+        value: <b class="+ topic/ph hi-d/b ">Replace</b>. If this value is used, the operation deletes the node selected by the
+        XPath expression denoted by the <b class="+ topic/ph hi-d/b ">insertLocation</b> parameter. For more details about its
+        list of parameters, see <xref class="- topic/xref " href="dg-author-op-InsertFragmentOperation-arguments.dita" type="topic"><?ditaot gentext?>Arguments of InsertFragmentOperation</xref>.</p>
+    </section>
+    <section class="- topic/section " id="insertorreplacetextoperation">
+      <title class="- topic/title ">InsertOrReplaceTextOperation</title>
+      <p class="- topic/p " id="p_cg1_dgk_54b">Inserts a text at current position removing the selected content, if any. The argument of
+        this operation is:</p>
+      <p class="- topic/p " id="p_dg1_dgk_54b">
+        <dl class="- topic/dl " id="dl_eg1_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_fg1_dgk_54b">
+            <dt class="- topic/dt ">text</dt>
+            <dd class="- topic/dd ">The text section to insert.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="insertxincludeoperation">
+      <title class="- topic/title ">InsertXIncludeOperation</title>
+      <p class="- topic/p " id="p_gg1_dgk_54b">Insert an <codeph class="+ topic/ph pr-d/codeph ">XInclude</codeph> element at the cursor offset. Opens a dialog box that
+        allows you to browse and select content to be included in your document and automatically
+        generates the corresponding XInclude instruction.</p>
+    </section>
+    <section class="- topic/section " id="jsoperation">
+      <title class="- topic/title ">JSOperation</title>
+      <p class="- topic/p " id="p_hg1_dgk_54b">Allows you to call the Java API from custom JavaScript content. For some
+        sample <b class="+ topic/ph hi-d/b ">JSOperation</b> implementations, see <xref class="- topic/xref " format="html" href="https://github.com/oxygenxml/javascript-sample-operations" scope="external"/>.<note class="- topic/note " id="note_ig1_dgk_54b" type="notice">For the <ph class="- topic/ph " keyref="webappProduct" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud webhelp-responsive ope">Oxygen XML Web Author</ph>, this operation cannot be invoked using the JavaScript API.
+          However, it can be used when configuring an Action for Author mode using the <xref class="- topic/xref " href="the-action-dialog.dita#the-action-dialog/dlentry_db4_bgk_54b" type="dlentry"><?ditaot usertext?>Document Type
+            Configuration dialog box</xref>.</note></p>
+      <p class="- topic/p " id="p_jg1_dgk_54b">This operation accepts the following parameter:</p>
+      <p class="- topic/p " id="p_kg1_dgk_54b">
+        <dl class="- topic/dl " id="dl_lg1_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_mg1_dgk_54b">
+            <dt class="- topic/dt ">script</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_ng1_dgk_54b">The JavaScript content to execute. It must have a function called
+                  <codeph class="+ topic/ph pr-d/codeph ">doOperation()</codeph>, which can use the predefined
+                  <codeph class="+ topic/ph pr-d/codeph ">authorAccess</codeph> variable. The <codeph class="+ topic/ph pr-d/codeph ">authorAccess</codeph> variable
+                has access to the entire <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/AuthorAccess.html" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">ro.sync.ecss.extensions.api.AuthorAccess</i></xref> Java API.</p>
+              <p class="- topic/p " id="p_og1_dgk_54b">The following example is a script that retrieves the current value of the
+                  <b class="+ topic/ph hi-d/b ">type</b> attribute on the current element, allows the end-user to edit its new
+                value and sets the new value in the
+                  document:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_pg1_dgk_54b" outputclass="language-javascript" xml:space="preserve">function doOperation(){ 
+ //The current node is either entirely selected...
+ currentNode = authorAccess.getEditorAccess().getFullySelectedNode();
+ if(currentNode == null){
+ //or the cursor is placed in it
+ caretOffset = authorAccess.getEditorAccess().getCaretOffset(); 
+ currentNode = authorAccess.getDocumentController().getNodeAtOffset
+                          (caretOffset);
+ }
+ //Get current value of the @type attribute
+  currentTypeValue = "";
+  currentTypeValueAttr = currentNode.getAttribute("type");
+  if(currentTypeValueAttr != null){
+    currentTypeValue = currentTypeValueAttr.getValue();
+  }
+ //Ask user for new value for attribute.
+ newTypeValue = javax.swing.JOptionPane.showInputDialog
+                         ("Input @type value", currentTypeValue);
+ if(newTypeValue != null){
+   //Create and set the new attribute value for the @type attribute.
+   attrValue = new Packages.ro.sync.ecss.extensions.api.node.AttrValue
+                         (newTypeValue);
+   authorAccess.getDocumentController().setAttribute
+                         ("type", attrValue, currentNode);
+ }
+} </codeblock><note class="- topic/note " id="note_qg1_dgk_54b" type="tip">You can call functions defined inside a script
+                  called <filepath class="+ topic/ph sw-d/filepath ">commons.js</filepath> from your custom script content so that you
+                  can use that external script file as a library of functions. Note that this
+                    <filepath class="+ topic/ph sw-d/filepath ">commons.js</filepath> file must be placed in the root of the
+                    <term class="- topic/term ">framework</term> directory (for example, <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/frameworks/dita/commons.js</filepath>) because that is the only location
+                  where <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will look for it.</note></p>
+            </dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="movecaretoperation">
+      <title class="- topic/title ">MoveCaretOperation</title>
+      <p class="- topic/p " id="p_rg1_dgk_54b">Flexible operation for moving the cursor within a document and it is also capable of
+        performing a selection. The operation accepts the following arguments:</p>
+      <p class="- topic/p " id="p_sg1_dgk_54b">
+        <dl class="- topic/dl " id="dl_tg1_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_ug1_dgk_54b">
+            <dt class="- topic/dt ">xpathLocation</dt>
+            <dd class="- topic/dd ">An XPath expression that identifies the node relative to where the cursor will be
+              moved. If the expression identifies more than one node, only the first one will be
+              taken into account.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_vg1_dgk_54b">
+            <dt class="- topic/dt ">position</dt>
+            <dd class="- topic/dd ">The position relative to the node obtained from the XPath expression where the
+              cursor will be moved. When also choosing to perform a selection, you can use the
+              following possible values:<ul class="- topic/ul " id="ul_wg1_dgk_54b">
+                <li class="- topic/li " id="li_xg1_dgk_54b"><b class="+ topic/ph hi-d/b ">Before</b> - Places the cursor at the beginning of the
+                  selection.</li>
+                <li class="- topic/li " id="li_yg1_dgk_54b"><b class="+ topic/ph hi-d/b ">Inside, at the beginning</b> - Places the cursor at the beginning
+                  of the selection.</li>
+                <li class="- topic/li " id="li_zg1_dgk_54b"><b class="+ topic/ph hi-d/b ">After</b> - Places the cursor at the end of the selection.</li>
+                <li class="- topic/li " id="li_ah1_dgk_54b"><b class="+ topic/ph hi-d/b ">Inside, at the end</b> - Places the cursor at the end of the
+                  selection.</li>
+              </ul></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_bh1_dgk_54b">
+            <dt class="- topic/dt ">selection</dt>
+            <dd class="- topic/dd ">Specifies if the operation should select the element obtained from the XPath
+              expression, its content, or nothing at all. The possible values of the argument are:
+                <codeph class="+ topic/ph pr-d/codeph ">None</codeph>, <codeph class="+ topic/ph pr-d/codeph ">Element</codeph>, and <codeph class="+ topic/ph pr-d/codeph ">Content</codeph>.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="moveelementoperation">
+      <title class="- topic/title ">MoveElementOperation</title>
+      <p class="- topic/p " id="p_ch1_dgk_54b">Flexible operation for moving an XML element to another location from the same document.
+        XPath expressions are used to identify the source element and the target location. The
+        operation takes the following parameters:</p>
+      <p class="- topic/p " id="p_dh1_dgk_54b">
+        <dl class="- topic/dl " id="dl_eh1_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_fh1_dgk_54b">
+            <dt class="- topic/dt ">sourceLocation</dt>
+            <dd class="- topic/dd ">XPath expression that identifies the content to be moved.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_gh1_dgk_54b">
+            <dt class="- topic/dt ">deleteLocation</dt>
+            <dd class="- topic/dd ">XPath expression that identifies the node to be removed. This parameter is optional.
+              If missing, the <b class="+ topic/ph hi-d/b ">sourceLocation</b> parameter will also identify the node to be
+              deleted.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_hh1_dgk_54b">
+            <dt class="- topic/dt ">surroundFragment</dt>
+            <dd class="- topic/dd ">A string representation of an XML fragment. The moved node will be wrapped in this
+              string before moving it in the destination.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_ih1_dgk_54b">
+            <dt class="- topic/dt ">targetLocation</dt>
+            <dd class="- topic/dd ">XPath expression that identifies the location where the node must be moved to.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_jh1_dgk_54b">
+            <dt class="- topic/dt ">insertPosition</dt>
+            <dd class="- topic/dd ">Argument that indicates the insert position.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_kh1_dgk_54b">
+            <dt class="- topic/dt ">moveOnlySourceContentNodes</dt>
+            <dd class="- topic/dd ">When set to <codeph class="+ topic/ph pr-d/codeph ">true</codeph>, only the content of the source element is
+              moved.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_lh1_dgk_54b">
+            <dt class="- topic/dt ">processTrackedChangesForXpathLocations</dt>
+            <dd class="- topic/dd ">When nodes are located via an XPath expression and the nodes are deleted with <xref class="- topic/xref " href="../glossary/track-changes.dita" keyref="glossentry_track-changes" linking="none" product="author editor authorEclipse editorEclipse webauthor waCustom" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Change Tracking</term></xref> enabled, they
+              are considered as being present by default (thus, the <term class="- topic/term ">change tracking</term> is
+              ignored). If you set this argument to <codeph class="+ topic/ph pr-d/codeph ">true</codeph> and <term class="- topic/term ">change
+                tracking</term> is enabled, deleted nodes will be ignored when the XPath locations
+              are computed (thus, the <term class="- topic/term ">change tracking</term> is NOT ignored).</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_tzx_pdy_tqb">
+            <dt class="- topic/dt ">alwaysPreserveTrackedChangesInMovedContent</dt>
+            <dd class="- topic/dd ">When set to <codeph class="+ topic/ph pr-d/codeph ">true</codeph>, tracked changes are included when a copied
+              fragment is inserted in a document, regardless of the current state of the
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Track Changes</uicontrol> feature.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="openinsystemappoperation">
+      <title class="- topic/title ">OpenInSystemAppOperation</title>
+      <p class="- topic/p " id="p_mh1_dgk_54b">Opens a resource in the system application that is associated with the resource in the
+        operating system. The arguments of this operation are:</p>
+      <p class="- topic/p " id="p_nh1_dgk_54b">
+        <dl class="- topic/dl " id="dl_oh1_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_ph1_dgk_54b">
+            <dt class="- topic/dt ">resourcePath</dt>
+            <dd class="- topic/dd ">An XPath expression that, when executed, returns the path of the resource to be
+              opened. <xref class="- topic/xref " href="editor-variables.dita#editor-variables" type="topic"><?ditaot usertext?>Editor variables</xref>
+              are expanded in the value of this parameter, before the expression is executed.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_qh1_dgk_54b">
+            <dt class="- topic/dt ">isUnparsedEntity</dt>
+            <dd class="- topic/dd ">Possible values are <codeph class="+ topic/ph pr-d/codeph ">true</codeph> or <codeph class="+ topic/ph pr-d/codeph ">false</codeph>. If the value is
+                <codeph class="+ topic/ph pr-d/codeph ">true</codeph>, the value of the <b class="+ topic/ph hi-d/b ">resourcePath</b> argument is treated as
+              the name of an unparsed entity.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="reloadcontentoperation">
+      <title class="- topic/title ">ReloadContentOperation</title>
+      <p class="- topic/p " id="p_rh1_dgk_54b">Reloads the content of the editor by re-reading the information from the URL used to open
+        it. It accepts the following argument:</p>
+      <p class="- topic/p " id="p_sh1_dgk_54b">
+        <dl class="- topic/dl " id="dl_th1_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_uh1_dgk_54b">
+            <dt class="- topic/dt ">markAsNotModified</dt>
+            <dd class="- topic/dd ">The possible values are <codeph class="+ topic/ph pr-d/codeph ">true</codeph> and <codeph class="+ topic/ph pr-d/codeph ">false</codeph>. After
+              reloading the editor, the content may appear as modified and in some cases where the
+              content is already present on the file server, you would not want the user to save it
+              again. You can set this flag to <codeph class="+ topic/ph pr-d/codeph ">true</codeph> to prevent the editor from
+              showing the content as modified.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="removepseudoclassoperation">
+      <title class="- topic/title ">RemovePseudoClassOperation</title>
+      <p class="- topic/p " id="p_vh1_dgk_54b">An operation that removes a pseudo-class from an element. Accepts the following
+        parameters:</p>
+      <p class="- topic/p " id="p_wh1_dgk_54b">
+        <dl class="- topic/dl " id="dl_xh1_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_yh1_dgk_54b">
+            <dt class="- topic/dt ">name</dt>
+            <dd class="- topic/dd ">Name of the pseudo-class to be removed.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_zh1_dgk_54b">
+            <dt class="- topic/dt ">includeAllNodes</dt>
+            <dd class="- topic/dd ">The possible values are <codeph class="+ topic/ph pr-d/codeph ">yes</codeph> and <codeph class="+ topic/ph pr-d/codeph ">no</codeph>. If set to
+                <codeph class="+ topic/ph pr-d/codeph ">yes</codeph>, comments, CDATA, and text nodes are included when evaluating
+              XPath expressions. If set to <codeph class="+ topic/ph pr-d/codeph ">no</codeph>, they are ignored.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_a31_dgk_54b">
+            <dt class="- topic/dt ">elementLocation</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_b31_dgk_54b">The XPath location that identifies the element. If it is not defined, then the
+                element at the cursor position is used. It can also identify multiple elements, in
+                which case the pseudo class will be removed from all of them.</p>
+              <p class="- topic/p " id="p_c31_dgk_54b"><b class="+ topic/ph hi-d/b ">Example:</b></p>
+              <p class="- topic/p " id="p_d31_dgk_54b">Suppose that there is a pseudo-class called <codeph class="+ topic/ph pr-d/codeph ">myClass</codeph> on the element
+                  <codeph class="+ topic/ph pr-d/codeph ">paragraph</codeph> and there are CSS styles matching the pseudo-class.
+                <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_e31_dgk_54b" outputclass="language-css" xml:space="preserve">paragraph:myClass{
+  font-size:2em;
+  color:red;
+}
+paragraph{
+  color:blue;
+}</codeblock></p>
+              <p class="- topic/p " id="p_f31_dgk_54b">In the previous example, by removing the pseudo-class, the layout of the
+                  <codeph class="+ topic/ph pr-d/codeph ">paragraph</codeph> is rebuilt by matching the other rules (in this case,
+                the foreground color of the <codeph class="+ topic/ph pr-d/codeph ">paragraph</codeph> element will become blue.</p>
+            </dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="renameelementoperation">
+      <title class="- topic/title ">RenameElementOperation</title>
+      <p class="- topic/p " id="p_g31_dgk_54b">This operation allows you to rename all occurrences of the elements identified by an XPath
+        expression. The operation requires two parameters:</p>
+      <p class="- topic/p " id="p_h31_dgk_54b">
+        <dl class="- topic/dl " id="dl_i31_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_j31_dgk_54b">
+            <dt class="- topic/dt ">elementName</dt>
+            <dd class="- topic/dd ">The new element name.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_k31_dgk_54b">
+            <dt class="- topic/dt ">elementLocation</dt>
+            <dd class="- topic/dd ">The XPath expression that identifies the element occurrences to be renamed. If this
+              parameter is missing, the operation renames the element at current cursor
+              position.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="section_opp_zss_3jb">
+      <title class="- topic/title ">ReplaceElementContentOperation</title>
+      <p class="- topic/p " id="p_l31_dgk_54b">An operation that replaces the content of the element at the cursor location (or fully
+        selected element). The operation accepts the following parameters:</p>
+      <p class="- topic/p " id="p_m31_dgk_54b">
+        <dl class="- topic/dl " id="dl_n31_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_o31_dgk_54b">
+            <dt class="- topic/dt ">fragment</dt>
+            <dd class="- topic/dd ">Specifies the fragment that will be inserted as the element content.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_p31_dgk_54b">
+            <dt class="- topic/dt ">elementLocation</dt>
+            <dd class="- topic/dd ">An XPath expression that identifies the element. If it is not defined, then the
+              element at the cursor position is used.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="setpseudoclassoperation">
+      <title class="- topic/title ">SetPseudoClassOperation</title>
+      <p class="- topic/p " id="p_q31_dgk_54b">An operation that sets a pseudo-class to an element. The operation accepts the following
+        parameters:</p>
+      <p class="- topic/p " id="p_r31_dgk_54b">
+        <dl class="- topic/dl " id="dl_s31_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_t31_dgk_54b">
+            <dt class="- topic/dt ">elementLocation</dt>
+            <dd class="- topic/dd ">An XPath expression that identifies the element that will have the pseudo-class set.
+              If it is not defined, then the element at the cursor position is used.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_u31_dgk_54b">
+            <dt class="- topic/dt ">name</dt>
+            <dd class="- topic/dd ">The pseudo-class local name.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_v31_dgk_54b">
+            <dt class="- topic/dt ">includeAllNodes</dt>
+            <dd class="- topic/dd ">The possible values are <codeph class="+ topic/ph pr-d/codeph ">yes</codeph> and <codeph class="+ topic/ph pr-d/codeph ">no</codeph>. If set to
+                <codeph class="+ topic/ph pr-d/codeph ">yes</codeph>, comments, CDATA, and text nodes are included when evaluating
+              XPath expressions. If set to <codeph class="+ topic/ph pr-d/codeph ">no</codeph>, they are ignored.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="showelementdocumentationoperation">
+      <title class="- topic/title ">ShowElementDocumentationOperation</title>
+      <p class="- topic/p " id="p_w31_dgk_54b">Opens the associated specification HTML page for the current element. The operation accepts
+        as parameter a URL pattern that points to the HTML page containing the documentation.</p>
+    </section>
+    <section class="- topic/section " id="section_fch_xvn_5tb">
+      <title class="- topic/title ">StopCurrentTransformationScenarioOperation</title>
+      <p class="- topic/p " id="p_fk5_tqw_5tb">Allows you to stop the transformation scenario that is currently
+          running.<note class="- topic/note " id="note_gch_xvn_5tb" type="notice">This operation is not applicable to the
+            <ph class="- topic/ph " keyref="authorComponent" product="author editor authorEclipse editorEclipse">Oxygen XML Author Component</ph> or the <ph class="- topic/ph " keyref="webappProduct" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud webhelp-responsive ope">Oxygen XML Web Author</ph>.</note></p>
+    </section>
+    <section class="- topic/section " id="surroundwithfragmentoperation">
+      <title class="- topic/title ">SurroundWithFragmentOperation</title>
+      <p class="- topic/p " id="p_x31_dgk_54b">Surrounds the selected content with a text fragment. Since the fragment can have multiple
+        nodes, the surrounded content will be always placed in the first leaf element. If there is
+        no selection, the operation will simply insert the fragment at the cursor position. For more
+        details about the list of parameters go to: <xref class="- topic/xref " href="dg-author-op-SurroundWithFragmentOperation-arguments.dita" type="topic"><?ditaot gentext?>Arguments of SurroundWithFragmentOperation</xref>.</p>
+    </section>
+    <section class="- topic/section " id="surroundwithtextoperation">
+      <title class="- topic/title ">SurroundWithTextOperation</title>
+      <p class="- topic/p " id="p_y31_dgk_54b">This operation has two arguments (two text values) that will be inserted before and after
+        the selected content. If there is no selected content, the two sections will be inserted at
+        the cursor position. The arguments of the operation are:</p>
+      <p class="- topic/p " id="p_z31_dgk_54b">
+        <dl class="- topic/dl " id="dl_aj1_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_bj1_dgk_54b">
+            <dt class="- topic/dt ">header</dt>
+            <dd class="- topic/dd ">The text that is placed before the selection.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_cj1_dgk_54b">
+            <dt class="- topic/dt ">footer</dt>
+            <dd class="- topic/dd ">The text that is placed after the selection.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="togglepseudoclassoperation">
+      <title class="- topic/title ">TogglePseudoClassOperation</title>
+      <p class="- topic/p " id="p_dj1_dgk_54b">An implementation of an operation to toggle on/off the pseudo-class of an element. Accepts
+        the following parameters:</p>
+      <p class="- topic/p " id="p_ej1_dgk_54b">
+        <dl class="- topic/dl " id="dl_fj1_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_gj1_dgk_54b">
+            <dt class="- topic/dt ">name</dt>
+            <dd class="- topic/dd ">Name of the pseudo-class to be toggled on/off.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_hj1_dgk_54b">
+            <dt class="- topic/dt ">includeAllNodes</dt>
+            <dd class="- topic/dd ">The possible values are <codeph class="+ topic/ph pr-d/codeph ">yes</codeph> and <codeph class="+ topic/ph pr-d/codeph ">no</codeph>. If set to
+                <codeph class="+ topic/ph pr-d/codeph ">yes</codeph>, comments, CDATA, and text nodes are included when evaluating
+              XPath expressions. If set to <codeph class="+ topic/ph pr-d/codeph ">no</codeph>, they are ignored.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_ij1_dgk_54b">
+            <dt class="- topic/dt ">elementLocation</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_jj1_dgk_54b">The XPath location that identifies one or more elements that will have the pseudo
+                class toggled. If it is not defined, then the element at the cursor position is
+                used.</p>
+              <p class="- topic/p " id="p_kj1_dgk_54b"><b class="+ topic/ph hi-d/b ">Example:</b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_lj1_dgk_54b" outputclass="language-css" xml:space="preserve">paragraph:myClass{
+  color:red;
+}
+paragraph{
+  color:blue;
+}</codeblock></p>
+              <p class="- topic/p " id="p_mj1_dgk_54b">By default, the paragraph content is rendered in blue. Suppose that you have a
+                  <codeph class="+ topic/ph pr-d/codeph ">TogglePseudoClassOperation</codeph> configured for the
+                  <codeph class="+ topic/ph pr-d/codeph ">myClass</codeph> pseudo-class. Invoking it the first time will set the
+                  <codeph class="+ topic/ph pr-d/codeph ">myClass</codeph> pseudo-class and the paragraph will be rendered in red.
+                Invoking the operation again, will remove the pseudo-class and the visible result
+                will be a blue rendered <codeph class="+ topic/ph pr-d/codeph ">paragraph</codeph> element.</p>
+            </dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="togglesurroundwithelementoperation">
+      <title class="- topic/title ">ToggleSurroundWithElementOperation</title>
+      <p class="- topic/p " id="p_nj1_dgk_54b">This operation allows wrapping and unwrapping content in a specific wrapper element that
+        can have certain attributes specified on it. It is useful to implement toggle actions such
+        as highlighting text as bold, italic, or underline. The operation supports processing
+        multiple selection intervals, such as multiple cells within a table column selection. The
+        arguments of the operation are:</p>
+      <p class="- topic/p " id="p_oj1_dgk_54b">
+        <dl class="- topic/dl " id="dl_pj1_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_qj1_dgk_54b">
+            <dt class="- topic/dt ">element</dt>
+            <dd class="- topic/dd ">The element to wrap or unwrap content.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_rj1_dgk_54b">
+            <dt class="- topic/dt ">schemaAware</dt>
+            <dd class="- topic/dd "><ph class="- topic/ph ">This argument applies only on the surround with element
+        operation and controls whether or not the insertion is valid, based upon the schema. If the
+        insertion is not valid, then wrapping action will be broken up into smaller intervals until
+        the wrapping action is valid. For example, if you try to wrap a <i class="+ topic/ph hi-d/i ">paragraph</i> element
+        with a <i class="+ topic/ph hi-d/i ">bold</i> element, it would not be valid, so the operation will wrap the text
+        inside the paragraph instead, since it would be valid at that position.</ph></dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="section_us4_jml_r4b">
+      <title class="- topic/title ">ToggleCommentOperation</title>
+      <p class="- topic/p " id="p_sj1_dgk_54b">This operation allows for commenting or un-commenting the selected content. It does not
+        have any arguments. If the selection is text, the operation wraps the selection in a
+        comment. If the selection is a comment, the operation removes the comment.</p>
+    </section>
+    <section class="- topic/section " id="unwraptagsoperation">
+      <title class="- topic/title ">UnwrapTagsOperation</title>
+      <p class="- topic/p " id="p_tj1_dgk_54b">This operation allows removing the element tags either from the current element or for an
+        element identified with an XPath location. The argument of the operation is:</p>
+      <p class="- topic/p " id="p_uj1_dgk_54b">
+        <dl class="- topic/dl " id="dl_vj1_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_wj1_dgk_54b">
+            <dt class="- topic/dt ">unwrapElementLocation</dt>
+            <dd class="- topic/dd ">An XPath expression that identifies the element to unwrap. If it is not defined, the
+              element at the cursor position is unwrapped.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="xqueryupdateoperation">
+      <title class="- topic/title ">XQueryUpdateOperation</title>
+      <p class="- topic/p " id="p_xj1_dgk_54b">Allows you to execute an XQuery Update script directly over content in
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode.<note class="- topic/note " id="note_yj1_dgk_54b" type="notice">This operation is not applicable to
+          the <ph class="- topic/ph " keyref="authorComponent" product="author editor authorEclipse editorEclipse">Oxygen XML Author Component</ph> or the <ph class="- topic/ph " keyref="webappProduct" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud webhelp-responsive ope">Oxygen XML Web Author</ph>.</note></p>
+      <p class="- topic/p " id="p_zj1_dgk_54b">It supports the following arguments:</p>
+      <p class="- topic/p " id="p_ak1_dgk_54b">
+        <dl class="- topic/dl " id="dl_bk1_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_ck1_dgk_54b">
+            <dt class="- topic/dt ">script</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_dk1_dgk_54b">The XQuery Update script to be executed. The value can either be an XQuery script
+                or a URL that points to the XQuery Update script. You can use the <xref class="- topic/xref " href="editor-variables.dita#editor-variables/edvar-framework" type="li"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">${framework}</i></xref> or <xref class="- topic/xref " href="editor-variables.dita#editor-variables/edVar-frameworkDir" type="li"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">${frameworkDir}</i></xref> editor variables to refer the scripts from the
+                  <term class="- topic/term ">framework</term> directory.</p>
+              <p class="- topic/p " id="p_ek1_dgk_54b">The script will be executed in the context of the node at the cursor position. If
+                the script declares the following variable, it will also receive the selected nodes
+                (assuming that entire nodes are
+                selected):<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_fk1_dgk_54b" outputclass="language-ini" xml:space="preserve">declare variable $oxyxq:selection external;</codeblock></p>
+              <p class="- topic/p " id="p_gk1_dgk_54b">In the <xref class="- topic/xref " format="dita" href="#dg-default-author-operations/example1" type="p"><?ditaot usertext?>example
+                  below</xref>, you can see how this argument is used.</p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_hk1_dgk_54b">
+            <dt class="- topic/dt ">externalParams</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_ik1_dgk_54b">A string that can assign multiple key-value pairs separated by a comma or a new
+                line character.</p>
+              <p class="- topic/p " id="p_jk1_dgk_54b">For example, if an XQuery script declares two external parameters like
+                this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_kk1_dgk_54b" outputclass="language-xml" xml:space="preserve">declare variable $param1 external;
+declare variable $param2 external;</codeblock></p>
+              <p class="- topic/p " id="p_lk1_dgk_54b">You can pass custom values for each parameter by setting the <b class="+ topic/ph hi-d/b ">externalParams</b>
+                to <codeph class="+ topic/ph pr-d/codeph ">param1=value1,param2=value2</codeph>.</p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_mk1_dgk_54b">
+            <dt class="- topic/dt ">expandXincludeReferences</dt>
+            <dd class="- topic/dd ">Makes all <i class="+ topic/ph hi-d/i ">Xinclude</i> elements transparent to the XQuery transformer. When the
+                <i class="+ topic/ph hi-d/i ">Xinclude</i> references are transparent, the <b class="+ topic/ph hi-d/b ">XQueryUpdateOperation</b> can use
+              the referenced elements for further processing in the current document, but it cannot
+              change their values in the original document. The default value is
+                <codeph class="+ topic/ph pr-d/codeph ">false</codeph>, which means the <i class="+ topic/ph hi-d/i ">Xinclude</i> elements are not
+              transparent.</dd>
+          </dlentry>
+        </dl>
+      </p>
+      <p class="- topic/p " id="example1">An example of an <term class="- topic/term ">XQuery Update Script</term> that converts paragraphs
+        to list
+        items:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_nk1_dgk_54b" outputclass="language-ini" xml:space="preserve">declare namespace oxyxq = "http://www.oxygenxml.com/ns/xqu";
+(: This variable will be linked to the selected nodes assuming that there are 
+actually fully selected nodes. For example this selection will return null: 
+&lt;p&gt;{SEL_START}text{SEL_END} in para&lt;/p&gt;
+but this will give two "p" elements:
+{SEL_END}&lt;p&gt;text&lt;/p&gt;&lt;p&gt;text2&lt;/p&gt;{SEL_END}
+
+If a multiple selection exists it will also be processed and forwarded.
+ Again, only fully selected nodes will be passed.
+:)
+declare variable $oxyxq:selection external;
+
+(: We will process either the selection or the context node :)
+let $toProcess := if (empty($oxyxq:selection)) then
+    (.)
+else
+    ($oxyxq:selection)
+
+return if (not(empty($toProcess))) then
+        (
+        (: Create the list :)
+        let $ul :=
+        &lt;ul&gt;
+            {
+                for $sel in $toProcess
+                return
+                    &lt;li&gt;{$sel}&lt;/li&gt;
+            }
+        &lt;/ul&gt;
+        
+        return
+            (
+            (: Delete the processed nodes :)
+            for $sel in $toProcess
+            return
+                delete node $sel,
+            (: Inserts the constructed list :)
+            insert node $ul
+                before $toProcess[1]
+            )
+        )
+    else
+        ()</codeblock></p>
+    </section>
+    <section class="- topic/section " id="xsltoperation_and_xqueryoperation">
+      <title class="- topic/title ">XSLTOperation and XQueryOperation</title>
+      <p class="- topic/p " id="p_ok1_dgk_54b">Applies an XSLT or XQuery script on a source element and then replaces or inserts the
+        result in a specified target element.<note class="- topic/note " id="note_pk1_dgk_54b" type="notice">For <ph class="- topic/ph " keyref="webappProduct" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud webhelp-responsive ope">Oxygen XML Web Author</ph>,
+          these operations cannot be invoked using the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/maven/com/oxygenxml/oxygen-webapp/29.0.0.0/jsdoc/" keyref="jscript_api" product="author editor authorEclipse editorEclipse waCustom" scope="external"><?ditaot usertext?>JavaScript
+            API</xref>.</note></p>
+      <p class="- topic/p " id="p_qk1_dgk_54b">These operations accept the following parameters:</p>
+      <p class="- topic/p " id="p_rk1_dgk_54b">
+        <dl class="- topic/dl " id="dl_sk1_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_tk1_dgk_54b">
+            <dt class="- topic/dt ">sourceLocation</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_uk1_dgk_54b">An XPath expression indicating the element that the script will be applied on. If
+                it is not defined, then the element at the cursor position will be used.</p>
+              <p class="- topic/p " id="p_vk1_dgk_54b">There may be situations where you want to look at an ancestor of
+                the current element and make decisions in the script based on that. To do this, you
+                can set the <b class="+ topic/ph hi-d/b ">sourceLocation</b> to point to an ancestor node then use the
+                  <codeph class="+ topic/ph pr-d/codeph ">oxy:current-element()</codeph> function to access the current element, as
+                in the following
+                example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_wk1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="2.0" 
+  xpath-default-namespace="http://docbook.org/ns/docbook" 
+  xmlns:oxy="http://www.oxygenxml.com/ns/author/xpath-extension-functions" 
+                           exclude-result-prefixes="oxy"&gt;     
+    &lt;xsl:template match="/"&gt;
+        &lt;xsl:apply-templates select="oxy:current-element()"/&gt;
+    &lt;/xsl:template&gt;
+    
+    &lt;xsl:template match="para"&gt;
+        &lt;!-- And the context is again inside the current element, 
+        but we can use information from the entire XML --&gt;
+        &lt;xsl:variable 
+            name="keyImage" select="//imagedata[@fileref='images/lake.jpeg']
+              /ancestor::inlinemediaobject/@xml:id/string()"/&gt;
+        &lt;xref linkend="{$keyImage}" role="key_include" 
+                  xmlns="http://docbook.org/ns/docbook"/&gt;
+    &lt;/xsl:template&gt;    
+&lt;/xsl:stylesheet&gt;</codeblock></p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_xk1_dgk_54b">
+            <dt class="- topic/dt ">targetLocation</dt>
+            <dd class="- topic/dd ">An XPath expression indicating the insert location for the result of the
+              transformation. If it is not defined then the insert location will be at the cursor
+              location.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_yk1_dgk_54b">
+            <dt class="- topic/dt ">script</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_zk1_dgk_54b">The script content (XSLT or XQuery). The base system ID for this will be the
+                  <term class="- topic/term ">framework</term> file, so any include/import reference will be resolved
+                relative to the <filepath class="+ topic/ph sw-d/filepath ">.framework</filepath> file that contains this action
+                definition.</p>
+              <p class="- topic/p " id="p_al1_dgk_54b">For example, for the following script, the imported
+                  <filepath class="+ topic/ph sw-d/filepath ">xslt_operation.xsl</filepath> needs to be located in the current
+                  <term class="- topic/term ">framework</term>
+                directory.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_bl1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" 
+             version="1.0"&gt;
+    &lt;xsl:import href="xslt_operation.xsl"/&gt;
+&lt;/xsl:stylesheet&gt;</codeblock></p>
+              <p class="- topic/p " id="p_cl1_dgk_54b">You can also use a path for an included or imported reference. When using a path,
+                the following apply:<ul class="- topic/ul " id="ul_dl1_dgk_54b">
+                  <li class="- topic/li " id="li_el1_dgk_54b">A relative path is resolved to the <term class="- topic/term ">framework</term> directory.</li>
+                  <li class="- topic/li " id="li_fl1_dgk_54b">The <xref class="- topic/xref " href="editor-variables.dita#editor-variables/edvar-framework" type="li"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">${framework}</i> editor variable</xref> can also be used to reference
+                    resources from the <term class="- topic/term ">framework</term> directory.</li>
+                  <li class="- topic/li " id="li_gl1_dgk_54b">The path is passed through the catalog mappings. It helps to use an absolute
+                    URL (for instance, <filepath class="+ topic/ph sw-d/filepath ">http://www.oxygenxml.com/fr/testy.xsl</filepath>)
+                    and map it in the <filepath class="+ topic/ph sw-d/filepath ">catalog.xml</filepath> file from the
+                      <term class="- topic/term ">framework</term> directory to a resource from the
+                    <term class="- topic/term ">framework</term>.</li>
+                </ul></p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_hl1_dgk_54b">
+            <dt class="- topic/dt ">action</dt>
+            <dd class="- topic/dd ">The insert action relative to the node determined by the target XPath expression. It
+              can be: Replace, At cursor position, Before, After, Inside as first child or Inside as
+              last child.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_il1_dgk_54b">
+            <dt class="- topic/dt ">caretPosition</dt>
+            <dd class="- topic/dd ">The position of the cursor after the action is executed. It can be:
+                <codeph class="+ topic/ph pr-d/codeph ">Preserve</codeph>, <codeph class="+ topic/ph pr-d/codeph ">Before</codeph>, <codeph class="+ topic/ph pr-d/codeph ">Start</codeph>,
+                <codeph class="+ topic/ph pr-d/codeph ">First editable position</codeph>, <codeph class="+ topic/ph pr-d/codeph ">End</codeph>, or
+                <codeph class="+ topic/ph pr-d/codeph ">After</codeph>. If this parameter is not set, you can still indicate the
+              position of the cursor by using the <xref class="- topic/xref " href="editor-variables.dita#editor-variables/edvar-caret" type="li"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">${caret}</i> editor
+                variable</xref> in the inserted content.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_jl1_dgk_54b">
+            <dt class="- topic/dt ">expandEditorVariables</dt>
+            <dd class="- topic/dd ">Parameter controlling the expansion of <xref class="- topic/xref " href="editor-variables.dita#editor-variables" type="topic"><?ditaot usertext?>editor variables</xref> returned by
+              the script processing. Expansion is enabled by default.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_kl1_dgk_54b">
+            <dt class="- topic/dt ">suspendTrackChanges</dt>
+            <dd class="- topic/dd ">It has 2 possible values (<codeph class="+ topic/ph pr-d/codeph ">true</codeph> and <codeph class="+ topic/ph pr-d/codeph ">false</codeph>). The
+              default value is <codeph class="+ topic/ph pr-d/codeph ">false</codeph>. When set to <codeph class="+ topic/ph pr-d/codeph ">true</codeph>, the <xref class="- topic/xref " href="../glossary/track-changes.dita" keyref="glossentry_track-changes" linking="none" product="author editor authorEclipse editorEclipse webauthor waCustom" type="glossentry"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">Track Changes</i></xref> feature is
+              deactivated. When using this argument, after the action is finished, the state of the
+                <term class="- topic/term ">Track Changes</term> feature is restored to its initial value.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_ll1_dgk_54b">
+            <dt class="- topic/dt ">externalParams</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_ml1_dgk_54b">A string that can assign multiple key-value pairs separated by a comma or a new
+                line character.</p>
+              <p class="- topic/p " id="p_nl1_dgk_54b">For example, if an XQuery script declares two external parameters like
+                this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ol1_dgk_54b" outputclass="language-xml" xml:space="preserve">declare variable $param1 external;
+declare variable $param2 external;</codeblock></p>
+              <p class="- topic/p " id="p_pl1_dgk_54b">You can pass custom values for each parameter by setting the <b class="+ topic/ph hi-d/b ">externalParams</b>
+                to <codeph class="+ topic/ph pr-d/codeph ">param1=value1,param2=value2</codeph>.</p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry ">
+            <dt class="- topic/dt ">escapeEntityRefs</dt>
+            <dd class="- topic/dd ">Escapes entity references in processed content to plain text and unescapes them back
+              in the returned content.</dd>
+          </dlentry>
+        </dl>
+      </p>
+      <p class="- topic/p " id="p_ql1_dgk_54b"><b class="+ topic/ph hi-d/b ">XSLTOperation Example: Sort a list with respect to the language declared on the root
+          element:</b></p>
+      <p class="- topic/p " id="p_rl1_dgk_54b">Suppose you want an action that will sort a list with respect to the language declared on
+        the root element and you have an XML file like
+        this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_sl1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;article xml:lang="en"&gt;
+  &lt;ul&gt;
+     &lt;li&gt;B&lt;/li&gt;
+     &lt;li&gt;C&lt;/li&gt;
+     &lt;li&gt;A&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/article&gt;</codeblock></p>
+      <p class="- topic/p " id="p_tl1_dgk_54b">The <b class="+ topic/ph hi-d/b ">XSLTOperation</b> needs to be configured as follows:</p>
+      <ul class="- topic/ul " id="ul_ul1_dgk_54b">
+        <li class="- topic/li " id="li_vl1_dgk_54b"><b class="+ topic/ph hi-d/b ">sourceLocation</b> is set to /* so that the script has access to the root element and
+          its children.</li>
+        <li class="- topic/li " id="li_wl1_dgk_54b"><b class="+ topic/ph hi-d/b ">targetLocation</b> is left untouched (assuming that the action is active only when
+          the cursor is inside the list).</li>
+      </ul>
+      <p class="- topic/p " id="p_xl1_dgk_54b">The XSLT script would look like
+        this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_yl1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" 
+  xmlns:oxy="http://www.oxygenxml.com/ns/author/xpath-extension-functions" 
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  exclude-result-prefixes="xs oxy" version="2.0"&gt;
+
+  &lt;xsl:template match="/"&gt;
+      &lt;!-- 
+          sourceLocation parameter was set to /* to have a larger context.
+          We can pinpoint the element that contained the caret 
+          using the oxy:current-element() function.
+      --&gt;
+      &lt;xsl:apply-templates select="oxy:current-element()"/&gt;
+  &lt;/xsl:template&gt;
+
+  &lt;xsl:template match="ul"&gt;
+        
+    &lt;!-- Because the sourceLocation parameter was set to /* we now have access to 
+         the root element and its attributes. --&gt;
+    &lt;xsl:variable name="lang" select="/*/@xml:lang"/&gt;
+    &lt;xsl:variable name="collationURI"&gt;
+      &lt;xsl:value-of select="concat('http://www.w3.org/2013/collation/UCA?lang=', $lang)"/&gt;
+    &lt;/xsl:variable&gt;
+        
+      &lt;xsl:copy&gt;
+          &lt;xsl:copy-of select="@*"/&gt;
+            
+          &lt;!-- Copy the list items, but sorted. --&gt;
+          &lt;xsl:apply-templates select="li"&gt;
+              &lt;xsl:sort collation="{$collationURI}" select="text()"/&gt;
+          &lt;/xsl:apply-templates&gt;
+      &lt;/xsl:copy&gt;
+  &lt;/xsl:template&gt;
+    
+  &lt;!-- This copy template will handle the contents of the list items. --&gt;
+  &lt;xsl:template match="@* | node()"&gt;
+      &lt;xsl:copy&gt;
+          &lt;xsl:apply-templates select="@* | node()"/&gt;
+      &lt;/xsl:copy&gt;
+  &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;</codeblock></p>
+      <sectiondiv class="- topic/sectiondiv "><b class="+ topic/ph hi-d/b ">Using Entities and Xincludes with the XSLTOperation</b></sectiondiv>
+      <p class="- topic/p " id="p_zl1_dgk_54b">
+        <ul class="- topic/ul " id="ul_am1_dgk_54b">
+          <li class="- topic/li " id="li_bm1_dgk_54b"><b class="+ topic/ph hi-d/b ">Entities</b> are treated as plain text and not expanded.</li>
+          <li class="- topic/li " id="li_cm1_dgk_54b"><b class="+ topic/ph hi-d/b ">Xincludes</b> are resolved in the result, and you can alter the
+            XML obtained afterward using the XSLT/XQuery script of the operation, but you cannot
+            alter the included document itself.</li>
+        </ul>
+      </p>
+    </section>
+    <section class="- topic/section " id="section_tqf_mgm_gfc">
+      <title class="- topic/title ">InvokeAIActionOperation</title>
+      <p class="- topic/p ">Asynchronously invoke an existing AI action using the <b class="+ topic/ph hi-d/b ">AI Positron</b> add-on
+        optionally installed in the application. If the action ID is not found or the <b class="+ topic/ph hi-d/b ">AI Positron
+          Assistant</b> add-on is not accessible, then error messages are reported.<note class="- topic/note " id="note_uqf_mgm_gfc" type="notice">This operation is not compatible with <ph class="- topic/ph " keyref="webappProduct" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud webhelp-responsive ope">Oxygen XML Web Author</ph>.</note></p>
+      <p class="- topic/p ">This operation accepts the following parameters:</p>
+      <p class="- topic/p ">
+        <dl class="- topic/dl " id="dl_vqf_mgm_gfc">
+          <dlentry class="- topic/dlentry ">
+            <dt class="- topic/dt ">actionID</dt>
+            <dd class="- topic/dd ">The ID of the AI action to invoke.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry ">
+            <dt class="- topic/dt ">imposedSelectionXPath</dt>
+            <dd class="- topic/dd ">An XPath expression indicating the XML element to select before invoking the action.
+              If it is not defined, then the selection is left as it is before the action is
+              invoked.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="editor_variables_in_author_mode_operations">
+      <title class="- topic/title ">Editor Variables in Author Mode Operations</title>
+      <p class="- topic/p " id="editor-variables"><uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode operations can include parameters
+        that contain the following <xref class="- topic/xref " href="editor-variables.dita#editor-variables" type="topic"><?ditaot usertext?>editor
+          variables</xref>:<ul class="- topic/ul " id="ul_dm1_dgk_54b">
+          <li class="- topic/li " id="li_em1_dgk_54b"><b class="+ topic/ph hi-d/b ">${caret}</b> - The position where the cursor is located. This variable
+        can be used in a code template, in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode operations, or in a
+          <b class="+ topic/ph hi-d/b ">selection</b>
+        <term class="- topic/term ">plugin</term>.<note class="- topic/note " id="note_jfj_bgk_54b" product="author editor authorEclipse editorEclipse">The
+            <b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">${caret}</b> editor variable is available only for parameters that take XML content
+          as values. It is replaced with the <b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">${UNIQUE_CARET_MARKER_FOR_AUTHOR}</b> macro. The
+          default Author operations process this macro and position the cursor at the designated
+          offset.</note><note class="- topic/note " id="note_kfj_bgk_54b" product="author editor authorEclipse editorEclipse">The
+            <b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">${caret}</b> editor variable can be used for setting a fixed cursor position inside
+          an XML fragment. To set the cursor position depending on the fragment inserted in the
+          document, you can use <b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">AuthorDocumentFilter </b> and inside the
+            <b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">insertFragment(AuthorDocumentFilterBypass, int, AuthorDocumentFragment)</b> method,
+          use the <b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">AuthorDocumentFragment.setSuggestedRelativeCaretOffset(int)</b> API on the
+          given fragment. </note></li>
+          <li class="- topic/li " id="li_fm1_dgk_54b"><b class="+ topic/ph hi-d/b ">${selection}</b> - The currently selected text content in the
+        currently edited document. This variable can be used in a code template, in
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode operations, or in a <b class="+ topic/ph hi-d/b ">selection</b>
+        <term class="- topic/term ">plugin</term>.</li>
+          <li class="- topic/li " id="li_gm1_dgk_54b"><b class="+ topic/ph hi-d/b ">${ask('message', type, ('real_value1':'rendered_value1';
+          'real_value2':'rendered_value2'; ...), 'default_value', @id)}</b> - To prompt for values
+        at runtime, use the <i class="+ topic/ph hi-d/i ">ask('message', type, ('real_value1':'rendered_value1';
+          'real_value2':'rendered_value2'; ...), 'default-value'')</i> editor variable. You can set
+        the following parameters:<ul class="- topic/ul " id="ul_ofj_bgk_54b">
+          <li class="- topic/li " id="li_pfj_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">'message'</b> - The displayed message. Note the quotes that
+            enclose the message.</li>
+          <li class="- topic/li " id="li_qfj_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">'default-value'</b> - Optional parameter. Provides a default
+            value.</li>
+          <li class="- topic/li " id="li_rfj_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">@id</b> - Optional parameter. Used for identifying the variable
+            to reuse the answer using the <b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">${answer(@id)}</b> editor variable.</li>
+          <li class="- topic/li " id="li_sfj_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">type</b> - Optional parameter (defaults to <b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">generic</b>),
+            with one of the following values:<note class="- topic/note " id="note_tfj_bgk_54b">The title of the dialog box
+              will be determined by the type of parameter and as follows:<ul class="- topic/ul " id="ul_ufj_bgk_54b">
+                <li class="- topic/li " id="li_vfj_bgk_54b">For <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">url</i> and <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">relative_url</i> parameters, the title
+                  will be the name of the parameter and the value of the <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">'message'</i>.</li>
+                <li class="- topic/li " id="li_wfj_bgk_54b">For the other parameters listed below, the title will be the
+                  name of that respective parameter.</li>
+                <li class="- topic/li " id="li_xfj_bgk_54b">If no parameter is used, the title will be "Input".</li>
+              </ul></note><note class="- topic/note " id="note_y5r_l4n_y5b" type="notice">Editor variables that are used
+              within a parameter of another editor variable must be escaped within single quotes for
+              them to be properly expanded. For
+              example:<codeblock xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">${ask( 'Provide a date',generic,'${date(yyyy-MM-dd'T'HH:MM)}')}</codeblock></note><table class="- topic/table " colsep="1" frame="all" id="table_yfj_bgk_54b" rowsep="1">
+              <tgroup xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/tgroup " cols="2">
+                <colspec class="- topic/colspec " colname="col1" colnum="1" colwidth="1*"/>
+                <colspec class="- topic/colspec " colname="col2" colnum="2" colwidth="3.71*"/>
+                <thead class="- topic/thead ">
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="1">Parameter</entry>
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="1"/>
+                  </row>
+                </thead>
+                <tbody class="- topic/tbody ">
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2" morerows="2"><b class="+ topic/ph hi-d/b ">generic</b> (default)</entry>
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2"><b class="+ topic/ph hi-d/b ">Format</b>: <i class="+ topic/ph hi-d/i ">${ask('message', generic, 'default')}</i></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3"><b class="+ topic/ph hi-d/b ">Description:</b> The input is considered to be generic text that
+                      requires no special handling.</entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="4"><b class="+ topic/ph hi-d/b ">Example:</b><ul class="- topic/ul " id="ul_lm4_mvq_fnb">
+                        <li class="- topic/li " id="li_zfj_bgk_54b"><i class="+ topic/ph hi-d/i ">${ask('Hello world!')}</i> - The dialog box has a
+                            <i class="+ topic/ph hi-d/i ">Hello world!</i> message displayed.</li>
+                        <li class="- topic/li " id="li_agj_bgk_54b"><i class="+ topic/ph hi-d/i ">${ask('Hello world!', generic, 'Hello
+                            again!')}</i> - The dialog box has a <i class="+ topic/ph hi-d/i ">Hello world!</i> message
+                          displayed and the value displayed in the input box is <i class="+ topic/ph hi-d/i ">'Hello
+                            again!'</i>.</li>
+                      </ul></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="5" morerows="2"><b class="+ topic/ph hi-d/b ">url</b></entry>
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="5"><b class="+ topic/ph hi-d/b ">Format:</b>
+                      <i class="+ topic/ph hi-d/i ">${ask('message', url, 'default_value')}</i></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="6"><b class="+ topic/ph hi-d/b ">Description:</b> Input is considered a URL. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+                      checks that the provided URL is valid.</entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="7"><b class="+ topic/ph hi-d/b ">Example:</b><ul class="- topic/ul " id="ul_bgj_bgk_54b">
+                        <li class="- topic/li " id="li_cgj_bgk_54b"><i class="+ topic/ph hi-d/i ">${ask('Input URL', url)}</i> - The displayed
+                          dialog box has the name <i class="+ topic/ph hi-d/i ">Input URL</i>. The expected input type is
+                          URL.</li>
+                        <li class="- topic/li " id="li_dgj_bgk_54b"><i class="+ topic/ph hi-d/i ">${ask('Input URL', url,
+                            'http://www.example.com')}</i> - The displayed dialog box has the name
+                            <i class="+ topic/ph hi-d/i ">Input URL</i>. The expected input type is URL. The input field
+                          displays the default value <i class="+ topic/ph hi-d/i ">http://www.example.com</i>.</li>
+                      </ul></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="8" morerows="2"><b class="+ topic/ph hi-d/b ">relative_url</b></entry>
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="8"><b class="+ topic/ph hi-d/b ">Format:</b>
+                      <i class="+ topic/ph hi-d/i ">${ask('message', relative_url, 'default')}</i></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="9"><b class="+ topic/ph hi-d/b ">Description:</b> Input is considered a URL. This parameter provides a
+                      file chooser, along with a text field. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> tries to make
+                      the URL relative to that of the document you are editing.<note class="- topic/note " id="note_egj_bgk_54b">If the <i class="+ topic/ph hi-d/i ">$ask</i> editor variable is expanded in
+                        content that is not yet saved (such as an <i class="+ topic/ph hi-d/i ">untitled</i> file, whose path
+                        cannot be determined), then <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will transform it into an
+                        absolute URL.</note></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="10">
+                      <p class="- topic/p " id="p_fgj_bgk_54b"><b class="+ topic/ph hi-d/b ">Example:</b></p>
+                      <p class="- topic/p " id="p_ggj_bgk_54b"><i class="+ topic/ph hi-d/i ">${ask('File location', relative_url,
+                          'C:/example.txt')}</i> - The dialog box has the name <i class="+ topic/ph hi-d/i ">'File
+                          location'</i>. The URL inserted in the input box is made relative to the
+                        currently edited document location. </p>
+                    </entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="11" morerows="2"><b class="+ topic/ph hi-d/b ">password</b></entry>
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="11"><b class="+ topic/ph hi-d/b ">Format</b>: <i class="+ topic/ph hi-d/i ">${ask('message', password, 'default')}</i></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="12"><b class="+ topic/ph hi-d/b ">Description:</b> The input is hidden with bullet characters.</entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="13"><b class="+ topic/ph hi-d/b ">Example:</b>
+                      <ul class="- topic/ul " id="ul_hgj_bgk_54b">
+                        <li class="- topic/li " id="li_igj_bgk_54b"><i class="+ topic/ph hi-d/i ">${ask('Input password', password)}</i> - The
+                          displayed dialog box has the name <i class="+ topic/ph hi-d/i ">'Input password'</i> and the input is
+                          hidden with bullet symbols.</li>
+                        <li class="- topic/li " id="li_jgj_bgk_54b"><i class="+ topic/ph hi-d/i ">${ask('Input password', password, 'abcd')}</i> -
+                          The displayed dialog box has the name <i class="+ topic/ph hi-d/i ">'Input password'</i> and the
+                          input hidden with bullet symbols. The input field already contains the
+                          default <b class="+ topic/ph hi-d/b ">abcd</b> value. </li>
+                      </ul></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="14" morerows="2"><b class="+ topic/ph hi-d/b ">combobox</b></entry>
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="14"><b class="+ topic/ph hi-d/b ">Format:</b>
+                      <i class="+ topic/ph hi-d/i ">${ask('message', combobox,
+                        ('real_value1':'rendered_value1';...;'real_valueN':'rendered_valueN'),
+                        'default')}</i></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="15"><b class="+ topic/ph hi-d/b ">Description:</b> Displays a dialog box that offers a drop-down menu.
+                      The drop-down menu is populated with the given <i class="+ topic/ph hi-d/i ">rendered_value</i> values.
+                      Choosing such a value will return its associated value
+                        (<i class="+ topic/ph hi-d/i ">real_value</i>).<note class="- topic/note " id="note_wgd_y1z_v4b">The list of
+                          <i class="+ topic/ph hi-d/i ">'real_value':'rendered_value'</i> pairs can be computed using
+                          <i class="+ topic/ph hi-d/i ">${xpath_eval()}</i>.</note><note class="- topic/note " id="note_kgj_bgk_54b">The
+                          <i class="+ topic/ph hi-d/i ">'default'</i> parameter specifies the default-selected value and can
+                        match either a key or a value.</note></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="16"><b class="+ topic/ph hi-d/b ">Example:</b><p class="- topic/p " id="p_lgj_bgk_54b">
+                        <ul class="- topic/ul " id="ul_mgj_bgk_54b">
+                          <li class="- topic/li " id="li_ngj_bgk_54b"><i class="+ topic/ph hi-d/i ">${ask('Operating System', combobox,
+                              ('win':'Microsoft Windows';'macos':'macOS';'lnx':'Linux/UNIX'),
+                              'macos')}</i> - The dialog box has the name <i class="+ topic/ph hi-d/i ">'Operating System'</i>.
+                            The drop-down menu displays the three given operating systems. The
+                            associated value will be returned based upon your selection. <note class="- topic/note " id="note_ogj_bgk_54b">In this example, the default value is indicated
+                              by the <i class="+ topic/ph hi-d/i ">osx</i> key. However, the same result could be obtained if
+                              the default value is indicated by <i class="+ topic/ph hi-d/i ">macOS</i>, as in the following
+                              example: <i class="+ topic/ph hi-d/i ">${ask('Operating System', combobox, ('win':'Microsoft
+                                Windows';'macos':'macOS';'lnx':'Linux/UNIX'),
+                            'macOS')}</i></note></li>
+                          <li class="- topic/li " id="li_pgj_bgk_54b"><i class="+ topic/ph hi-d/i ">${ask('Mobile OS', combobox,
+                              ('ios':'iOS';'and':'Android'), 'Android')}</i></li>
+                          <li class="- topic/li "><i class="+ topic/ph hi-d/i ">${ask('Mobile OS', combobox, (${xpath_eval(for $pair in (['ios',
+                              'iOS'], ['and', 'Android']) return "'" || $pair?1 || "':'" || $pair?2
+                              || "';")}), 'ios')}</i></li>
+                        </ul>
+                      </p></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="17" morerows="2"><b class="+ topic/ph hi-d/b ">editable_combobox</b></entry>
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="17"><b class="+ topic/ph hi-d/b ">Format:</b>
+                      <i class="+ topic/ph hi-d/i ">${ask('message', editable_combobox,
+                        ('real_value1':'rendered_value1';...;'real_valueN':'rendered_valueN'),
+                        'default')}</i></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="18"><b class="+ topic/ph hi-d/b ">Description:</b> Displays a dialog box that offers a drop-down menu
+                      with editable elements. The drop-down menu is populated with the given
+                        <i class="+ topic/ph hi-d/i ">rendered_value</i> values. Choosing such a value will return its
+                      associated real value (<i class="+ topic/ph hi-d/i ">real_value</i>) or the value inserted when you edit
+                      a list entry.<note class="- topic/note " id="note_yyq_kcz_v4b">The list of
+                          <i class="+ topic/ph hi-d/i ">'real_value':'rendered_value'</i> pairs can be computed using
+                          <i class="+ topic/ph hi-d/i ">${xpath_eval()}</i>.</note><note class="- topic/note " id="note_qgj_bgk_54b">The
+                          <i class="+ topic/ph hi-d/i ">'default'</i> parameter specifies the default-selected value and can
+                        match either a key or a value.</note></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="19"><b class="+ topic/ph hi-d/b ">Example:</b><p class="- topic/p ">
+                        <ul class="- topic/ul " id="ul_icq_4cz_v4b">
+                          <li class="- topic/li "><i class="+ topic/ph hi-d/i ">${ask('Operating System', editable_combobox, ('win':'Microsoft
+                              Windows';'macos':'macOS';'lnx':'Linux/UNIX'), 'macos')}</i> - The
+                            dialog box has the name <i class="+ topic/ph hi-d/i ">'Operating System'</i>. The drop-down menu
+                            displays the three given operating systems and also allows you to edit
+                            the entry. The associated value will be returned based upon your
+                            selection or the text you input. </li>
+                          <li class="- topic/li "><i class="+ topic/ph hi-d/i ">${ask('Operating System', editable_combobox, (${xpath_eval(for
+                              $pair in (['win', 'Microsoft Windows'], ['macos', 'macOS'], ['lnx',
+                              'Linux/UNIX']) return "'" || $pair?1 || "':'" || $pair?2 || "';")}),
+                              'ios')}</i></li>
+                        </ul>
+                      </p></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="20" morerows="2"><b class="+ topic/ph hi-d/b ">radio</b></entry>
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="20"><b class="+ topic/ph hi-d/b ">Format:</b>
+                      <i class="+ topic/ph hi-d/i ">${ask('message', radio,
+                        ('real_value1':'rendered_value1';...;'real_valueN':'rendered_valueN'),
+                        'default')}</i></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="21"><b class="+ topic/ph hi-d/b ">Description:</b> Displays a dialog box that offers a series of radio
+                      buttons. Each radio button displays a <i class="+ topic/ph hi-d/i ">'rendered_value</i> and will return
+                      an associated <i class="+ topic/ph hi-d/i ">real_value</i>.<note class="- topic/note " id="note_qzk_mcz_v4b">The list of
+                          <i class="+ topic/ph hi-d/i ">'real_value':'rendered_value'</i> pairs can be computed using
+                          <i class="+ topic/ph hi-d/i ">${xpath_eval()}</i>.</note><note class="- topic/note " id="note_sgj_bgk_54b">The
+                          <i class="+ topic/ph hi-d/i ">'default'</i> parameter specifies the default-selected value and can
+                        match either a key or a value.</note></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="22"><b class="+ topic/ph hi-d/b ">Example:</b><p class="- topic/p " id="p_tgj_bgk_54b">
+                        <ul class="- topic/ul ">
+                          <li class="- topic/li "><i class="+ topic/ph hi-d/i ">${ask('Operating System', radio, ('win':'Microsoft
+                              Windows';'macos':'macOS';'lnx':'Linux/UNIX'), 'macos')}</i> - The
+                            dialog box has the name <i class="+ topic/ph hi-d/i ">'Operating System'</i>. The radio button
+                            group allows you to choose between the three operating systems.<note class="- topic/note " id="note_t1g_pfz_v4b">In this example, <codeph class="+ topic/ph pr-d/codeph ">macOS</codeph> is the
+                              default-selected value and if selected, it would return <i class="+ topic/ph hi-d/i ">macos</i>
+                              for the output.</note></li>
+                          <li class="- topic/li "><i class="+ topic/ph hi-d/i ">${ask('Operating System', radio, (${xpath_eval(for $pair in
+                              (['win', 'Microsoft Windows'], ['macos', 'macOS'], ['lnx',
+                              'Linux/UNIX']) return "'" || $pair?1 || "':'" || $pair?2 || "';")}),
+                              'ios')}</i></li>
+                        </ul>
+                      </p></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="23" morerows="2"><b class="+ topic/ph hi-d/b ">textarea</b></entry>
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="23"><b class="+ topic/ph hi-d/b ">Format:</b>
+                      <i class="+ topic/ph hi-d/i ">${ask('message', textarea, 'default')}</i></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="24"><b class="+ topic/ph hi-d/b ">Description:</b> The input is a text area that requires no special
+                      handling.</entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="25"><b class="+ topic/ph hi-d/b ">Example:</b><p class="- topic/p " id="p_q2x_bsb_gfc">
+                        <ul class="- topic/ul " id="ul_r2x_bsb_gfc">
+                          <li class="- topic/li " id="li_s2x_bsb_gfc"><i class="+ topic/ph hi-d/i ">${ask('Hello world!', textarea, 'Hello
+                              again!')}</i> - The dialog box would have a <i class="+ topic/ph hi-d/i ">Hello world!</i>
+                            message displayed and the value of <i class="+ topic/ph hi-d/i ">Hello again!</i> would be
+                            displayed in the text area.</li>
+                        </ul>
+                      </p></entry>
+                  </row>
+                </tbody>
+              </tgroup>
+            </table></li>
+        </ul><p class="- topic/p " id="p_fzj_3nd_qfc">Here is an example of a complex XPath expression for constructing
+          a radio button
+          set:<codeblock xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/pre pr-d/codeblock " outputclass="language-bourne" xml:space="preserve">${ask('Bundle for keydefs', radio, (${xpath_eval(let $family := 'utah', $bundles := doc(environment-variable('HOME') || '/git/dita-author-tools/resource/properties/bundle-data.xml')/*/family[@name eq $family]/*, $pairs := $bundles ! concat('''',./@bundle-code, '''',':',  '''',./@map-filename,'''')  return string-join($pairs, ';'))}), @bundle-code)}</codeblock></p></li>
+          <li class="- topic/li " id="li_hm1_dgk_54b"><b class="+ topic/ph hi-d/b ">${timeStamp}</b> - The timestamp, which is the current time in
+        Unix format. For example, it can be used to save transformation results in multiple output
+        files on each transformation.</li>
+          <li class="- topic/li " id="li_im1_dgk_54b"><b class="+ topic/ph hi-d/b ">${uuid}</b> - Universally unique identifier, a unique sequence of 32
+        hexadecimal digits generated by the Java <xref class="- topic/xref " format="html" href="http://docs.oracle.com/javase/7/docs/api/java/util/UUID.html" scope="external"><?ditaot usertext?>UUID</xref> class.</li>
+          <li class="- topic/li " id="li_jm1_dgk_54b"><b class="+ topic/ph hi-d/b ">${id}</b> - Application-level unique identifier. It is a short sequence
+        of 10-12 letters and digits that is not guaranteed to be universally unique.</li>
+          <li class="- topic/li " id="li_km1_dgk_54b"><b class="+ topic/ph hi-d/b ">${cfn}</b> - Current file name without the extension and parent folder.
+        The current file is the one currently open and selected.</li>
+          <li class="- topic/li " id="li_lm1_dgk_54b"><b class="+ topic/ph hi-d/b ">${cfne}</b> - Current file name with extension. The current file is the
+        one currently open and selected.</li>
+          <li class="- topic/li " id="li_mm1_dgk_54b"><b class="+ topic/ph hi-d/b ">${cf}</b> - Current file as file path, that is the absolute file path of
+        the currently edited document.</li>
+          <li class="- topic/li " id="li_nm1_dgk_54b"><b class="+ topic/ph hi-d/b ">${cfd}</b> - Current file folder as file path, that is the path of the
+        currently edited document up to the name of the parent folder.</li>
+          <li class="- topic/li " id="li_om1_dgk_54b"><b class="+ topic/ph hi-d/b ">${frameworksDir}</b> - The path (as file path) of the
+          <filepath class="+ topic/ph sw-d/filepath ">frameworks</filepath> directory. When used to define references inside a
+        framework configuration, it expands to the parent folder of that specific framework folder.
+        Otherwise, it expands to the main <filepath class="+ topic/ph sw-d/filepath ">frameworks</filepath> folder defined in the <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type Association</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Locations</uicontrol>
+        </menucascade> preferences page.</li>
+          <li class="- topic/li " id="li_pm1_dgk_54b"><b class="+ topic/ph hi-d/b ">${pd}</b> - The file path to the folder that contains the current project
+        file (<filepath class="+ topic/ph sw-d/filepath ">.xpr</filepath>).</li>
+          <li class="- topic/li " id="li_qm1_dgk_54b"><b class="+ topic/ph hi-d/b ">${oxygenInstallDir}</b> - <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        installation folder as file path.</li>
+          <li class="- topic/li " id="li_rm1_dgk_54b"><b class="+ topic/ph hi-d/b ">${homeDir}</b> - The path (as file path) of the user home
+        folder.</li>
+          <li class="- topic/li " id="li_sm1_dgk_54b"><b class="+ topic/ph hi-d/b ">${pn}</b> - Current project name.</li>
+          <li class="- topic/li " id="li_tm1_dgk_54b"><b class="+ topic/ph hi-d/b ">${env(VAR_NAME)}</b> - Value of the <i class="+ topic/ph hi-d/i ">VAR_NAME</i> environment
+        variable. The environment variables are managed by the operating system. If you are looking
+        for Java System Properties, use the <b class="+ topic/ph hi-d/b ">${system(var.name)}</b> editor variable.</li>
+          <li class="- topic/li " id="li_um1_dgk_54b"><b class="+ topic/ph hi-d/b " id="java_system_properties">${system(var.name)}</b> - Value of the
+          <i class="+ topic/ph hi-d/i ">var.name</i> Java System Property. The Java system properties can be specified in the
+        command-line arguments of the Java runtime as <i class="+ topic/ph hi-d/i ">-Dvar.name=var.value</i>. If you are
+        looking for operating system environment variables, use the <b class="+ topic/ph hi-d/b ">${env(VAR_NAME)}</b> editor
+        variable instead.</li>
+          <li class="- topic/li " id="li_vm1_dgk_54b"><b class="+ topic/ph hi-d/b ">${date(pattern)}</b> - Current date. The allowed patterns are
+        equivalent to the ones in the <xref class="- topic/xref " format="html" href="http://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html" scope="external"><?ditaot usertext?>Java SimpleDateFormat class</xref>. <b class="+ topic/ph hi-d/b ">Example:</b>
+        <i class="+ topic/ph hi-d/i ">yyyy-MM-dd</i>.<note class="- topic/note " id="note_vgj_bgk_54b">This editor variable supports both the <b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">xs:date</b> and
+            <b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">xs:datetime</b> parameters. For details about <b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">xs:date</b>, go to: <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="html" href="http://www.w3.org/TR/xmlschema-2/#date" scope="external"/>. For
+          details about <b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">xs:datetime</b>, go to: <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="html" href="http://www.w3.org/TR/xmlschema-2/#dateTime" scope="external"/>.</note></li>
+        </ul></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-create-custom-actions.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating and Customizing Author Mode Actions for a Framework</linktext></link><link class="- topic/link " format="dita" href="dg-insert-section-action.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Example: Configuring the Insert Section Action for a Framework</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="dg-author-op-InsertFragmentOperation-arguments.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Arguments of InsertFragmentOperation</linktext></link><link class="- topic/link " format="dita" href="dg-author-op-SurroundWithFragmentOperation-arguments.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Arguments of SurroundWithFragmentOperation</linktext></link><link class="- topic/link " format="dita" href="addCustomActionHowTo.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="child" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Adding a Custom Operation to an Existing Framework</linktext></link></linkpool></linkpool></related-links><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="info-arguments" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">How to Find More Information About the Arguments of an Operation</title>
+    <body class="- topic/body ">
+      <p class="- topic/p " id="p_wm1_dgk_54b">If you need to find more information about the arguments of an operation, there are several
+        places where this information is available:<ul class="- topic/ul " id="ul_xm1_dgk_54b">
+          <li class="- topic/li " id="li_ym1_dgk_54b">In the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/AuthorOperation.html" scope="external"><?ditaot usertext?>API documentation</xref> for the particular
+            operation.</li>
+          <li class="- topic/li " id="li_zm1_dgk_54b">By invoking the <codeph class="+ topic/ph pr-d/codeph ">getArguments()</codeph> method on the operation.</li>
+          <li class="- topic/li " id="li_an1_dgk_54b">In the source code of the operation.</li>
+          <li class="- topic/li " id="li_bn1_dgk_54b">In <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>:<ol class="- topic/ol " id="ol_cn1_dgk_54b">
+              <li class="- topic/li " id="li_dn1_dgk_54b">Go to <menucascade class="+ topic/ph ui-d/menucascade ">
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol>
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol>
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type Association</uicontrol>
+                </menucascade>, select a document type and click the <xref class="- topic/xref " href="preferences-document-type-association.dita#preferences-document-type-association" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit</uicontrol>,
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">Duplicate</uicontrol>, or <uicontrol class="+ topic/ph ui-d/uicontrol ">Extend</uicontrol>
+                button</xref>.</li>
+              <li class="- topic/li " id="li_en1_dgk_54b">Go to the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> tab and then the
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Actions</uicontrol> subtab. At the bottom of this subtab, click
+                    <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Add16.png" placement="inline"/>New</uicontrol> to open the <xref class="- topic/xref " href="the-action-dialog.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Action</uicontrol> dialog
+                box</xref>.</li>
+              <li class="- topic/li " id="li_fn1_dgk_54b">Locate the <uicontrol class="+ topic/ph ui-d/uicontrol ">Operation</uicontrol> field and click the
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Choose</uicontrol> button on the right side. This will open a dialog
+                box that displays the default operations.</li>
+              <li class="- topic/li " id="li_gn1_dgk_54b">
+                <p class="- topic/p " id="p_hn1_dgk_54b">Double-click the operation (or select it and click
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol>).</p>
+                <p class="- topic/p " id="p_in1_dgk_54b">The arguments for the operation will now be displayed in the <xref class="- topic/xref " href="the-action-dialog.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Action</uicontrol> dialog
+                  box</xref>.</p>
+              </li>
+            </ol></li>
+        </ul></p>
+    </body>
+  </topic>
+</topic>

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr-how-to-create-custom-component" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Add a Custom Component for WebHelp Output</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        
+        
+        
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p ">This topic explains how to use several customization methods to define and implement a custom
+      component for WebHelp output pages.</p>
+    <section class="- topic/section " id="section_yml_zwv_t4b">
+      <title class="- topic/title ">Predefined components</title>
+      <p class="- topic/p ">The WebHelp output is based on a set of <xref class="- topic/xref " href="html_page_templates.dita" type="topic"><?ditaot usertext?>HTML Page
+          Layout Files</xref> that define the default layout of the generated pages. Each layout
+        file is made of a set of various components. Each component is described using an associated
+        XML element that is processed at the generation time resulting in its associated component
+        being included in the output pages.</p>
+      <p class="- topic/p ">Here are a few examples of predefined components: <uicontrol class="+ topic/ph ui-d/uicontrol ">Logo</uicontrol>,
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Title</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Menu</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Search
+          Input</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Topics Tiles</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Topic
+          Breadcrumb</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Topic Content</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Publication Table
+          of Contents</uicontrol>. A complete list with all the available components is available
+        here: <xref class="- topic/xref " href="whr-html5-pages.dita" type="topic"><?ditaot usertext?>Layout of the Responsive Page Types</xref>.</p>
+      <p class="- topic/p ">For example, the page component that is used to define the Search Input field in the
+        WebHelp HTML pages is defined as
+        follows:<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;!-- Search form --&gt;
+&lt;whc:webhelp_search_input class="navbar-form wh_topic_page_search search" role="form"/&gt;</codeblock>
+        At publishing time, the above component will be expanded
+        into:<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;div class=" wh_search_input navbar-form wh_topic_page_search search"&gt;
+  &lt;form id="searchForm" method="get" role="search" action="../search.html"&gt;
+    &lt;div&gt;
+      &lt;input type="search" placeholder="Search "
+        class="wh_search_textfield ui-autocomplete-input" id="textToSearch"
+        name="searchQuery" aria-label="Search query" required="required" 
+        autocomplete="off"/&gt;
+      &lt;button type="submit" class="wh_search_button" aria-label="Search"&gt;
+        &lt;span class="search_input_text"&gt;Search&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/form&gt;
+&lt;/div&gt;</codeblock></p>
+    </section>
+    <section class="- topic/section " id="section_icb_jrv_t4b">
+      <title class="- topic/title ">Customization Methods</title>
+      <p class="- topic/p " dir="ltr">The most common customization methods for the WebHelp Responsive output
+          include:<ul class="- topic/ul " id="ul_uxw_msv_t4b">
+          <li class="- topic/li ">Apply <xref class="- topic/xref " href="webhelp-customizing-with-css.dita" type="topic"><?ditaot usertext?>custom CSS styles</xref> to
+            change the default layout and styles.</li>
+          <li class="- topic/li "><xref class="- topic/xref " href="wh-add-custom-html.dita" type="topic"><?ditaot usertext?>Insert additional HTML content</xref> using one
+            of the available <xref class="- topic/xref " href="whr_publishing_template_contents.dita#html_fragment_extension_points" type="topic"><?ditaot usertext?>HTML
+              Fragment Placeholder parameters</xref>.</li>
+          <li class="- topic/li ">Extend the default processing using <xref class="- topic/xref " href="whr_publishing_template_contents.dita#xslt_extension_points" type="topic"><?ditaot usertext?>XSLT Extension
+              Points</xref>.</li>
+          <li class="- topic/li ">Configure available <xref class="- topic/xref " href="webhelp-responsive-plugin-additional-parameters.dita" type="topic"><?ditaot usertext?>Transformation Parameters</xref>.</li>
+        </ul></p>
+    </section>
+    <section class="- topic/section " id="section_mw1_f5v_t4b">
+      <title class="- topic/title ">Use Case: Custom Link Component</title>
+      <p class="- topic/p ">For the subsequent procedure, suppose you have a DITA project for a User Manual and you
+        also have various video demonstrations available on your website that supplement the
+        documentation. You may want to link a video demonstration for a particular feature it its
+        associated DITA topic in the WebHelp output. </p>
+      <p class="- topic/p ">You could simply add a link somewhere in your DITA topic, but this approach would not be
+        very suitable for a printable (PDF) version of your User Manual. Thus, you need to include
+        the link to the associated video demonstration only in the WebHelp output of your User
+        Manual (and not the PDF version).</p>
+      <p class="- topic/p ">One way to link a video with its associated topic is to include its URL in the metadata
+        section. For example:<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;prolog&gt;
+   &lt;metadata&gt;
+      &lt;othermeta name="video-link" content="https://www.youtube.com/watch?v=zNmXfKWXwO8"/&gt;
+   &lt;/metadata&gt;
+&lt;/prolog&gt;</codeblock></p>
+      <p class="- topic/p ">Next, you need to instruct WebHelp to pick up the URL from the metadata and generate a link
+        in a specific location of the HTML output page. You can achieve this by creating your own
+        WebHelp custom component.</p>
+    </section>
+    <section class="- topic/section " id="section_ynp_twv_t4b">
+      <title class="- topic/title ">Creating a Custom Component</title>
+      <p class="- topic/p " id="p_ftk_gck_v4b">You can combine several of the available customization methods to define
+        and implement your own WebHelp custom component.</p>
+      <p class="- topic/p " id="p_ksk_gck_v4b">
+        <fig class="- topic/fig " id="fig_z2c_gfy_t4b">
+          <title class="- topic/title ">Custom Component</title>
+          <image align="center" class="- topic/image " href="../img/custom-component.png" id="image_afc_gfy_t4b" placement="break"/>
+        </fig>
+      </p>
+      <p class="- topic/p ">To create a custom component that displays a link to the current topic's associated video
+        tutorial, follow these steps:</p>
+      <ol class="- topic/ol " id="ol_dd1_m1w_t4b">
+        <li class="- topic/li ">Define your component. For example, it may have the following form:
+          <codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;comp:video-link xmlns:comp="http://example.com/custom-components"/&gt;</codeblock>The
+          component is an XML element that belongs to a custom defined namespace.</li>
+        <li class="- topic/li ">Insert the component in your topic pages. To do this, you will have to save the
+          associated XML element in an HTML Fragment file (for example, named
+            <filepath class="+ topic/ph sw-d/filepath ">video-link-fragment.xml</filepath>).</li>
+        <li class="- topic/li ">Reference the HTML Fragment file in your current <xref class="- topic/xref " href="whr_publishing_template_contents.dita#template_descritpor_file" type="topic"><?ditaot usertext?>Publishing
+            Template's descriptor file</xref> and associate it with an HTML Fragment placeholder
+          that is available for the topic pages
+            (<codeph class="+ topic/ph pr-d/codeph ">webhelp.fragment.before.topic.toolbar</codeph> in this case):
+            <codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;html-fragments&gt;
+   &lt;fragment file="component/html-fragment/video-link-fragment.xml" 
+        placeholder="webhelp.fragment.before.topic.toolbar"/&gt;
+&lt;/html-fragments&gt;</codeblock><note class="- topic/note ">The HTML Fragment file is referenced using a path
+            relative to the Publishing Template root directory.</note></li>
+        <li class="- topic/li ">Create a custom XSLT file that processes the custom component and picks up the video URL
+          available in the current topic's metadata and generates a link to the page that contains
+          the
+          video:<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:comp="http://example.com/custom-components"
+    exclude-result-prefixes="xs comp"
+    version="3.0"&gt;
+    
+    &lt;!-- Custom component implementation --&gt;
+    &lt;xsl:template match="comp:video-link" mode="copy_template"&gt;
+        &lt;xsl:param name="ditaot_topicContent" tunnel="yes"/&gt;
+        &lt;!-- Look for a 'video-link' &lt;meta&gt; element in the current topic content --&gt;
+        &lt;xsl:variable name="videoLinkMeta"  
+              select="$ditaot_topicContent//*:meta[@name='video-link']"/&gt;
+        &lt;xsl:if test="exists($videoLinkMeta)"&gt;
+            &lt;div class="video-link-container"&gt;
+                &lt;a href="{$videoLinkMeta[1]/@content}"
+                   class="video-link" target="_blank" aria-label="Video"&gt;
+                    &lt;span&gt;Video&lt;/span&gt;
+                &lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/xsl:if&gt;
+    &lt;/xsl:template&gt;
+    
+&lt;/xsl:stylesheet&gt;</codeblock> The HTML content generated for your component will look
+          like this:<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;div class="video-link-container"&gt;
+    &lt;a href="https://www.youtube.com/watch?v=zNmXfKWXwO8" 
+      class="video-link" target="_blank"
+        aria-label="Video"&gt;
+        &lt;span&gt;Video&lt;/span&gt;
+    &lt;/a&gt;
+&lt;/div&gt;</codeblock></li>
+        <li class="- topic/li ">Reference the above XSL file in your Publishing Template's descriptor file using the
+          XSLT extension point associated with the XSL module that generates an HTML file for each
+          DITA topic:<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;xslt&gt;
+    &lt;extension file="component/xsl/video-link-impl.xsl" 
+       id="com.oxygenxml.webhelp.xsl.dita2webhelp"/&gt;
+&lt;/xslt&gt;</codeblock></li>
+        <li class="- topic/li ">Create a custom CSS file that contains the rules for styling the output for your
+          component:<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-css" xml:space="preserve">@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+.video-link-container {
+    display: flex;
+    align-items: center;
+    flex-grow: 10;
+    justify-content: flex-end;
+}
+
+.video-link {
+    display: flex;
+    align-items: center;
+    color: #fff !important;
+}
+
+.video-link:before {
+    content: "smart_display";
+    font-family: 'Material Icons';
+    font-size: 20px;
+    display: inline-block;
+    word-wrap: normal;
+    white-space: nowrap;
+}
+
+.video-link span {
+    display: none;
+}
+
+.wh_right_tools {
+    padding: 0;
+}</codeblock></li>
+        <li class="- topic/li ">Reference the above CSS file in your Publishing Template's descriptor
+          file:<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;resources&gt;
+    &lt;!-- .... --&gt;
+    &lt;css file="component/css/video-link.css"/&gt;
+&lt;/resources&gt;</codeblock></li>
+      </ol>
+      <p class="- topic/p " id="p_wyw_r2k_v4b"><b class="+ topic/ph hi-d/b ">Result:</b> An icon that is a link to the video appears in the header
+        stripe in the output page.</p>
+      <p class="- topic/p " id="p_ckt_x2k_v4b">
+        <fig class="- topic/fig " id="fig_dkt_x2k_v4b">
+          <title class="- topic/title ">Custom Link to Video Component</title>
+          <image class="- topic/image " href="../img/link-to-video.png" placement="break"/>
+        </fig>
+      </p>
+    </section>
+    <section class="- topic/section " id="section_ef4_rfy_t4b">
+      <title class="- topic/title ">Sample Publishing Template</title>
+      <p class="- topic/p ">A sample Publishing Template that contains all the above customizations is available here:
+          <xref class="- topic/xref " format="html" href="https://github.com/oxygenxml/oxygen-publishing-template-samples/tree/master/templates/video-link-custom-component" scope="external"/>.</p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr-misc-how-to.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Miscellaneous Customization Topics</linktext></link><link class="- topic/link " format="dita" href="whr-add-link-to-PDF.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Add a Link to PDF Documentation</linktext></link><link class="- topic/link " format="dita" href="whr-how-to-generate-google-structured-data.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Generate Google Structured Data</linktext></link></linkpool></related-links></topic>

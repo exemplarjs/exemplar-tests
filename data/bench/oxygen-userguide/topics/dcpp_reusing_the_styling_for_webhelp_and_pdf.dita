@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_reusing_the_styling_for_webhelp_and_pdf" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Reusing the Styling for WebHelp and PDF Output</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_k25_cgk_54b">If you are using the <codeph class="+ topic/ph pr-d/codeph ">pdf-css-html5</codeph> transformation type, then the generated
+      HTML5 document that is later converted to PDF is very similar to the generated HTML5 pages
+      from the WebHelp Responsive output.</p>
+    <p class="- topic/p " id="p_l25_cgk_54b">This is an output example from the WebHelp transformation:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_m25_cgk_54b" outputclass="language-xml" xml:space="preserve"> &lt;h1 class="title topictitle1" id="ariaid-title2"&gt;Care and Preparation&lt;/h1&gt;
+ &lt;div class="body"&gt;
+     &lt;p class="shortdesc"&gt;When caring ...&lt;/p&gt;
+     &lt;p class="p"&gt;When caring for your flower garden you want ... &lt;/p&gt;</codeblock>
+    <p class="- topic/p " id="p_n25_cgk_54b">And the same example from the PDF transformation (note the additional emphasized class
+      values):</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_o25_cgk_54b" outputclass="language-xml" xml:space="preserve"> &lt;h1 class="- topic/title title topictitle1" id="ariaid-title2"&gt;Care andPreparation&lt;/h1&gt;
+ &lt;div class="- topic/body body"&gt;
+    &lt;p class="- topic/shortdesc shortdesc"&gt;When caring ... &lt;/p&gt;
+    &lt;p class="- topic/p p"&gt;When caring for your flower garden you want ...  &lt;/p&gt;
+</codeblock>
+    <p class="- topic/p " id="p_p25_cgk_54b">It makes sense to reuse the same CSS rules you developed for one transformation type to the
+      other. The main rule is to use the short class names instead of the long ones. For example, to
+      style the short descriptions with italic font, use:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_q25_cgk_54b" outputclass="language-css" xml:space="preserve">.shortdesc {
+  font-style: italic;
+}</codeblock>
+    <p class="- topic/p " id="p_r25_cgk_54b">The rule of thumb is that if you have a CSS rule that successfully styles an element in
+      WebHelp, it should apply without any modification in the PDF output.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_styling_the_contents.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Styling the Content</linktext></link><link class="- topic/link " format="dita" href="dcpp_titles.dita#dcpp_titles" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Titles</linktext></link></linkpool></related-links></topic>

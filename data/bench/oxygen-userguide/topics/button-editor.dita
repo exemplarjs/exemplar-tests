@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="button-editor" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Button Form Control</title>
+  <shortdesc class="- topic/shortdesc ">The <codeph class="+ topic/ph pr-d/codeph ">oxy_button</codeph> built-in form control is used for graphical user
+    interface objects that invoke a custom <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode action (defined in the
+    associated Document Type) referencing it by its ID, or directly in the CSS.</shortdesc>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">CSS extensions<indexterm class="- topic/indexterm ">Form
+          Controls<indexterm class="- topic/indexterm ">Button</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Form Controls<indexterm class="- topic/indexterm ">Button</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_a4d_dgk_54b">The <codeph class="+ topic/ph pr-d/codeph ">oxy_button</codeph> form control supports the following properties:<ul class="- topic/ul " id="ul_pln_sst_wq">
+        <li class="- topic/li " id="li_b4d_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">fontInherit</uicontrol> - This value specifies
+          whether or not the form control inherits its font from its parent element. The values of
+          this property can be <codeph class="+ topic/ph pr-d/codeph ">true</codeph> or <codeph class="+ topic/ph pr-d/codeph ">false</codeph> (default value). To
+          make the form control inherit its font from its parent element, set the
+            <codeph class="+ topic/ph pr-d/codeph ">fontInherit</codeph> property to <codeph class="+ topic/ph pr-d/codeph ">true</codeph>.</ph></li>
+        <li class="- topic/li " id="li_c4d_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">color</uicontrol> - Specifies the foreground color of the
+          form control. If the value of the <codeph class="+ topic/ph pr-d/codeph ">color</codeph> property is
+            <codeph class="+ topic/ph pr-d/codeph ">inherit</codeph>, the form control has the same color as the element that was
+          used to insert it.</ph></li>
+        <li class="- topic/li " id="li_d4d_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">visible</uicontrol> - Specifies
+          whether or not the form control is visible. The possible values of this property are
+            <codeph class="+ topic/ph pr-d/codeph ">true</codeph> (default value) and <codeph class="+ topic/ph pr-d/codeph ">false</codeph>.</ph></li>
+        <li class="- topic/li " id="li_e4d_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">transparent</uicontrol> - Flattens the aspect of the button form control,
+          removing its border and background. The values of this property can be
+            <codeph class="+ topic/ph pr-d/codeph ">true</codeph> or <codeph class="+ topic/ph pr-d/codeph ">false</codeph> (default value).</ph></li>
+        <li class="- topic/li " id="li_f4d_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">showText</uicontrol> - Specifies if the action text should be
+        displayed on the button form control. If this property is missing then the button displays
+        the icon only if it is available, or the text if the icon is not available. The values of
+        this property can be <codeph class="+ topic/ph pr-d/codeph ">true</codeph> or
+        <codeph class="+ topic/ph pr-d/codeph ">false</codeph>.</ph><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_g4d_dgk_54b" outputclass="language-css" xml:space="preserve">element {
+  content: oxy_button(actionID, 'remove.attribute', showText, true);
+}</codeblock></li>
+        <li class="- topic/li " id="li_h4d_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">showIcon</uicontrol> - Specifies if the action icon should be
+        displayed on the button form control. If this property is missing then the button displays
+        the icon only if it is available, or the text if the icon is not available. The values of
+        this property can be <codeph class="+ topic/ph pr-d/codeph ">true</codeph> or <codeph class="+ topic/ph pr-d/codeph ">false</codeph>.</ph><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_i4d_dgk_54b" outputclass="language-css" xml:space="preserve">element {
+  content: oxy_button(actionID, 'remove.attribute', showIcon, true);
+}</codeblock></li>
+        <li class="- topic/li " id="li_j4d_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">enableInReadOnlyContext</uicontrol> - To
+          enable <xref class="- topic/xref " href="button-editor.dita#button-editor" type="topic"><?ditaot usertext?>button form
+            controls<?ditaot genshortdesc?><desc class="- topic/desc ">The <codeph class="+ topic/ph pr-d/codeph ">oxy_button</codeph> built-in form control is used for graphical user     interface objects that invoke a custom <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode action (defined in the     associated Document Type) referencing it by its ID, or directly in the CSS.</desc></xref> or <xref class="- topic/xref " href="button-group-editor.dita#button-group-editor" type="topic"><?ditaot usertext?>groups of buttons form
+            controls<?ditaot genshortdesc?><desc class="- topic/desc ">The <codeph class="+ topic/ph pr-d/codeph ">oxy_buttonGroup</codeph> built-in form control is used for a graphical user     interface group of buttons that invokes one of several custom <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode     actions (defined in the associated Document Type) referencing it by its ID, or directly in the     CSS.</desc></xref>, this property needs to be set to <codeph class="+ topic/ph pr-d/codeph ">true</codeph>. This property
+          can be used to specify areas as <i class="+ topic/ph hi-d/i ">read-only</i> (by setting the
+            <codeph class="+ topic/ph pr-d/codeph ">-oxy-editable</codeph> property to <codeph class="+ topic/ph pr-d/codeph ">false</codeph>). This is useful when
+          you want to use an action that does not modify the context.</ph></li>
+        <li class="- topic/li " id="li_k4d_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">hoverPseudoclassName</uicontrol> - Allows you to change the way an element
+          is rendered when you hover over a form control. The value is the name of a CSS
+          pseudo-class. When you hover over the form control, the specified pseudo-class will be set
+          on the element that contains the form control.</ph><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_l4d_dgk_54b" outputclass="language-css" xml:space="preserve">p:before {
+  content: oxy_button(hoverPseudoclassName, 'showBorder')
+}
+p:showBorder {
+  border: 1px solid red;
+}</codeblock></li>
+        <li class="- topic/li " id="li_m4d_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">actionContext</uicontrol> - Specifies the context that the action associated
+          with the form control is executed. Its possible values are <codeph class="+ topic/ph pr-d/codeph ">element</codeph>
+          (default value) and <codeph class="+ topic/ph pr-d/codeph ">caret</codeph>. If you select the <codeph class="+ topic/ph pr-d/codeph ">element</codeph>
+          value, the context is the element that holds the form control. If you select the
+            <codeph class="+ topic/ph pr-d/codeph ">caret</codeph> value, the action is invoked at the cursor location. If the
+          cursor is not inside the element that holds the form control, the <codeph class="+ topic/ph pr-d/codeph ">element</codeph>
+          value is selected automatically.</ph></li>
+        <li class="- topic/li " id="li_n4d_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">actionID</uicontrol> - The ID of the action,
+            specified in the <xref class="- topic/xref " href="the-action-dialog.dita" type="topic"><?ditaot usertext?><term class="- topic/term ">document type
+                association</term></xref>, that is invoked when you click the button.<note class="- topic/note " id="note_e1j_bgk_54b">The element that contains the form control represents the
+              context where the action is invoked.</note></li>
+        <li class="- topic/li " id="li_o4d_dgk_54b"><ph class="- topic/ph "><uicontrol class="+ topic/ph ui-d/uicontrol ">action</uicontrol> - Defines an action directly, rather
+          than using the <codeph class="+ topic/ph pr-d/codeph ">actionID</codeph> parameter to reference an action from the <xref class="- topic/xref " href="the-action-dialog.dita" type="topic"><?ditaot usertext?><term class="- topic/term ">document type
+          association</term></xref>. This property is defined using the <xref class="- topic/xref " href="dg-action-function.dita" type="concept"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">oxy_action</i>
+        function<?ditaot genshortdesc?><desc class="- topic/desc ">This function allows you to define actions directly in the CSS, rather than referencing     them from the associated framework.</desc></xref>.</ph><note class="- topic/note " id="note_p4d_dgk_54b" type="tip">You can also create a button form control <xref class="- topic/xref " href="dg-action-function.dita#dg-action-function/button-form-control-directly" type="p"><?ditaot usertext?>directly from an <i class="+ topic/ph hi-d/i ">oxy_action</i>
+            function</xref>.</note><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_q4d_dgk_54b" outputclass="language-css" xml:space="preserve">oxy_button(action, oxy_action(
+          name, 'Insert', 
+          description, 'Insert an element after the current one', 
+          icon, url('insert.png'), 
+          operation, 'InsertFragmentOperation', 
+          arg-fragment, '&lt;element&gt;${caret}&lt;/element&gt;',
+          arg-insertLocation, '.',
+          arg-insertPosition, 'After'
+))</codeblock><note class="- topic/note " id="note_r4d_dgk_54b" type="tip">To execute multiple actions sequentially, you can use the <xref class="- topic/xref " href="dg-compound-action-function.dita#dg-compound-action-function" type="concept"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">oxy_compound_action</i> function<?ditaot genshortdesc?><desc class="- topic/desc ">This function allows you to define multiple actions that will be executed     sequentially.</desc></xref>.</note></li>
+      </ul></p>
+    <p class="- topic/p " id="p_s4d_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: <term class="- topic/term ">oxy_button</term> Form
+      Control</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_t4d_dgk_54b" outputclass="language-css" xml:space="preserve">button:before {
+  content: "Label:"
+     oxy_button(
+         /* This action is declared in the document type 
+            associated with the XML document. */
+         actionID, "insert.popupWithMultipleSelection");
+}</codeblock></p>
+    <note class="- topic/note " id="note_u4d_dgk_54b" type="tip">To insert a sample of the <codeph class="+ topic/ph pr-d/codeph ">oxy_button</codeph> form control in a CSS
+      file <ph class="- topic/ph " product="author developer editor">(or LESS file)</ph>, invoke the <xref class="- topic/xref " href="../glossary/content-completion-assistant.dita" keyref="glossentry_content-completion-assistant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Content Completion
+        Assistant</term></xref> by pressing <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Ctrl +
+                Space</shortcut></uicontrol> and select the <image class="- topic/image " href="../img/CodeTemplates12.gif" id="image_vwz_d2h_5r" placement="inline"/>
+      <codeph class="+ topic/ph pr-d/codeph ">oxy_button</codeph> code template. Also, an <image class="- topic/image " href="../img/CodeTemplates12.gif" id="image_ugg_22h_5r" placement="inline"/>
+      <codeph class="+ topic/ph pr-d/codeph ">oxy_button_in_place_action</codeph> code template is available that inserts an
+        <codeph class="+ topic/ph pr-d/codeph ">oxy_button</codeph> function that includes an <codeph class="+ topic/ph pr-d/codeph ">action</codeph>
+          parameter.<p class="- topic/p " id="p_v4d_dgk_54b"><ph class="- topic/ph ">To see more detailed examples and more information about how form
+        controls work in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, see the sample files in the following directory:
+            <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/samples/form-controls</filepath>.</ph></p></note>
+    <section class="- topic/section " id="section_ryy_qr2_w5b">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_w4d_dgk_54b">For more information about form controls, watch our video
+        demonstration:</p>
+      <p class="- topic/p " id="p_x4d_dgk_54b"><object class="- topic/object " data="https://www.youtube.com/embed/-WY3wzkMSLM" height="250" outputclass="iframe" width="450">
+          <param class="- topic/param " name="allowfullscreen" value="true"/>
+        </object></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="form-controls.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Form Controls</linktext></link><link class="- topic/link " format="dita" href="oxy-browser-form-control.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Browser Form Control</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">The <codeph class="+ topic/ph pr-d/codeph ">oxy_browser</codeph> built-in form control is used for providing a     mechanism to integrate HTML frames or interact with SVG documents directly in the       <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode editor. It can also be used to load HTML that executes     JavaScript and from that JavaScript you can access the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>     workspace.</desc></link><link class="- topic/link " format="dita" href="button-group-editor.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Button Group Form Control</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">The <codeph class="+ topic/ph pr-d/codeph ">oxy_buttonGroup</codeph> built-in form control is used for a graphical user     interface group of buttons that invokes one of several custom <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode     actions (defined in the associated Document Type) referencing it by its ID, or directly in the     CSS.</desc></link></linkpool>
+      <link class="- topic/link " href="dg-oxygen-css-functions.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Custom CSS Functions</linktext></link>
+      <link class="- topic/link " href="dg-action-function.dita" type="concept"><?ditaot gentext?><linktext class="- topic/linktext ">Actions: oxy_action() Function</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This function allows you to define actions directly in the CSS, rather than referencing     them from the associated framework.</desc></link>
+  </related-links>
+</topic>

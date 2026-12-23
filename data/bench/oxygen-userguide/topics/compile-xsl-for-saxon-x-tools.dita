@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="compile-xsl-for-saxon" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Compiling an XSL Stylesheet for Saxon</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Editing XSLT<indexterm class="- topic/indexterm ">Compile XSL Stylesheet for Saxon
+          tool</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Compile XSL Stylesheet for Saxon tool</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_ihb_cgk_54b">As of Saxon <ph class="- topic/ph " keyref="saxon9FullVersion" product="author developer editor authorEclipse developerEclipse editorEclipse json">12.10</ph>, it is possible to export a
+      compiled form of a stylesheet as a JSON or XML file (called a <term class="- topic/term ">stylesheet export
+        file</term> or SEF). <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes a simple tool called <uicontrol class="+ topic/ph ui-d/uicontrol ">Compile
+        XSL Stylesheet for Saxon</uicontrol> (found in the <uicontrol class="+ topic/ph ui-d/uicontrol " product="developer editor">Tools</uicontrol>
+      menu) that does this for you.</p>
+    <section class="- topic/section " id="usecases_for_a_stylesheet_export_file_sef">
+      <title class="- topic/title ">Use-Cases for a Stylesheet Export File (SEF)</title>
+      <ul class="- topic/ul " id="ul_jhb_cgk_54b">
+        <li class="- topic/li " id="li_khb_cgk_54b"><b class="+ topic/ph hi-d/b ">Use Saxon-JS to run transformations in a browser</b> - A <term class="- topic/term ">stylesheet export
+            file</term> (SEF) is needed if you want to use the <xref class="- topic/xref " format="html" href="http://www.saxonica.com/saxon-js/documentation/index.html" scope="external"><?ditaot usertext?>Saxon-JS product</xref> to run transformations in a browser, as in the
+          following
+          example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_lhb_cgk_54b" outputclass="language-javascript" xml:space="preserve">&lt;script type="text/javascript" src="SaxonJS/SaxonJS.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+    window.onload = function() {
+      SaxonJS.transform({
+         stylesheetLocation: "books.sef",
+         sourceLocation: "books.xml"
+         });
+    }     
+&lt;/script&gt;</codeblock></li>
+        <li class="- topic/li " id="li_mhb_cgk_54b"><b class="+ topic/ph hi-d/b ">Use SEF to run transformations in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></b> - You can also use a
+            <term class="- topic/term ">stylesheet export file</term> (SEF) in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> to apply an XSLT
+          transformation over an XML file. This requires <uicontrol class="+ topic/ph ui-d/uicontrol ">Saxon-EE</uicontrol> or
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Saxon-PE</uicontrol> versions of the Saxon product and you must select one of
+          those two versions for the <xref class="- topic/xref " format="dita" href="#compile-xsl-for-saxon/target" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Target</uicontrol> when you configure the SEF file</xref>. When
+          configuring the XSLT transformation, you will specify the SEF file in the <xref class="- topic/xref " href="xslt-tab.dita#xslt-tab/xsl-url" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">XSL URL</uicontrol> field</xref>.</li>
+      </ul>
+    </section>
+    <section class="- topic/section " id="compiling_an_sef_file">
+      <title class="- topic/title ">Compiling an SEF File</title>
+      <p class="- topic/p " id="p_nhb_cgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Compile XSL Stylesheet for Saxon</uicontrol> tool can be
+        found in the <uicontrol class="+ topic/ph ui-d/uicontrol " product="developer editor">Tools</uicontrol> menu and it compiles a
+        specified stylesheet as a JSON or an XML file (<i class="+ topic/ph hi-d/i ">stylesheet export file</i>).</p>
+      <p class="- topic/p " id="p_gn4_qsd_rsb">If you choose <uicontrol class="+ topic/ph ui-d/uicontrol ">Saxon-JS</uicontrol> as the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Target</uicontrol> (the type of Saxon product that the export file will be used
+        with), then the compiled stylesheet will be a JSON file with a file extension of
+          <codeph class="+ topic/ph pr-d/codeph ">.sef</codeph> by default.</p>
+      <p class="- topic/p " id="p_mcg_tsd_rsb">If you choose <uicontrol class="+ topic/ph ui-d/uicontrol ">Saxon-EE</uicontrol>,
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Saxon-PE</uicontrol>, or <uicontrol class="+ topic/ph ui-d/uicontrol ">Saxon-HE</uicontrol> for the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Target</uicontrol>, then the compiled stylesheet will be an XML file with a
+        file extension of <filepath class="+ topic/ph sw-d/filepath ">.xsef</filepath> by default.</p>
+      <p class="- topic/p " id="p_ohb_cgk_54b">Selecting this tool opens the <uicontrol class="+ topic/ph ui-d/uicontrol ">Compile XSL Stylesheet for Saxon</uicontrol>
+        dialog box that allows you to configure some options for conversion.</p>
+      <p class="- topic/p " id="p_phb_cgk_54b">
+        <fig class="- topic/fig " id="figure-trang-converter-dialog-oxygen">
+          <title class="- topic/title ">Compile XSLT Stylesheet for Saxon Dialog Box</title>
+          <image class="- topic/image " href="../img/Compile_xsl_for_saxon.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_shb_cgk_54b">This dialog box includes the following options:<dl class="- topic/dl " id="dl_thb_cgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_uhb_cgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">XSL URL</uicontrol></dt>
+            <dd class="- topic/dd ">Allows you to select URL of the source XSL stylesheet. You can specify the URL by
+              using the text field, the history drop-down, or the browsing actions in the
+                  <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/BrowseDrop.png" placement="inline" product="developer editor"/>Browse</uicontrol> drop-down list.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_whb_cgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Output file</uicontrol></dt>
+            <dd class="- topic/dd ">You can specify the path where the output file will be saved by entering it in the
+              text field, using the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/InsertEditorVariables16.png" id="image_pdh_bwg_gs" placement="inline"/>Insert Editor Variables</uicontrol> button, or using the
+              browsing actions in the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/BrowseDrop.png" placement="inline" product="developer editor"/>Browse</uicontrol> drop-down list.</dd>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_xhb_cgk_54b">
+                <dl class="- topic/dl " id="dl_yhb_cgk_54b">
+                  <dlentry class="- topic/dlentry " id="dlentry_zhb_cgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Open in Editor</uicontrol></dt>
+                    <dd class="- topic/dd ">Select this option to open the resulting <term class="- topic/term ">stylesheet export file</term>
+                      in the main <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> editing pane.</dd>
+                  </dlentry>
+                </dl>
+              </p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="target">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Target</uicontrol></dt>
+            <dd class="- topic/dd ">Allows you to select the type of Saxon product that the export file will be used
+              with. You can choose <uicontrol class="+ topic/ph ui-d/uicontrol ">Saxon-JS</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Saxon-EE</uicontrol>,
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Saxon-PE</uicontrol>, or <uicontrol class="+ topic/ph ui-d/uicontrol ">Saxon-HE</uicontrol>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_vhb_cgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Relocatable</uicontrol></dt>
+            <dd class="- topic/dd ">Can be used to control the Saxon <codeph class="+ topic/ph pr-d/codeph ">-relocate</codeph> parameter. You can
+              select this option to produce a <i class="+ topic/ph hi-d/i ">relocatable</i> export package (SEF) that can be
+              deployed to a different location, with a different base URI.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_azs_hgs_vrb">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Set the default namespace for unprefixed element names
+                ("-ns")</uicontrol></dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_pgj_jgs_vrb">Can be used to control the
+                  <codeph class="+ topic/ph pr-d/codeph ">-ns:(uri|##any|##html5)</codeph> Saxon parameter that defines the handling
+                of unprefixed element names that appear as name tests in path expressions and match
+                patterns in the stylesheet:</p>
+              <ul class="- topic/ul " id="ul_qgj_jgs_vrb">
+                <li class="- topic/li " id="li_rgj_jgs_vrb">The <uicontrol class="+ topic/ph ui-d/uicontrol ">##any</uicontrol> value declares that
+                  unprefixed names are treated as a test on the local name of the element only. They
+                  will match regardless of namespace.</li>
+                <li class="- topic/li " id="li_sgj_jgs_vrb">The <uicontrol class="+ topic/ph ui-d/uicontrol ">##html5</uicontrol> value declares that an
+                  unprefixed element name will match either a name in the XHTML namespace or a name
+                  in no namespace. This option is primarily intended for use when generating
+                  stylesheets to run under Saxon-JS in the browser since the resulting behavior is
+                  close to that defined by the special rules in the HTML5 specification for XSLT and
+                  XPath running against an HTML5 DOM.</li>
+                <li class="- topic/li " id="li_tgj_jgs_vrb">You can also specify a valid URI by editing the value in the
+                  combo box. Specifying a URI sets the default namespace for elements and types
+                  (effectively a default value for <codeph class="+ topic/ph pr-d/codeph ">xpath-default-namespace</codeph>). Note
+                  that an explicit value for this attribute takes precedence.</li>
+              </ul>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_a3b_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Use a configuration file ("-config")</uicontrol></dt>
+          <dd class="- topic/dd ">Select this option if you want to use a Saxon <ph class="- topic/ph " keyref="saxon9FullVersion" product="author developer editor authorEclipse developerEclipse editorEclipse json">12.10</ph>
+            configuration file that will be executed for the XSLT transformation and validation
+            processes. You can specify the path to the configuration file by entering it in the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">URL</uicontrol> field, or by using the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/InsertEditorVariables16.png" id="d538e1139" placement="inline"/>Insert Editor
+              Variables</uicontrol> button, or using the browsing actions in the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/BrowseDrop.png" placement="inline" product="developer editor"/>Browse</uicontrol> drop-down list.<p class="- topic/p " id="p_bp5_ms4_s2c">
+              <note class="- topic/note " id="note_adv_fs4_s2c" type="attention"><ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> does not support
+                the <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">ALLOWED_PROTOCOLS</codeph> Saxon property
+                  (<i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">http://saxon.sf.net/feature/allowedProtocols</i>). This feature is specific to
+                Saxon and controls access by Saxon (but not by underlying software, such as the XML
+                parser). For more information, see <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="html" href="https://www.saxonica.com/documentation12/index.html#!configuration/config-features" scope="external"/>.</note>
+            </p></dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_b3b_cgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Compile</uicontrol></dt>
+            <dd class="- topic/dd ">Use this button to generate the <term class="- topic/term ">stylesheet export file</term> according the
+              options selected in this dialog box.</dd>
+          </dlentry>
+        </dl></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="oxygen-tools.dita" mapclass="- map/topicref bookmap/chapter " product="author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Tools</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Specifics about the various tools that are included in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></desc></link><link class="- topic/link " format="dita" href="generate-java-classes-x.dita" mapclass="- map/topicref " product="developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Generating Java Classes from XML Schema</linktext></link><link class="- topic/link " format="dita" href="json-tools.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>JSON Tools</linktext></link></linkpool></related-links></topic>

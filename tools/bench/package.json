@@ -9,12 +9,12 @@
     "typecheck": "tsc --noEmit",
     "bench": "node --expose-gc --max-old-space-size=16384 src/index.ts",
     "bench:remote": "node src/remote.ts",
-    "lint": "oxlint"
+    "lint": "oxlint",
+    "report": "node src/write-report.ts"
   },
   "dependencies": {
     "@exemplarjs/adapters": "workspace:*",
-    "@exemplarjs/conformance": "workspace:*",
-    "@exemplarjs/sax": "catalog:",
+    "@exemplarjs/test-common": "workspace:*",
     "@exemplarjs/xml": "catalog:"
   },
   "devDependencies": {

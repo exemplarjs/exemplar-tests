@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="oxy-allows-global-element" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">oxy:allows-global-element() Function</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">oxy:allows-global-element function</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_kd4_bgk_54b">The <b class="+ topic/ph hi-d/b ">oxy:allows-global-element()</b> function allows you to check whether or not an element
+      that matches the arguments of the function is valid for the current <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref>, according to the associated
+      schema. It has the following signature:</p>
+    <p class="- topic/p " id="p_ld4_bgk_54b"><b class="+ topic/ph hi-d/b "><codeph class="+ topic/ph pr-d/codeph ">oxy:allows-global-element($elementName, ($attributeName, $defaultAttributeValue,
+          $contains?)?)</codeph></b></p>
+    <p class="- topic/p " id="p_md4_bgk_54b">The following parameters are supported:<parml class="+ topic/dl pr-d/parml ">
+        <plentry class="+ topic/dlentry pr-d/plentry ">
+          <pt class="+ topic/dt pr-d/pt "><codeph class="+ topic/ph pr-d/codeph ">elementName</codeph></pt>
+          <pd class="+ topic/dd pr-d/pd ">The name of the element that you want to check if it is valid in the current
+              <term class="- topic/term ">framework</term>. Its value is a string that supports the following forms:<ul class="- topic/ul " id="ul_nd4_bgk_54b">
+              <li class="- topic/li " id="li_od4_bgk_54b">
+                <p class="- topic/p " id="p_pd4_bgk_54b">The element with the specified local name that belongs to the default
+                  namespace.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qd4_bgk_54b" outputclass="language-css" xml:space="preserve">oxy:allows-global-element("para")</codeblock></p>
+                <p class="- topic/p " id="p_rd4_bgk_54b">The above example verifies if the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">para</xmlelement> element (of the
+                  default namespace) is allowed in the current <term class="- topic/term ">framework</term>.</p>
+              </li>
+              <li class="- topic/li " id="li_sd4_bgk_54b">
+                <p class="- topic/p " id="p_td4_bgk_54b">The element with the local name specified by any
+                  namespace.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ud4_bgk_54b" outputclass="language-css" xml:space="preserve">oxy:allows-global-element("*:para")</codeblock></p>
+                <p class="- topic/p " id="p_vd4_bgk_54b">The above example verifies if the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">para</xmlelement> element (of any
+                  namespace) is allowed in the current <term class="- topic/term ">framework</term>.</p>
+              </li>
+              <li class="- topic/li " id="li_wd4_bgk_54b">
+                <p class="- topic/p " id="p_xd4_bgk_54b">A prefix-qualified name of an
+                  element.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_yd4_bgk_54b" outputclass="language-css" xml:space="preserve">oxy:allows-global-element("prefix:para")</codeblock></p>
+                <p class="- topic/p " id="p_zd4_bgk_54b">The prefix is resolved in the context of the <term class="- topic/term ">framework</term>. The function
+                  matches on the element with the <codeph class="+ topic/ph pr-d/codeph ">para</codeph> local name from the
+                  previously resolved namespace. If the prefix is not resolved to a namespace, the
+                  function returns a value of <codeph class="+ topic/ph pr-d/codeph ">false</codeph>.</p>
+              </li>
+              <li class="- topic/li " id="li_a24_bgk_54b">
+                <p class="- topic/p " id="p_b24_bgk_54b">A specified namespace-URI-qualified name of an
+                  element.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_c24_bgk_54b" outputclass="language-css" xml:space="preserve">oxy:allows-global-element("{namespaceURI}para")</codeblock></p>
+                <p class="- topic/p " id="p_d24_bgk_54b">The <codeph class="+ topic/ph pr-d/codeph ">namespaceURI</codeph> is the namespace of the element. The above
+                  example verifies if the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">para</xmlelement> element (of the specified
+                  namespace) is allowed in the current <term class="- topic/term ">framework</term>.</p>
+              </li>
+              <li class="- topic/li " id="li_e24_bgk_54b">
+                <p class="- topic/p " id="p_f24_bgk_54b">Any
+                  element.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_g24_bgk_54b" outputclass="language-css" xml:space="preserve">oxy:allows-global-element("*")</codeblock></p>
+                <p class="- topic/p " id="p_h24_bgk_54b">The above function verifies if any element is allowed in the current
+                    <term class="- topic/term ">framework</term>.</p>
+              </li>
+            </ul></pd>
+        </plentry>
+        <plentry class="+ topic/dlentry pr-d/plentry ">
+          <pt class="+ topic/dt pr-d/pt "><codeph class="+ topic/ph pr-d/codeph ">attributeName</codeph></pt>
+          <pd class="+ topic/dd pr-d/pd ">The attribute of an element that you want to check if it is valid in the current
+              <term class="- topic/term ">framework</term>. Its value is a string that supports the following forms:<ul class="- topic/ul " id="ul_i24_bgk_54b">
+              <li class="- topic/li " id="li_j24_bgk_54b">
+                <p class="- topic/p " id="p_k24_bgk_54b">The attribute with the specified name from no
+                  namespace.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_l24_bgk_54b" outputclass="language-css" xml:space="preserve">oxy:allows-global-element("*", "class", " topic/topic ")</codeblock></p>
+                <p class="- topic/p " id="p_m24_bgk_54b">The above example verifies if an element with the <codeph class="+ topic/ph pr-d/codeph ">class</codeph>
+                  attribute and the default value of this attribute (that contains the
+                    <codeph class="+ topic/ph pr-d/codeph ">topic/topic</codeph> string) is allowed in the current
+                    <term class="- topic/term ">framework</term>.</p>
+              </li>
+              <li class="- topic/li " id="li_n24_bgk_54b">The attribute with the local name specified by any
+                namespace.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_o24_bgk_54b" outputclass="language-css" xml:space="preserve">oxy:allows-global-element("*", "*:localname", " topic/topic ")</codeblock></li>
+              <li class="- topic/li " id="li_p24_bgk_54b">
+                <p class="- topic/p " id="p_q24_bgk_54b">A qualified name of an
+                  attribute.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_r24_bgk_54b" outputclass="language-css" xml:space="preserve">oxy:allows-global-element("*", "prefix:localname", " topic/topic ")</codeblock></p>
+                <p class="- topic/p " id="p_s24_bgk_54b">The prefix is resolved in the context of the <term class="- topic/term ">framework</term>. If the
+                  prefix is not resolved to a namespace, the function returns a value of
+                    <codeph class="+ topic/ph pr-d/codeph ">false</codeph>.</p>
+              </li>
+            </ul></pd>
+        </plentry>
+        <plentry class="+ topic/dlentry pr-d/plentry ">
+          <pt class="+ topic/dt pr-d/pt "><codeph class="+ topic/ph pr-d/codeph ">defaultAttributeValue</codeph></pt>
+          <pd class="+ topic/dd pr-d/pd ">A string that represents the default value of the attribute. Depending on the value of
+            the next parameter, the default value of the attribute must either contain this value or
+            be equal to it.</pd>
+        </plentry>
+        <plentry class="+ topic/dlentry pr-d/plentry ">
+          <pt class="+ topic/dt pr-d/pt "><codeph class="+ topic/ph pr-d/codeph ">contains</codeph></pt>
+          <pd class="+ topic/dd pr-d/pd ">An optional boolean. The default value is <codeph class="+ topic/ph pr-d/codeph ">true</codeph>. For the
+              <codeph class="+ topic/ph pr-d/codeph ">true</codeph> value, the default value of the attribute must contain the
+              <codeph class="+ topic/ph pr-d/codeph ">defaultAttributeValue</codeph> parameter. If the value is
+              <codeph class="+ topic/ph pr-d/codeph ">false</codeph>, the two values must be the same.</pd>
+        </plentry>
+      </parml></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="xpath-activation-expressions.dita" mapclass="- map/topicref " product="author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Controlling Which Author Operations Gets Executed Through XPath Expressions</linktext></link><link class="- topic/link " format="dita" href="oxy-allows-child-element.dita" mapclass="- map/topicref " product="author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>oxy:allows-child-element() Function</linktext></link><link class="- topic/link " format="dita" href="oxy-current-selected-element.dita" mapclass="- map/topicref " product="author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>oxy:current-selected-element() Function</linktext></link></linkpool></related-links></topic>

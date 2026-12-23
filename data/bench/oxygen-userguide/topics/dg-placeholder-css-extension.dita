@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-placeholder-css-extension" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Placeholders for Empty Elements: -oxy-placeholder-content Property</title>
+  <shortdesc class="- topic/shortdesc ">Used to configure placeholders for empty elements.</shortdesc>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">CSS extensions<indexterm class="- topic/indexterm ">Additional CSS
+              properties<indexterm class="- topic/indexterm ">-oxy-placeholder-content
+          property</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">CSS extensions<indexterm class="- topic/indexterm ">Additional CSS
+              properties<indexterm class="- topic/indexterm ">-oxy-show-placeholder
+          property</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_n4c_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> displays the element name as pseudo-content for empty elements if the
+        <xref class="- topic/xref " collection-type="sequence" href="preferences-author.dita#preferences-author/show-placeholders-empty-elements" keyref="options_author/show-placeholders-empty-elements" product="author editor json" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Show placeholders
+          for empty elements</uicontrol> option</xref> is selected in the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> preferences page and there is no <i class="+ topic/ph hi-d/i ">before</i> or <i class="+ topic/ph hi-d/i ">after</i>
+      content set in the CSS for this type of element. There are two CSS properties that can be used
+      to control the placeholders (<codeph class="+ topic/ph pr-d/codeph ">-oxy-placeholder-content</codeph> and
+        <codeph class="+ topic/ph pr-d/codeph ">-oxy-show-placeholder</codeph>).</p>
+    <section class="- topic/section " id="oxyplaceholdercontent_css_property">
+      <title class="- topic/title "><codeph class="+ topic/ph pr-d/codeph ">-oxy-placeholder-content</codeph> CSS Property</title>
+      <p class="- topic/p " id="p_o4c_dgk_54b">To control the displayed pseudo-content for empty elements, you can use the
+          <codeph class="+ topic/ph pr-d/codeph ">-oxy-placeholder-content</codeph> CSS property.</p>
+      <p class="- topic/p " id="p_p4c_dgk_54b">The following example would change the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">keyword</xmlelement> element to be displayed as
+          <codeph class="+ topic/ph pr-d/codeph ">key</codeph>:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_q4c_dgk_54b" outputclass="language-css" xml:space="preserve">keyword{
+    -oxy-placeholder-content:"key";
+}</codeblock></p>
+      <note class="- topic/note " id="note_r4c_dgk_54b">This CSS property accepts the <xref class="- topic/xref " href="editor-variables.dita#editor-variables/localization" type="li"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">${i18n(key)}</uicontrol></xref> localization editor variable, as in the
+        following
+        example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_s4c_dgk_54b" outputclass="language-css" xml:space="preserve">-oxy-placeholder-content:"${i18n(id)}";</codeblock></note>
+    </section>
+    <section class="- topic/section " id="oxyshowplaceholder_css_property">
+      <title class="- topic/title "><codeph class="+ topic/ph pr-d/codeph ">-oxy-show-placeholder</codeph> CSS Property</title>
+      <p class="- topic/p " id="p_t4c_dgk_54b">The <codeph class="+ topic/ph pr-d/codeph ">-oxy-show-placeholder</codeph> property allows you to decide whether or not the
+        placeholder will be shown. The possible values are:<ul class="- topic/ul " id="ul_dwh_1t4_4d">
+          <li class="- topic/li " id="li_u4c_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">always</uicontrol> - Always display placeholders.</li>
+          <li class="- topic/li " id="li_v4c_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">default</uicontrol> - Always display placeholders if
+              <i class="+ topic/ph hi-d/i ">before</i> or <i class="+ topic/ph hi-d/i ">after</i> content is not set in the CSS.</li>
+          <li class="- topic/li " id="li_w4c_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">inherit</uicontrol> - The placeholders are displayed
+            according to the <xref class="- topic/xref " collection-type="sequence" href="preferences-author.dita#preferences-author/show-placeholders-empty-elements" keyref="options_author/show-placeholders-empty-elements" product="author editor json" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Show placeholders for empty elements</uicontrol> option</xref> (if
+              <i class="+ topic/ph hi-d/i ">before</i> and <i class="+ topic/ph hi-d/i ">after</i> content is not declared).</li>
+          <li class="- topic/li " id="li_x4c_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">no</uicontrol> - Never display placeholders.</li>
+        </ul></p>
+    </section>
+    <note class="- topic/note " id="note_y4c_dgk_54b">Deprecated properties <codeph class="+ topic/ph pr-d/codeph ">show-placeholder</codeph> and
+        <codeph class="+ topic/ph pr-d/codeph ">placeholder-content</codeph> are also supported.</note>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-css-additional-properties.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Additional CSS Properties</linktext></link><link class="- topic/link " format="dita" href="dg-morph-css-extension.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Morph Elements: -oxy-morph Property Value</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">Used to specify that an element should be displayed inline.</desc></link><link class="- topic/link " format="dita" href="dg-style-element-property.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Style Elements: -oxy-style Property</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">Used to configure the style of particular elements.</desc></link></linkpool>
+      <link class="- topic/link " href="customizing-templates.dita#customizing-templates" type="topic"><?ditaot usertext?><linktext class="- topic/linktext ">Using Placeholders in Document Templates</linktext></link>
+  </related-links>
+</topic>

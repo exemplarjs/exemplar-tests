@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="api-faq-transform" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Run XSLT or XQuery Transformations</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <section class="- topic/section " id="question">
+      <title class="- topic/title ">Use Case</title>
+      <p class="- topic/p " id="p_rpg_dgk_54b">You want to run XSL 2.0 / 3.0 transformations with Saxon EE using the
+          <i class="+ topic/ph hi-d/i ">Oxygen SDK</i>.</p>
+    </section>
+    <section class="- topic/section " id="answer">
+      <title class="- topic/title ">Solution</title>
+      <p class="- topic/p " id="p_spg_dgk_54b">The API class <i class="+ topic/ph hi-d/i ">ro.sync.exml.workspace.api.util.XMLUtilAccess</i> allows you
+        to create an XSLT Transformer that implements the JAXP interface
+          <i class="+ topic/ph hi-d/i ">javax.xml.transform.Transformer</i>. Then this type of transformer can be
+        used to transform XML. Here's just an example of transforming when you have an
+          <i class="+ topic/ph hi-d/i ">AuthorAccess</i> API available:
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_tpg_dgk_54b" outputclass="language-java" xml:space="preserve">     InputSource is = new org.xml.sax.InputSource
+(URLUtil.correct(new File("test/personal.xsl")).toString());
+     xslSrc = new SAXSource(is);
+     javax.xml.transform.Transformer transformer = 
+authorAccess.getXMLUtilAccess().createXSLTTransformer
+(xslSrc, null, AuthorXMLUtilAccess.TRANSFORMER_SAXON_ENTERPRISE_EDITION);
+     transformer.transform(new StreamSource(new File("test/personal.xml")), 
+new StreamResult(new File("test/personal.html")));</codeblock>If
+        you want to create the transformer from the <term class="- topic/term ">plugin</term> side, you can use this
+        method instead:
+          <i class="+ topic/ph hi-d/i ">ro.sync.exml.workspace.api.PluginWorkspace.getXMLUtilAccess()</i>. </p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="api_faq_introduction.dita" mapclass="- map/topicref " product="author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>SDK Common Use Cases</linktext></link><link class="- topic/link " format="dita" href="sdk-open-custom-protocal.dita" mapclass="- map/topicref " product="author developer editor author developer editor" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Open a Document from Another Application</linktext></link><link class="- topic/link " format="dita" href="api_faq_save_untitled.dita" mapclass="- map/topicref " product="author developer editor author developer editor" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Save a New Document with a Predefined File Name Pattern</linktext></link></linkpool></related-links></topic>

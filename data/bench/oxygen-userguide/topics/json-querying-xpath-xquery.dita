@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="json-querying-xpath-xquery" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Querying JSON Documents with XPath or XQuery</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_w2g_cgk_54b" product="developer editor json"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> provides an XPath
+      toolbar that makes it easy to quickly query JSON documents using XPath expressions. You can
+      also use the dedicated <uicontrol class="+ topic/ph ui-d/uicontrol ">XPath/XQuery Builder</uicontrol> view that allows you to
+      compose more complex XPath or XQuery expressions and execute them over JSON documents in
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol><ph class="- topic/ph " product="editor"> or <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol></ph>
+      mode.</p>
+    
+    <section class="- topic/section " id="xpath_toolbar" product="developer editor">
+      <title class="- topic/title ">XPath Toolbar</title>
+      <p class="- topic/p " id="p_y2g_cgk_54b">When an XPath expression is run over a JSON document, the document is
+        converted to XML and the XPath is executed over the converted XML document. For more
+        information about this toolbar, see <xref class="- topic/xref " href="xpath-toolbar.dita" type="topic"><?ditaot gentext?>XPath Toolbar</xref>.</p>
+      <p class="- topic/p " id="p_z2g_cgk_54b">
+        <fig class="- topic/fig " id="fig_afg_cgk_54b">
+          <title class="- topic/title ">XPath Toolbar for JSON</title>
+          <image class="- topic/image " href="../img/JSONXPath_results.png" placement="inline"/>
+        </fig>
+      </p>
+    </section>
+    <section class="- topic/section " id="xpathxquery_builder_view">
+      <title class="- topic/title ">XPath/XQuery Builder View</title>
+      <p class="- topic/p " id="p_bfg_cgk_54b">You can also use the <uicontrol class="+ topic/ph ui-d/uicontrol ">XPath/XQuery</uicontrol> view to run XPath and XQuery
+        expressions over a JSON document. For XQuery, you need to reference the JSON document in
+        your XQuery content. For more information about this view, see <xref class="- topic/xref " href="xpath-builder-view.dita" type="topic"><?ditaot gentext?>XPath Builder View</xref>.</p>
+      <p class="- topic/p " id="p_cfg_cgk_54b">
+        <fig class="- topic/fig " id="fig_dfg_cgk_54b">
+          <title class="- topic/title ">XPath/XQuery Builder View for JSON</title>
+          <image class="- topic/image " href="../img/json-xquery-builder.png" placement="inline"/>
+        </fig>
+      </p>
+    </section>
+    <section class="- topic/section " id="details_about_querying_using_xpath_expressions">
+      <title class="- topic/title ">Details About Querying JSON Documents Using XPath Expressions</title>
+      <p class="- topic/p " id="p_efg_cgk_54b">To execute XPath expressions over a JSON document, the document is converted to XML and the
+        XPath is executed over the converted XML document. For this conversion, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> uses the built-in <xref class="- topic/xref " href="convert-JSON-to-XML.dita" type="topic"><?ditaot usertext?>JSON to XML Converter
+        tool</xref>. The results are mapped back to the original JSON document.</p>
+      <p class="- topic/p " id="p_ffg_cgk_54b">For example, if you have the following JSON
+        document:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_gfg_cgk_54b" outputclass="language-json" xml:space="preserve">{
+   "personnel": {
+    "person": [
+      {"name": "Boss"},
+      {"name": "Worker"}
+    ]
+  },
+  "id":"personnel-id"
+}</codeblock>and
+        you want to match the name of the second person, the XPath expression would look like
+        this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_hfg_cgk_54b" outputclass="language-xml" xml:space="preserve">/JSON/personnel/person[2]/name</codeblock></p>
+      <p class="- topic/p " id="p_ifg_cgk_54b">The reason why the first element is <codeph class="+ topic/ph pr-d/codeph ">JSON</codeph> is because if the JSON document
+        contains more than one property on the first level, the converted XML document will have an
+        additional root element called <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">JSON</xmlelement>. For more information, see
+          <xref class="- topic/xref " href="convert-JSON-to-XML.dita#convert-JSON-to-XML/section_t2q_dxv_llb" type="section"><?ditaot usertext?>JSON to XML
+          Conversion Details</xref>.</p>
+      <p class="- topic/p " id="p_jfg_cgk_54b">The <codeph class="+ topic/ph pr-d/codeph ">[2]</codeph> in the expression represents the index of the
+          <codeph class="+ topic/ph pr-d/codeph ">person</codeph> in the array and in this case, it matches the second
+          <codeph class="+ topic/ph pr-d/codeph ">person</codeph> because the index counting starts with 1. </p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="json-transforming.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Transforming and Querying JSON Documents</linktext></link><link class="- topic/link " format="dita" href="json-transforming-xquery.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Transforming JSON Documents with XQuery</linktext></link><link class="- topic/link " format="dita" href="xquery-builder-view-x2.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XQuery Builder View</linktext></link></linkpool></related-links></topic>

@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="api_faq_simplified_text_outline" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Customize the Outline View in Text Mode</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <section class="- topic/section " id="question">
+      <title class="- topic/title ">Use Case</title>
+      <p class="- topic/p " id="p_vhg_dgk_54b">You want to customize the <xref class="- topic/xref " href="outliner-view.dita#outliner-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Outline</uicontrol> view</xref> in <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> mode.</p>
+    </section>
+    <section class="- topic/section " id="answer">
+      <title class="- topic/title ">Solution</title>
+      <p class="- topic/p " id="p_whg_dgk_54b">Suppose that you have the following XML document:
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xhg_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;doc startnumber="15"&gt;
+    &lt;sec counter="no"&gt;
+        &lt;info/&gt;
+        &lt;title&gt;Introduction&lt;/title&gt;   
+      &lt;/sec&gt;
+    &lt;sec&gt;
+        &lt;title&gt;Section title&lt;/title&gt;       
+      &lt;para&gt;Content&lt;/para&gt;
+        &lt;sec&gt;
+            &lt;title&gt;Section title&lt;/title&gt; 
+                &lt;para&gt;Content&lt;/para&gt;
+        &lt;/sec&gt;
+    &lt;/sec&gt;
+    &lt;sec&gt; 
+            &lt;title&gt;Section title&lt;/title&gt;
+        &lt;para&gt;Content&lt;/para&gt;   
+      &lt;/sec&gt;
+&lt;/doc&gt;</codeblock>and
+        you want to display the XML content in a simplified Outline view like
+        this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_yhg_dgk_54b" outputclass="language-ini" xml:space="preserve">doc "15"
+sec Introduction
+sec 15 Section title
+sec 15.1 Section title
+sec 16 Section title</codeblock></p>
+      <p class="- topic/p " id="p_zhg_dgk_54b">Usually, an Outline view should have the following characteristics:<ol class="- topic/ol " id="ol_w2p_kq4_qk">
+          <li class="- topic/li " id="li_a3g_dgk_54b">Double-clicking a node in the Outline view would select the corresponding XML content
+            in the editor.</li>
+          <li class="- topic/li " id="li_b3g_dgk_54b">When the cursor moves in the open XML document, the Outline view would select the
+            proper entry.</li>
+          <li class="- topic/li " id="li_c3g_dgk_54b">When modifications occur in the document, the Outline view would refresh.</li>
+        </ol></p>
+      <p class="- topic/p " id="p_d3g_dgk_54b">A simple implementation using a Workspace Access plugin type could be something like
+        this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_e3g_dgk_54b" outputclass="language-java" xml:space="preserve">/**
+ * Simple Outline for Text mode based on executing XPaths over the text content.
+ */
+ public class CustomWorkspaceAccessPluginExtension implements 
+WorkspaceAccessPluginExtension {
+  /**
+   * The custom outline list.
+   */
+  private JList customOutlineList;
+  
+  /**
+   * Maps outline nodes to ranges in document
+   */
+  private WSXMLTextNodeRange[] currentOutlineRanges; 
+  
+  /**
+   * The current text page
+   */
+  private WSXMLTextEditorPage currentTextPage;
+  
+  /**
+   * Disable CaretListener when we select from the CaretListener.
+   */
+  private boolean enableCaretListener = true;
+  
+  /**
+   * @see WorkspaceAccessPluginExtension#applicationStarted
+(ro.sync.exml.workspace.api.standalone.StandalonePluginWorkspace)
+   */
+  @Override
+  public void applicationStarted
+(final StandalonePluginWorkspace pluginWorkspaceAccess) {
+    pluginWorkspaceAccess.addViewComponentCustomizer
+(new ViewComponentCustomizer() {
+      /**
+       * @see ViewComponentCustomizer#customizeView
+(ro.sync.exml.workspace.api.standalone.ViewInfo)
+       */
+      @Override
+      public void customizeView(ViewInfo viewInfo) {
+        if(
+            //The view ID defined in the "plugin.xml"
+            "SampleWorkspaceAccessID".equals(viewInfo.getViewID())) {
+          customOutlineList = new JList();
+          //Render the content in the Outline.
+          customOutlineList.setCellRenderer(new DefaultListCellRenderer() {
+       /**
+        * @see javax.swing.DefaultListCellRenderer#getListCellRendererComponent
+(javax.swing.JList, java.lang.Object, int, boolean, boolean)
+        */
+      @Override
+      public Component getListCellRendererComponent
+(JList&lt;?&gt; list, Object value, int index,
+          boolean isSelected, boolean cellHasFocus) {
+        JLabel label = (JLabel) super.getListCellRendererComponent
+(list, value, index, isSelected, cellHasFocus);
+        String val = null;
+        if(value instanceof Element) {
+          Element element = ((Element)value);
+          val = element.getNodeName();
+          if(!"".equals(element.getAttribute("startnumber"))) {
+            val += " " + "'" + element.getAttribute("startnumber") + "'";
+          }
+          NodeList titles = element.getElementsByTagName("title");
+          if(titles.getLength() &gt; 0) {
+            val += " \"" + titles.item(0).getTextContent() + "\"";
+         }
+       }
+        label.setText(val);
+        return label;
+      }
+    });
+    //When we click a node, select it in the text page.
+    customOutlineList.addMouseListener(new MouseAdapter() {
+     @Override
+     public void mouseClicked(MouseEvent e) {
+       if(SwingUtilities.isLeftMouseButton(e) &amp;&amp; e.getClickCount() == 2) {
+          int sel = customOutlineList.getSelectedIndex();
+          enableCaretListener = false;
+         try {
+          currentTextPage.select(currentTextPage.getOffsetOfLineStart
+(currentOutlineRanges[sel].getStartLine()) + 
+currentOutlineRanges[sel].getStartColumn() - 1, 
+            currentTextPage.getOffsetOfLineStart
+(currentOutlineRanges[sel].getEndLine()) + 
+currentOutlineRanges[sel].getEndColumn());
+          } catch (BadLocationException e1) {
+           e1.printStackTrace();
+         }
+          enableCaretListener = true;
+        }
+      }
+    });
+     viewInfo.setComponent(new JScrollPane(customOutlineList));
+     viewInfo.setTitle("Custom Outline");
+  } 
+ }
+}); 
+    
+pluginWorkspaceAccess.addEditorChangeListener(new WSEditorChangeListener() {
+  /**
+  * @see WSEditorChangeListener#editorOpened(java.net.URL)
+  */
+  @Override
+  public void editorOpened(URL editorLocation) {
+   //An editor was opened
+   WSEditor editorAccess = pluginWorkspaceAccess.getEditorAccess
+(editorLocation, StandalonePluginWorkspace.MAIN_EDITING_AREA);
+        if(editorAccess != null) {
+          WSEditorPage currentPage = editorAccess.getCurrentPage();
+          if(currentPage instanceof WSXMLTextEditorPage) {
+            //User editing in Text mode an open XML document.
+            final WSXMLTextEditorPage xmlTP = (WSXMLTextEditorPage) currentPage;
+            //Reconfigure outline on each change.
+            xmlTP.getDocument().addDocumentListener(new DocumentListener() {
+              @Override
+              public void removeUpdate(DocumentEvent e) {
+                reconfigureOutline(xmlTP);
+              }
+              @Override
+              public void insertUpdate(DocumentEvent e) {
+                reconfigureOutline(xmlTP);
+              }
+              @Override
+              public void changedUpdate(DocumentEvent e) {
+                reconfigureOutline(xmlTP);
+              }
+            });
+            JTextArea textComponent = (JTextArea) xmlTP.getTextComponent();
+            textComponent.addCaretListener(new CaretListener() {
+              @Override
+              public void caretUpdate(CaretEvent e) {
+              if(currentOutlineRanges != null &amp;&amp; currentTextPage != null &amp;&amp; 
+enableCaretListener) {
+                  enableCaretListener = false;
+                  //Find the node to select in the outline.
+                  try {
+                    int line = xmlTP.getLineOfOffset(e.getDot());
+                    for (int i = currentOutlineRanges.length - 1; i &gt;= 0; i--) {
+              if(line &gt; currentOutlineRanges[i].getStartLine() &amp;&amp; 
+line &lt; currentOutlineRanges[i].getEndLine()) {
+                        customOutlineList.setSelectedIndex(i);
+                        break;
+                      }
+                    }
+                  } catch (BadLocationException e1) {
+                    e1.printStackTrace();
+                  }
+                  enableCaretListener = true;
+                }
+              }
+            });
+          }
+        }
+      }
+      /**
+       * @see WSEditorChangeListener#editorActivated(java.net.URL)
+       */
+      @Override
+      public void editorActivated(URL editorLocation) {
+        //An editor was selected, reconfigure the common outline
+        WSEditor editorAccess = pluginWorkspaceAccess.getEditorAccess
+(editorLocation, StandalonePluginWorkspace.MAIN_EDITING_AREA);
+        if(editorAccess != null) {
+          WSEditorPage currentPage = editorAccess.getCurrentPage();
+          if(currentPage instanceof WSXMLTextEditorPage) {
+            //User editing in Text mode an open XML document.
+            WSXMLTextEditorPage xmlTP = (WSXMLTextEditorPage) currentPage;
+            reconfigureOutline(xmlTP);
+          }
+        }
+      }
+    }, StandalonePluginWorkspace.MAIN_EDITING_AREA);
+  }
+  
+  /**
+   * Reconfigure the outline
+   * 
+   * @param xmlTP The XML Text page.
+   */
+  protected void reconfigureOutline(final WSXMLTextEditorPage xmlTP) {
+    try {
+      //These are DOM nodes.
+      Object[] evaluateXPath = xmlTP.evaluateXPath("//doc | //sec");
+      //These are the ranges each node takes in the document.
+      currentOutlineRanges = xmlTP.findElementsByXPath("//doc | //sec");
+      currentTextPage = xmlTP;
+      DefaultListModel listModel = new DefaultListModel();
+      if(evaluateXPath != null) {
+        for (int i = 0; i &lt; evaluateXPath.length; i++) { 
+          listModel.addElement(evaluateXPath[i]);
+        }
+      }
+      customOutlineList.setModel(listModel);
+    } catch(XPathException ex) {
+      ex.printStackTrace();
+    }
+  }
+
+  /**
+   * @see WorkspaceAccessPluginExtension#applicationClosing()
+   */
+  @Override
+  public boolean applicationClosing() {
+    return true;
+  }
+}</codeblock></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="api_faq_introduction.dita" mapclass="- map/topicref " product="author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>SDK Common Use Cases</linktext></link><link class="- topic/link " format="dita" href="api_faq_control_component_indentation.dita" mapclass="- map/topicref " product="author editor author developer editor author developer editor" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Control XML Serialization in the Oxygen XML Author Component</linktext></link><link class="- topic/link " format="dita" href="api_faq_disable_contextual_actions.dita" mapclass="- map/topicref " product="author editor author developer editor author developer editor" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Disable Context-Sensitive Menu Items for Custom Author Actions</linktext></link></linkpool></related-links></topic>

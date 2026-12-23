@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="ofbENT-how-to-upgrade-on-linux">
+  <title>How to Upgrade Oxygen Feedback to a New Version</title>
+  <prolog>
+    <metadata>
+      <keywords>
+        <keyword outputclass="label">Enterprise Server</keyword>
+        <keyword outputclass="label">Database Setup</keyword>
+      </keywords>
+    </metadata>
+  </prolog>
+  <body>
+    <section id="section_owc_qm3_twb">
+      <title>Prerequisites</title>
+      <p>Docker and Docker Compose are required. See the <xref
+          href="https://docs.docker.com/get-docker/" format="html" scope="external">official
+          installation documentation</xref>.</p>
+      <p>Consider the current Linux user to be <codeph>feedback</codeph>.</p>
+    </section>
+    <section id="section_myz_lm3_twb">
+      <title>Upgrade</title>
+      <p id="p_shy_fpb_jpb">To upgrade <b>Oxygen Feedback Enterprise</b> to a new version on Linux,
+        follow this procedure:<note id="note_yps_f11_b2c"
+          ><codeph>$OLD_OXYGEN_FEEDBACK_INSTALL_DIR</codeph> refers to the path of the directory
+          where the current version of <ph>Oxygen Feedback Enterprise</ph> is installed.</note></p>
+      <ol id="ol_vzd_gvf_lmb">
+        <li id="li_mjw_dgk_54b"><b>Stop the current <ph>Oxygen Feedback</ph> instance</b> - Stop the
+          containers running the <ph>Oxygen Feedback Service</ph> and <ph>Oxygen Text Search
+            Service</ph>:<codeblock outputclass="language-bourne" id="codeblock_fyq_ycc_twb">cd $OLD_OXYGEN_FEEDBACK_INSTALL_DIR
+docker compose down</codeblock></li>
+        <li>
+          <p><b>Backup the Installation Directory</b> - Create a backup of the current installation
+            directory to ensure you can restore it if needed.</p>
+        </li>
+        <li id="li_njw_dgk_54b">
+          <p><b>Backup the Databases</b> - Backup the databases used by the <i>Oxygen Feedback
+              Service</i> and <i>Oxygen Text Search Service</i>.</p>
+          <ul id="ul_lwd_spb_jpb">
+            <li id="li_mwd_spb_jpb">For MySQL, see: <xref
+                href="https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html" format="html"
+                scope="external"/>.</li>
+            <li id="li_pnq_5pb_jpb">For PostgreSQL, see: <xref
+                href="https://www.postgresql.org/docs/14/app-pg-dumpall.html" format="html"
+                scope="external"/>.</li>
+          </ul>
+        </li>
+        <li id="li_ojw_dgk_54b">
+          <p><b>Download the New Version</b> - Create a directory for the new version (e.g.
+              <codeph>/home/feedback/oxygen-feedback-download</codeph>) and navigate to
+            it:<codeblock id="codeblock_ntq_hb1_b2c" outputclass="language-bourne">mkdir -p /home/feedback/oxygen-feedback-download
+cd /home/feedback/oxygen-feedback-download</codeblock></p>
+          <p>Download the latest <xref
+              href="http://oxygenxml.com/oxygen_feedback_enterprise/download.html" format="html"
+              scope="external"><b>Oxygen Feedback Enterprise</b> installation
+              kit</xref>:<codeblock id="codeblock_qy3_kb1_b2c" outputclass="language-bourne">wget https://www.oxygenxml.com/InstData/Feedback/oxygen-feedback-enterprise.zip</codeblock></p>
+        </li>
+        <li id="li_rjw_dgk_54b">
+          <p><b>Extract the Installation Kit</b> - Extract the content of the downloaded archive to
+            the user's home directory:</p>
+          <p id="p_lf3_2qb_jpb">
+            <codeblock outputclass="language-bourne" id="codeblock_sjw_dgk_54b">unzip oxygen-feedback-enterprise.zip -d /home/feedback</codeblock>
+          </p>
+          <p>The extracted folder (e.g. <codeph>oxygen-feedback-5.1</codeph>) becomes the
+            installation directory for the new version:</p>
+          <p id="p_mb5_hqb_jpb">
+            <codeblock outputclass="language-bourne" id="codeblock_gyq_ycc_twb">export NEW_OXYGEN_FEEDBACK_INSTALL_DIR=/home/feedback/oxygen-feedback-5.1
+sudo chown feedback: $NEW_OXYGEN_FEEDBACK_INSTALL_DIR</codeblock>
+          </p>
+        </li>
+        <li>
+          <p><b>Update <filepath>docker-compose.yml</filepath></b> - Compare the
+              <codeph>docker-compose.yml</codeph> files from the old and new installations. Update
+            the new file based on the configuration in the old file, considering any updates or
+            changes in the new version and make sure you read the information in the following
+              note.<note id="note_usw_1qd_qjc" type="important">
+              <p id="p_ndf_cqd_qjc">Starting with version 5.4, the <i>Oxygen Text Search Service</i>
+                was renamed to <i>Oxygen Feedback Text Search Service</i> to align with the naming
+                convention of the other <b>Oxygen Feedback</b> modules.</p>
+              <p id="p_odf_cqd_qjc">As a result of this rename, the
+                  <filepath>docker-compose.yml</filepath> file included in the <b>Oxygen
+                  Feedback</b> distribution package contains the following changes for the Text
+                Search Service container that you must account for when updating it:</p>
+              <ul id="ul_pdf_cqd_qjc">
+                <li id="li_qdf_cqd_qjc">The Docker image name changed from
+                    <codeph>oxygenxml/oxygen-text-search-service</codeph> to
+                    <codeph>oxygenxml/oxygen-feedback-text-search-service</codeph>.</li>
+                <li id="li_rdf_cqd_qjc">The container name changed from
+                    <codeph>oxygen-text-search-service</codeph> to
+                    <codeph>oxygen-feedback-text-search-service</codeph>.</li>
+                <li id="li_sdf_cqd_qjc">The volume mount target paths inside the container changed
+                  from <filepath>/oxygen-text-search-service/workspace/</filepath> and
+                    <filepath>/oxygen-text-search-service/logs/</filepath> to
+                    <filepath>/oxygen-feedback-text-search-service/workspace/</filepath> and
+                    <filepath>/oxygen-feedback-text-search-service/logs/</filepath>.</li>
+              </ul>
+              <p id="p_tdf_cqd_qjc">The source paths on the host machine
+                  (<filepath>./workspace</filepath> and <filepath>./logs</filepath>) are unchanged.
+                No data needs to be moved.</p>
+              <p id="p_udf_cqd_qjc">The relevant section of the updated
+                  <filepath>docker-compose.yml</filepath> file looks like
+                this:<codeblock outputclass="language-yml"> text-search-service:
+      image: oxygenxml/oxygen-feedback-text-search-service:&lt;version>
+      container_name: oxygen-feedback-text-search-service
+      ...
+      volumes:
+        - type: bind
+          source: ./workspace
+          target: /oxygen-feedback-text-search-service/workspace/
+        - type: bind
+          source: ./logs
+          target: /oxygen-feedback-text-search-service/logs/</codeblock></p>
+            </note></p>
+        </li>
+        <li>
+          <p><b>Update Configuration Files</b> - Update the properties files in
+              <codeph>[NEW_OXYGEN_FEEDBACK_INSTALL_DIR]/oxygen-feedback-home/config</codeph> using
+            the data from
+              <codeph>[OLD_OXYGEN_FEEDBACK_INSTALL_DIR]/oxygen-feedback-home/config</codeph>.</p>
+          <p>Perform a directory diff comparison to identify changes and merge necessary properties.
+            Refer to the <xref
+              href="ofbENT-installation-docker.dita#fb-install-steps-docker/section_mdf_gmz_mmb"
+              >Oxygen Feedback Installation - Step 6: Configure Oxygen Feedback</xref> for
+            details.</p>
+        </li>
+        <li>
+          <p><b>Copy Data Folders</b>:</p>
+          <ul id="ul_ozw_hc1_b2c">
+            <li>
+              <p>Copy the <codeph>data</codeph> folder from the old
+                installation:<codeblock id="codeblock_ymz_wc1_b2c" outputclass="language-bourne">cp -r $OLD_OXYGEN_FEEDBACK_INSTALL_DIR/oxygen-feedback-home/data $NEW_OXYGEN_FEEDBACK_INSTALL_DIR/oxygen-feedback-home/data</codeblock></p>
+            </li>
+            <li>
+              <p>Copy the <codeph>workspace</codeph>
+                folder:<codeblock id="codeblock_o2w_yc1_b2c" outputclass="language-bourne">cp -r $OLD_OXYGEN_FEEDBACK_INSTALL_DIR/workspace $NEW_OXYGEN_FEEDBACK_INSTALL_DIR/workspace</codeblock></p>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <p><b>Copy License Key</b> - Copy the <codeph>licensekey.txt</codeph> file from the old
+            installation:<codeblock id="codeblock_y5m_bd1_b2c" outputclass="language-bourne">cp $OLD_OXYGEN_FEEDBACK_INSTALL_DIR/oxygen-feedback-home/licensekey.txt $NEW_OXYGEN_FEEDBACK_INSTALL_DIR/oxygen-feedback-home/</codeblock></p>
+        </li>
+        <li>
+          <p><b>MySQL JDBC Driver (if applicable)</b> - If using MySQL for the <ph>Oxygen Feedback
+              Service</ph>, copy the MySQL JDBC driver to the new
+            installation:<codeblock id="codeblock_qy2_dd1_b2c" outputclass="language-bourne">cp $OLD_OXYGEN_FEEDBACK_INSTALL_DIR/lib/mysql-connector-java*.jar $NEW_OXYGEN_FEEDBACK_INSTALL_DIR/lib/</codeblock></p>
+        </li>
+        <li>
+          <p><b>Load Docker Images</b> - Load the Docker images for the <ph>Oxygen Feedback
+              Service</ph> and <ph>Oxygen Text Search
+            Service</ph>:<codeblock id="codeblock_xrh_gd1_b2c" outputclass="language-bourne">cd $NEW_OXYGEN_FEEDBACK_INSTALL_DIR/docker-images
+sh load-docker-images.sh</codeblock></p>
+        </li>
+        <li>
+          <p><b>Start the New Version</b> - Start <ph>Oxygen Feedback Enterprise</ph>:</p>
+          <p>
+            <codeblock id="codeblock_w1r_kc1_b2c" outputclass="language-bourne">cd $NEW_OXYGEN_FEEDBACK_INSTALL_DIR
+docker-compose up -d</codeblock>
+          </p>
+        </li>
+      </ol>
+    </section>
+    <section id="section_x1r_kc1_b2c">
+      <title>Verification</title>
+      <p>Once the services are up and running, verify that the new version is functioning correctly
+        by accessing the application and checking logs for any errors.</p>
+    </section>
+    <section id="section_wbq_1ph_qjc">
+      <title>Upgrading reCAPTCHA from v2 to v3</title>
+      <p id="p_xbq_1ph_qjc">The reCAPTCHA v2 and v3 site/secret key pairs are <b>not
+          interchangeable</b>. Thus, existing v2 keys will stop working after upgrading Feedback.
+        New keys must be generated and deployed before restarting the application.</p>
+      <p id="p_kq5_3ph_qjc">
+        <ol id="ol_ux4_jph_qjc">
+          <li id="li_vx4_jph_qjc"><b>Generate new reCAPTCHA v3 keys</b> - Go to <xref
+              href="https://www.google.com/recaptcha/admin" format="html" scope="external"/> and
+            sign in with the Google account that owns the existing reCAPTCHA registration.</li>
+          <li id="li_tqx_mph_qjc"><b>Update the properties file</b> - Open
+              <filepath>${FEEDBACK_HOME}/config/feedback-recaptcha.properties</filepath> and replace
+            the existing key
+            values:<codeblock outputclass="language-ini"># Replace these with the new v3 keys obtained in step 1
+  google.recaptcha.key.site=&lt;your-new-v3-site-key>
+  google.recaptcha.key.secret=&lt;your-new-v3-secret-key></codeblock></li>
+          <li id="li_dvg_qph_qjc"><b>Set the score threshold (optional)</b> - The
+              <codeph>google.recaptcha.score.threshold</codeph> property controls the minimum
+            acceptable risk score. Add it to the same file if you want a value other than the
+              default:<codeblock outputclass="language-ini"># Minimum acceptable reCAPTCHA v3 score. Range: 0.0 (allow all) to 1.0 (block all).
+  # Default: 0.5 — this value is used automatically if the property is absent.
+  google.recaptcha.score.threshold=0.5</codeblock><p id="p_fvw_xph_qjc">Scores closer
+              to <b>1.0</b> indicate a higher confidence that the interaction is human. Scores
+              closer to <b>0.0</b> indicate likely bot traffic. Start with the default <b>0.5</b>
+              and adjust it based on observed scores in the application logs.</p></li>
+        </ol>
+      </p>
+    </section>
+  </body>
+</topic>

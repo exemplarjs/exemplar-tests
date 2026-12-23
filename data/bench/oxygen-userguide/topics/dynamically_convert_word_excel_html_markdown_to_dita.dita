@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dynamically_convert_word_excel_html_markdown_to_dita" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Dynamic Word, Excel, OpenAPI, HTML, Markdown to DITA Conversion</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+    <body class="- topic/body ">
+        <p class="- topic/p " id="p_spq_b5y_rvb">The publishing engine has support to dynamically convert various types
+      of non-DITA resources to DITA while publishing. This support also enables the dynamically
+      converted document titles for the non-DITA resources that are referenced in a DITA map to be
+      displayed as the title of the resource in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>.</p>
+    <note class="- topic/note " id="note_dgn_5mn_mqb" type="attention">These features are available with no restrictions
+      when the publishing process is done using the default publishing engine that is bundled in
+        <b class="+ topic/ph hi-d/b ">Oxygen XML Editor/Author</b> or if you have integrated the DITA-OT dynamic converter
+      plugin into a custom DITA-OT distribution. However, if the publishing process is done from a
+      command line, this feature requires an <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/doc/ug-ope/topics/ope-licensing.html" product="author editor authorEclipse editorEclipse" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Oxygen Publishing
+          Engine</b> license</xref>.</note>
+    <p class="- topic/p " id="p_tpq_b5y_rvb">To enable this support for a particular resource that is referenced in a
+      DITA map, you must specify one of the following values for the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">format</xmlatt>
+      attribute on the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement> element:<dl class="- topic/dl " id="dl_jlc_kqz_dqb">
+        <dlentry class="- topic/dlentry " id="dlentry_upq_b5y_rvb">
+          <dt class="- topic/dt ">Word to DITA (<codeph class="+ topic/ph pr-d/codeph ">word-to-dita</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_rbq_dbn_2qb"><term class="- topic/term ">Microsoft Word</term> documents that are referenced in the
+              DITA map using the <codeph class="+ topic/ph pr-d/codeph ">word-to-dita</codeph> value for the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">format</xmlatt>
+              attribute get dynamically converted to DITA topics during publishing. Image references
+              and internal links are preserved.</p>
+            <p class="- topic/p " id="p_lwg_dbn_2qb"><u class="+ topic/ph hi-d/u ">Example:</u><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_pmf_4qz_dqb" outputclass="language-xml" xml:space="preserve">&lt;topicref href="sample.docx" format="word-to-dita"/&gt;</codeblock></p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_vpq_b5y_rvb">
+          <dt class="- topic/dt ">Excel to DITA (<codeph class="+ topic/ph pr-d/codeph ">excel-to-dita</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_dvp_fbn_2qb"><term class="- topic/term ">Microsoft Excel</term> documents that are referenced in the
+              DITA map using the <codeph class="+ topic/ph pr-d/codeph ">excel-to-dita</codeph> value for the
+                <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">format</xmlatt> attribute get dynamically converted to DITA topics that
+              contain one or more tables during publishing.</p>
+            <p class="- topic/p " id="p_adc_gbn_2qb"><u class="+ topic/ph hi-d/u ">Example:</u><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_tvq_qqz_dqb" outputclass="language-xml" xml:space="preserve">&lt;topicref href="sample.xlsx" format="excel-to-dita"/&gt;</codeblock></p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_wpq_b5y_rvb">
+          <dt class="- topic/dt ">OpenAPI to DITA (<codeph class="+ topic/ph pr-d/codeph ">openapi-to-dita</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_rp5_mvs_15b">OpenAPI documents (versions 2.0, 3.0, or 3.1) in JSON or YAML
+              format that are referenced in the DITA map using the <codeph class="+ topic/ph pr-d/codeph ">openapi-to-dita</codeph>
+              value for the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">format</xmlatt> attribute get dynamically converted to DITA
+              topics during publishing.</p>
+            <p class="- topic/p " id="p_f3c_nvs_15b"><u class="+ topic/ph hi-d/u ">Example:</u><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_kfp_4vs_15b" outputclass="language-xml" xml:space="preserve">&lt;topicref href="openapi.json" format="openapi-to-dita"/&gt;
+&lt;topicref href="openapi.yaml" format="openapi-to-dita"/&gt;</codeblock></p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_xpq_b5y_rvb">
+          <dt class="- topic/dt ">HTML to DITA (<codeph class="+ topic/ph pr-d/codeph ">html-to-dita</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_mrx_3bn_2qb">HTML documents that are referenced in the DITA map using the
+                <codeph class="+ topic/ph pr-d/codeph ">html-to-dita</codeph> value for the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">format</xmlatt> attribute get
+              dynamically converted to DITA topics during publishing.</p>
+            <p class="- topic/p " id="p_nrx_3bn_2qb"><u class="+ topic/ph hi-d/u ">Example:</u><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_hyz_sqz_dqb" outputclass="language-xml" xml:space="preserve">&lt;topicref href="sample.html" format="html-to-dita"/&gt;</codeblock></p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_ypq_b5y_rvb">
+          <dt class="- topic/dt ">Markdown to DITA (<codeph class="+ topic/ph pr-d/codeph ">markdown</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_hvx_mbn_2qb">Markdown documents that are referenced in the DITA map using the
+                <codeph class="+ topic/ph pr-d/codeph ">markdown</codeph> value for the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">format</xmlatt> attribute get
+              dynamically converted to DITA topics during publishing using the support for Markdown
+              bundled with the publishing engine by default.</p>
+            <p class="- topic/p " id="p_hf3_nbn_2qb"><u class="+ topic/ph hi-d/u ">Example:</u><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_imk_vqz_dqb" outputclass="language-xml" xml:space="preserve">&lt;topicref href="sample.md" format="markdown"/&gt;</codeblock></p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_zpq_b5y_rvb">
+          <dt class="- topic/dt ">Markdown to DITA (<codeph class="+ topic/ph pr-d/codeph ">markdown-to-dita</codeph>)</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_aqq_b5y_rvb">Markdown documents that are referenced in the DITA map using the
+                <codeph class="+ topic/ph pr-d/codeph ">markdown-to-dita</codeph> value for the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">format</xmlatt> attribute
+              get dynamically converted to DITA topics during publishing using the special
+              conversion plugin provided by <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>. The
+                <codeph class="+ topic/ph pr-d/codeph ">markdown-to-dita</codeph> format conversion is more flexible that the
+              built-in <codeph class="+ topic/ph pr-d/codeph ">markdown</codeph> conversion, allowing the conversion of Markdown
+              documents that do not have consistent heading levels.</p>
+            <p class="- topic/p " id="p_bqq_b5y_rvb"><u class="+ topic/ph hi-d/u ">Example:</u><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_gty_fpb_hqb" outputclass="language-xml" xml:space="preserve">&lt;topicref href="sample.md" format="markdown-to-dita"/&gt;</codeblock></p>
+          </dd>
+        </dlentry>
+      </dl></p>
+    <section class="- topic/section " id="section_uvm_mvv_tvb">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_vvm_mvv_tvb">For more information about working with DITA-compatible resources, see
+        the following resources:<ul class="- topic/ul " id="ul_wvm_mvv_tvb">
+          <li class="- topic/li " id="li_xvm_mvv_tvb">Video: <xref class="- topic/xref " format="html" href="https://www.youtube.com/watch?v=mzmnOBzJ5Uk" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Integrating REST-API Content into DITA Documentation
+                in Oxygen</b></xref></li>
+          <li class="- topic/li " id="li_yvm_mvv_tvb">Webinar: <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/events/2022/webinar_integrating_various_document_formats.html" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Integrating Various Document Formats (OpenAPI, Word,
+                Markdown, HTML, Excel) into DITA Documentation</b></xref></li>
+        </ul></p>
+    </section>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dita-map-transform.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Publishing DITA Output</linktext></link><link class="- topic/link " format="dita" href="publishing_with_a_dita_ot_project_file.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Publishing with a DITA-OT Project File</linktext></link><link class="- topic/link " format="dita" href="dita-troubleshooting-transformations.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Troubleshooting DITA Transformation Problems</linktext></link></linkpool></related-links></topic>

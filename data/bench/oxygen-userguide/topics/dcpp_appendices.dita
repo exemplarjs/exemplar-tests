@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><dita xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" ditaarch:DITAArchVersion="2.0"><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_appendices" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Appendices</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph><indexterm class="- topic/indexterm ">Appendices</indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+        <p class="- topic/p ">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">appendices</xmlelement> element that is available in the DITA bookmap has
+      a special behavior (based on its sibling nodes):</p>
+    <ol class="- topic/ol " id="ol_bjb_mzb_x4b">
+      <li class="- topic/li ">If the bookmap contains <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">part</xmlelement> elements, the
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">appendices</xmlelement> will behave as a part.</li>
+      <li class="- topic/li ">If the bookmap contains <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">chapter</xmlelement> (and no
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">part</xmlelement>) elements, the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">appendices</xmlelement> will
+        behave as a chapter.</li>
+    </ol>
+    <note class="- topic/note " id="note_a35_zzb_x4b">The behavior includes page-break, numbering, and title
+      rendering.</note>
+    <p class="- topic/p ">For example, if I define a bookmap with a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">part</xmlelement> element, I will
+      obtain:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_hxq_31c_x4b" outputclass="language-xml" xml:space="preserve">&lt;part&gt;
+  &lt;chapter/&gt;
+    &lt;topicref/&gt;
+  &lt;chapter/&gt;
+&lt;/part&gt;
+&lt;appendices&gt;  &lt;!-- Appendices behaves like a Part --&gt;
+  &lt;appendix/&gt;  &lt;!-- Appendix behaves like a Chapter --&gt;
+  &lt;appendix/&gt;
+&lt;/appendices&gt;</codeblock></p>
+    <p class="- topic/p ">For another example, if I define a bookmap with a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">chapter</xmlelement> element
+      only, I will
+      obtain:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_umn_r1c_x4b" outputclass="language-xml" xml:space="preserve">&lt;chapter/&gt;
+  &lt;topicref/&gt;
+&lt;chapter/&gt;
+&lt;appendices&gt;  &lt;!-- Appendices behaves like a Chapter --&gt;
+  &lt;appendix/&gt;  &lt;!-- Appendix behaves like a TopicRef --&gt;
+  &lt;appendix/&gt;
+&lt;/appendices&gt;</codeblock></p>
+    <note class="- topic/note " id="note_jws_fbc_x4b" type="warning">If the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">appendices</xmlelement> element is
+      not defined and the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">appendix</xmlelement> is used directly instead, then it will
+      behave like a <i class="+ topic/ph hi-d/i ">Part</i> or <i class="+ topic/ph hi-d/i ">Chapter</i> using the same pattern as for
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">appendices</xmlelement>.</note>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_the_customization_css.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing PDF Output Using CSS</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Numerous topics that provide instructions for how to customize your PDF
+        output</desc></link><link class="- topic/link " format="dita" href="dcpp_index.dita#dcpp_index" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Index</linktext></link><link class="- topic/link " format="dita" href="dcpp_footnotes.dita#dcpp_footnotes" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Footnotes</linktext></link><linkpool class="- topic/linkpool "><link class="- topic/link " format="dita" href="dcpp_appendices.dita#dcpp_how_to_control_page_break_within_appendices" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How To Control Page Break Within Appendices</linktext></link><link class="- topic/link " format="dita" href="dcpp_appendices.dita#dcpp_how_to_increase_appendix_numbering" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Increase Appendix Numbering</linktext></link></linkpool></linkpool></related-links><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_control_page_break_within_appendices" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">How To Control Page Break Within Appendices</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph><indexterm class="- topic/indexterm ">Appendices<indexterm class="- topic/indexterm ">Page
+              breaks</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+    <p class="- topic/p ">If you define a bookmap with <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">appendices</xmlelement> and some
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">appendix</xmlelement> elements, you may want the parent
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">appendices</xmlelement> to be on a separate page than its children. This is done
+      automatically if the bookmap contains <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">part</xmlelement> elements. Otherwise, you
+      may need to use the following in your
+      CSS:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ewb_nzb_x4b" outputclass="language-css" xml:space="preserve">*[topicrefclass ~= "bookmap/appendix"]:first-of-type {
+  break-before: always;
+}</codeblock></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_appendices.dita#dcpp_appendices" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Appendices</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_increase_appendix_numbering" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">How to Increase Appendix Numbering</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph><indexterm class="- topic/indexterm ">Appendices<indexterm class="- topic/indexterm ">Increase
+              Numbering</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+        <p class="- topic/p ">By default, only the first three levels of appendices are numbered using
+        <codeph class="+ topic/ph pr-d/codeph ">upper-latin</codeph> inside the PDF output.</p>
+    <p class="- topic/p ">If you need to number a fourth level of appendix, you can add the following rule in your
+      customization
+      CSS:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_n3g_gpl_53c" outputclass="language-css" xml:space="preserve">*[class ~= "map/map"][numbering ^= 'deep'] *[class ~= "map/topicref"][is-chapter]:not([is-part]) &gt; *[class ~= "map/topicref"] &gt; *[class ~= "map/topicref"] &gt; *[class ~= "map/topicref"] {
+  counter-increment: toc-section3 toc-chapter-and-sections;
+}
+
+*[class ~= "map/map"][numbering ^= "deep"] *[class ~= "bookmap/appendix"][is-chapter]:not([is-part]) &gt; *[class ~= "map/topicref"] &gt; *[class ~= "map/topicref"] &gt; *[class ~= "map/topicref"] &gt; *[class ~= "map/topicmeta"]::before {
+  content: counter(toc-chapter, upper-latin) "." counter(toc-section1) "." counter(toc-section2) "." counter(toc-section3) ". ";
+}
+
+*[class ~= "map/map"][numbering ^= 'deep'] *[class ~= "topic/topic"][topicrefclass ~= "bookmap/appendix"][is-chapter]:not([is-part]) &gt; *[class ~= "topic/topic"] &gt; *[class ~= "topic/topic"] &gt; *[class ~= "topic/topic"] &gt; *[class ~= "topic/title"]:before {
+  content: counter(chapter, upper-latin) "." counter(section1) "." counter(section2) "." counter(section3) ". ";
+}</codeblock></p>
+    <p class="- topic/p ">If you are using <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">part</xmlelement> and <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">appendices</xmlelement>, you
+      can increase the appendix level by using these rules
+      instead:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_c3g_hkd_w3c" outputclass="language-css" xml:space="preserve">*[class ~= "map/map"][numbering ^= 'deep'] *[class ~= "map/topicref"][is-chapter]:not([is-part]) &gt; *[class ~= "map/topicref"] &gt; *[class ~= "map/topicref"] &gt; *[class ~= "map/topicref"] {
+  counter-increment: toc-section3 toc-chapter-and-sections;
+}
+
+*[class ~= "map/map"][numbering ^= 'deep'] *[class ~= "bookmap/appendix"][is-part] &gt; *[class ~= "map/topicref"] &gt; *[class ~= "map/topicref"] &gt; *[class ~= "map/topicref"] &gt; *[class ~= "map/topicref"] &gt; *[class ~= "map/topicmeta"]:before,
+*[class ~= "map/map"][numbering ^= 'deep'] *[class ~= "bookmap/appendices"][is-part] &gt; *[class ~= "map/topicref"] &gt; *[class ~= "map/topicref"] &gt; *[class ~= "map/topicref"] &gt; *[class ~= "map/topicref"] &gt; *[class ~= "map/topicmeta"]:before {
+  content: counter(toc-part, upper-latin) "." counter(toc-chapter) "." counter(toc-section1) "." counter(toc-section2) "." counter(toc-section3) ". ";
+}
+
+*[class ~= "map/map"][numbering ^= 'deep'] *[class ~= "topic/topic"][topicrefclass ~= "bookmap/appendix"][is-part] &gt; *[class ~= "topic/topic"] &gt; *[class ~= "topic/topic"] &gt; *[class ~= "topic/topic"] &gt; *[class ~= "topic/topic"] &gt; *[class ~= "topic/title"]:before,
+*[class ~= "map/map"][numbering ^= 'deep'] *[class ~= "topic/topic"][topicrefclass ~= "bookmap/appendices"][is-part] &gt; *[class ~= "topic/topic"] &gt; *[class ~= "topic/topic"] &gt; *[class ~= "topic/topic"] &gt; *[class ~= "topic/topic"] &gt; *[class ~= "topic/title"]:before {
+  content: counter(part, upper-latin) "." counter(chapter) "." counter(section1) "." counter(section2) "." counter(section3) ". ";
+}</codeblock></p>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_appendices.dita#dcpp_appendices" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Appendices</linktext></link></linkpool></related-links></topic></topic></dita>

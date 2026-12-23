@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="eppo-installation-linux-server" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Installing <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> on a Linux / UNIX Server</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Installing Oxygen<indexterm class="- topic/indexterm ">Linux/Unix Server
+          Installation</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <section class="- topic/section " id="system_requirements">
+      <title class="- topic/title ">System Requirements</title>
+      <p class="- topic/p " id="p_zzm_bgk_54b">
+        <dl class="- topic/dl " id="dl_a1n_bgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_b1n_bgk_54b">
+            <dt class="- topic/dt ">Operating system</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_p1k_bgk_54b">The product has been fully tested on Ubuntu 22.04. The latest
+                version of <ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> might work on other flavors/versions of Linux, but
+                they have not been officially tested.</p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_c1n_bgk_54b">
+            <dt class="- topic/dt ">CPU</dt>
+            <dd class="- topic/dd ">
+              <ul class="- topic/ul " id="ul_lym_bqd_x4">
+                <li class="- topic/li " id="li_r1k_bgk_54b">Minimum - Intel/AMD Dual-core class CPU, 2 GHz</li>
+                <li class="- topic/li " id="li_s1k_bgk_54b">Recommended - Quad-core class processor</li>
+              </ul>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_d1n_bgk_54b">
+            <dt class="- topic/dt ">Memory</dt>
+            <dd class="- topic/dd ">
+              <ul class="- topic/ul " id="ul_my4_plj_x4">
+                <li class="- topic/li " id="li_ibk_bgk_54b">Minimum - <ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph ">3 GB of RAM</ph></li>
+                <li class="- topic/li " id="li_jbk_bgk_54b">Recommended - <ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " product="author developer editor json">8
+                    GB of RAM</ph></li>
+              </ul>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_e1n_bgk_54b">
+            <dt class="- topic/dt ">Storage</dt>
+            <dd class="- topic/dd ">
+              <ul class="- topic/ul " id="ul_yym_bqd_x4">
+                <li class="- topic/li " id="li_lbk_bgk_54b">Minimum - <ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " product="author developer editor json">1 GB
+                    free disk space</ph></li>
+                <li class="- topic/li " id="li_mbk_bgk_54b">Recommended - <ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " product="author developer editor json">2
+                    GB free disk space</ph></li>
+              </ul>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_f1n_bgk_54b">
+            <dt class="- topic/dt ">Java</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_eck_bgk_54b"><ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> only officially supports Java Virtual
+                Machines with version <ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " keyref="currentJavaVersion" product="author developer editor authorEclipse developerEclipse editorEclipse svnClient chemistry license-server json">21</ph> from Oracle or Eclipse
+                Adoptium. If you use the Linux installer, <ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will be installed
+                with its own copy of Java with the specific update version that has been thoroughly
+                  tested.<dl class="- topic/dl " id="dl_fck_bgk_54b">
+                  <dlentry class="- topic/dlentry " id="dlentry_gck_bgk_54b">
+                    <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><u class="+ topic/ph hi-d/u ">All Platforms Package</u></dt>
+                    <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">
+                      <p class="- topic/p " id="p_hck_bgk_54b">If you use the all platforms package, your system must
+                        have a compatible Java <ph class="- topic/ph " keyref="currentJavaVersion" product="author developer editor authorEclipse developerEclipse editorEclipse svnClient chemistry license-server json">21</ph> virtual machine
+                        installed. To see the exact Java update version that is supported, go to
+                          <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com" scope="external"><?ditaot usertext?>www.oxygenxml.com</xref>, navigate to the <uicontrol class="+ topic/ph ui-d/uicontrol ">Download</uicontrol>
+                        page for the particular product you are installing, and click on the tab for
+                        your particular platform.<note class="- topic/note " id="note_ick_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+                          may work with other versions of Java, but since <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> has
+                          only been thoroughly tested with specific versions, there is no guarantee
+                          that it will be stable with any other Java version.</note><note class="- topic/note " id="note_jck_bgk_54b" type="attention">
+                          <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> does not work with the <b class="+ topic/ph hi-d/b ">GNU libgcj</b> Java
+                          Virtual Machine.</note></p>
+                      <p class="- topic/p " id="p_kck_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> uses the following rules to
+                        determine which installed version of Java to use:<ol class="- topic/ol " id="ol_crx_3kk_y3b">
+                          <li class="- topic/li " id="li_lck_bgk_54b">If you used the Linux installer, which installs a
+                            version of Java as part of the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> installation, the
+                            version in the <filepath class="+ topic/ph sw-d/filepath ">jre</filepath> subdirectory of the installation
+                            directory is used.</li>
+                          <li class="- topic/li " id="li_mck_bgk_54b">Otherwise, if the Linux environment variable
+                              <codeph class="+ topic/ph pr-d/codeph ">JAVA_HOME</codeph> is set, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> uses the
+                            Java version pointed to by this variable.</li>
+                          <li class="- topic/li " id="li_nck_bgk_54b">Otherwise, the version of Java pointed to by your
+                            PATH environment variable is used.</li>
+                        </ol></p>
+                      <p class="- topic/p " id="p_ock_bgk_54b">You can also change the version of the Java Virtual
+                        Machine that runs <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> by editing the script file, <ph class="- topic/ph " product="editor"><filepath class="+ topic/ph sw-d/filepath ">oxygen.sh</filepath></ph>. </p>
+                    </dd>
+                  </dlentry>
+                </dl></p>
+            </dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="linux_installer">
+      <title class="- topic/title ">Linux Installer</title>
+      <p class="- topic/p " id="p_g1n_bgk_54b">To install <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> using the Linux installer, follow these steps:<ol class="- topic/ol " id="ol_h1n_bgk_54b">
+          <li class="- topic/li " id="li_i1n_bgk_54b">Make sure that your system meets the <xref class="- topic/xref " format="dita" href="#eppo-installation-linux-server/system_requirements" type="section"><?ditaot usertext?>system
+              requirements</xref>.</li>
+          <li class="- topic/li " id="li_j1n_bgk_54b"><xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/download.html" scope="external"><?ditaot usertext?>Download</xref> the Linux installer.</li>
+          <li class="- topic/li " id="li_k1n_bgk_54b">[Optional] Validate the integrity of the downloaded file by <xref class="- topic/xref " format="html" href="http://en.wikipedia.org/wiki/Md5sum" scope="external"><?ditaot usertext?>checking it
+              against the MD5 sum</xref> published on the download page.</li>
+          <li class="- topic/li " id="li_l1n_bgk_54b">Run the installer and follow the instructions in the installation program.<note class="- topic/note " id="note_m1n_bgk_54b">For
+              example, open a shell, <codeph class="+ topic/ph pr-d/codeph ">cd</codeph> to the installation directory, and at the
+              prompt type <filepath class="+ topic/ph sw-d/filepath ">sh ./oxygen-32bit.sh</filepath> or <filepath class="+ topic/ph sw-d/filepath ">sh
+                ./oxygen-64bit.sh</filepath>, depending on which installer you
+            downloaded.</note></li>
+          <li class="- topic/li " id="li_n1n_bgk_54b">Start <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> using one of the following methods:<ul class="- topic/ul " id="ul_o1n_bgk_54b">
+              <li class="- topic/li " id="li_p1n_bgk_54b">Use the <ph class="- topic/ph " product="editor"><filepath class="+ topic/ph sw-d/filepath ">oxygen</filepath></ph> shortcut created by the
+                installer.</li>
+              <li class="- topic/li " id="li_q1n_bgk_54b">From a command line, type <codeph class="+ topic/ph pr-d/codeph " product="editor">sh
+                  oxygen.sh</codeph>. This file is located in the installation
+                folder.</li>
+            </ul></li>
+          <li class="- topic/li " id="li_r1n_bgk_54b">To license your copy of <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> go to <menucascade class="+ topic/ph ui-d/menucascade ">
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Help</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Register</uicontrol>
+            </menucascade> and enter your <xref class="- topic/xref " collection-type="sequence" href="register-license-key.dita" keyref="install_license-key" type="topic"><?ditaot usertext?>license
+              information</xref>.</li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="unixlinux_server_configuration">
+      <title class="- topic/title ">Unix/Linux Server Configuration</title>
+      <p class="- topic/p " id="p_s1n_bgk_54b">
+        <ol class="- topic/ol " id="ol_t1n_bgk_54b">
+          <li class="- topic/li " id="li_u1n_bgk_54b">Install <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> on the server and make sure the <ph class="- topic/ph " keyref="executableInstallLinux" product="editor">oxygen.sh</ph> script is executable and the installation directory
+            is in the PATH of the users that need to use the application.</li>
+          <li class="- topic/li " id="li_v1n_bgk_54b">Make sure you allocate sufficient memory to <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+            by setting an appropriate value for the <codeph class="+ topic/ph pr-d/codeph ">-Xmx</codeph> parameter in the
+              <filepath class="+ topic/ph sw-d/filepath ">.sh</filepath> startup script.<note class="- topic/note " id="note_w1n_bgk_54b">The default value
+              of the <codeph class="+ topic/ph pr-d/codeph ">-Xmx</codeph> parameter is about a quarter of the maximum internal
+              memory available on the machine. To avoid <xref class="- topic/xref " href="performance-problems-large-documents.dita#performance-problems-large-documents" type="troubleshooting"><?ditaot usertext?>performance issues with large documents</xref>, you may need to adjust
+            it.</note></li>
+          <li class="- topic/li " id="li_x1n_bgk_54b">Make sure the X server processes located on the workstations allow connections from
+            the server host. For this, use the <codeph class="+ topic/ph pr-d/codeph ">xhost</codeph> command.</li>
+          <li class="- topic/li " id="li_y1n_bgk_54b">Start telnet (or ssh) on the server host.</li>
+          <li class="- topic/li " id="li_z1n_bgk_54b">Start an <i class="+ topic/ph hi-d/i ">xterm</i> process with the <b class="+ topic/ph hi-d/b ">display</b> parameter set on the current
+            workstation. For example: <filepath class="+ topic/ph sw-d/filepath ">xterm -display workstationip:0.0</filepath>.</li>
+          <li class="- topic/li " id="li_abn_bgk_54b">Start <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> by typing <ph class="- topic/ph " product="editor"><filepath class="+ topic/ph sw-d/filepath ">sh oxygen.sh</filepath></ph>
+             from the command line. This file is located in
+            the installation folder.</li>
+        </ol>
+      </p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="installation-intro.dita" mapclass="- map/topicref bookmap/chapter " product="author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Installation</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">The requirements and installation instructions for each platform</desc></link></linkpool></related-links></topic>

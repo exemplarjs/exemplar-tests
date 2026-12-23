@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Concept//EN?><?doctype-system concept.dtd?><concept xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic concept/concept " ditaarch:DITAArchVersion="1.3" domains="(topic concept) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="lock-handler-factory" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Lock Handler Plugin Extension</title>
+  <shortdesc class="- topic/shortdesc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin extension</term></xref> is
+    used for locking resources from a specific protocol.</shortdesc>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Plugin extensions<indexterm class="- topic/indexterm ">Lock Handler</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Lock Handler plugin extension</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <conbody class="- topic/body  concept/conbody ">
+    <p class="- topic/p " id="p_qm2_dgk_54b">It provides the following API:</p>
+    <p class="- topic/p " id="p_rm2_dgk_54b">
+      <dl class="- topic/dl " id="dl_sm2_dgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_tm2_dgk_54b">
+          <dt class="- topic/dt "><b class="+ topic/ph hi-d/b "><term class="- topic/term ">LockHandlerFactoryPluginExtension</term> interface</b></dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_um2_dgk_54b">You need to implement the following two methods:</p>
+            <p class="- topic/p " id="p_vm2_dgk_54b">
+              <dl class="- topic/dl " id="dl_wm2_dgk_54b">
+                <dlentry class="- topic/dlentry " id="dlentry_xm2_dgk_54b">
+                  <dt class="- topic/dt "><term class="- topic/term ">LockHandler getLockHandler()</term></dt>
+                  <dd class="- topic/dd ">Gets the lock handler for the current handled protocol. Might be
+                      <codeph class="+ topic/ph pr-d/codeph ">null</codeph> if not supported.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_ym2_dgk_54b">
+                  <dt class="- topic/dt "><term class="- topic/term ">boolean isLockingSupported(String protocol)</term></dt>
+                  <dd class="- topic/dd ">
+                    <p class="- topic/p " id="p_zm2_dgk_54b">Checks if a lock handler can be provided for a specific protocol.</p>
+                    <p class="- topic/p " id="p_an2_dgk_54b">To use this type of extension in your <term class="- topic/term ">plugin</term>,
+                      create an extension of <term class="- topic/term ">LockHandlerFactory</term> type in your
+                        <codeph class="+ topic/ph pr-d/codeph ">plugin.xml</codeph> file and specify the class implementing
+                        <term class="- topic/term ">LockHandlerFactoryPluginExtension</term>:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_bn2_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE plugin SYSTEM "../plugin.dtd"&gt;
+&lt;plugin name="CustomLockHandler" ..............&gt;
+ &lt;runtime&gt;
+  ........
+ &lt;/runtime&gt;
+ 
+ &lt;extension type="LockHandlerFactory"
+         class="LockHandlerFactoryPluginExtensionImpl"/&gt;
+ ...............
+  
+&lt;/plugin&gt;
+</codeblock></p>
+                  </dd>
+                </dlentry>
+              </dl>
+            </p>
+          </dd>
+        </dlentry>
+      </dl>
+    </p>
+  </conbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="pluginTypes.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Types of Plugin Extensions Available with the SDK</linktext></link><link class="- topic/link " format="dita" href="custom-protocol-plugin.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="previous" scope="local" type="concept"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Custom Protocol Plugin Extension</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> allows you to     work with a custom designed protocol for retrieving and storing files.</desc></link><link class="- topic/link " format="dita" href="open-redirect-plugin.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="next" scope="local" type="concept"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Open Redirect Plugin Extension</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> is useful for     opening multiple files with only one open action.</desc></link></linkpool></related-links></concept>

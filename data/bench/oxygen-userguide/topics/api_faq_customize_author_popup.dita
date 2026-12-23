@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="api_faq_customize_author_popup" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Add Custom Actions to the Contextual Menu</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <section class="- topic/section " id="question">
+      <title class="- topic/title ">Use Case</title>
+      <p class="- topic/p " id="p_ycg_dgk_54b">You want to add your own custom actions to the contextual menu using an
+        API.</p>
+    </section>
+    <section class="- topic/section " id="answer">
+      <title class="- topic/title ">Solution</title>
+      <p class="- topic/p " id="p_zcg_dgk_54b" product="author editor authorEclipse editorEclipse">The
+          <term class="- topic/term ">WSAuthorEditorPageBase.addPopUpMenuCustomizer</term> and
+          <term class="- topic/term ">WSTextEditorPage.addPopUpMenuCustomizer</term> API methods allow you to customize
+        the contextual menu shown either in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> or
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> modes. The API is available both in the standalone application
+        and in the Eclipse plugin.</p>
+      
+      <p class="- topic/p " id="p_bdg_dgk_54b" product="author editor authorEclipse editorEclipse">To add actions to
+        the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> page from your Eclipse plugin extension:<ol class="- topic/ol " id="ol_y4y_2lh_xh">
+          <li class="- topic/li " id="li_cdg_dgk_54b">Create a pop-up menu customizer
+            implementation:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ddg_dgk_54b" outputclass="language-java" xml:space="preserve">import org.eclipse.jface.action.ContributionManager;
+import org.eclipse.ui.PlatformUI;
+import org.eclipse.ui.menus.IMenuService;
+import ro.sync.ecss.extensions.api.AuthorAccess;
+import ro.sync.ecss.extensions.api.structure.AuthorPopupMenuCustomizer;
+/**
+* This class is used to create the possibility to attach certain
+* menuContributions to the {@link ContributionManager}, which is used for the
+* popup menu in the Author Page of the Oxygen Editor.&lt;br /&gt;
+* You just need to use the org.eclipse.ui.menus extension and add a
+* menuContribution with the locationURI: &lt;b&gt;menu:oxygen.authorpage&lt;/b&gt;
+*/
+public class OxygenAuthorPagePopupMenuCustomizer implements
+        AuthorPopupMenuCustomizer {
+
+    @Override
+    public void customizePopUpMenu(Object menuManagerObj,
+            AuthorAccess authoraccess) {
+        if (menuManagerObj instanceof ContributionManager) {
+ ContributionManager contributionManager = (ContributionManager) menuManagerObj;
+            IMenuService menuService = (IMenuService) PlatformUI.getWorkbench()
+                    .getActiveWorkbenchWindow().getService(IMenuService.class);
+
+            menuService.populateContributionManager(contributionManager,
+                    "menu:oxygen.authorpage");
+            contributionManager.update(true);
+        }
+    }
+}</codeblock></li>
+          <li class="- topic/li " id="li_edg_dgk_54b">Add a workbench listener and add the pop-up customizer when an
+            editor is open in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol>
+            page:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_fdg_dgk_54b" outputclass="language-java" xml:space="preserve">Workbench.getInstance().getActiveWorkbenchWindow().getPartService()
+.addPartListener(
+    new IPartListener() {
+      @Override
+      public void partOpened(IWorkbenchPart part) {
+        if(part instanceof ro.sync.exml.workspace.api.editor.WSEditor) {
+          WSEditorPage currentPage = ((WSEditor)part).getCurrentPage();
+          if(currentPage instanceof WSAuthorEditorPage) {
+            ((WSAuthorEditorPage)currentPage).addPopUpMenuCustomizer
+(new OxygenAuthorPagePopupMenuCustomizer());
+          }
+        }
+      }
+      ........
+    });</codeblock></li>
+          <li class="- topic/li " id="li_gdg_dgk_54b">Implement the extension point in your
+              <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath>
+            file:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_hdg_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;extension
+       point="org.eclipse.ui.menus"&gt;
+    &lt;menuContribution
+          allPopups="false"
+          locationURI="menu:oxygen.authorpage"&gt;
+       &lt;command
+             commandId="eu.doccenter.kgu.client.tagging.removeTaggingFromOxygen"
+             style="push"&gt;
+       &lt;/command&gt;
+    &lt;/menuContribution&gt;
+&lt;/extension&gt;</codeblock></li>
+        </ol></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="api_faq_introduction.dita" mapclass="- map/topicref " product="author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>SDK Common Use Cases</linktext></link><link class="- topic/link " format="dita" href="api_faq_custom_callouts.dita" mapclass="- map/topicref " product="author editor author developer editor author developer editor" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Add Custom Callouts</linktext></link></linkpool></related-links></topic>

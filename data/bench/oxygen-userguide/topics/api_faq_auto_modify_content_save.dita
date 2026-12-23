@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="api_faq_auto_modify_content_save" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Modify the XML Content on Save</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <section class="- topic/section " id="question">
+      <title class="- topic/title ">Use Case</title>
+      <p class="- topic/p " id="p_cng_dgk_54b">You the revised date on a DITA document to be updated when it is
+        saved.</p>
+    </section>
+    <section class="- topic/section " id="answer">
+      <title class="- topic/title ">Solution</title>
+      <p class="- topic/p " id="p_dng_dgk_54b">The <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_sdk.html#Developer_Plugins" scope="external"><?ditaot usertext?>Plugins SDK</xref> contains a sample plugin type called
+          <b class="+ topic/ph hi-d/b ">WorkspaceAccess</b>.Such a plugin is notified when the application starts.</p>
+      <p class="- topic/p " id="p_eng_dgk_54b">You can add a listener that notifies you before the user saves an XML document. Then if the
+        XML document is opened in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> visual editing mode you can use
+        the <i class="+ topic/ph hi-d/i ">Author API</i> to change attributes before the save takes
+        place:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_fng_dgk_54b" outputclass="language-java" xml:space="preserve">      @Override
+      public void applicationStarted
+(final StandalonePluginWorkspace pluginWorkspaceAccess) {
+       pluginWorkspaceAccess.addEditorChangeListener
+(new WSEditorChangeListener(){
+         //An editor was opened
+        @Override
+        public void editorOpened(URL editorLocation) {
+          final WSEditor editorAccess = pluginWorkspaceAccess.getEditorAccess
+(editorLocation, PluginWorkspace.MAIN_EDITING_AREA);
+          if(editorAccess != null){
+            editorAccess.addEditorListener
+(new ro.sync.exml.workspace.api.listeners.WSEditorListener(){
+              //Editor is about to be saved
+              @Override
+              public boolean editorAboutToBeSavedVeto(int operationType) {
+                if(EditorPageConstants.PAGE_AUTHOR.equals
+(editorAccess.getCurrentPageID())){
+                  WSAuthorEditorPage authorPage = 
+(WSAuthorEditorPage) editorAccess.getCurrentPage();
+                  AuthorDocumentController controller = 
+authorPage.getDocumentController();
+                  try {
+                    //Find the revised element
+                    AuthorNode[] nodes = controller.findNodesByXPath
+("//revised", true, true, true);
+                    if(nodes != null &amp;&amp; nodes.length &gt; 0){
+                      AuthorElement revised = (AuthorElement) nodes[0];
+                      //Set the modified attribute to it...
+                      controller.setAttribute("modified", 
+new AttrValue(new Date().toString()), revised);
+                    }
+                  } catch (AuthorOperationException e) {
+                    e.printStackTrace();
+                  }
+                }
+                //And let the save continue.. 
+                return true;
+              }
+            });
+          }
+        }
+       }, PluginWorkspace.MAIN_EDITING_AREA); 
+      }</codeblock></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="api_faq_introduction.dita" mapclass="- map/topicref " product="author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>SDK Common Use Cases</linktext></link><link class="- topic/link " format="dita" href="api_faq_auto_modify_content.dita" mapclass="- map/topicref " product="author editor author developer editor author developer editor" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Modify the XML Content on Open</linktext></link><link class="- topic/link " format="dita" href="api_faq_multiple_rendering_same_document.dita" mapclass="- map/topicref " product="author editor author developer editor author developer editor" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Multiple Rendering Modes for the Same Document in Author Mode</linktext></link></linkpool></related-links></topic>

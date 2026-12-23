@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="debug-messages-view" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Messages View</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Debugging XSLT<indexterm class="- topic/indexterm ">Information views<indexterm class="- topic/indexterm ">Messages
+            view</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XSLT Debugger perspective<indexterm class="- topic/indexterm ">Information views<indexterm class="- topic/indexterm ">Messages
+              view</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Debugging XQuery<indexterm class="- topic/indexterm ">Information views<indexterm class="- topic/indexterm ">Messages
+            view</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XQuery Debugger perspective<indexterm class="- topic/indexterm ">Information views<indexterm class="- topic/indexterm ">Messages
+              view</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_zgz_cgk_54b">Using an <b class="+ topic/ph hi-d/b ">xsl:message</b> instruction is one way to signal special situations encountered
+      during transformation as well as a raw way of doing the debugging. The
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Messages</uicontrol> view is available only for XSLT debugging sessions and shows
+      all <codeph class="+ topic/ph pr-d/codeph ">xsl:message</codeph> calls executed by the XSLT processor during transformation.
+        <ph class="- topic/ph ">If the view is not displayed, it can be opened by selecting it from the <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Window</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Show View</uicontrol>
+        </menucascade> menu.</ph></p>
+    <p class="- topic/p " id="p_ahz_cgk_54b">
+      <fig class="- topic/fig " id="the-messages-view-oxygen" product="editor developer">
+        <title class="- topic/title ">Messages View</title>
+        <image class="- topic/image " href="../img/sa_messages_view.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_bhz_cgk_54b">
+      
+    </p>
+    <table class="- topic/table " colsep="1" frame="all" id="table-debug-messages-details" rowsep="1">
+      <title class="- topic/title ">Messages columns</title>
+      <tgroup class="- topic/tgroup " cols="2">
+        <colspec class="- topic/colspec " colname="col1" colnum="1"/><colspec class="- topic/colspec " colname="col2" colnum="2"/><thead class="- topic/thead ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="1">Column</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="1">Description</entry>
+          </row>
+        </thead>
+        <tbody class="- topic/tbody ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2">Message</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2">Message content.</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="3">Terminate</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3">Signals whether or not the processor terminates the transformation once it
+              encounters the message (yes/no respectively).</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="4">Resource</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="4">Resource file where <i class="+ topic/ph hi-d/i ">xsl:message</i> instruction is defined and the message
+              line number. <ph class="- topic/ph " product="editor developer">The complete path of the resource is
+                available as tooltip.</ph>
+            </entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+    <p class="- topic/p " id="p_chz_cgk_54b">The following actions are available in the contextual menu:<dl class="- topic/dl " id="dl_dhz_cgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_ehz_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Go to</uicontrol></dt>
+          <dd class="- topic/dd ">Highlight the XSL fragment that generated the message.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_fhz_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Copy</uicontrol></dt>
+          <dd class="- topic/dd ">Copies to clipboard message details (system ID, severity info, description, start
+            location, terminate state).</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_ghz_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/RemoveAll16.gif" id="image_y2s_tw4_5r" placement="inline"/>Clear
+              all</uicontrol></dt>
+          <dd class="- topic/dd ">Removes all messages from the view.</dd>
+        </dlentry>
+      </dl></p>
+    <note class="- topic/note " id="note_hhz_cgk_54b" type="important">
+      <ul class="- topic/ul " id="ul_ihz_cgk_54b">
+        <li class="- topic/li " id="li_jhz_cgk_54b">Clicking a record from the table highlights the <codeph class="+ topic/ph pr-d/codeph ">xsl:message</codeph> declaration
+          line.</li>
+        <li class="- topic/li " id="li_khz_cgk_54b">Message table values can be sorted by clicking the corresponding column header. Clicking
+          the column header switches the sorting order between: ascending, descending, no sort.</li>
+      </ul>
+    </note>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="debug-info-view.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Debugging Information Views</linktext></link><link class="- topic/link " format="dita" href="debug-xwatch-view.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XPath Watch (XWatch) View</linktext></link><link class="- topic/link " format="dita" href="debug-stack-view.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Stack View</linktext></link></linkpool></related-links></topic>

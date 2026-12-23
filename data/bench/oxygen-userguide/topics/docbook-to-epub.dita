@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="docbook-to-epub" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">DocBook to EPUB Transformation</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Transformation Scenarios<indexterm class="- topic/indexterm ">DocBook to EPUB</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">DocBook to EPUB transformation</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_tfl_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes a built-in transformation scenario that is designed to
+      convert DocBook content to EPUB. The EPUB specification recommends the use of <i class="+ topic/ph hi-d/i ">OpenType</i>
+      fonts (recognized by their <filepath class="+ topic/ph sw-d/filepath ">.otf</filepath> file extension) whenever possible. To use
+      a specific font, follow these steps:<ol class="- topic/ol " id="ol_ufl_cgk_54b">
+        <li class="- topic/li " id="li_vfl_cgk_54b">Declare it in your CSS file, as in the following
+          example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_wfl_cgk_54b" outputclass="language-css" xml:space="preserve">@font-face {
+font-family: "MyFont";
+font-weight: bold;
+font-style: normal;
+src: url(fonts/MyFont.otf);
+}</codeblock></li>
+        <li class="- topic/li " id="li_xfl_cgk_54b">In the CSS, specify where this font is used. To set it as default for
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">h1</xmlelement> elements, use the <codeph class="+ topic/ph pr-d/codeph ">font-family</codeph> rule, as in the
+          following example:
+          <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_yfl_cgk_54b" outputclass="language-css" xml:space="preserve">h1 {
+font-size:20pt;
+margin-bottom:20px;
+font-weight: bold;
+font-family: "MyFont";
+text-align: center;
+}</codeblock></li>
+        <li class="- topic/li " id="li_zfl_cgk_54b">Open the <xref class="- topic/xref " href="configure-transformation-dialog.dita#configure-transformation-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Configure Transformation Scenario(s)</uicontrol> dialog box</xref>, select
+          the <uicontrol class="+ topic/ph ui-d/uicontrol ">DocBook EPUB</uicontrol> transformation scenario in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DocBook
+            4</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">DocBook 5</uicontrol> section, and click
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit</uicontrol>.</li>
+        <li class="- topic/li " id="li_agl_cgk_54b">In the <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab, set the
+            <codeph class="+ topic/ph pr-d/codeph ">epub.embedded.fonts</codeph> parameter to <codeph class="+ topic/ph pr-d/codeph ">fonts/MyFont.otf</codeph>. If
+          you need to provide more files, use commas to separate their file paths.<note class="- topic/note " id="note_bgl_cgk_54b">The
+              <codeph class="+ topic/ph pr-d/codeph ">html.stylesheet</codeph> parameter allows you to include a custom CSS in the
+            output EPUB.</note></li>
+        <li class="- topic/li " id="li_cgl_cgk_54b">Run the transformation scenario.</li>
+      </ol></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="author-docbook5-transformation-scenarios.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DocBook Transformation Scenarios</linktext></link><link class="- topic/link " format="dita" href="docbook-2-pfd-transform.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DocBook to PDF Transformation</linktext></link><link class="- topic/link " format="dita" href="docbook-pdf-output-show-comments.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DocBook PDF (Show Change Tracking and Comments)</linktext></link></linkpool></related-links></topic>

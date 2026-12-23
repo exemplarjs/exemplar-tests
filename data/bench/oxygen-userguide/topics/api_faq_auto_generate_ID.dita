@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="api_faq_auto_generate_ID" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Auto-Generate an ID When a Document is Opened or Created</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <section class="- topic/section " id="question">
+      <title class="- topic/title ">Use Case</title>
+      <p class="- topic/p " id="p_z2g_dgk_54b">You want to configure how the application generates IDs (you need IDs
+        that have a certain format for each created topic). </p>
+    </section>
+    <section class="- topic/section " id="answer">
+      <title class="- topic/title ">Solution</title>
+      <p class="- topic/p " id="p_afg_dgk_54b">This could be done implementing a <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> for <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> using the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_sdk.html#Developer_Plugins" scope="external"><?ditaot usertext?>Plugins SDK</xref>:</p>
+      <p class="- topic/p " id="p_bfg_dgk_54b">There is a type of <term class="- topic/term ">plugin</term> called "Workspace Access" that can be used to add a
+        listener to be notified when an editor is opened.</p>
+      <p class="- topic/p " id="p_cfg_dgk_54b">The implemented <term class="- topic/term ">plugin</term> would intercept the open editor and editor page
+        change events (which occur when a new editor is created) and generate a new ID attribute
+        value on the root element.</p>
+      <p class="- topic/p " id="p_dfg_dgk_54b">The Java code would look like
+        this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_efg_dgk_54b" outputclass="language-java" xml:space="preserve">pluginWorkspaceAccess.addEditorChangeListener(new WSEditorChangeListener() {
+/**
+* @see WSEditorChangeListener#editorOpened(java.net.URL)
+*/
+@Override
+public void editorOpened(URL editorLocation) {
+    WSEditor ed = pluginWorkspaceAccess.getEditorAccess
+(editorLocation, PluginWorkspace.MAIN_EDITING_AREA);
+        generateID(ed);
+}
+/**
+* @see WSEditorChangeListener#editorPageChanged(java.net.URL)
+*/
+@Override
+public void editorPageChanged(URL editorLocation) {
+    WSEditor ed = pluginWorkspaceAccess.getEditorAccess
+(editorLocation, PluginWorkspace.MAIN_EDITING_AREA);
+        generateID(ed);
+}
+      
+private void generateID(WSEditor ed) {
+ if(ed.getCurrentPage() instanceof WSAuthorEditorPage) {
+  WSAuthorEditorPage authorEditPage = (WSAuthorEditorPage) ed.getCurrentPage();
+  AuthorDocumentController ctrl = authorEditPage.getDocumentController();
+  AuthorElement root = ctrl.getAuthorDocumentNode().getRootElement();
+   if(root.getAttribute("id") == null || 
+!root.getAttribute("id").getValue().startsWith("generated_")) {
+    ctrl.setAttribute("id", new AttrValue("generated_" + Math.random()), root);
+          }
+        }
+      }
+      
+    }, PluginWorkspace.MAIN_EDITING_AREA);
+</codeblock></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="api_faq_introduction.dita" mapclass="- map/topicref " product="author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>SDK Common Use Cases</linktext></link><link class="- topic/link " format="dita" href="api_faq_highlight_content.dita" mapclass="- map/topicref " product="author editor author developer editor author developer editor" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Add Custom Highlights to Content</linktext></link><link class="- topic/link " format="dita" href="api_faq_review_user_name.dita" mapclass="- map/topicref " product="author editor author developer editor author developer editor" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Change the Default Track Changes (Review) Author Name</linktext></link></linkpool></related-links></topic>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="webhelp-seo" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Configuring the Search Engine Optimization</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">Optimizing search results</indexterm></indexterm>
+        
+      </keywords>
+      <keywords class="- topic/keywords ">
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_w24_cgk_54b">A <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Map WebHelp</uicontrol> transformation scenario produces
+      a <filepath class="+ topic/ph sw-d/filepath ">sitemap.xml</filepath> file that is used by search engines to aid crawling and
+      indexing mechanisms. A <i class="+ topic/ph hi-d/i ">sitemap</i> lists all pages of a WebHelp system and allows web
+      admins to provide additional information about each page, such as the date it was last
+      updated, change frequency, and importance of each page in relation to other pages in your
+      WebHelp deployment.</p>
+    <p class="- topic/p " id="p_ovv_tt4_ppb">
+      <note class="- topic/note " id="note_pvv_tt4_ppb" type="important">If the <codeph class="+ topic/ph pr-d/codeph ">webhelp.sitemap.base.url</codeph>
+        parameter is specified, the <uicontrol class="+ topic/ph ui-d/uicontrol ">loc</uicontrol> element will contain the value of
+        this parameter plus the relative path to the page. If the
+          <codeph class="+ topic/ph pr-d/codeph ">webhelp.sitemap.base.url</codeph> parameter is not specified, the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">loc</uicontrol> element will only contain the relative path of the page.<p class="- topic/p " id="p_vkk_23t_4sb">You can also set these additional parameters:<ul class="- topic/ul " id="ul_qvv_tt4_ppb">
+            <li class="- topic/li " id="li_rvv_tt4_ppb"><b class="+ topic/ph hi-d/b ">webhelp.sitemap.change.frequency</b> - Specifies how
+              frequently the WebHelp pages are likely to change (accepted values are:
+                <codeph class="+ topic/ph pr-d/codeph ">always</codeph>, <codeph class="+ topic/ph pr-d/codeph ">hourly</codeph>, <codeph class="+ topic/ph pr-d/codeph ">daily</codeph>,
+                <codeph class="+ topic/ph pr-d/codeph ">weekly</codeph>, <codeph class="+ topic/ph pr-d/codeph ">monthly</codeph>, <codeph class="+ topic/ph pr-d/codeph ">yearly</codeph>, and
+                <codeph class="+ topic/ph pr-d/codeph ">never</codeph>).</li>
+            <li class="- topic/li " id="li_svv_tt4_ppb"><b class="+ topic/ph hi-d/b ">webhelp.sitemap.priority</b> - Specifies the priority of each
+              page (a value ranging from 0.0 to 1.0).</li>
+          </ul></p></note>
+    </p>
+    <p class="- topic/p " id="p_x24_cgk_54b">The structure of the <filepath class="+ topic/ph sw-d/filepath ">sitemap.xml</filepath> file looks like
+      this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_y24_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
+  &lt;url&gt;
+    &lt;loc&gt;http://www.example.com/topics/introduction.html&lt;/loc&gt;
+    &lt;lastmod&gt;2014-10-24&lt;/lastmod&gt;
+    &lt;changefreq&gt;weekly&lt;/changefreq&gt;
+    &lt;priority&gt;0.5&lt;/priority&gt;
+  &lt;/url&gt;
+  &lt;url&gt;
+    &lt;loc&gt;http://www.example.com/topics/care.html#care&lt;/loc&gt;
+    &lt;lastmod&gt;2014-10-24&lt;/lastmod&gt;
+    &lt;changefreq&gt;weekly&lt;/changefreq&gt;
+    &lt;priority&gt;0.5&lt;/priority&gt;
+  &lt;/url&gt;
+   .  .  .
+&lt;/urlset&gt;</codeblock></p>
+    <p class="- topic/p " id="p_z24_cgk_54b">Each page has a <codeph class="+ topic/ph pr-d/codeph ">&lt;url&gt;</codeph> element structure containing additional
+      information, such as:<ul class="- topic/ul " id="ul_iq3_nmt_kq">
+        <li class="- topic/li " id="li_af4_cgk_54b"><b class="+ topic/ph hi-d/b ">loc</b> - The URL of the page. This URL must begin with the protocol (such as
+            <codeph class="+ topic/ph pr-d/codeph ">http</codeph>), if required by your web server. It is constructed from the value
+          of the <codeph class="+ topic/ph pr-d/codeph ">webhelp.sitemap.base.url</codeph> parameter from the transformation
+          scenario and the relative path to the page (collected from the <codeph class="+ topic/ph pr-d/codeph ">href</codeph>
+          attribute of a <codeph class="+ topic/ph pr-d/codeph ">topicref</codeph> element in the <term class="- topic/term ">DITA map</term>).<note class="- topic/note " id="note_bf4_cgk_54b">The
+            value must have fewer than 2,048 characters.</note></li>
+        <li class="- topic/li " id="li_cf4_cgk_54b"><b class="+ topic/ph hi-d/b ">lastmod</b> (optional) - The date when the page was last
+          modified. The date format is <codeph class="+ topic/ph pr-d/codeph ">YYYY-MM-DD hh:mm:ss</codeph>.</li>
+        <li class="- topic/li " id="li_df4_cgk_54b"><b class="+ topic/ph hi-d/b ">changefreq</b> (optional) - Indicates how frequently the page is likely to change.
+          This value provides general information to assist search engines, but may not correlate
+          exactly to how often they crawl the page. Valid values are: <codeph class="+ topic/ph pr-d/codeph ">always</codeph>,
+            <codeph class="+ topic/ph pr-d/codeph ">hourly</codeph>, <codeph class="+ topic/ph pr-d/codeph ">daily</codeph>, <codeph class="+ topic/ph pr-d/codeph ">weekly</codeph>,
+            <codeph class="+ topic/ph pr-d/codeph ">monthly</codeph>, <codeph class="+ topic/ph pr-d/codeph ">yearly</codeph>, and <codeph class="+ topic/ph pr-d/codeph ">never</codeph>. The first
+          time the <filepath class="+ topic/ph sw-d/filepath ">sitemap.xml</filepath> file is generated, the value is set based upon
+          the value of the <codeph class="+ topic/ph pr-d/codeph ">webhelp.sitemap.change.frequency</codeph> parameter in the DITA
+          WebHelp transformation scenario. You can change the value in each <codeph class="+ topic/ph pr-d/codeph ">url</codeph>
+          element by editing the <filepath class="+ topic/ph sw-d/filepath ">sitemap.xml</filepath> file.<note class="- topic/note " id="note_ef4_cgk_54b">The value
+              <codeph class="+ topic/ph pr-d/codeph ">always</codeph> should be used to describe documents that change each time
+            they are accessed. The value <codeph class="+ topic/ph pr-d/codeph ">never</codeph> should be used to describe archived
+            URLs.</note></li>
+        <li class="- topic/li " id="li_ff4_cgk_54b"><b class="+ topic/ph hi-d/b ">priority</b> (optional) - The priority of this page relative to other pages on your
+          site. Valid values range from 0.0 to 1.0. This value does not affect how your pages are
+          compared to pages on other sites. It only lets the search engines know which pages you
+          deem most important for the crawlers. The first time the <filepath class="+ topic/ph sw-d/filepath ">sitemap.xml</filepath>
+          file is generated, the value is set based upon the value of the
+            <codeph class="+ topic/ph pr-d/codeph ">webhelp.sitemap.priority</codeph> parameter in the DITA WebHelp transformation
+          scenario. You can change the value in each <codeph class="+ topic/ph pr-d/codeph ">url</codeph> element by editing the
+            <filepath class="+ topic/ph sw-d/filepath ">sitemap.xml</filepath> file.</li>
+      </ul></p>
+    <section class="- topic/section " id="creating_and_editing_the_sitemapxml_file" product="author developer editor authorEclipse developerEclipse editorEclipse">
+      <title class="- topic/title ">Creating and Editing the <filepath class="+ topic/ph sw-d/filepath ">sitemap.xml</filepath> File</title>
+      <p class="- topic/p " id="p_gf4_cgk_54b">Follow these steps to produce a <filepath class="+ topic/ph sw-d/filepath ">sitemap.xml</filepath> file for your WebHelp
+        system, which can then be edited to fine-tune search engine optimization:<ol class="- topic/ol " id="ol_z2w_ytt_kq">
+          <li class="- topic/li " id="li_hf4_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Edit</uicontrol> the transformation scenario you currently use for
+            obtaining your WebHelp output. This opens the <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit DITA Scenario</uicontrol>
+            dialog box.</li>
+          <li class="- topic/li " id="li_if4_cgk_54b">Open the <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab and set a value for the following
+              parameters:<ul class="- topic/ul " id="ul_fzz_l5t_kq">
+              <li class="- topic/li " id="li_jf4_cgk_54b"><b class="+ topic/ph hi-d/b ">webhelp.sitemap.base.url</b> - The URL of the location where your WebHelp
+                system is deployed.<note class="- topic/note " id="note_kf4_cgk_54b">This parameter is required for <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> to
+                  generate the <filepath class="+ topic/ph sw-d/filepath ">sitemap.xml</filepath> file.</note></li>
+              <li class="- topic/li " id="li_lf4_cgk_54b"><b class="+ topic/ph hi-d/b ">webhelp.sitemap.change.frequency</b> - How frequently the WebHelp pages are
+                likely to change (accepted values are: <codeph class="+ topic/ph pr-d/codeph ">always</codeph>,
+                  <codeph class="+ topic/ph pr-d/codeph ">hourly</codeph>, <codeph class="+ topic/ph pr-d/codeph ">daily</codeph>, <codeph class="+ topic/ph pr-d/codeph ">weekly</codeph>,
+                  <codeph class="+ topic/ph pr-d/codeph ">monthly</codeph>, <codeph class="+ topic/ph pr-d/codeph ">yearly</codeph>, and
+                <codeph class="+ topic/ph pr-d/codeph ">never</codeph>).</li>
+              <li class="- topic/li " id="li_mf4_cgk_54b"><b class="+ topic/ph hi-d/b ">webhelp.sitemap.priority</b> - The priority of each page (value ranging from
+                0.0 to 1.0).</li>
+            </ul></li>
+          <li class="- topic/li " id="li_nf4_cgk_54b">Run the transformation scenario.</li>
+          <li class="- topic/li " id="li_of4_cgk_54b">Look for the <filepath class="+ topic/ph sw-d/filepath ">sitemap.xml</filepath> file in the transformation's output
+            folder. Edit the file to fine-tune the parameters of each page, according to your
+            needs.</li>
+        </ol></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr_searching.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Searching the Output</linktext></link><link class="- topic/link " format="dita" href="webhelp-search-query-url.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Trigger a Search Query When WebHelp is Loaded</linktext></link></linkpool></related-links></topic>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="framework-customization-script" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Creating a Framework Using an Extension Script</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_swz_cgk_54b">A custom <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref> (document type)
+      can be created using a special XML descriptor file, either from scratch or by extending an
+      existing built-in framework (such as DITA or DocBook) and then making modifications to it. You
+      can then easily <xref class="- topic/xref " href="author-document-type-extension-sharing.dita" type="topic"><?ditaot usertext?>share the custom
+        framework</xref> with your team.</p>
+    <p class="- topic/p " id="p_twz_cgk_54b">The easiest way to create such a descriptor is to use the <xref class="- topic/xref " href="new-dialog-sa.dita" product="author editor" type="topic"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">New</b> document wizard</xref> and choose the <b class="+ topic/ph hi-d/b ">Extend Framework Script</b> or <b class="+ topic/ph hi-d/b ">Create Framework
+        Script</b> template.</p>
+    <note class="- topic/note " id="note_n3n_mkj_jpb" type="tip">To see a visual, detailed look at how to create
+      frameworks with an extension script, watch our webinar: <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/events/2021/webinar_creating_frameworks_using_an_extension_script.html" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Creating Frameworks Using an Extension Script</b></xref>
+      (some samples are also available on that events page).</note>
+    <section class="- topic/section " id="section_ukd_cxx_jnb">
+      <title class="- topic/title ">Creating a Custom Framework Starting from an Existing Framework</title>
+      <p class="- topic/p " id="p_uwz_cgk_54b">To create a custom <term class="- topic/term ">framework</term> by extending an existing one, follow these
+          steps:<ol class="- topic/ol " id="ol_lhq_dxx_jnb">
+          <li class="- topic/li " id="li_vwz_cgk_54b">In a location where you have full write access, create a folder structure similar to
+            this: <filepath class="+ topic/ph sw-d/filepath ">custom_frameworks/dita-extension</filepath>. </li>
+          <li class="- topic/li " id="li_wwz_cgk_54b"><ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>Open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and go to
+              <xref class="- topic/xref " href="framework-location.dita#framework-location" type="topic"><?ditaot usertext?><menucascade class="+ topic/ph ui-d/menucascade ">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type Association</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Locations</uicontrol>
+              </menucascade></xref>. Add the path to your <filepath class="+ topic/ph sw-d/filepath ">custom_frameworks</filepath>
+            folder in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Additional frameworks directories</uicontrol> list and click
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">Apply</uicontrol> to save your changes and
+            close the dialog box.</li>
+          <li class="- topic/li " id="li_xwz_cgk_54b">Click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/New16.png" id="image_hy1_zdp_sr" placement="inline"/>New</uicontrol> button on the toolbar and select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Extend Framework
+              Script</uicontrol> template. Save it inside the previously configured framework path
+            (e.g. <filepath class="+ topic/ph sw-d/filepath ">custom_frameworks/dita-extension</filepath>).</li>
+          <li class="- topic/li " id="li_ywz_cgk_54b">
+            <p class="- topic/p " id="p_zwz_cgk_54b">Set the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">base</xmlatt> attribute on the script element to the value of the
+              name of the extended framework (e.g. <b class="+ topic/ph hi-d/b ">DITA</b>).</p>
+            <note class="- topic/note " id="note_axz_cgk_54b">Removing the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">base</xmlatt> attribute will create a framework from
+              scratch.</note>
+          </li>
+          <li class="- topic/li " id="li_bxz_cgk_54b">Edit the script as described in <xref class="- topic/xref " href="framework-customization-script-usecases.dita" type="topic"><?ditaot gentext?>Framework Extension Script File</xref>.</li>
+        </ol></p>
+      <p class="- topic/p " id="p_cxz_cgk_54b">To test your customization, open a document that matches the newly created framework and
+        inspect how your settings apply or go to <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type Association</uicontrol>
+        </menucascade> and inspect the resulting framework structure.<note class="- topic/note " id="note_et1_yzq_j4b">If
+          you want to use the framework in an older <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> version that does not
+          have support for these scripts, you can compile the script to obtain the
+            <filepath class="+ topic/ph sw-d/filepath ">*.framework</filepath> file by using the <uicontrol class="+ topic/ph ui-d/uicontrol ">Compile Framework
+            Extension script</uicontrol> action from the contextual menu or by running the
+            <cmdname class="+ topic/keyword sw-d/cmdname ">scripts/compileFrameworkScript.bat</cmdname> external tool.</note></p>
+    </section>
+    <section class="- topic/section " id="section_cpj_lxs_knb">
+      <title class="- topic/title ">Creating a Custom Framework Without a Base Framework</title>
+      <p class="- topic/p " id="p_dxz_cgk_54b">To create a custom <term class="- topic/term ">framework</term> without starting from an existing one, follow
+        these steps<ol class="- topic/ol " id="ol_dpj_lxs_knb">
+          <li class="- topic/li " id="li_exz_cgk_54b">In a location where you have full write access, create a folder structure similar to
+            this: <filepath class="+ topic/ph sw-d/filepath ">custom_frameworks/dita-extension</filepath>. </li>
+          <li class="- topic/li " id="li_fxz_cgk_54b"><ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>Open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and go to
+              <xref class="- topic/xref " href="framework-location.dita#framework-location" type="topic"><?ditaot usertext?><menucascade class="+ topic/ph ui-d/menucascade ">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type Association</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Locations</uicontrol>
+              </menucascade></xref>. Add the path to your <filepath class="+ topic/ph sw-d/filepath ">custom_frameworks</filepath>
+            folder in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Additional frameworks directories</uicontrol> list and click
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">Apply</uicontrol> to save your changes and
+            close the dialog box.</li>
+          <li class="- topic/li " id="li_gxz_cgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/New16.png" id="image_tp5_blj_nnb" placement="inline"/>New</uicontrol> button on the toolbar and select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Create Framework
+              Script</uicontrol> template. Save it inside the previously configured framework path,
+              <filepath class="+ topic/ph sw-d/filepath ">custom_frameworks/dita-extension</filepath>.</li>
+          <li class="- topic/li " id="li_hxz_cgk_54b">Edit the script as described in <xref class="- topic/xref " href="framework-customization-script-usecases.dita" type="topic"><?ditaot gentext?>Framework Extension Script File</xref>.</li>
+        </ol></p>
+      <p class="- topic/p " id="p_ixz_cgk_54b">To test your customization, open a document that matches the newly created framework and
+        inspect how your settings apply or go to <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type Association</uicontrol>
+        </menucascade> and inspect the newly generated framework structure.</p>
+      <note class="- topic/note " id="note_ksq_p1r_j4b">If you want to use the framework in an older <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> version that does not have support for these scripts, you can compile the script to
+        obtain the <filepath class="+ topic/ph sw-d/filepath ">*.framework</filepath> file by using the <uicontrol class="+ topic/ph ui-d/uicontrol ">Compile Framework
+          Extension script</uicontrol> action from the contextual menu or by running the
+          <cmdname class="+ topic/keyword sw-d/cmdname ">scripts/compileFrameworkScript.bat</cmdname> external tool.</note>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="author-devel-guide-intro.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating and Configuring Custom Frameworks</linktext></link><link class="- topic/link " format="dita" href="framework-customization-extending.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating a Framework Using the Configuration Dialog Box</linktext></link><link class="- topic/link " format="dita" href="dg-configuring-author-from-framework.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing the Author Mode Editing Experience for a Framework</linktext></link><linkpool class="- topic/linkpool "><link class="- topic/link " format="dita" href="framework-customization-script-usecases.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Framework Extension Script File</linktext></link></linkpool></linkpool>
+      <link class="- topic/link " href="author-document-type-extension-sharing.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Sharing a Framework</linktext></link>
+    <link class="- topic/link " format="html" href="https://www.oxygenxml.com/events/2021/webinar_creating_frameworks_using_an_extension_script.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">Webinar: Creating Frameworks Using an Extension Script</linktext></link>
+  </related-links>
+</topic>

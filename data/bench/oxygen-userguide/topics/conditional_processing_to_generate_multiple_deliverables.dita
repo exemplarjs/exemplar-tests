@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="conditional_processing_to_generate_multiple_deliverables" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Conditional Processing to Generate Multiple Deliverables</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+    <body class="- topic/body ">
+        <p class="- topic/p " id="p_ymn_dgk_54b">
+      <div class="- topic/div ">
+        <p class="- topic/p " id="p_zmn_dgk_54b">By default, the content of most elements is included in all output media. Within maps and
+          topics, elements can specify the delivery targets to which they apply.</p>
+        <p class="- topic/p " id="p_ann_dgk_54b">Within maps, topic references can use the <codeph class="+ topic/ph pr-d/codeph ">@deliveryTarget</codeph> attribute to
+          indicate the delivery targets to which they apply. Within topics, most elements can use
+          the <codeph class="+ topic/ph pr-d/codeph ">@deliveryTarget</codeph> attribute to indicate the delivery targets.</p>
+        <p class="- topic/p " id="p_bnn_dgk_54b">If a referenced topic should be excluded from all output formats, set the
+            <codeph class="+ topic/ph pr-d/codeph ">@processing-role</codeph> attribute to <b class="+ topic/ph hi-d/b ">resource-only</b> instead of using the
+            <codeph class="+ topic/ph pr-d/codeph ">@deliveryTarget</codeph> attribute. Content within that topic can still be
+          referenced for display in other locations.</p>
+        <p class="- topic/p " id="p_cnn_dgk_54b">
+          <dl class="- topic/dl " id="dl_dnn_dgk_54b">
+            <dlentry class="- topic/dlentry " id="dlentry_enn_dgk_54b">
+              <dt class="- topic/dt "><codeph class="+ topic/ph pr-d/codeph ">@deliveryTarget</codeph></dt>
+              <dd class="- topic/dd ">The intended delivery target of the content, for example <b class="+ topic/ph hi-d/b ">html</b>, <b class="+ topic/ph hi-d/b ">pdf</b>,
+                or <b class="+ topic/ph hi-d/b ">epub</b>. This attribute is a replacement for the now deprecated
+                  <codeph class="+ topic/ph pr-d/codeph ">@print</codeph> attribute.<p class="- topic/p " id="p_fnn_dgk_54b">The <codeph class="+ topic/ph pr-d/codeph ">@deliveryTarget</codeph>
+                  attribute is specialized from the <codeph class="+ topic/ph pr-d/codeph ">@props</codeph> attribute. It is defined
+                  in the <i class="+ topic/ph hi-d/i ">deliveryTargetAttDomain</i>, which is integrated into all OASIS-provided
+                  document-type shells. If this domain is not integrated into a given document-type
+                  shell, the <codeph class="+ topic/ph pr-d/codeph ">@deliveryTarget</codeph> attribute will not be
+                available.</p></dd>
+            </dlentry>
+          </dl>
+        </p>
+        <p class="- topic/p " id="p_gnn_dgk_54b">The <codeph class="+ topic/ph pr-d/codeph ">@deliveryTarget</codeph> attribute is processed the same way as any other
+          conditional processing attribute. For example, <codeph class="+ topic/ph pr-d/codeph ">&lt;topicref deliveryTarget="html5
+            epub" href="example.dita"/&gt;</codeph> uses two values for
+            <codeph class="+ topic/ph pr-d/codeph ">@deliveryTarget</codeph>. A conditional processing profile can then set rules
+          for <codeph class="+ topic/ph pr-d/codeph ">@deliveryTarget</codeph> that determine whether the topic is included or
+          excluded when the map is rendered as HTML5 or EPUB.</p>
+      </div>
+    </p>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dita-profiling-conditional-text.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA Profiling / Conditional Text</linktext></link><link class="- topic/link " format="dita" href="publish-profiled-text.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Publishing Profiled DITA Content</linktext></link></linkpool></related-links></topic>

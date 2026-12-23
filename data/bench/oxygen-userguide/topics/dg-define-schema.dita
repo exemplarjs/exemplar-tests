@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-define-schema" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Step 3: Create a Custom XML Schema</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_jwb_dgk_54b">To illustrate an example of creating an XML Schema for a custom DocBook <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref>, suppose the documents are
+      either <i class="+ topic/ph hi-d/i ">articles</i> or <i class="+ topic/ph hi-d/i ">books</i>, and composed of <i class="+ topic/ph hi-d/i ">sections</i>. The <i class="+ topic/ph hi-d/i ">sections</i>
+      may contain <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">title</xmlelement>, <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">para</xmlelement>,
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">figure</xmlelement>, <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">table</xmlelement>, and other
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">section</xmlelement> elements. To complete the picture, each section includes a
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">def</xmlelement> element from another namespace.</p>
+    <p class="- topic/p " id="p_kwb_dgk_54b">The first schema file:</p>
+    <p class="- topic/p " id="p_lwb_dgk_54b">
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_mwb_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" 
+    targetNamespace="http://www.oxygenxml.com/sample/documentation"
+    xmlns:doc="http://www.oxygenxml.com/sample/documentation"
+    xmlns:abs="http://www.oxygenxml.com/sample/documentation/abstracts"
+    elementFormDefault="qualified"&gt;
+
+    &lt;xs:import namespace=
+    "http://www.oxygenxml.com/sample/documentation/abstracts" 
+     schemaLocation=
+    "abs.xsd"/&gt;
+                    </codeblock>
+    </p>
+    <p class="- topic/p " id="p_nwb_dgk_54b">The namespace of the documents will be
+        <codeph class="+ topic/ph pr-d/codeph ">http://www.oxygenxml.com/sample/documentation</codeph>. The namespace of the
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">def</xmlelement> element is
+        <codeph class="+ topic/ph pr-d/codeph ">http://www.oxygenxml.com/sample/documentation/abstracts</codeph>.</p>
+    <p class="- topic/p " id="p_owb_dgk_54b">Next, the structure of the sections is defined. They all start with a
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">title</xmlelement>, then have the optional <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">def</xmlelement> element
+      then either a sequence of other sections, or a mixture of paragraphs, images, and tables.</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_pwb_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xs:element name="book" type="doc:sectionType"/&gt;
+&lt;xs:element name="article" type="doc:sectionType"/&gt;
+&lt;xs:element name="section" type="doc:sectionType"/&gt;
+    
+&lt;xs:complexType name="sectionType"&gt;
+    &lt;xs:sequence&gt;
+        &lt;xs:element name="title" type="xs:string"/&gt;
+        &lt;xs:element ref="abs:def" minOccurs="0"/&gt;
+        &lt;xs:choice&gt;
+            &lt;xs:sequence&gt;
+                &lt;xs:element ref="doc:section" maxOccurs="unbounded"/&gt;
+            &lt;/xs:sequence&gt;    
+            &lt;xs:choice maxOccurs="unbounded"&gt;
+                &lt;xs:element ref="doc:para"/&gt;
+                &lt;xs:element ref="doc:image"/&gt;
+                &lt;xs:element ref="doc:table"/&gt;                
+            &lt;/xs:choice&gt;
+        &lt;/xs:choice&gt;
+    &lt;/xs:sequence&gt;
+&lt;/xs:complexType&gt;
+</codeblock>
+    <p class="- topic/p " id="p_qwb_dgk_54b">The paragraph contains text and other custom styling markup, such as bold
+        (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">b</xmlelement>) and italic (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">i</xmlelement>) elements.</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rwb_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xs:element name="para" type="doc:paragraphType"/&gt;
+    
+&lt;xs:complexType name="paragraphType" mixed="true"&gt;
+    &lt;xs:choice minOccurs="0" maxOccurs="unbounded"&gt;
+        &lt;xs:element name="emphasis"/&gt;
+        &lt;xs:element name="i"/&gt;
+    &lt;/xs:choice&gt;
+&lt;/xs:complexType&gt;
+</codeblock>
+    <p class="- topic/p " id="p_swb_dgk_54b">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">image</xmlelement> element has an attribute with a reference to the file
+      containing image data.</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_twb_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xs:element name="image"&gt;
+    &lt;xs:complexType&gt;
+        &lt;xs:attribute name="href" type="xs:anyURI" use="required"/&gt;
+    &lt;/xs:complexType&gt;
+&lt;/xs:element&gt;
+</codeblock>
+    <p class="- topic/p " id="p_uwb_dgk_54b">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">table</xmlelement> element contains a header row and then a sequence of rows
+        (<xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">tr</xmlelement> elements) each of them containing the cells. Each cell has the
+      same content as the paragraphs.</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_vwb_dgk_54b" outputclass="language-xml" xml:space="preserve"> &lt;xs:element name="table"&gt;
+    &lt;xs:complexType&gt;
+      &lt;xs:sequence&gt;
+        &lt;xs:element name="header"&gt;
+            &lt;xs:complexType&gt;
+               &lt;xs:sequence&gt;
+                   &lt;xs:element name="td" maxOccurs="unbounded" 
+                        type="doc:paragraphType"/&gt;
+               &lt;/xs:sequence&gt;
+            &lt;/xs:complexType&gt;
+        &lt;/xs:element&gt;
+        &lt;xs:element name="tr" maxOccurs="unbounded"&gt;
+            &lt;xs:complexType&gt;
+               &lt;xs:sequence&gt;
+                   &lt;xs:element name="td" type="doc:tdType" 
+                         maxOccurs="unbounded"/&gt;                                
+                &lt;/xs:sequence&gt;
+           &lt;/xs:complexType&gt;
+        &lt;/xs:element&gt;
+      &lt;/xs:sequence&gt;
+    &lt;/xs:complexType&gt;
+&lt;/xs:element&gt;
+
+&lt;xs:complexType name="tdType"&gt;
+    &lt;xs:complexContent&gt;
+        &lt;xs:extension base="doc:paragraphType"&gt;
+            &lt;xs:attribute name="row_span" type="xs:integer"/&gt;
+            &lt;xs:attribute name="column_span" type="xs:integer"/&gt;
+        &lt;/xs:extension&gt;            
+    &lt;/xs:complexContent&gt;
+&lt;/xs:complexType&gt;    
+</codeblock>
+    <p class="- topic/p " id="p_wwb_dgk_54b">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">def</xmlelement> element is defined as a text only element in the imported
+      schema <filepath class="+ topic/ph sw-d/filepath ">abs.xsd</filepath>:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xwb_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" 
+    targetNamespace=
+     "http://www.oxygenxml.com/sample/documentation/abstracts"&gt;
+    &lt;xs:element name="def" type="xs:string"/&gt;
+&lt;/xs:schema&gt;</codeblock>
+    <p class="- topic/p " id="p_ywb_dgk_54b">Now the XML data structure will be styled.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-simple-customization-tutorial-steps.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating and Configuring a Custom Framework</linktext></link><link class="- topic/link " format="dita" href="dg-tutorial-extend-framework.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Step 2: Extend an Existing Framework</linktext></link><link class="- topic/link " format="dita" href="dg-schema-settings.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Step 4: Associate the Schema to the Framework</linktext></link></linkpool></related-links></topic>

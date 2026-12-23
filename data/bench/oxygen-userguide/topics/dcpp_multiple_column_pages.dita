@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><dita xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" ditaarch:DITAArchVersion="2.0"><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_multiple_column_pages" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Multiple Column Pages</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_y4s_cgk_54b">This section contains information about how to handle pages that have multiple columns.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_the_customization_css.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing PDF Output Using CSS</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Numerous topics that provide instructions for how to customize your PDF
+        output</desc></link><link class="- topic/link " format="dita" href="dcpp_double_side_pagination.dita#dcpp_double_side_pagination" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Double Side Pagination</linktext></link><link class="- topic/link " format="dita" href="dcpp_pdf_bookmarks.dita#dcpp_pdf_bookmarks" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Bookmarks</linktext></link><linkpool class="- topic/linkpool "><link class="- topic/link " format="dita" href="dcpp_multiple_column_pages.dita#dcpp_how_to_use_a_two_column_layout" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Use a Two Column Layout</linktext></link></linkpool></linkpool></related-links><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_use_a_two_column_layout" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Use a Two Column Layout</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <section class="- topic/section " id="section_ph5_lxy_3fb">
+      <title class="- topic/title ">Change Layout for Predefined Pages</title>
+      <p class="- topic/p " id="p_rps_cgk_54b">First, you need to identify which of the pages need to be changed. Pages
+        are already defined for the cover page, table of contents, chapter content, and others. The
+        complete list is here: <xref class="- topic/xref " href="dcpp_default_page_definitions_css.dita" type="topic"><?ditaot gentext?>Default Page Definitions</xref>.</p>
+      <p class="- topic/p " id="p_sps_cgk_54b">Next, add the <codeph class="+ topic/ph pr-d/codeph ">column-count</codeph> and <codeph class="+ topic/ph pr-d/codeph ">column-gap</codeph> properties to
+        that page. For example:</p>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_tps_cgk_54b" outputclass="language-css" xml:space="preserve">@page chapter{  
+  column-count:2;
+  column-gap:1in;
+}</codeblock>
+      <p class="- topic/p " id="p_ups_cgk_54b">If you need some of the elements to expand on all the columns, use the
+          <codeph class="+ topic/ph pr-d/codeph ">column-span:all</codeph> CSS property. The next snippet makes the chapter titles
+        span both columns:</p>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_vps_cgk_54b" outputclass="language-css" xml:space="preserve">*[class ~= "topic/topic"][is-chapter] &gt; *[class ~= "topic/title"] {
+  column-span:all;
+}</codeblock>
+      <note class="- topic/note " id="note_wps_cgk_54b" othertype="Limitation" type="other">You cannot use
+      multiple column configurations on the same page. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> only takes the
+        <codeph class="+ topic/ph pr-d/codeph ">column-count</codeph> and <codeph class="+ topic/ph pr-d/codeph ">column-gap</codeph> properties into account if
+      they are set on <codeph class="+ topic/ph pr-d/codeph ">@page</codeph> rules, not on elements from the content.</note>
+    </section>
+    <section class="- topic/section " id="section_ixc_4xy_3fb">
+      <title class="- topic/title ">Change Layout for a Specific Topic</title>
+      <p class="- topic/p " id="p_xps_cgk_54b">If you need to have a different column layout for just one topic, you
+        can use the following technique:</p>
+      <ol class="- topic/ol " id="ol_wp3_zwy_3fb">
+        <li class="- topic/li " id="li_yps_cgk_54b">Define an <codeph class="+ topic/ph pr-d/codeph ">outputclass</codeph> on the topic root
+          element.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_zps_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;topic outputclass="two_columns" ...</codeblock></li>
+        <li class="- topic/li " id="li_aqs_cgk_54b">Define a CSS rule that changes the <codeph class="+ topic/ph pr-d/codeph ">page</codeph> property for the matching
+            element.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_bqs_cgk_54b" outputclass="language-css" xml:space="preserve">*[class ~= "two_columns"],
+*[outputclass ~= "two_columns"]{ 
+  page: two_column_page !important; 
+}</codeblock><note class="- topic/note " id="note_cqs_cgk_54b" type="tip">In the selector, use the <codeph class="+ topic/ph pr-d/codeph ">class</codeph> attribute for the HTML
+            transformation, or <codeph class="+ topic/ph pr-d/codeph ">outputclass</codeph> for the direct transformation, or leave
+            them both if you are not sure.</note><note class="- topic/note " id="note_dqs_cgk_54b">The topics from the first level use the
+              <codeph class="+ topic/ph pr-d/codeph ">chapter</codeph> page. You must use <codeph class="+ topic/ph pr-d/codeph ">!important</codeph> because the
+            built-in rules are more specific and you need to override the <codeph class="+ topic/ph pr-d/codeph ">page</codeph>
+            property.</note></li>
+        <li class="- topic/li " id="li_eqs_cgk_54b">Define a page
+          layout.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_fqs_cgk_54b" outputclass="language-css" xml:space="preserve">@page two_column_page {
+  column-count: 2;
+}</codeblock></li>
+      </ol>
+      <p class="- topic/p " id="p_gqs_cgk_54b">Note that the topic will be separated from other sibling topics with different page layouts
+        by page breaks.</p>
+    </section>
+    <section class="- topic/section " id="section_ddk_5q1_55b">
+      <title class="- topic/title ">Change Column Breaks for Headings</title>
+      <p class="- topic/p ">If you need to start each topic on a new column, you can use the following technique:</p>
+      <p class="- topic/p ">Suppose you have the following
+        map:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_upy_xq1_55b" outputclass="language-xml" xml:space="preserve">&lt;map&gt;
+    &lt;title&gt;Map&lt;/title&gt;
+    &lt;topicref href="first.dita"&gt;
+        &lt;topicref href="second.dita"/&gt;
+    &lt;/topicref&gt;
+    &lt;topichead navtitle="Topichead"&gt;
+        &lt;topicref href="second.dita"/&gt;
+    &lt;/topichead&gt;
+&lt;/map&gt;</codeblock></p>
+      <p class="- topic/p ">You can use the following rules to get the chapter on the new column
+        display:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_lyp_hr1_55b" outputclass="language-css" xml:space="preserve">@page {
+  column-count: 2;
+}
+*[class ~= "topic/topic"] *[class ~= "topic/topic"] &gt; *[class ~= "topic/title"] {
+  -oxy-column-break-before: always;
+}
+*[class ~= "topic/title"] + *[class ~= "topic/topic"] &gt; *[class ~= "topic/title"] {
+  -oxy-column-break-before: auto;
+}</codeblock></p>
+      <p class="- topic/p ">Each topic will be displayed on a new column except for topics that only have a title and
+        no content.</p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_multiple_column_pages.dita#dcpp_multiple_column_pages" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Multiple Column Pages</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " format="html" href="https://www.oxygenxml.com/doc/ug-chemistry/topics/ch_the_page_rule.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">Page Formatting in Oxygen PDF Chemistry</linktext></link>
+      <link class="- topic/link " format="html" href="https://www.oxygenxml.com/doc/ug-chemistry/topics/ch_columns.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">Multiple Page Formatting in Oxygen PDF Chemistry</linktext></link>
+    </linklist>
+  </related-links>
+</topic></topic></dita>

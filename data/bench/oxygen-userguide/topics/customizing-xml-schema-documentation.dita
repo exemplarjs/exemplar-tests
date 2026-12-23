@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="customizing-xml-schema-documentation" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Customizing PDF or DocBook Output of Generated XML Schema Documentation</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">XML Schemas<indexterm class="- topic/indexterm ">Generate documentation for XML Schema<indexterm class="- topic/indexterm ">Customize
+              PDF output for DocBook</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Generate XML Schema Documentation tool<indexterm class="- topic/indexterm ">Customize PDF output for
+            DocBook</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_y1d_cgk_54b">To customize the PDF or DocBook output of the generated XML Schema documentation, use the
+      following procedure:<ol class="- topic/ol " id="ol_z1d_cgk_54b">
+        <li class="- topic/li " id="li_abd_cgk_54b">Customize the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/frameworks/schema_documentation/xsl/xsdDocDocbook.xsl</filepath> stylesheet to
+          include the content that you want to add in the PDF or DocBook output. Add the content in
+          the XSLT template with the <codeph class="+ topic/ph pr-d/codeph ">match="schemaDoc"</codeph> attribute between the
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">info</xmlelement> and <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:apply-templates</xmlelement> elements,
+          as commented in the following
+          example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_bbd_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;info&gt;
+    &lt;pubdate&gt;&lt;xsl:value-of select="format-date(current-date(),
+         '[Mn] [D], [Y]', 'en', (), ())"/&gt;&lt;/pubdate&gt;
+&lt;/info&gt;
+   &lt;!-- Add the XSLT template content with match="schemaDoc" attribute here --&gt;
+
+&lt;xsl:apply-templates select="schemaHierarchy"/&gt;</codeblock></li>
+        <li class="- topic/li " id="li_cbd_cgk_54b">Create an intermediary file that holds the content of your XML Schema documentation by
+          following these steps:<ol class="- topic/ol " id="ol_dbd_cgk_54b">
+            <li class="- topic/li " id="li_ebd_cgk_54b">Go to <menucascade class="+ topic/ph ui-d/menucascade ">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Tools</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Generate Documentation</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">XML Schema Documentation</uicontrol>
+              </menucascade>.</li>
+            <li class="- topic/li " id="li_fbd_cgk_54b">Select <uicontrol class="+ topic/ph ui-d/uicontrol ">Custom</uicontrol> for the output format and click the
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol> button.</li>
+            <li class="- topic/li " id="li_gbd_cgk_54b">In the <uicontrol class="+ topic/ph ui-d/uicontrol ">Custom format options</uicontrol> dialog box, do the following:<ol class="- topic/ol " id="ol_g24_nfh_gs">
+                <li class="- topic/li " id="li_hbd_cgk_54b">Enter the customized stylesheet in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Custom XSL</uicontrol> field
+                      (<filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/frameworks/schema_documentation/xsl/xsdDocDocbook.xsl</filepath>).</li>
+                <li class="- topic/li " id="li_ibd_cgk_54b">Select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Copy additional resources to the output folder</uicontrol>
+                  option and leave the default selection in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Resources</uicontrol>
+                  field.</li>
+                <li class="- topic/li " id="li_jbd_cgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol>.</li>
+              </ol></li>
+            <li class="- topic/li " id="li_kbd_cgk_54b">When you return to the <uicontrol class="+ topic/ph ui-d/uicontrol ">XML Schema Documentation</uicontrol> dialog box,
+              just click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Generate</uicontrol> button to generate a DocBook XML file
+              with an intermediary form of the Schema documentation.</li>
+          </ol></li>
+        <li class="- topic/li " id="li_lbd_cgk_54b">If you want the DocBook file to be transformed into a PDF document, follow these steps:<ol class="- topic/ol " id="ol_mbd_cgk_54b">
+            <li class="- topic/li " id="li_nbd_cgk_54b">Use the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/TransformConfig16.png" id="image_hcv_gwv_sr" placement="inline"/>Configure Transformation Scenario(s)</uicontrol> action from the toolbar or the
+                <menucascade class="+ topic/ph ui-d/menucascade " product="developer editor">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Document</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Transformation</uicontrol>
+              </menucascade>
+              menu, click <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol>, and select <uicontrol class="+ topic/ph ui-d/uicontrol ">XML transformation with
+                XSLT</uicontrol>.</li>
+            <li class="- topic/li " id="li_obd_cgk_54b">In the <uicontrol class="+ topic/ph ui-d/uicontrol ">New Scenario</uicontrol> dialog box, go to the <uicontrol class="+ topic/ph ui-d/uicontrol ">XSL
+                URL</uicontrol> field and choose the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/frameworks/docbook/oxygen/xsdDocDocbookCustomizationFO.xsl</filepath> file.</li>
+            <li class="- topic/li " id="li_pbd_cgk_54b">Go to the <uicontrol class="+ topic/ph ui-d/uicontrol ">FO Processor</uicontrol> tab and select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Perform
+                FO Processing</uicontrol> and <uicontrol class="+ topic/ph ui-d/uicontrol ">XSLT result as input</uicontrol>
+              options.</li>
+            <li class="- topic/li " id="li_qbd_cgk_54b">Go to the <uicontrol class="+ topic/ph ui-d/uicontrol ">Output</uicontrol> tab and select the directory where you want
+              to store the XML Schema documentation output and click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol>.</li>
+            <li class="- topic/li " id="li_rbd_cgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">Apply Associated</uicontrol>.</li>
+          </ol></li>
+      </ol></p>
+    <note class="- topic/note " id="note_sbd_cgk_54b" product="developer editor" type="tip">If you want your modifications to be permanent so
+      that you can simply select the PDF output format in the <uicontrol class="+ topic/ph ui-d/uicontrol ">XML Schema
+        Documentation</uicontrol> dialog box, rather than configuring a custom format each time you
+      generate this documentation, follow this procedure:<ol class="- topic/ol " id="ol_dwf_nmh_gs">
+        <li class="- topic/li " id="li_tbd_cgk_54b">Create a <xref class="- topic/xref " href="../glossary/jar.dita" keyref="glossentry_jar" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse waCustom fusion fusion-cloud chemistry json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">JAR</term></xref> or ZIP file that includes
+          the modified stylesheet (customized in step 1 above), placed in the following directory
+          structure:
+            <filepath class="+ topic/ph sw-d/filepath ">builtin/documentation/schema_documentation/xsdDocDocbook.xsl</filepath>.</li>
+        <li class="- topic/li " id="li_ubd_cgk_54b">Create a new directory named <b class="+ topic/ph hi-d/b ">endorsed</b> inside the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/lib</filepath> directory and place
+          the created <term class="- topic/term ">JAR</term> or ZIP file inside it.</li>
+        <li class="- topic/li " id="li_vbd_cgk_54b">Restart <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> and the PDF output format will now use your customized
+          stylesheet.</li>
+      </ol></note>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="output-formats-documentation-XML-Schema.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Output Formats for Generating XML Schema Documentation</linktext></link><link class="- topic/link " format="dita" href="customizing-xml-schema-documentation-dita.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing DITA Output of Generated XML Schema</linktext></link></linkpool></related-links></topic>

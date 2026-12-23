@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-framework-code-templates" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Contributing Code Templates from a Framework</title>
+  <titlealts class="- topic/titlealts ">
+    <navtitle class="- topic/navtitle ">Code Templates</navtitle>
+  </titlealts>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Framework customization<indexterm class="- topic/indexterm ">Contributing code
+          templates</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Code templates<indexterm class="- topic/indexterm ">Contributed from a framework</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_intro">Aside from the <xref class="- topic/xref " href="code-templates.dita" type="topic"><?ditaot usertext?>code templates that you define
+        in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box</xref>, a <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref> can also contribute its own code
+      templates. They are stored as individual XML files inside the framework directory, so they
+      travel with the framework and are available to everyone who uses it, without requiring each
+      user to import them. This is useful for document type-specific fragments, such as a table
+      skeleton or the steps of a task.</p>
+    <note class="- topic/note " id="note_global_folder" product="author developer editor">To have the code templates
+      proposed in all editors, regardless of the framework, use the <xref class="- topic/xref " href="preferences-editor-code-templates.dita#preferences-editor-code-templates" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Additional code templates folder</uicontrol> option</xref> from the <menucascade class="+ topic/ph ui-d/menucascade ">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Editor</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Content Completion</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Code Templates</uicontrol>
+      </menucascade> preferences page instead. The files have the same structure.</note>
+    <p class="- topic/p " id="p_where_proposed">The code templates contributed by a framework are proposed in the <xref class="- topic/xref " href="../glossary/content-completion-assistant.dita" keyref="glossentry_content-completion-assistant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Content Completion
+        Assistant</term></xref>, in both <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> and
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, but only for documents that are associated with that
+        <term class="- topic/term ">framework</term>. They are marked with the same <image class="- topic/image " href="../img/CodeTemplates12.gif" id="image_ct_symbol" placement="inline"/> symbol as the other code templates.
+      They are not listed in the <menucascade class="+ topic/ph ui-d/menucascade ">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Editor</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Content Completion</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Code Templates</uicontrol>
+      </menucascade> preferences page because they are not stored in the application options and are
+      not meant to be edited there.</p>
+    <section class="- topic/section " id="storage_location">
+      <title class="- topic/title ">Where to Store the Code Template Files</title>
+      <p class="- topic/p " id="p_storage_intro">Code template files must be stored in a folder named
+          <filepath class="+ topic/ph sw-d/filepath ">codeTemplates</filepath>. You can use either of the following naming conventions
+        for this folder:</p>
+      <p class="- topic/p " id="p_storage_list">
+        <ul class="- topic/ul " id="ul_storage">
+          <li class="- topic/li " id="li_storage_shared"><b class="+ topic/ph hi-d/b "><i class="+ topic/ph hi-d/i ">{framework_directory}</i>/resources/codeTemplates</b> -
+            If multiple <filepath class="+ topic/ph sw-d/filepath ">*.framework</filepath> files are located in
+              <i class="+ topic/ph hi-d/i ">{framework_directory}</i>, this folder structure makes the code templates available
+            to all of them.</li>
+          <li class="- topic/li " id="li_storage_specific"><b class="+ topic/ph hi-d/b "><i class="+ topic/ph hi-d/i ">{framework_directory}</i>/resources/codeTemplates/<i class="+ topic/ph hi-d/i ">{framework_file_name}</i></b>
+            - This folder structure makes the code templates available only to the framework stored
+            in the <filepath class="+ topic/ph sw-d/filepath ">{framework_file_name}.framework</filepath> file. The subfolders of this
+            folder are also scanned, so you can organize the templates in any way you choose.</li>
+        </ul>
+      </p>
+      <p class="- topic/p " id="p_storage_classpath">The framework also searches for a
+          <filepath class="+ topic/ph sw-d/filepath ">codeTemplates</filepath> folder in each folder listed on its <xref class="- topic/xref " href="document-type-classpath-tab.dita#document-type-classpath-tab" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Classpath</uicontrol> tab</xref>. Most frameworks already include a
+          <filepath class="+ topic/ph sw-d/filepath ">${framework}/resources/</filepath> classpath entry, which resolves to the same
+        folder described above. This is also how a framework that <xref class="- topic/xref " href="framework-customization-extending.dita" type="topic"><?ditaot usertext?>extends another one</xref> inherits the
+        shared code templates of its base framework, because it inherits the base framework's
+        classpath entries.</p>
+      <note class="- topic/note " id="note_extension_specific_folder" type="restriction">A framework extension inherits
+        only the code templates stored directly in the <filepath class="+ topic/ph sw-d/filepath ">codeTemplates</filepath> folder of
+        its base framework. The framework-specific subfolder is always searched using the
+        extension's file name, including within the base framework's folders. For example, a
+          <filepath class="+ topic/ph sw-d/filepath ">myDita.exf</filepath> extension of the DITA framework searches for
+          <filepath class="+ topic/ph sw-d/filepath ">codeTemplates/myDita</filepath>, so templates stored in
+          <filepath class="+ topic/ph sw-d/filepath ">codeTemplates/dita</filepath> are not proposed. To make those templates
+        available in the extension, copy them to the extension's
+          <filepath class="+ topic/ph sw-d/filepath ">resources/codeTemplates</filepath> folder.</note>
+      <note class="- topic/note " id="note_override" type="tip">If the same code template is contributed from multiple
+        locations, the template from the most specific location is used. A template stored in the
+        framework-specific folder replaces a template with the same name and content type from the
+        shared folder or a base framework.</note>
+    </section>
+    <section class="- topic/section " id="template_file_format">
+      <title class="- topic/title ">The Structure of a Code Template File</title>
+      <p class="- topic/p " id="p_format_intro">Each file defines a single code template, using the
+          <codeph class="+ topic/ph pr-d/codeph ">codeTemplate</codeph> element from the
+          <codeph class="+ topic/ph pr-d/codeph ">http://www.oxygenxml.com/ns/code-template</codeph> namespace. The easiest way to
+        create such a file is to open the new document wizard (<uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/New16.png" id="image_new_sa" placement="inline" product="author editor"/>New</uicontrol> toolbar button), search for a template called <uicontrol class="+ topic/ph ui-d/uicontrol ">Code
+          Template</uicontrol>, and save the resulting file in one of the folders presented
+        above.</p>
+      <p class="- topic/p " id="p_format_example">
+        <fig class="- topic/fig " id="fig_example">
+          <title class="- topic/title ">Example of a Code Template File</title>
+          <codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;ct:codeTemplate xmlns:ct="http://www.oxygenxml.com/ns/code-template"&gt;
+  &lt;ct:name&gt;dita-note&lt;/ct:name&gt;
+  &lt;ct:description&gt;Inserts a note.&lt;/ct:description&gt;
+  &lt;ct:contentType&gt;text/xml&lt;/ct:contentType&gt;
+  &lt;ct:accelerator&gt;M1 M2 M3 N&lt;/ct:accelerator&gt;
+  &lt;ct:content xml:space="preserve"&gt;&lt;![CDATA[&lt;note type="note"&gt;${caret}&lt;/note&gt;]]&gt;&lt;/ct:content&gt;
+&lt;/ct:codeTemplate&gt;</codeblock>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_format_elements">The following elements can be used:<ul class="- topic/ul " id="ul_format_elements">
+          <li class="- topic/li " id="li_format_name"><codeph class="+ topic/ph pr-d/codeph ">name</codeph> - The name of the code template. This is the
+            text that you type in the editor to have the template proposed. To avoid confusion with
+            the element names proposed by the associated schema, it is recommended that you use a
+            distinctive prefix, such as <codeph class="+ topic/ph pr-d/codeph ">dita-table</codeph> rather than
+              <codeph class="+ topic/ph pr-d/codeph ">table</codeph>.</li>
+          <li class="- topic/li " id="li_format_description"><codeph class="+ topic/ph pr-d/codeph ">description</codeph> - [Optional] The description
+            of the code template, shown in the documentation window of the <xref class="- topic/xref " href="../glossary/content-completion-assistant.dita" keyref="glossentry_content-completion-assistant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Content Completion
+                Assistant</term></xref>.</li>
+          <li class="- topic/li " id="li_format_content_type"><codeph class="+ topic/ph pr-d/codeph ">contentType</codeph> - [Optional] The type of
+            editor in which the code template is proposed, for example <codeph class="+ topic/ph pr-d/codeph ">text/xml</codeph>,
+              <codeph class="+ topic/ph pr-d/codeph ">text/css</codeph>, or <codeph class="+ topic/ph pr-d/codeph ">text/json</codeph>. When it is missing, the
+            template is proposed in all editors associated with the contributing framework.</li>
+          <li class="- topic/li " id="li_format_accelerator"><codeph class="+ topic/ph pr-d/codeph ">accelerator</codeph> - [Optional] A shortcut key
+            that inserts the code template directly. It is specified in a platform-independent form,
+            and the following modifiers are used:<ul class="- topic/ul " id="ul_modifiers">
+        <li class="- topic/li " id="li_a2j_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">M1</b> represents the
+            <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Command</shortcut></uicontrol> key on macOS, and the
+              <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Ctrl</shortcut></uicontrol> key on other platforms.</li>
+        <li class="- topic/li " id="li_b2j_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">M2</b> represents the
+            <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Shift</shortcut></uicontrol> key.</li>
+        <li class="- topic/li " id="li_c2j_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">M3</b> represents the
+            <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Option</shortcut></uicontrol> key on macOS, and the
+              <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Alt</shortcut></uicontrol> key on other platforms.</li>
+        <li class="- topic/li " id="li_d2j_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">M4</b> represents the
+            <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Ctrl</shortcut></uicontrol> key on macOS, and is undefined on other
+          platforms.</li>
+      </ul><note class="- topic/note " id="note_accelerator_conflict">Make sure the shortcut is not already used by
+              another action, otherwise it will not be triggered.</note></li>
+          <li class="- topic/li " id="li_format_content"><codeph class="+ topic/ph pr-d/codeph ">content</codeph> - The content that is inserted in the
+            editor. White space is preserved exactly as it appears in the file, so keep the
+              <codeph class="+ topic/ph pr-d/codeph ">xml:space="preserve"</codeph> attribute. Since the content is inserted as
+            plain text, any markup must be escaped or placed inside a <codeph class="+ topic/ph pr-d/codeph ">CDATA</codeph>
+            section. An <xref class="- topic/xref " format="dita" href="editor-variables.dita#editor-variables" type="topic"><?ditaot usertext?>editor
+              variable</xref> can be used, with <codeph class="+ topic/ph pr-d/codeph ">${caret}</codeph> marking the position where
+            the cursor is left after insertion.</li>
+        </ul></p>
+    </section>
+    <section class="- topic/section " id="testing_templates">
+      <title class="- topic/title ">How to Test the Code Templates</title>
+      <p class="- topic/p " id="p_testing">Open a document that is associated with your framework and invoke the <xref class="- topic/xref " href="../glossary/content-completion-assistant.dita" keyref="glossentry_content-completion-assistant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Content Completion
+          Assistant</term></xref> (<uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Enter</shortcut></uicontrol> in
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode or <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Ctrl +
+                Space</shortcut></uicontrol> in <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol>
+        mode). In <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> mode, you can also press <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut " id="ctrl_shift_space_shortcut">Ctrl
+                    + Shift + Space</shortcut></uicontrol> to see only the code
+        templates. To refine a template, open its XML file in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, make changes,
+        save the file, and then test it again.<note class="- topic/note " id="note_reload">You can also add or edit the
+          code template files outside of <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, but you will need to restart the
+          application to reload the changes.</note></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg_customize_the_content_completion_assistant.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customize the Content Completion Assistant</linktext></link></linkpool>
+    <link class="- topic/link " href="code-templates.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Code Templates</linktext></link>
+    <link class="- topic/link " href="author-document-type-extension-sharing.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Sharing a Framework</linktext></link>
+  </related-links>
+</topic>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="https-webdav-preferences" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">HTTP(S)<ph class="- topic/ph " product="author developer editor authorEclipse developerEclipse editorEclipse">/WebDAV</ph> Preferences</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Preferences<indexterm class="- topic/indexterm ">HTTP(S)/WebDAV</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">HTTP connection settings</indexterm>
+        <indexterm class="- topic/indexterm ">WebDAV connection settings</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_n3r_bgk_54b">To set the <uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor authorEclipse developerEclipse editorEclipse json">HTTP(S)/WebDAV</uicontrol> preferences,
+        <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and go to
+        <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor authorEclipse developerEclipse editorEclipse json">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Network Connection Settings</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">HTTP(S)/WebDAV</uicontrol>
+      </menucascade>. The following options are available:<dl class="- topic/dl " id="dl_o3r_bgk_54b">
+        
+        <dlentry class="- topic/dlentry " id="dlentry_p3r_bgk_54b" product="author developer editor json">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Maximum number of simultaneous connections per host</uicontrol></dt>
+          <dd class="- topic/dd ">Defines the maximum number of simultaneous connections established by the application
+            with a distinct host. Servers might consider multiple connections opened from the same
+            source to be a <b class="+ topic/ph hi-d/b ">Denial of Service</b> attack. You can avoid that by lowering the value
+            of this option.<note class="- topic/note " id="note_q3r_bgk_54b">The minimum value that can be set in this
+              option is 5.</note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_r3r_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Read Timeout (seconds)</uicontrol></dt>
+          <dd class="- topic/dd ">The period (in seconds) after which the application considers that an HTTP server is
+            unreachable if it does not receive any response from that server.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_s3r_bgk_54b" product="author developer editor json">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Enable HTTP 'Expect: 100-continue ' handshake (for HTTP/1.1
+              protocol)</uicontrol></dt>
+          <dd class="- topic/dd ">Activates <i class="+ topic/ph hi-d/i ">Expect: 100-Continue</i> handshake. The purpose of the <i class="+ topic/ph hi-d/i ">Expect:
+              100-Continue</i> handshake is to allow a client that is sending a request message with
+            a request body to determine if the origin server is willing to accept the request (based
+            on the request headers) before the client sends the request body. The use of the
+              <i class="+ topic/ph hi-d/i ">Expect: 100-continue</i> handshake can result in noticeable performance improvement
+            when working with databases. The <i class="+ topic/ph hi-d/i ">Expect: 100-continue</i> handshake should be used
+            with caution, as it may cause problems with HTTP servers and proxies that do not support
+            the HTTP/1.1 protocol.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_t3r_bgk_54b" product="author developer editor json">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Use the 'Content-Type' header field to determine the content
+              type</uicontrol></dt>
+          <dd class="- topic/dd ">When selected, <ph class="- topic/ph "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></ph> tries to determine a resource type
+            using the <uicontrol class="+ topic/ph ui-d/uicontrol ">Content-Type</uicontrol> header field. This header indicates the
+              <i class="+ topic/ph hi-d/i ">Internet media type</i> of the message content, consisting of a type and subtype.
+            For example:
+            <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_u3r_bgk_54b" outputclass="language-ini" xml:space="preserve">Content-Type: text/xml</codeblock>When
+            unchecked, the resource type is determined by analyzing its extension. For example, a
+            file ending in <filepath class="+ topic/ph sw-d/filepath ">.xml</filepath> is considered to be an XML file.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_v3r_bgk_54b" product="author developer editor json">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Automatic retry on recoverable error</uicontrol></dt>
+          <dd class="- topic/dd ">When selected, if an HTTP error occurs when <ph class="- topic/ph "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></ph>
+            communicates with a server via HTTP (for example, sending or receiving a SOAP request to
+            or from a Web services server) and the error is recoverable, <ph class="- topic/ph "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></ph> tries to re-send the request to the server.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " product="author developer editor json">
+          <dt class="- topic/dt ">Cache content for similar HTTP requests when opening and validating documents</dt>
+          <dd class="- topic/dd ">When opening XML documents that contain lots of <codeph class="+ topic/ph pr-d/codeph ">xi:include</codeph> elements
+            over HTTP (for example), depending on how content is reused, there may be lots of HTTP
+            requests to the same target files during the validation or opening of the XML document.
+            When this setting is selected, HTTP calls to the same target file are cached and the
+            opening and validation of such XML documents may take less time.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_w3r_bgk_54b" product="author developer editor authorEclipse developerEclipse editorEclipse json">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Automatically accept a security certificate, even if
+            invalid</uicontrol></dt>
+          <dd class="- topic/dd ">When selected, the HTTPS connections that <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> attempts to establish
+            with will accept all security certificates, even if they are invalid.<note class="- topic/note " id="note_x3r_bgk_54b" type="important">By accepting an invalid certificate, you accept
+              (at your own risk) a potential security threat, since you cannot verify the integrity
+              of the certificate's issuer.</note></dd>
+        </dlentry>
+        
+        <dlentry class="- topic/dlentry " id="lock-webdav" product="author developer editor authorEclipse developerEclipse editorEclipse json">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Lock WebDAV files on open</uicontrol></dt>
+          <dd class="- topic/dd ">If selected, the files opened through WebDAV are locked on the server so that they
+            cannot be edited by other users while the lock placed by the current user still exists
+            on the server.</dd>
+        </dlentry>
+      </dl></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="connection-settings.dita" mapclass="- map/topicref " product="author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Network Connection Settings Preferences</linktext></link><link class="- topic/link " format="dita" href="proxy-preferences.dita" mapclass="- map/topicref " product="author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Proxy Preferences</linktext></link><link class="- topic/link " format="dita" href="preferences-ftp-configuration.dita" mapclass="- map/topicref " product="author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>SFTP Preferences</linktext></link></linkpool></related-links></topic>

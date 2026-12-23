@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="editing-pis-using-form-controls" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Editing Processing Instructions Using a Form Control</title>
+  <shortdesc class="- topic/shortdesc "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> allows you to edit <i class="+ topic/ph hi-d/i ">processing instructions</i>,
+      <i class="+ topic/ph hi-d/i ">comments</i>, and <i class="+ topic/ph hi-d/i ">CDATA</i> by using CSS extensions.</shortdesc>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">CSS extensions<indexterm class="- topic/indexterm ">Form Controls<indexterm class="- topic/indexterm ">Editing processing
+              instructions</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Form Control<indexterm class="- topic/indexterm ">Editing processing instructions</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <note class="- topic/note " id="note_qzd_dgk_54b">You can edit both the content and the attribute value from a <i class="+ topic/ph hi-d/i ">processing
+      instruction</i>.</note>
+    <p class="- topic/p " id="p_rzd_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Editing an Attribute from a Processing Instruction</u></b></p>
+    <p class="- topic/p " id="p_szd_dgk_54b">PI content:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_tzd_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?pi_target attr="val"?&gt;</codeblock></p>
+    <p class="- topic/p " id="p_uzd_dgk_54b">CSS:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_vzd_dgk_54b" outputclass="language-css" xml:space="preserve">@namespace oxy "http://www.oxygenxml.com/extensions/author";
+
+oxy|processing-instruction:before {
+    display:inline;
+    content: 
+        "EDIT attribute: " oxy_textfield(edit, '@attr', columns, 15);
+    visibility:visible;
+}
+oxy|processing-instruction{
+    visibility:-oxy-collapse-text;
+}</codeblock></p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="form-controls.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Form Controls</linktext></link><link class="- topic/link " format="dita" href="implementing-custom-form-controls.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Implementing Custom Form Controls</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">If the built-in form controls are not sufficient for your needs, you can implement     custom form controls in Java.</desc></link></linkpool>
+      <link class="- topic/link " href="text-field-editor.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Text Field Form Control</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">The <codeph class="+ topic/ph pr-d/codeph ">oxy_textfield</codeph> built-in form control is used for entering a single     line of text in a graphical user interface box. A text field may include optional content     completion capabilities, used to present and edit the value of an attribute or an     element.</desc></link>
+      <link class="- topic/link " href="dg-visibility-css-extension.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Collapse Text: -oxy-collapse-text Property Value</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">Used to collapse the content of an element.</desc></link>
+      <link class="- topic/link " href="show-external-pis.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Displaying Processing Instructions from Other XML Editors</linktext></link>
+  </related-links>
+</topic>

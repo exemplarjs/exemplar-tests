@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="webauthor-user-management-integration">
+  <title>Integrating Web Author with a User Management System</title>
+  <prolog>
+    <metadata>
+      <keywords>
+        <indexterm>Integration with a user management system</indexterm>
+        <indexterm>User management system integration</indexterm>
+      </keywords>
+    </metadata>
+  </prolog>
+  <body>
+    <p id="p_bwr_dgk_54b"><ph keyref="webappProduct"/> does not manage users, but it can work with
+      an external user management service. This allows you to manage permissions and authentication,
+      display user names in comments and tracked changes, and customize the interface for user
+      profiles.</p>
+    <section id="section_lhv_jfq_1z">
+      <title>User Authentication</title>
+      <p id="p_cwr_dgk_54b">Users need to give Web Author permissions to access files on their
+        behalf. This is usually handled through the use of a <xref
+          href="webauthor-integrating-file-storage.dita#webauthor-integrating-file-storage/integration-custom-plugin"
+          >file storage connector plugin</xref> and by <xref
+          href="how_to_cms_auth.dita#how_to_cms_auth">implementing an authentication
+          mechanism</xref>.</p>
+    </section>
+    <section id="section_nyt_xfq_1z">
+      <title>User Name</title>
+      <p id="p_dwr_dgk_54b">Web Author uses the user's name in comments and tracked changes. To
+        configure the editor to display the correct name, <xref
+          href="webauthor-integrate-embedded-launch.dita#webauthor-integrate-embedded-launch/url_parameters"
+          >construct a target URL and use the <b>author</b> parameter</xref> to specify the user's
+        name.</p>
+    </section>
+    <section id="section_ox4_lgq_1z">
+      <title>Customizing the UI According to User Profile</title>
+      <p id="p_ewr_dgk_54b">In most cases, <ph keyref="webappProduct"/> is used by diverse groups,
+        such as subject matter experts, support teams, technical writers, and other content
+        contributors and reviewers. You can customize the user interface for each profile. For
+        example, you can simplify the interface so that users have access only to features relevant
+        to their work.</p>
+      <p id="p_fwr_dgk_54b">Some of the things that JavaScript code in a plugin can customize according to the profile
+        of the current user include:<ul id="ul_o3w_bhq_1z">
+          <li id="li_gwr_dgk_54b">You can <xref keyref="jscript_api_removeaction">remove actions</xref> from the
+            toolbars and contextual menus.</li>
+          <li id="li_hwr_dgk_54b">You can <xref keyref="jscript_api_customaction">add custom actions</xref> to the
+            toolbars, contextual menus, or form controls.</li>
+          <li id="li_iwr_dgk_54b">You can <xref keyref="jscript_api_customview">add or remove side-views</xref> from the
+            interface.</li>
+          <li id="li_jwr_dgk_54b">You can control whether or not the <term>Change Tracking</term> feature is enabled by
+            setting the <b>trackChanges</b> property in a plugin (using the <xref
+              keyref="jscript_api_workspace_LoadingOptions"><i>LoadingOptions</i> type definition
+              from the <i>Workspace</i> API</xref>).</li>
+          <li id="li_kwr_dgk_54b">You can control the behavior of the <uicontrol><shortcut>Enter</shortcut></uicontrol>
+            key for particular users by setting the <b>ccOnEnter</b> property in a plugin (using the
+              <xref keyref="jscript_api_workspace_LoadingOptions"><i>LoadingOptions</i> type
+              definition from the <i>Workspace</i> API</xref>).</li>
+          <li id="li_lwr_dgk_54b">You can hide the <i>breadcrumb</i> that shows the document's XML structure and
+            normally appears at the bottom of the interface. You can do this by setting the
+              <b>hideBreadcrumb</b> property in a plugin (using the <xref
+              keyref="jscript_api_workspace_LoadingOptions"><i>LoadingOptions</i> type definition
+              from the <i>Workspace</i> API</xref>).</li>
+        </ul></p>
+    </section>
+    <section id="section_r3h_xtc_fmb">
+      <title>Loading the Framework According to User Profile</title>
+      <p id="p_mwr_dgk_54b">You can create multiple frameworks tuned for different user profiles and load them
+        depending on the current user. You can share configurations between these frameworks by
+        using the <xref href="customizing_frameworks.dita#customizing_frameworks/section_zzf_pns_vz"
+          >framework extension</xref> mechanism.</p>
+      <p id="p_nwr_dgk_54b">To configure a framework to be loaded for a particular user profile:<ol id="ol_z4m_r5c_fmb">
+          <li id="li_owr_dgk_54b">Set a <xref keyref="jscript_api_workspace_LoadingOptions">loading
+              option</xref> that specifies the role of the user by using <xref
+              href="customizing_js.dita">JavaScript code</xref>. The profile should be one of the
+            following: <codeph>author</codeph>, <codeph>reviewer</codeph>, <codeph>owner</codeph>,
+            or <codeph>sme</codeph>.</li>
+          <li id="li_pwr_dgk_54b">Install this plugin: <xref
+              href="https://github.com/oxygenxml/web-author-user-role-plugin/" format="html"
+              scope="external"/>. It contributes framework matching rules that consider the user's
+            profile.</li>
+          <li id="li_qwr_dgk_54b">Configure each of the <uicontrol>Association rules</uicontrol> for
+            your framework to use the Java class that corresponds to the desired profile:
+              <codeph>AuthorUserFrameworkMatcher</codeph>,
+              <codeph>ReviewerUserFrameworkMatcher</codeph>,
+              <codeph>OwnerUserFrameworkMatcher</codeph>, or
+              <codeph>SmeUserFrameworkMatcher</codeph>.</li>
+        </ol></p>
+    </section>
+    <section id="section_enable-github-team">
+      <title>Customizing the UI Based on the GitHub Team for the Current User</title>
+      <p id="p_rwr_dgk_54b">To enable this feature, you need to set the <codeph>loadTeams</codeph>
+        <xref keyref="jscript_api_workspace_LoadingOptions">loading option</xref> to
+          <codeph>true</codeph>. Once this feature is enabled, a pseudo-class is added on the root
+        element for each public team. The pseudo-classes are prefixed with <codeph>team-</codeph>.
+        You can use this feature in the CSS rules that control the document rendering.</p>
+      <p id="p_swr_dgk_54b">For example, suppose you have a team called <codeph>sme</codeph> that has Subject Matter
+        Experts (SME) as members. You can prevent them from editing the prolog of a DITA topic by
+        adding the following rule:<codeblock outputclass="language-css" id="codeblock_twr_dgk_54b">:root:team-sme prolog {
+  -oxy-editable: false;
+}</codeblock></p>
+    </section>
+  </body>
+</topic>

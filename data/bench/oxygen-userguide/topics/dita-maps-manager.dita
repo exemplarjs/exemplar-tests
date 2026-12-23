@@ -1,0 +1,1066 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dita-maps-manager" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">DITA Maps Manager</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Maps<indexterm class="- topic/indexterm ">DITA Maps
+          Manager</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_g2l_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> provides a view for managing and editing <term class="- topic/term " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?>DITA maps</term>. The <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>
+      view presents a <term class="- topic/term ">DITA map</term> as a tree or table of contents. It allows you to
+      navigate the topics and maps, make changes, and apply transformation scenarios to obtain
+      various output formats. By default, it is located to the left of the main editor. <ph class="- topic/ph ">If the view is not displayed, it can be opened by selecting it from the <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Window</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Show View</uicontrol>
+        </menucascade> menu.</ph></p>
+    <p class="- topic/p " id="p_h2l_dgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol> includes a variety of useful actions to help you
+      edit and organize the structure of your <term class="- topic/term ">DITA maps</term> and topics. The actions that
+      are available and their functions depend on the type of nodes that are selected in the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>. If you select multiple sibling nodes, the result
+      of the actions will be applied to all the selected nodes. If you select multiple nodes that
+      are not on the same hierarchical level, the actions will be applied to the parent node and the
+      child nodes will inherit certain attributes from the parent node.</p>
+    <p class="- topic/p " id="p_i2l_dgk_54b">
+      <fig class="- topic/fig " id="figure-dita-maps-manager-view-oxygen">
+        <title class="- topic/title ">DITA Maps Manager View</title>
+        <image class="- topic/image " href="../img/sa_dita_maps_manager_view.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_j2l_dgk_54b">An icon that represents its type of DITA resource is displayed on the left
+      side of each node. For example, a DITA <b class="+ topic/ph hi-d/b ">Map</b> is displayed with the <image alt="DITA map" class="- topic/image " href="../img/DITAMap16.png" id="image_brs_21k_nnb" placement="inline"/> icon, a DITA
+        <b class="+ topic/ph hi-d/b ">Topic</b> is displayed with <image alt="DITA topic" class="- topic/image " href="../img/DITATopic16.png" id="image_kp2_tzj_nnb" placement="inline"/>, a DITA <b class="+ topic/ph hi-d/b ">Task</b> is displayed with <image alt="DITA task" class="- topic/image " href="../img/DITATask16.png" id="image_llk_l1k_nnb" placement="inline"/>, etc. Any node that has
+        <codeph class="+ topic/ph pr-d/codeph ">processing-role="resource-only"</codeph> set in its properties is displayed with a
+      gray dot in the bottom-right corner of the icon (<image class="- topic/image " href="../img/DITAResourceOnly16.png" id="image_e1f_cbk_nnb" placement="inline"/>).</p>
+    <p class="- topic/p " id="p_bhm_5pr_l5b">The title of the DITA resource is also displayed for each node. The
+      displayed title depends on how the referenced resource is configured within the DITA
+      structure. For example, the title could be resolved as the text value inside the referenced
+      topic's <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">title</xmlelement> element or the value of the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">navtitle</xmlatt>
+      attribute specified within the DITA map. For non-DITA resources that are referenced in a DITA
+      map, the file name of the resource is usually displayed for the title. However, it is possible
+      to obtain the title from the referenced non-DITA documents by dynamically converting them
+      using the process described in: <xref class="- topic/xref " href="dynamically_convert_word_excel_html_markdown_to_dita.dita" type="topic"><?ditaot gentext?>Dynamic Word, Excel, OpenAPI, HTML, Markdown to DITA Conversion</xref>. In this case, the
+      document title obtained from the conversion process is displayed as the resource title in the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>.</p>
+    <p class="- topic/p ">If there are no DITA maps opened in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol> view, the
+      main area contains actions to quickly create or open a DITA map, as well as a list of recent
+      DITA map files that you can click to open in the view.</p>
+    <p class="- topic/p " id="p_xzn_rxg_dhc"><image class="- topic/image " href="../img/dmm-startup.png" placement="inline"/></p>
+    <section class="- topic/section " id="opening_maps_in_the_dita_maps_manager">
+      <title class="- topic/title ">Opening Maps in the DITA Maps Manager</title>
+      <p class="- topic/p " id="p_k2l_dgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol> view supports opening multiple maps at the
+        same time, with each one presented in its own tab. To open a <term class="- topic/term ">DITA map</term> in the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>, use any of the following methods:<ul class="- topic/ul " id="ul_l2l_dgk_54b">
+          <li class="- topic/li " id="li_m2l_dgk_54b">To open a submap in its own tab, simply double-click it (or right-click it and select
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Open</uicontrol>).</li>
+          <li class="- topic/li " id="li_n2l_dgk_54b" product="author editor">If you open a file with a <filepath class="+ topic/ph sw-d/filepath ">.ditamap</filepath> or
+              <filepath class="+ topic/ph sw-d/filepath ">.bookmap</filepath> extension (from the <xref class="- topic/xref " href="using-the-project-view.dita#using-the-project-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Project</uicontrol> view</xref> or a system browser), a dialog box is
+            opened that offers you the choice of opening it in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+              Manager</uicontrol> or the XML editor.<note class="- topic/note " id="note_o2l_dgk_54b">If you select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Do not show
+                the dialog again</uicontrol> option, it will always be opened in the method that you
+              choose and you will not be asked in the future. However, you can reset this by
+              selecting the <uicontrol class="+ topic/ph ui-d/uicontrol ">Always ask</uicontrol> choice for the <xref class="- topic/xref " href="preferences-dita-maps.dita#preferences-dita-maps/when-opening-dlentry" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">When
+                  opening a map</uicontrol> option in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol> preferences
+                page</xref>.</note></li>
+          <li class="- topic/li " id="li_p2l_dgk_54b" product="author editor">Right-click a map file in the <xref class="- topic/xref " href="using-the-project-view.dita#using-the-project-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Project</uicontrol> view</xref> and select <menucascade class="+ topic/ph ui-d/menucascade ">
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Open with</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>
+            </menucascade>.</li>
+          
+          <li class="- topic/li " id="li_r2l_dgk_54b" product="author editor">If you have a <term class="- topic/term ">DITA map</term> file open in the XML
+            editor, you can right-click the title tab and select <uicontrol class="+ topic/ph ui-d/uicontrol ">Open in DITA Maps
+              Manager View</uicontrol>.</li>
+        </ul></p>
+      <p class="- topic/p " id="p_s2l_dgk_54b" product="author editor">By default, when a map is opened in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+          Manager</uicontrol>, its index is automatically refreshed. You can disable this feature by
+        deselecting the <xref class="- topic/xref " href="preferences-open-find-resources.dita#preferences-open-find-resources/refresh-index" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Refresh index when opening a map in DITA Maps Manager</uicontrol>
+          option</xref> in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Open/Find Resource</uicontrol> preferences page.</p>
+    </section>
+    <section class="- topic/section " id="section_ord_gbh_dhc">
+      <title class="- topic/title ">Quick Find Filter</title>
+      <p class="- topic/p " id="p_prd_gbh_dhc">When a DITA map is open in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>
+        view, there is a search field and some filtering options at the top of the view to help you
+        locate particular referenced resources. The filter uses the indexer in <b class="+ topic/ph hi-d/b ">Oxygen</b> to
+        locate topics that match the entered text that are referenced in the DITA map.</p>
+      <p class="- topic/p " id="p_jmx_1ch_dhc">The <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/dmm-search-titles.png" placement="inline"/>Search only
+          in titles</uicontrol> option can be toggled on to filter it to only perform the search
+        within titles, or off to search all content.</p>
+      <p class="- topic/p " id="p_y5g_tdh_dhc">The <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/dmm-display-flat.png" placement="inline"/>Display
+          results as a flat list</uicontrol> option can be toggled on to display the results in a
+        list, or off to display the results in the tree. When the results are displayed as a list,
+        you can double-click a resource (or right-click and choose <uicontrol class="+ topic/ph ui-d/uicontrol ">Locate in DITA
+          map</uicontrol>) to locate the corresponding reference in the DITA map.</p>
+    </section>
+    <section class="- topic/section " id="submap_nodes">
+      <title class="- topic/title ">Submap Nodes</title>
+      <p class="- topic/p " id="p_t2l_dgk_54b">If your <xref class="- topic/xref " href="../glossary/root-map_glossentry.dita" keyref="glossentry_root-map" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webhelp-responsive ope" type="glossentry"><?ditaot usertext?><term class="- topic/term ">root map</term></xref>
+          (<term class="- topic/term ">main DITA map</term>) references other maps (submaps), they can be expanded and you
+        can navigate their content in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>.</p>
+      <p class="- topic/p ">References within those submaps are not editable, by default, unless you open the submap
+        separately in its own tab. <ph class="- topic/ph ">If you want to be able to edit submaps when the main (root/parent) map is open in the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>, go to <menucascade class="+ topic/ph ui-d/menucascade ">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Maps</uicontrol>
+          </menucascade> and select the <xref class="- topic/xref " href="preferences-dita-maps.dita#preferences-dita-maps/allow-submaps-editing" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Allow referenced submaps to be edited</uicontrol> option</xref>.</ph> The references within
+        submap nodes are shown with a gray background if they are not editable.</p>
+      <p class="- topic/p " id="p_u2l_dgk_54b"><image class="- topic/image " href="../img/submap_nodes.png" placement="inline"/></p>
+    </section>
+    <section class="- topic/section " id="drag_and_drop_in_the_dita_maps_manager">
+      <title class="- topic/title ">Moving Nodes in the DITA Maps Manager</title>
+      <p class="- topic/p " id="p_w2l_dgk_54b">You can move topics or nodes within the same map, or other maps, by dragging and dropping
+        them into the desired position. You can arrange the nodes by dragging and dropping one or
+        more nodes at a time. You can arrange multiple topics by dragging them while pressing the
+            <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Ctrl</shortcut></uicontrol> or
+            <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Shift</shortcut></uicontrol> key. Drop operations can be performed
+        before, after, or as child of the targeted node.</p>
+      <p class="- topic/p " id="p_x2l_dgk_54b">Operations include:</p>
+      <p class="- topic/p " id="p_y2l_dgk_54b">
+        <dl class="- topic/dl " id="dl_z2l_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_afl_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Copy</uicontrol></dt>
+            <dd class="- topic/dd ">Select the nodes you want to copy and start dragging them. Before dropping them in
+              the appropriate place, press and hold the
+                <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Ctrl</shortcut></uicontrol> key. The mouse pointer changes to a
+                <image alt="plus sign" class="- topic/image " href="../img/DocExpand16.png" placement="inline"/> symbol to indicate that a
+              copy operation is being performed.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_bfl_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Move</uicontrol></dt>
+            <dd class="- topic/dd ">Select the nodes you want to move and drag and drop them in the appropriate
+              place.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_cfl_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Promote</uicontrol> (<uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut " id="alt_left_shortcut">Alt +
+                    LeftArrow</shortcut></uicontrol>)
+                /<uicontrol class="+ topic/ph ui-d/uicontrol ">Demote</uicontrol> (<uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut " id="alt_right_shortcut">Alt +
+                    RightArrow</shortcut></uicontrol>)</dt>
+            <dd class="- topic/dd ">You can move nodes between child and parent nodes by using the
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Promote</uicontrol> (<uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut " id="d537e278">Alt +
+                    LeftArrow</shortcut></uicontrol>) and
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Demote</uicontrol> (<uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut " id="d537e292">Alt +
+                    RightArrow</shortcut></uicontrol>) operations.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="dita_maps_manager_toolbar">
+      <title class="- topic/title ">DITA Maps Manager Toolbar</title>
+      <p class="- topic/p " id="p_dfl_dgk_54b">The toolbar includes the following actions (also available in the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps</uicontrol> menu) and their availability depend on the nodes that are
+        selected:</p>
+      <p class="- topic/p " id="p_ffl_dgk_54b">
+        <dl class="- topic/dl " id="dl_gfl_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_hfl_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/New16.png" id="image_jnc_y4r_flb" placement="inline"/>New DITA
+                Map</uicontrol></dt>
+            <dd class="- topic/dd ">Opens the <xref class="- topic/xref " href="new-dialog-sa.dita" product="author editor" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New
+                  Document</uicontrol> wizard</xref> that you can use to create a new DITA map document.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_ifl_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/BrowseDrop.png" id="image_y4b_dpq_sr" placement="inline"/>Open</uicontrol> Drop-down Menu</dt>
+            <dd class="- topic/dd ">You can use this drop-down menu to open new <term class="- topic/term ">DITA maps</term> or to reopen
+              recently viewed maps. The drop-down menu contains the following:<ul class="- topic/ul " id="ul_ncb_jtw_5q">
+                <li class="- topic/li " id="li_jfl_dgk_54b">List of recently viewed <term class="- topic/term ">DITA maps</term> that can be selected to reopen
+                  them.</li>
+                <li class="- topic/li " id="li_kfl_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Clear history</uicontrol> - Clears the history list of the recently
+                  viewed <term class="- topic/term ">DITA maps</term>.</li>
+                <li class="- topic/li " id="li_lfl_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Open16.png" id="image_jg4_2lp_sr" placement="inline"/>Open</uicontrol> - Allows you to open the map in the <xref class="- topic/xref " format="dita" href="#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>
+                    view</xref>. You can also open a map by dragging it from the file system
+                  explorer and dropping it into the <xref class="- topic/xref " format="dita" href="#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol> view</xref>.</li>
+                
+                <li class="- topic/li " id="li_nfl_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/OpenURL16.png" id="image_ivv_x3p_sr" placement="inline"/>Open
+                    URL</uicontrol> - Displays the <uicontrol class="+ topic/ph ui-d/uicontrol " product="author editor">Open
+                    URL</uicontrol> dialog box where you can specify a URL (defined by a protocol,
+                  host, resource path, and an optional port) or use the browsing actions in the
+                      <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/URL_Drop.png" id="image_n4x_qrn_ps" placement="inline"/>Browse for
+                    remote file</uicontrol> drop-down menu.</li>
+              </ul></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_ofl_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Save16.png" id="image_p5s_1jq_sr" placement="inline"/>Save
+                  <shortcut class="+ topic/keyword ui-d/shortcut ">(Ctrl + S (Meta + S on macOS))</shortcut></uicontrol></dt>
+            <dd class="- topic/dd ">Saves the current <term class="- topic/term ">DITA map</term>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_pfl_dgk_54b" product="author editor">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ValidateDrop.png" id="image_g4m_2xq_y3b" placement="inline"/>Validation</uicontrol> drop-down menu</dt>
+            <dd class="- topic/dd ">This drop-down menu contains options for validating the current map. The following
+              options are available:<p class="- topic/p " id="p_mfr_rsf_tpb">
+                <dl class="- topic/dl " id="dl_mf5_rsf_tpb">
+                  <dlentry class="- topic/dlentry " id="dlentry_nf5_rsf_tpb">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ValidateAndCheck16.png" id="image_vjz_3vv_sr" placement="inline"/>Validate and Check for Completeness</uicontrol></dt>
+                    <dd class="- topic/dd ">Opens the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Map Completeness Check</uicontrol> dialog box
+                      where you can configure options for <xref class="- topic/xref " collection-type="sequence" href="dita-map-validate.dita" keyref="dita_validate-and-check-for-completeness" type="topic"><?ditaot usertext?>checking the
+                        validity and integrity</xref> of the map.</dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_cmz_ssf_tpb">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Validate16.png" placement="inline"/>Validate</uicontrol></dt>
+                    <dd class="- topic/dd ">Validates the current map that is open in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+                        Manager</uicontrol> using the associated validation scenarios.</dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_uzw_2tf_tpb">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ValidationConfig16.png" id="image_k3g_x5v_sr" placement="inline"/>Configure Validation Scenario(s)</uicontrol></dt>
+                    <dd class="- topic/dd ">Use this option to <xref class="- topic/xref " href="edit-validation-scenario.dita" type="task"><?ditaot usertext?>configure
+                        validation scenarios and their associations</xref>.</dd>
+                  </dlentry>
+                </dl>
+              </p></dd>
+          </dlentry>
+          
+          <dlentry class="- topic/dlentry ">
+            <dt class="- topic/dt "><image class="- topic/image " href="../img/DitaMetrics16.png" id="image_qhl_hr4_zsb" placement="inline"/><uicontrol class="+ topic/ph ui-d/uicontrol ">Generate
+                Metrics Report</uicontrol></dt>
+            <dd class="- topic/dd ">Generate a <xref class="- topic/xref " href="dita-map-metrics-report.dita" type="topic"><?ditaot usertext?>report that contains
+                statistics</xref> about the entire DITA map in HTML format.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_qfl_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ApplyStyleSheet16.png" id="image_mrv_w3v_kr" placement="inline"/>Apply Transformation Scenario(s)</uicontrol></dt>
+            <dd class="- topic/dd "><xref class="- topic/xref " href="builtin-transformation-scenarios.dita#builtin-transformation-scenarios" type="topic"><?ditaot usertext?>Applies the DITA Map transformation scenario</xref> that is associated with the
+              current map.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_rfl_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/TransformConfig16.png" id="image_mwj_lvv_sr" placement="inline"/>Configure Transformation Scenario(s)</uicontrol></dt>
+            <dd class="- topic/dd ">Opens the <xref class="- topic/xref " href="configure-transformation-dialog.dita#configure-transformation-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Configure Transformation Scenarios(s)</uicontrol> dialog box</xref>
+              where you can edit or create transformation scenarios or <xref class="- topic/xref " href="dita-ot-transformation.dita" type="topic"><?ditaot usertext?>associate a DITA Map transformation
+                scenario<?ditaot genshortdesc?><desc class="- topic/desc ">This type of transformation specifies the parameters for an Ant transformation that     executes a DITA-OT build script. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes a built-in version of Ant and a     built-in version of DITA-OT, but other versions can be set in the scenario.</desc></xref> with the current map.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_sfl_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/OpenMapInEditorResolvedTopics16.png" id="image_yx1_xm1_5r" placement="inline"/>Open Map in Editor with Resolved Topics</uicontrol></dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_tfl_dgk_54b">Opens the <term class="- topic/term ">DITA map</term> in the main editor area with content from all topic
+                references expanded in-place. Referenced content is presented as read-only by
+                default. To edit it, you must use the <b class="+ topic/ph hi-d/b ">Edit Reference</b> contextual menu action
+                to open the source topic that contains the referenced content.</p>
+              <p class="- topic/p " id="p_ufl_dgk_54b">If you want to edit the referenced topics directly without
+                having to open the source document, go to <menucascade class="+ topic/ph ui-d/menucascade ">
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol>
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol>
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Editor</uicontrol>
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit Modes</uicontrol>
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol>
+                </menucascade> and select the <xref class="- topic/xref " href="preferences-author.dita#preferences-author/allow-referenced-content" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Allow referenced content to be edited</uicontrol> option</xref>.
+                Since a single topic may be referenced in multiple places in the DITA map, be
+                careful not to make conflicting changes to that topic.</p>
+              <note class="- topic/note " id="note_vfl_dgk_54b" type="tip">If you want to print the expanded content, you should consider
+                changing selecting <uicontrol class="+ topic/ph ui-d/uicontrol ">+ Print ready</uicontrol> from the
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Styles</uicontrol> drop-down menu on the toolbar.</note>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_wfl_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/OpenMapInEditor16.png" id="image_zrr_wm1_5r" placement="inline"/>Open
+                Map in Editor</uicontrol></dt>
+            <dd class="- topic/dd ">For complex operations that cannot be performed in the simplified <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA
+                Maps Manager</uicontrol> view (for instance, editing a relationship table) you can
+              open the map in the main editing area. <note class="- topic/note " id="note_xfl_dgk_54b">You can also use this action to open
+                referenced <term class="- topic/term ">DITA maps</term> in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Editor</uicontrol>.</note></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="link-with-editor">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/CaretUpdateOff16.png" id="image_xzr_nft_tr" placement="inline"/>Link
+                with Editor</uicontrol></dt>
+            <dd class="- topic/dd ">Toggles the synchronization between the file path of the current editor and the
+              selected topic reference in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol> view. If
+              enabled, it results in the following types of synchronizations:<ul class="- topic/ul " id="ul_nq4_xkq_jkb">
+                <li class="- topic/li " id="li_yfl_dgk_54b">If you select a topic tab in the main editing area and it is referenced in the
+                  map currently opened in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>, the
+                  reference to that topic is selected in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+                    Manager</uicontrol>.</li>
+                <li class="- topic/li " id="li_zfl_dgk_54b">If you have a map opened in both the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>
+                  and the main editor, selecting the map tab in the main editing area opens that map
+                  in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>.</li>
+                <li class="- topic/li " id="li_agl_dgk_54b">If you have a map opened in both the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+                    Manager</uicontrol> and the main editor (<uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode),
+                  selecting one or more <i class="+ topic/ph hi-d/i ">topicrefs</i> in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+                    Manager</uicontrol> will also select the same <i class="+ topic/ph hi-d/i ">topicrefs</i> in the main
+                  editor.</li>
+                <li class="- topic/li " id="li_bgl_dgk_54b">If you have a map opened in both the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+                    Manager</uicontrol> and the main editor (<uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode),
+                  selecting one or more <i class="+ topic/ph hi-d/i ">topicrefs</i> in the main editor will also select the
+                  same <i class="+ topic/ph hi-d/i ">topicrefs</i> in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>.</li>
+              </ul></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_cgl_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Settings16.png" id="image_xyt_t3v_1q" placement="inline"/>Settings</uicontrol></dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_dgl_dgk_54b">
+                <dl class="- topic/dl " id="dl_egl_dgk_54b">
+                  <dlentry class="- topic/dlentry " id="show-extended-toolbar">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Show extended toolbar</uicontrol></dt>
+                    <dd class="- topic/dd ">Toggles whether or not the extended toolbar will be displayed in the
+                        <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol> toolbar.</dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_fgl_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Show context toolbar</uicontrol></dt>
+                    <dd class="- topic/dd ">Toggles whether or not the <xref class="- topic/xref " format="dita" href="#dita-maps-manager/root-map" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Context</uicontrol> option</xref> will be displayed
+                      in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol> toolbar.</dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_ggl_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Show topic titles</uicontrol></dt>
+                    <dd class="- topic/dd ">Toggles how topics are presented in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+                        Manager</uicontrol>. If selected, the title of each topic is shown.
+                      Otherwise, the file path (value of the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">href</xmlatt> attribute) for
+                      each topic is shown. </dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_hgl_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Show key reference values</uicontrol></dt>
+                    <dd class="- topic/dd ">Toggles how key references are presented in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+                        Manager</uicontrol>. If selected, the value of the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt>
+                      attribute for each key reference is shown.</dd>
+                  </dlentry>
+                </dl>
+              </p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="root-map">
+            <dt class="- topic/dt ">Context Root Map Drop-down menu </dt>
+            <dd class="- topic/dd ">The drop-down menu displayed after <uicontrol class="+ topic/ph ui-d/uicontrol ">Context</uicontrol> can be used to
+              specify the <xref class="- topic/xref " href="../glossary/root-map_glossentry.dita" keyref="glossentry_root-map" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webhelp-responsive ope" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA root map</term></xref>) that
+                <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> uses to define a hierarchical structure of submaps and to
+              establish a <xref class="- topic/xref " href="../glossary/key-space.dita" keyref="glossentry_key-space" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webhelp-responsive ope" type="glossentry"><?ditaot usertext?><term class="- topic/term ">key space</term></xref> that
+              defines the keys that are propagated throughout the entire map structure. For more
+              information, see <xref class="- topic/xref " href="root-map.dita" keyref="dita_root-map" type="topic"><?ditaot gentext?>Selecting a Root Map</xref>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_igl_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DITAMapChooserDrop.png" id="image_xv5_dpq_sr" placement="inline"/>Choose
+                context root map</uicontrol> browsing/search menu</dt>
+            <dd class="- topic/dd ">You can use this drop-down menu to browse or search for <term class="- topic/term ">root maps</term> with
+              the following choices:<ul class="- topic/ul " id="ul_mnq_2ww_5q">
+                <li class="- topic/li " id="li_jgl_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Open16.png" id="image_kq3_fmp_sr" placement="inline"/>Browse for local file</uicontrol> - Opens a local file
+                  browser dialog box, allowing you to select a local <term class="- topic/term ">root map</term>.</li>
+                
+                <li class="- topic/li " id="li_lgl_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/OpenURL16.png" id="image_znd_wvm_ks" placement="inline"/>Browse for remote file</uicontrol> - Displays the <ph class="- topic/ph " product="author editor"><xref class="- topic/xref " href="sa-open-url-dialog.dita#sa-open-url-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Open URL </uicontrol> dialog box</xref></ph> that allows you to select a remotely stored <term class="- topic/term ">root
+                    map</term>.</li>
+                <li class="- topic/li " id="li_mgl_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/OpenArchive16.png" id="image_fhm_h4p_sr" placement="inline"/>Browse for archived file</uicontrol> - Displays the
+                    <xref class="- topic/xref " href="archive-browser-view.dita#archive-browser-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Archive
+                      Browser</uicontrol></xref> that allows you to browse the content of an archive
+                  and choose a <term class="- topic/term ">root map</term>.</li>
+                <li class="- topic/li " id="li_ngl_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/OpenDatasourceExplorer16.png" id="image_cqn_fww_5q" placement="inline"/>Browse Data Source
+                    Explorer</uicontrol> - Opens the <xref class="- topic/xref " href="relational-database-explorer.dita#relational-database-explorer" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Data Source Explorer</uicontrol></xref> that allows you to browse
+                  the data sources defined in the <xref class="- topic/xref " href="preferences-data-sources.dita#preferences-data-sources" type="topic"><?ditaot usertext?>Data Sources
+                    preferences page</xref>.<note class="- topic/note " id="note_ogl_dgk_54b" type="tip">You can open the
+                      <uicontrol class="+ topic/ph ui-d/uicontrol ">Data Sources</uicontrol> preferences page by using the
+                      <uicontrol class="+ topic/ph ui-d/uicontrol ">Configure Database Sources</uicontrol> shortcut from the
+                      <uicontrol class="+ topic/ph ui-d/uicontrol ">Open URL</uicontrol> dialog box.</note></li>
+                <li class="- topic/li " id="li_pgl_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/OpenResource16.png" id="image_fqn_fww_5q" placement="inline"/>Search for file</uicontrol> -
+                  Displays the <xref class="- topic/xref " href="open-find-resource-dialog.dita#open-find-resource-dialog" product="author editor" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Find Resource</uicontrol> dialog
+                    box</xref> to search for a <term class="- topic/term ">root
+                  map</term>.</li>
+                <li class="- topic/li " id="li_r2s_qhs_mwb"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ProjectMasterFilesAero16.png" placement="inline"/>Choose context from main files</uicontrol> - Allows you to
+                  choose a context root map from the DITA maps and the DITA-OT project files that
+                  are set in the <xref class="- topic/xref " href="dita-main-files.dita" type="topic"><?ditaot usertext?>Main Files</xref> folder.</li>
+              </ul></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_qgl_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ProfilingDrop.png" id="image_gvd_tn1_5r" placement="inline"/>Profiling/Conditional Text</uicontrol> Drop-down Menu</dt>
+            <dd class="- topic/dd ">You can use this drop-down menu to select and <xref class="- topic/xref " href="dita-apply-profiling-conditional-set.dita" type="topic"><?ditaot usertext?>apply a defined profiling condition
+                set</xref> to filter the content based on that condition set. The drop-down menu
+              also contains the following other options: <ul class="- topic/ul " id="ul_csv_w3v_kr">
+                <li class="- topic/li " id="li_rgl_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Show Profiling Colors and Styles</uicontrol> -
+                  Select this option to turn on conditional styling. To configure the colors and
+                  styles <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and
+                  go to <menucascade class="+ topic/ph ui-d/menucascade ">
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">Editor</uicontrol>
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit modes</uicontrol>
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol>
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">Profiling/Conditional Text</uicontrol>
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">Colors and Styles</uicontrol>
+                  </menucascade>.</li>
+                <li class="- topic/li " id="li_sgl_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Show Profiling Attributes</uicontrol> - Select this option to display
+                  the values of the profiling attributes at the end of the titles of topic
+                  references. When selected, the values of the profiling attributes are displayed in
+                  both the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol> view and in the
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> view.</li>
+                <li class="- topic/li " id="li_tgl_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Show Excluded Content</uicontrol> - Controls if the content filtered
+                  out by a particular condition set is hidden or grayed-out in the editor area and
+                  in the <xref class="- topic/xref " href="outliner-view.dita#outliner-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Outline</uicontrol></xref> and <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+                    Manager</uicontrol> views. When this option is selected, the content filtered by
+                  the currently applied condition set is grayed-out. To show only the content that
+                  matches the currently applied condition set, deselect this option.</li>
+                <li class="- topic/li " id="li_ugl_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Options16.png" id="image_a22_2pt_tr" placement="inline"/>Profiling
+                    Settings</uicontrol> - Opens the preferences page for adding and editing the
+                  profiling conditions that you can apply in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+                    Manager</uicontrol> view and the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode editing
+                  pane. When a <xref class="- topic/xref " href="condition-sets-management.dita#condition-sets-management" type="topic"><?ditaot usertext?>profiling condition set</xref> is applied, the keys that are defined in the
+                    <term class="- topic/term ">DITA map</term> are gathered by filtering out the excluded content.</li>
+              </ul></dd>
+          </dlentry>
+        </dl>
+      </p>
+      <p class="- topic/p " id="p_vgl_dgk_54b"><ph class="- topic/ph " product="author editor">The following additional actions are displayed in the toolbar
+          when the <uicontrol class="+ topic/ph ui-d/uicontrol ">Show extended toolbar</uicontrol> option is selected in the
+              <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Settings16.png" id="image_q4m_2zr_js" placement="inline"/>Settings</uicontrol> menu:</ph><dl class="- topic/dl " id="dl_wgl_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_xgl_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Topicref16.png" id="image_hqh_4zr_js" placement="inline"/>Insert Topic
+                Reference</uicontrol></dt>
+            <dd class="- topic/dd ">Opens <xref class="- topic/xref " href="dita-insert-topic-ref.dita#dita-insert-topic-ref" type="topic"><?ditaot usertext?>the
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Reference</uicontrol> dialog box</xref> that allows you to
+              insert references to targets such as topics, maps, topic sets, or key
+              definitions.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_ygl_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/RefreshReferences16.png" id="image_vrn_nhw_sr" placement="inline"/>Refresh References</uicontrol></dt>
+            <dd class="- topic/dd ">You can use this action to manually trigger a refresh and update of all referenced
+              documents. This action is useful when the referenced documents are modified
+              externally. When they are modified and saved from <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, the
+                <term class="- topic/term ">DITA map</term> is updated automatically.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_zgl_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DockableFrameProperties16.png" id="image_zqp_g51_zs" placement="inline"/>Edit Properties</uicontrol></dt>
+          <dd class="- topic/dd ">Opens the <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit Properties</uicontrol> dialog box that allows you to
+            configure the properties of a selected node. For more details about this dialog box, see
+              <xref class="- topic/xref " format="dita" href="dita-edit-properties.dita#dita-edit-properties" type="topic"><?ditaot gentext?>Edit Properties Dialog Box</xref>.</dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="edit-attributes-dlentry">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Attribute16.gif" id="image_urr_xbs_js" placement="inline"/>Edit
+                Attributes</uicontrol></dt>
+            <dd class="- topic/dd ">Opens a small in-place editor that allows you to edit the attributes of a selected
+              node. You can find more details about this action in the <xref class="- topic/xref " href="author-attributes-view.dita#author-attributes-view" type="topic"><?ditaot gentext?>Attributes View in Author Mode</xref> topic.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_ahl_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Remove16.png" id="image_vnx_bcs_js" placement="inline"/>Delete</uicontrol></dt>
+            <dd class="- topic/dd ">Deletes the selected node.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_bhl_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/NodeUp16.png" id="image_jfs_dcs_js" placement="inline"/>Move
+                Up</uicontrol></dt>
+            <dd class="- topic/dd ">Moves the selected node up within the <term class="- topic/term ">DITA map</term> tree.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_chl_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/NodeDown16.png" id="image_hqc_fcs_js" placement="inline"/>Move
+                Down</uicontrol></dt>
+            <dd class="- topic/dd ">Moves the selected node down within the <term class="- topic/term ">DITA map</term> tree.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_dhl_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/NodePromote16.png" id="image_o5w_fcs_js" placement="inline"/>Promote</uicontrol><ph class="- topic/ph " product="author editor">(<uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut " id="d537e278">Alt +
+                    LeftArrow</shortcut></uicontrol>)</ph></dt>
+            <dd class="- topic/dd ">Moves the selected node up one level to the level of its parent node.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_ehl_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/NodeDemote16.png" id="image_fxr_gcs_js" placement="inline"/>Demote</uicontrol><ph class="- topic/ph " product="author editor">(<uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut " id="d537e292">Alt +
+                    RightArrow</shortcut></uicontrol>)</ph></dt>
+            <dd class="- topic/dd ">Moves the selected node down one level to the level of its child nodes.</dd>
+          </dlentry>
+        </dl></p>
+    </section>
+    <section class="- topic/section " id="contextual_menu_of_the_dita_maps_manager">
+      <title class="- topic/title ">Contextual Menu of the DITA Maps Manager</title>
+      <p class="- topic/p " id="p_fhl_dgk_54b">
+        <dl class="- topic/dl " id="dl_ghl_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_hhl_dgk_54b">
+            <dt class="- topic/dt ">Root Map</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_ihl_dgk_54b">The following actions can be invoked from the contextual menu on the <xref class="- topic/xref " href="../glossary/root-map_glossentry.dita" keyref="glossentry_root-map" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webhelp-responsive ope" type="glossentry"><?ditaot usertext?><term class="- topic/term ">root map</term></xref> of an opened <term class="- topic/term ">DITA
+                  map</term> (many of them are also available in the<uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps</uicontrol>
+                menu):</p>
+              <p class="- topic/p " id="p_jhl_dgk_54b">
+                <dl class="- topic/dl " id="dl_khl_dgk_54b">
+                  <dlentry class="- topic/dlentry " id="dlentry_lhl_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/OpenMapInEditor16.png" id="image_k1w_ym1_5r" placement="inline"/>Open Map in Editor</uicontrol></dt>
+                    <dd class="- topic/dd ">For complex operations that cannot be performed in the simplified
+                        <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol> view (for instance, editing a
+                      relationship table) you can open the map in the main editing area.</dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_mhl_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/OpenMapInEditorResolvedTopics16.png" id="image_xsd_zm1_5r" placement="inline"/>Open Map in Editor with Resolved
+                      Topics</uicontrol></dt>
+                    <dd class="- topic/dd ">Opens the <term class="- topic/term ">DITA map</term> in the main editor area with content from
+                      all topic references, expanded in-place. Content from the referenced topics is
+                      presented as read-only and you have to use the contextual menu action <b class="+ topic/ph hi-d/b ">Edit
+                        Reference</b> to open the topic for editing.</dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_nhl_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Export DITA Map</uicontrol></dt>
+                    <dd class="- topic/dd ">Opens a dialog box that allows you to choose a destination for exporting the
+                        <term class="- topic/term ">DITA map</term>. It also includes an <uicontrol class="+ topic/ph ui-d/uicontrol ">Export as Zip
+                        archive</uicontrol> option that allows you to package the <term class="- topic/term ">DITA
+                        map</term> as a zip archive. The result will contain all directly and
+                      indirectly referenced topics from the DITA Map.</dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_ohl_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Find Unreferenced Resources</uicontrol></dt>
+                    <dd class="- topic/dd ">Allows you to search for orphaned resources that are not referenced in the
+                        <term class="- topic/term ">DITA maps</term>.</dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_rhl_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DockableFrameProperties16.png" id="d612e455" placement="inline"/>Edit Properties</uicontrol></dt>
+          <dd class="- topic/dd ">Opens the <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit Properties</uicontrol> dialog box that allows you to
+            configure the properties of a selected node. For more details about this dialog box, see
+              <xref class="- topic/xref " format="dita" href="dita-edit-properties.dita#dita-edit-properties" type="topic"><?ditaot gentext?>Edit Properties Dialog Box</xref>.</dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_shl_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Fast Create Topics</uicontrol></dt>
+          <dd class="- topic/dd ">Opens the <xref class="- topic/xref " href="fast-create-topics.dita#fast-create-topics" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Fast Create Topics</uicontrol> dialog box</xref> that allows you to
+            quickly create multiple skeleton topics at once and you can specify their hierarchical
+            structure within the <xref class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA
+            map</term></xref>.</dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_thl_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Append Child</uicontrol> submenu</dt>
+          <dd class="- topic/dd ">Container sub-menu for a number of actions that create a map node as a child of the
+            currently selected node: <ul class="- topic/ul " id="append-or-insert-ul">
+              <li class="- topic/li " id="li_pq3_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">New</uicontrol> - Opens a dialog box that allows you to configure some
+                options for <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="create-topic-in-map.dita#create-topic-in-map" type="topic"><?ditaot usertext?>inserting a new topic</xref>.</li>
+              <li class="- topic/li " id="li_qq3_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Topicref16.png" id="image_oyq_3vx_sr" placement="inline"/>Reference</uicontrol> - Inserts a reference to a topic file. You can find more
+                details about this action in the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="dita" href="dita-insert-topic-ref.dita#dita-insert-topic-ref" type="topic"><?ditaot usertext?>Inserting References</xref> topic.</li>
+              <li class="- topic/li " id="li_rq3_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Reference to the currently edited file</uicontrol> - Inserts a
+                reference to the currently edited file. You can find more details about this action
+                in the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="dita" href="dita-insert-topic-ref.dita#dita-insert-topic-ref" type="topic"><?ditaot usertext?>Inserting References</xref> topic.</li>
+              <li class="- topic/li " id="li_sq3_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Key Reference</uicontrol> - Opens an <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Insert Key
+                  Definition</uicontrol> dialog box that allows you to <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="insert-define-keys.dita#insert-define-keys/keydef-target-section" type="section"><?ditaot usertext?>insert a <i class="+ topic/ph hi-d/i ">targeted key definition</i></xref> (for example, to target a resource
+                such as an image or external link).</li>
+              <li class="- topic/li " id="li_tq3_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Key Reference with Keyword</uicontrol> - Opens an <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Insert Key
+                  Definition</uicontrol> dialog box that allows you to <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="insert-define-keys.dita#insert-define-keys/key-def-section" type="section"><?ditaot usertext?>define a key and a value inside a <i class="+ topic/ph hi-d/i ">keyword</i></xref>.</li>
+              <li class="- topic/li " id="li_uq3_bgk_54b">A set of actions that open the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="dita-insert-topic-ref.dita#dita-insert-topic-ref" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Reference</uicontrol> dialog box</xref> that allows you to
+                insert various reference specializations (such as <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Anchor
+                  Reference</uicontrol>, <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Glossary Reference</uicontrol>, <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Map
+                  Reference</uicontrol>, <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Navigation Reference</uicontrol>,
+                  <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Topic Group</uicontrol>, <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Topic Head</uicontrol>,
+                  <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Topic Reference</uicontrol>, <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Topic Set</uicontrol>,
+                  <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Topic Set Reference</uicontrol>).</li>
+            </ul></dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_uhl_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/SearchReferences16.png" id="image_gys_4pd_cs" placement="inline"/>Search References</uicontrol></dt>
+          <dd class="- topic/dd ">Searches all references to the current topic in the entire <xref class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA map</term></xref>. It also reports references
+            that are defined as related links in relationship tables. If you have <xref class="- topic/xref " href="dita-main-files.dita" type="topic"><?ditaot usertext?>enabled Main Files support</xref>, it
+            also searches for references in the DITA maps added to the Main Files folder.</dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="refactoring-dlentry">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Refactoring</uicontrol> submenu</dt>
+                    <dd class="- topic/dd ">
+                      <p class="- topic/p " id="p_vhl_dgk_54b">The following actions are available from this submenu
+                        when invoked from a root map:</p>
+                      <p class="- topic/p " id="p_whl_dgk_54b">
+                        <dl class="- topic/dl " id="dl_xhl_dgk_54b">
+                          <dlentry class="- topic/dlentry " id="dlentry_yhl_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Rename resource</uicontrol></dt>
+                  <dd class="- topic/dd ">Allows you to <xref class="- topic/xref " href="move-rename-resource.dita#move-rename-resource" type="topic"><?ditaot usertext?>change the
+                      name of a resource linked in the edited <term class="- topic/term ">DITA map</term></xref> and you
+                    have the option of updating all the references to the renamed DITA resource. If
+                    you have <xref class="- topic/xref " href="dita-main-files.dita" type="topic"><?ditaot usertext?>enabled Main Files
+                      support</xref>, it also searches for references in the DITA maps added to the
+                    Main Files folder and it provides the option of updating all the references
+                    even for non-DITA resources.</dd>
+                </dlentry>
+                          <dlentry class="- topic/dlentry " id="dlentry_zhl_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Move resource</uicontrol></dt>
+                  <dd class="- topic/dd ">Allows you to <xref class="- topic/xref " href="move-rename-resource.dita#move-rename-resource" type="topic"><?ditaot usertext?>change the
+                      location on disk of a resource linked in the edited <term class="- topic/term ">DITA
+                      map</term></xref> and you have the option of updating all the references to
+                    the moved DITA resources. If you have <xref class="- topic/xref " href="dita-main-files.dita" type="topic"><?ditaot usertext?>enabled Main Files
+                    support</xref>, it also searches for references in the DITA maps added to the
+                    Main Files folder and it provides the option of updating all the references
+                    even for non-DITA resources.</dd>
+                </dlentry>
+                          <dlentry class="- topic/dlentry " id="dlentry_a3l_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Rename Key</uicontrol></dt>
+                  <dd class="- topic/dd ">Use this operation to rename a key. It also updates all references to it. Note
+                    that it does not work on DITA 1.3 key scopes.</dd>
+                </dlentry>
+                          <dlentry class="- topic/dlentry " id="dlentry_b3l_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert to Concept</uicontrol></dt>
+                  <dd class="- topic/dd ">Use this operation to convert a DITA topic (of any type) to a DITA Concept
+                    topic type (for example, Topic to Concept).</dd>
+                </dlentry>
+                          <dlentry class="- topic/dlentry " id="dlentry_c3l_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert to General Task</uicontrol></dt>
+                  <dd class="- topic/dd ">Use this operation to convert a DITA topic (of any type) to a DITA General
+                    Task topic type (for example, Task to General Task). A DITA <term class="- topic/term ">General
+                      Task</term> is a less restrictive alternative to the <term class="- topic/term ">Strict Task</term>
+                    information type.</dd>
+                </dlentry>
+                          <dlentry class="- topic/dlentry " id="dlentry_d3l_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert to Reference</uicontrol></dt>
+                  <dd class="- topic/dd ">Use this operation to convert a DITA topic (of any type) to a DITA Reference
+                    topic type (for example, Topic to Reference).</dd>
+                </dlentry>
+                          <dlentry class="- topic/dlentry " id="dlentry_e3l_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert to Task</uicontrol></dt>
+                  <dd class="- topic/dd ">Use this operation to convert a DITA topic (of any type) to a DITA Task topic
+                    type (for example, Topic to Task).</dd>
+                </dlentry>
+                          <dlentry class="- topic/dlentry " id="dlentry_f3l_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert to Topic</uicontrol></dt>
+                  <dd class="- topic/dd ">Use this operation to convert a DITA topic (of any type) to a DITA Topic (for
+                    example, Task to Topic).</dd>
+                </dlentry>
+                          <dlentry class="- topic/dlentry " id="dlentry_g3l_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert to Troubleshooting</uicontrol></dt>
+                  <dd class="- topic/dd ">Use this operation to convert a DITA topic (of any type) to a DITA
+                    Troubleshooting topic type (for example, Topic to Troubleshooting).</dd>
+                </dlentry>
+                          <dlentry class="- topic/dlentry " id="dlentry_h3l_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Generate IDs</uicontrol></dt>
+                  <dd class="- topic/dd ">Use this operation to automatically generate unique IDs for elements.</dd>
+                </dlentry>
+                          <dlentry class="- topic/dlentry " id="dlentry_i3l_dgk_54b">
+                  <dt class="- topic/dt ">Other XML Refactoring Actions</dt>
+                  <dd class="- topic/dd ">For your convenience, the last 5 <xref class="- topic/xref " href="refactoring-xml-documents.dita" type="topic"><?ditaot usertext?>XML Refactoring tool
+                      operations</xref> that were finished or previewed will also appear in this
+                    submenu.</dd>
+                </dlentry>
+                          <dlentry class="- topic/dlentry " id="dlentry_j3l_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/XMLRefactoring16.png" id="image_wvw_zft_kr" placement="inline"/>XML Refactoring</uicontrol></dt>
+                  <dd class="- topic/dd ">Opens <xref class="- topic/xref " href="refactoring-xml-documents.dita" type="topic"><?ditaot usertext?>the XML
+                      Refactoring tool wizard</xref> that presents refactoring operations to assist
+                    you with managing the structure of your XML documents.</dd>
+                </dlentry>
+                        </dl>
+                      </p>
+                    </dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_k3l_dgk_54b" product="author editor">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/SearchInPath16.png" id="image_pbj_xhk_qr" placement="inline"/>Find/Replace in Files</uicontrol></dt>
+          <dd class="- topic/dd ">Opens the <xref class="- topic/xref " href="find-and-replace-text-in-files.dita#find-and-replace-text-in-files" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Find/Replace in Files</uicontrol> dialog box</xref> that allows you to
+            find and replace content across multiple files.</dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_l3l_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/CheckSpelling16.png" id="image_sq4_wpd_cs" placement="inline"/>Check
+              Spelling in Files</uicontrol></dt>
+          <dd class="- topic/dd ">Allows you to <xref class="- topic/xref " href="spell-check-in-files.dita#spell-check-in-files/spell-check-dita-maps" type="p"><?ditaot usertext?>spell check multiple files</xref>.</dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_m3l_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Paste16.png" id="image_cwr_cqt_tr" placement="inline"/>Paste</uicontrol></dt>
+          <dd class="- topic/dd ">Allows you to paste content from the clipboard into the <term class="- topic/term ">DITA map</term>.</dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_n3l_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Paste Before</uicontrol></dt>
+          <dd class="- topic/dd ">Pastes the content of the clipboard (only if it is a part of the <term class="- topic/term ">DITA
+            map</term>) before the currently selected <term class="- topic/term ">DITA map</term> node.</dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_o3l_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Paste After</uicontrol></dt>
+          <dd class="- topic/dd ">Pastes the content of the clipboard (only if it is a part of the <term class="- topic/term ">DITA
+            map</term>) after the currently selected <term class="- topic/term ">DITA map</term> node.</dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_j4h_3rh_rhc" product="author editor">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DockableFrameAITranslator16.png" placement="inline"/>Translate
+                        (Fluenta)</uicontrol></dt>
+                    <dd class="- topic/dd ">Initiates the installation process for the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/doc/ug-addons/add-ons/fluenta-dita-translation-add-on.html" scope="external"><?ditaot usertext?>Fluenta DITA Translation add-on</xref>. This
+                      add-on allows you to manage Fluenta translation workflows directly from within
+                        <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>. Once installed, this action is replaced by
+                      Fluenta-related contextual actions contributed by the add-on.</dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_phl_dgk_54b" product="author editor">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ShowFusion18.png" placement="inline"/>Add to Review
+            Task</uicontrol></dt>
+          <dd class="- topic/dd ">This action can be used to add the selected documents to a task in the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Content Fusion Tasks Manager</uicontrol> view. <b class="+ topic/ph hi-d/b ">Oxygen Content Fusion</b>
+            is a flexible, intuitive collaboration platform designed to adapt to any type of
+            documentation review workflow. This functionality is available through a pre-installed
+              <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/doc/ug-addons/add-ons/content-fusion-addon.html" scope="external"><?ditaot usertext?>connector add-on</xref>. To fully take advantage of all
+            of the benefits and features of <b class="+ topic/ph hi-d/b ">Content Fusion</b>, your organization will need an
+              <b class="+ topic/ph hi-d/b ">Oxygen Content Fusion Enterprise Server</b>. For more information, see the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/content_fusion/get_started.html" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Oxygen Content Fusion</b> website</xref>.</dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_qhl_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Feedback16.png" id="image_lmr_vlx_pkb" placement="inline"/>Show
+                        Feedback Comments Manager</uicontrol></dt>
+                    <dd class="- topic/dd ">Opens the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/doc/ug-addons/add-ons/ofb-feedback-comments-manager.html#ofb-feedback-comments-manager-using-view" scope="external"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Feedback Comments
+                          Manager</uicontrol> view</xref>. This view is for those who use <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/doc/ug-feedback/index.html" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Oxygen Feedback</b></xref> to provide a commenting
+                      component in WebHelp output. This view makes it possible to see all the
+                      comments added by users in WebHelp output directly in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.</dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_p3l_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ExpandAll16.png" id="image_lny_prd_cs" placement="inline"/>Expand All</uicontrol></dt>
+          <dd class="- topic/dd ">Allows you to expand the entire <term class="- topic/term ">DITA map</term> structure.</dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_q3l_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/CollapseAll16.png" id="image_yl1_r3t_tr" placement="inline"/>Collapse
+              All</uicontrol></dt>
+          <dd class="- topic/dd ">Allows you to collapse the entire <term class="- topic/term ">DITA map</term> structure.</dd>
+        </dlentry>
+                </dl>
+              </p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_r3l_dgk_54b">
+            <dt class="- topic/dt ">Editable Child Nodes</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_s3l_dgk_54b">The following actions are available when the contextual menu is
+                invoked on an editable child node of a <term class="- topic/term ">DITA map</term>:<note class="- topic/note " id="note_s13_3rd_hxb">If multiple nodes are selected, the availability of the actions
+      depends on the nodes that are selected.</note></p>
+              <p class="- topic/p ">
+                <note class="- topic/note " id="note_sp3_hrd_hxb">Topic references inside submaps are not editable by
+                  default. <ph class="- topic/ph ">If you want to be able to edit submaps when the main (root/parent) map is open in the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>, go to <menucascade class="+ topic/ph ui-d/menucascade ">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Maps</uicontrol>
+          </menucascade> and select the <xref class="- topic/xref " href="preferences-dita-maps.dita#preferences-dita-maps/allow-submaps-editing" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Allow referenced submaps to be edited</uicontrol> option</xref>.</ph></note>
+              </p>
+              <p class="- topic/p " id="p_u3l_dgk_54b">
+                <dl class="- topic/dl " id="dl_v3l_dgk_54b">
+                  <dlentry class="- topic/dlentry " id="dlentry_w3l_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Open</uicontrol></dt>
+          <dd class="- topic/dd ">Opens the selected resource in the editor.</dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_x3l_dgk_54b" product="author editor">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ShowFusion18.png" placement="inline"/>Add to Review
+            Task</uicontrol></dt>
+          <dd class="- topic/dd ">This action can be used to add the selected documents to a task in the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Content Fusion Tasks Manager</uicontrol> view. <b class="+ topic/ph hi-d/b ">Oxygen Content Fusion</b>
+            is a flexible, intuitive collaboration platform designed to adapt to any type of
+            documentation review workflow. This functionality is available through a pre-installed
+              <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/doc/ug-addons/add-ons/content-fusion-addon.html" scope="external"><?ditaot usertext?>connector add-on</xref>. To fully take advantage of all
+            of the benefits and features of <b class="+ topic/ph hi-d/b ">Content Fusion</b>, your organization will need an
+              <b class="+ topic/ph hi-d/b ">Oxygen Content Fusion Enterprise Server</b>. For more information, see the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/content_fusion/get_started.html" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Oxygen Content Fusion</b> website</xref>.</dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_y3l_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DockableFrameProperties16.png" id="d612e455" placement="inline"/>Edit Properties</uicontrol></dt>
+          <dd class="- topic/dd ">Opens the <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit Properties</uicontrol> dialog box that allows you to
+            configure the properties of a selected node. For more details about this dialog box, see
+              <xref class="- topic/xref " format="dita" href="dita-edit-properties.dita#dita-edit-properties" type="topic"><?ditaot gentext?>Edit Properties Dialog Box</xref>.</dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_z3l_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Fast Create Topics</uicontrol></dt>
+          <dd class="- topic/dd ">Opens the <xref class="- topic/xref " href="fast-create-topics.dita#fast-create-topics" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Fast Create Topics</uicontrol> dialog box</xref> that allows you to
+            quickly create multiple skeleton topics at once and you can specify their hierarchical
+            structure within the <xref class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA
+            map</term></xref>.</dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_ajl_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Append Child</uicontrol> submenu</dt>
+          <dd class="- topic/dd ">Container sub-menu for a number of actions that create a map node as a child of the
+            currently selected node: <ul class="- topic/ul " id="d612e495">
+              <li class="- topic/li " id="d612e497"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">New</uicontrol> - Opens a dialog box that allows you to configure some
+                options for <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="create-topic-in-map.dita#create-topic-in-map" type="topic"><?ditaot usertext?>inserting a new topic</xref>.</li>
+              <li class="- topic/li " id="d612e505"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Topicref16.png" id="d612e507" placement="inline"/>Reference</uicontrol> - Inserts a reference to a topic file. You can find more
+                details about this action in the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="dita" href="dita-insert-topic-ref.dita#dita-insert-topic-ref" type="topic"><?ditaot usertext?>Inserting References</xref> topic.</li>
+              <li class="- topic/li " id="d612e514"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Reference to the currently edited file</uicontrol> - Inserts a
+                reference to the currently edited file. You can find more details about this action
+                in the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="dita" href="dita-insert-topic-ref.dita#dita-insert-topic-ref" type="topic"><?ditaot usertext?>Inserting References</xref> topic.</li>
+              <li class="- topic/li " id="d612e522"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Key Reference</uicontrol> - Opens an <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Insert Key
+                  Definition</uicontrol> dialog box that allows you to <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="insert-define-keys.dita#insert-define-keys/keydef-target-section" type="section"><?ditaot usertext?>insert a <i class="+ topic/ph hi-d/i ">targeted key definition</i></xref> (for example, to target a resource
+                such as an image or external link).</li>
+              <li class="- topic/li " id="d612e535"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Key Reference with Keyword</uicontrol> - Opens an <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Insert Key
+                  Definition</uicontrol> dialog box that allows you to <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="insert-define-keys.dita#insert-define-keys/key-def-section" type="section"><?ditaot usertext?>define a key and a value inside a <i class="+ topic/ph hi-d/i ">keyword</i></xref>.</li>
+              <li class="- topic/li " id="d612e549">A set of actions that open the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="dita-insert-topic-ref.dita#dita-insert-topic-ref" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Reference</uicontrol> dialog box</xref> that allows you to
+                insert various reference specializations (such as <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Anchor
+                  Reference</uicontrol>, <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Glossary Reference</uicontrol>, <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Map
+                  Reference</uicontrol>, <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Navigation Reference</uicontrol>,
+                  <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Topic Group</uicontrol>, <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Topic Head</uicontrol>,
+                  <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Topic Reference</uicontrol>, <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Topic Set</uicontrol>,
+                  <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Topic Set Reference</uicontrol>).</li>
+            </ul></dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_bjl_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Before</uicontrol> submenu</dt>
+                    <dd class="- topic/dd ">Container sub-menus for a number of actions that create a map node as a
+                      sibling of the currently selected node, above the current node in the map:<ul class="- topic/ul " id="ul_cjl_dgk_54b">
+              <li class="- topic/li " id="d612e497"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">New</uicontrol> - Opens a dialog box that allows you to configure some
+                options for <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="create-topic-in-map.dita#create-topic-in-map" type="topic"><?ditaot usertext?>inserting a new topic</xref>.</li>
+              <li class="- topic/li " id="d612e505"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Topicref16.png" id="d612e507" placement="inline"/>Reference</uicontrol> - Inserts a reference to a topic file. You can find more
+                details about this action in the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="dita" href="dita-insert-topic-ref.dita#dita-insert-topic-ref" type="topic"><?ditaot usertext?>Inserting References</xref> topic.</li>
+              <li class="- topic/li " id="d612e514"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Reference to the currently edited file</uicontrol> - Inserts a
+                reference to the currently edited file. You can find more details about this action
+                in the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="dita" href="dita-insert-topic-ref.dita#dita-insert-topic-ref" type="topic"><?ditaot usertext?>Inserting References</xref> topic.</li>
+              <li class="- topic/li " id="d612e522"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Key Reference</uicontrol> - Opens an <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Insert Key
+                  Definition</uicontrol> dialog box that allows you to <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="insert-define-keys.dita#insert-define-keys/keydef-target-section" type="section"><?ditaot usertext?>insert a <i class="+ topic/ph hi-d/i ">targeted key definition</i></xref> (for example, to target a resource
+                such as an image or external link).</li>
+              <li class="- topic/li " id="d612e535"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Key Reference with Keyword</uicontrol> - Opens an <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Insert Key
+                  Definition</uicontrol> dialog box that allows you to <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="insert-define-keys.dita#insert-define-keys/key-def-section" type="section"><?ditaot usertext?>define a key and a value inside a <i class="+ topic/ph hi-d/i ">keyword</i></xref>.</li>
+              <li class="- topic/li " id="d612e549">A set of actions that open the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="dita-insert-topic-ref.dita#dita-insert-topic-ref" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Reference</uicontrol> dialog box</xref> that allows you to
+                insert various reference specializations (such as <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Anchor
+                  Reference</uicontrol>, <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Glossary Reference</uicontrol>, <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Map
+                  Reference</uicontrol>, <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Navigation Reference</uicontrol>,
+                  <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Topic Group</uicontrol>, <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Topic Head</uicontrol>,
+                  <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Topic Reference</uicontrol>, <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Topic Set</uicontrol>,
+                  <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Topic Set Reference</uicontrol>).</li>
+            </ul></dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="insert-after-dlentry">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Insert After</uicontrol> submenu</dt>
+                    <dd class="- topic/dd ">Container sub-menus for a number of actions that create a map node as a
+                      sibling of the currently selected node, below the current node in the map:<ul class="- topic/ul " id="ul_ejl_dgk_54b">
+              <li class="- topic/li " id="d612e497"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">New</uicontrol> - Opens a dialog box that allows you to configure some
+                options for <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="create-topic-in-map.dita#create-topic-in-map" type="topic"><?ditaot usertext?>inserting a new topic</xref>.</li>
+              <li class="- topic/li " id="d612e505"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Topicref16.png" id="d612e507" placement="inline"/>Reference</uicontrol> - Inserts a reference to a topic file. You can find more
+                details about this action in the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="dita" href="dita-insert-topic-ref.dita#dita-insert-topic-ref" type="topic"><?ditaot usertext?>Inserting References</xref> topic.</li>
+              <li class="- topic/li " id="d612e514"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Reference to the currently edited file</uicontrol> - Inserts a
+                reference to the currently edited file. You can find more details about this action
+                in the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="dita" href="dita-insert-topic-ref.dita#dita-insert-topic-ref" type="topic"><?ditaot usertext?>Inserting References</xref> topic.</li>
+              <li class="- topic/li " id="d612e522"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Key Reference</uicontrol> - Opens an <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Insert Key
+                  Definition</uicontrol> dialog box that allows you to <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="insert-define-keys.dita#insert-define-keys/keydef-target-section" type="section"><?ditaot usertext?>insert a <i class="+ topic/ph hi-d/i ">targeted key definition</i></xref> (for example, to target a resource
+                such as an image or external link).</li>
+              <li class="- topic/li " id="d612e535"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Key Reference with Keyword</uicontrol> - Opens an <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Insert Key
+                  Definition</uicontrol> dialog box that allows you to <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="insert-define-keys.dita#insert-define-keys/key-def-section" type="section"><?ditaot usertext?>define a key and a value inside a <i class="+ topic/ph hi-d/i ">keyword</i></xref>.</li>
+              <li class="- topic/li " id="d612e549">A set of actions that open the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="dita-insert-topic-ref.dita#dita-insert-topic-ref" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Reference</uicontrol> dialog box</xref> that allows you to
+                insert various reference specializations (such as <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Anchor
+                  Reference</uicontrol>, <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Glossary Reference</uicontrol>, <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Map
+                  Reference</uicontrol>, <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Navigation Reference</uicontrol>,
+                  <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Topic Group</uicontrol>, <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Topic Head</uicontrol>,
+                  <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Topic Reference</uicontrol>, <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Topic Set</uicontrol>,
+                  <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Topic Set Reference</uicontrol>).</li>
+            </ul></dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_gjl_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/SearchReferences16.png" id="d612e23" placement="inline"/>Search References</uicontrol></dt>
+          <dd class="- topic/dd ">Searches all references to the current topic in the entire <xref class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA map</term></xref>. It also reports references
+            that are defined as related links in relationship tables. If you have <xref class="- topic/xref " href="dita-main-files.dita" type="topic"><?ditaot usertext?>enabled Main Files support</xref>, it
+            also searches for references in the DITA maps added to the Main Files folder.</dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_hjl_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Refactoring</uicontrol> submenu</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_lq3_bgk_54b">The following actions are available from this submenu:</p>
+            <p class="- topic/p " id="p_mq3_bgk_54b">
+              <dl class="- topic/dl " id="dl_nq3_bgk_54b">
+                <dlentry class="- topic/dlentry " id="dlentry_oq3_bgk_54b">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert Markdown to DITA Topic</uicontrol> (Available for Markdown
+                    documents)</dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Opens a dialog box that allows you to configure options for <xref class="- topic/xref " href="markdown-dita.dita#markdown-dita/convert-md-dita" type="li"><?ditaot usertext?>converting the Markdown document into a DITA topic</xref>.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="rename-resource">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Rename resource</uicontrol></dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Allows you to <xref class="- topic/xref " href="move-rename-resource.dita#move-rename-resource" type="topic"><?ditaot usertext?>change the
+                      name of a resource linked in the edited <term class="- topic/term ">DITA map</term></xref> and you
+                    have the option of updating all the references to the renamed DITA resource. If
+                    you have <xref class="- topic/xref " href="dita-main-files.dita" type="topic"><?ditaot usertext?>enabled Main Files
+                      support</xref>, it also searches for references in the DITA maps added to the
+                    Main Files folder and it provides the option of updating all the references
+                    even for non-DITA resources.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="move-resource">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Move resource</uicontrol></dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Allows you to <xref class="- topic/xref " href="move-rename-resource.dita#move-rename-resource" type="topic"><?ditaot usertext?>change the
+                      location on disk of a resource linked in the edited <term class="- topic/term ">DITA
+                      map</term></xref> and you have the option of updating all the references to
+                    the moved DITA resources. If you have <xref class="- topic/xref " href="dita-main-files.dita" type="topic"><?ditaot usertext?>enabled Main Files
+                    support</xref>, it also searches for references in the DITA maps added to the
+                    Main Files folder and it provides the option of updating all the references
+                    even for non-DITA resources.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="extract-dita-map">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Extract to New DITA Map</uicontrol></dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Use this operation to extract editable topics into a new <term class="- topic/term ">DITA
+                    map</term>. The operation will open a map creation dialog box where you can
+                    select the type of map and configure the title or file name. Click
+                      <uicontrol class="+ topic/ph ui-d/uicontrol ">Create</uicontrol> to complete the operation and a new DITA map
+                    will be inserted at the location where the action was invoked with the selected
+                    topic references moved into the new map.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="rename-key">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Rename Key</uicontrol></dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Use this operation to rename a key. It also updates all references to it. Note
+                    that it does not work on DITA 1.3 key scopes.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="nested-topics">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert Nested Topics to New Topics</uicontrol><ph class="- topic/ph " product="author editor authorEclipse editorEclipse"> (Available from the
+                      contextual menu of editable maps/nodes in the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA
+                          Maps Manager</uicontrol></xref>)</ph></dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Use this operation on topics that contain nested
+                      <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topic</xmlelement> elements to convert each nested topic to a new
+                      topic.<ph class="- topic/ph " product="author editor authorEclipse editorEclipse"> Also, the new
+                      topics are added in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol> as the first
+                      child topics of the original topic.</ph></dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="sections-topics">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert Sections to New Topics</uicontrol><ph class="- topic/ph " product="author editor authorEclipse editorEclipse"> (Available from the
+                      contextual menu of editable maps/nodes in the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA
+                          Maps Manager</uicontrol></xref>)</ph></dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Use this operation on topics that contain multiple sections to convert each
+                    section to a new topic.<ph class="- topic/ph " product="author editor authorEclipse editorEclipse">
+                      Also, the new topics are added in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>
+                      as the first child topics of the original topic.</ph><note class="- topic/note " id="note_am2_35x_c1c">As long as the DITA topic is of the type <i class="+ topic/ph hi-d/i ">topic</i>,
+                        <i class="+ topic/ph hi-d/i ">concept</i>, or <i class="+ topic/ph hi-d/i ">reference</i>, the new topics that will be created
+                      from the inner sections will retain the same topic type as the original
+                      topic.</note></dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="convert-to-concept">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert to Concept</uicontrol></dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Use this operation to convert a DITA topic (of any type) to a DITA Concept
+                    topic type (for example, Topic to Concept).</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="convert-to-general">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert to General Task</uicontrol></dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Use this operation to convert a DITA topic (of any type) to a DITA General
+                    Task topic type (for example, Task to General Task). A DITA <term class="- topic/term ">General
+                      Task</term> is a less restrictive alternative to the <term class="- topic/term ">Strict Task</term>
+                    information type.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="convert-to-reference">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert to Reference</uicontrol></dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Use this operation to convert a DITA topic (of any type) to a DITA Reference
+                    topic type (for example, Topic to Reference).</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="convert-to-task">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert to Task</uicontrol></dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Use this operation to convert a DITA topic (of any type) to a DITA Task topic
+                    type (for example, Topic to Task).</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="convert-to-topic">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert to Topic</uicontrol></dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Use this operation to convert a DITA topic (of any type) to a DITA Topic (for
+                    example, Task to Topic).</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="convert-to-trouble">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert to Troubleshooting</uicontrol></dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Use this operation to convert a DITA topic (of any type) to a DITA
+                    Troubleshooting topic type (for example, Topic to Troubleshooting).</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="generate-ids">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Generate IDs</uicontrol></dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Use this operation to automatically generate unique IDs for elements.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="other-xml-refactoring">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">Other XML Refactoring Actions</dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">For your convenience, the last 5 <xref class="- topic/xref " href="refactoring-xml-documents.dita" type="topic"><?ditaot usertext?>XML Refactoring tool
+                      operations</xref> that were finished or previewed will also appear in this
+                    submenu.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="xml-refactoring">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/XMLRefactoring16.png" id="d612e279" placement="inline"/>XML Refactoring</uicontrol></dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Opens <xref class="- topic/xref " href="refactoring-xml-documents.dita" type="topic"><?ditaot usertext?>the XML
+                      Refactoring tool wizard</xref> that presents refactoring operations to assist
+                    you with managing the structure of your XML documents.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_wnl_2qn_lbc">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">Apply all default quick fix proposals</dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Opens the <xref class="- topic/xref " href="apply-all-default-quick-fixes-in-scope.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Apply all default quick fix proposals</uicontrol> tool</xref>
+                    that can be used to apply quick fix proposals for all reported validation errors
+                    in the selected documents when one or more quick fix proposals have been
+                    detected for reported validation errors.</dd>
+                </dlentry>
+              </dl>
+            </p>
+          </dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_ijl_dgk_54b" product="author editor">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/SearchInPath16.png" id="d612e311" placement="inline"/>Find/Replace in Files</uicontrol></dt>
+          <dd class="- topic/dd ">Opens the <xref class="- topic/xref " href="find-and-replace-text-in-files.dita#find-and-replace-text-in-files" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Find/Replace in Files</uicontrol> dialog box</xref> that allows you to
+            find and replace content across multiple files.</dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_jjl_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/CheckSpelling16.png" id="d612e327" placement="inline"/>Check
+              Spelling in Files</uicontrol></dt>
+          <dd class="- topic/dd ">Allows you to <xref class="- topic/xref " href="spell-check-in-files.dita#spell-check-in-files/spell-check-dita-maps" type="p"><?ditaot usertext?>spell check multiple files</xref>.</dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_kjl_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Cut16.png" id="image_brg_3z1_5r" placement="inline"/>Cut</uicontrol>
+                    </dt>
+                    <dd class="- topic/dd ">Deletes the currently selected node and copies it to the clipboard.</dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_ljl_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Copy16.png" id="image_mzs_p3h_ps" placement="inline"/>Copy</uicontrol></dt>
+          <dd class="- topic/dd ">Copies the currently selected node to the clipboard.</dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_mjl_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Paste16.png" id="d612e353" placement="inline"/>Paste</uicontrol></dt>
+          <dd class="- topic/dd ">Allows you to paste content from the clipboard into the <term class="- topic/term ">DITA map</term>.</dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_njl_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Paste Before</uicontrol></dt>
+          <dd class="- topic/dd ">Pastes the content of the clipboard (only if it is a part of the <term class="- topic/term ">DITA
+            map</term>) before the currently selected <term class="- topic/term ">DITA map</term> node.</dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_ojl_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Paste After</uicontrol></dt>
+          <dd class="- topic/dd ">Pastes the content of the clipboard (only if it is a part of the <term class="- topic/term ">DITA
+            map</term>) after the currently selected <term class="- topic/term ">DITA map</term> node.</dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_pjl_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Remove16.png" id="image_arl_jpd_cs" placement="inline"/>Delete</uicontrol></dt>
+                    <dd class="- topic/dd ">Deletes the currently selected node from the <term class="- topic/term ">DITA map</term>.</dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_qjl_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/TrashIcon16.gif" id="image_jrq_mph_5r" placement="inline"/>Remove from
+              Disk</uicontrol></dt>
+          <dd class="- topic/dd ">This action can be used to remove the selected resource(s) from disk. Selecting this
+            action will open a confirmation dialog box where you can also choose to remove the
+            descendants by selecting the <uicontrol class="+ topic/ph ui-d/uicontrol ">Also remove all descendants</uicontrol> option.
+            If you proceed, a search for references is triggered. If multiple references are
+            detected for any of the selected resources, you will have the option to review them
+            since this would lead to broken links. If you have <xref class="- topic/xref " href="dita-main-files.dita" type="topic"><?ditaot usertext?>enabled Main Files support</xref>, it
+            also searches for references in the DITA maps added to the Main Files folder.</dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_rjl_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Organize</uicontrol></dt>
+                    <dd class="- topic/dd ">Allows you to organize the <term class="- topic/term ">DITA map</term> with the several submenu
+                        actions:<ul class="- topic/ul " id="ul_ujg_112_vq">
+                        <li class="- topic/li " id="li_sjl_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/NodeUp16.png" id="image_hns_3q1_5r" placement="inline"/>Move
+                            Up</uicontrol> - Moves the selected node up within the <term class="- topic/term ">DITA
+                            map</term> tree.</li>
+                        <li class="- topic/li " id="li_tjl_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/NodeDown16.png" id="image_evb_jq1_5r" placement="inline"/>Move Down</uicontrol> - Moves the selected node down within the
+                            <term class="- topic/term ">DITA map</term> tree.</li>
+                        <li class="- topic/li " id="li_ujl_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/NodePromote16.png" id="image_ljl_jq1_5r" placement="inline"/>Promote</uicontrol><ph class="- topic/ph " product="author editor">(<uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut " id="d537e278">Alt +
+                    LeftArrow</shortcut></uicontrol>)</ph> - Moves the selected node up one level to the level of its
+                          parent node.</li>
+                        <li class="- topic/li " id="li_vjl_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/NodeDemote16.png" id="image_ylv_jq1_5r" placement="inline"/>Demote</uicontrol><ph class="- topic/ph " product="author editor">(<uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut " id="d537e292">Alt +
+                    RightArrow</shortcut></uicontrol>)</ph> - Moves the selected node down one level to the level of its
+                          child nodes.</li>
+                      </ul></dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_wjl_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ExpandAll16.png" id="d612e416" placement="inline"/>Expand All</uicontrol></dt>
+          <dd class="- topic/dd ">Allows you to expand the entire <term class="- topic/term ">DITA map</term> structure.</dd>
+        </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_xjl_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/CollapseAll16.png" id="d612e430" placement="inline"/>Collapse
+              All</uicontrol></dt>
+          <dd class="- topic/dd ">Allows you to collapse the entire <term class="- topic/term ">DITA map</term> structure.</dd>
+        </dlentry>
+                </dl>
+              </p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_yjl_dgk_54b">
+            <dt class="- topic/dt ">Other Nodes</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_zjl_dgk_54b">The following additional actions are available when the contextual menu is invoked
+                from other nodes, such as a <term class="- topic/term ">submap</term> node or a relationship table:</p>
+              <p class="- topic/p " id="p_akl_dgk_54b">
+                <dl class="- topic/dl " id="dl_bkl_dgk_54b">
+                  <dlentry class="- topic/dlentry " id="dlentry_ckl_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Open Map in Editor</uicontrol> (available when invoking on a
+                      submap)</dt>
+                    <dd class="- topic/dd ">Opens the currently selected <term class="- topic/term ">DITA map</term> in the editor.</dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_dkl_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Open parent DITA map</uicontrol> (available when invoking on a
+                      read-only topic reference or a submap reference)</dt>
+                    <dd class="- topic/dd ">Opens the parent <term class="- topic/term ">DITA map</term> of the currently selected reference
+                      in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>.</dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_ekl_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Attribute16.gif" id="image_qms_vyb_qs" placement="inline"/>Edit
+                        Attributes</uicontrol> (only available for relationship table nodes)</dt>
+                    <dd class="- topic/dd ">Opens a small in-place editor that allows you to edit the attributes of a
+                      selected node. You can find more details about this action in the <xref class="- topic/xref " href="author-attributes-view.dita#author-attributes-view" type="topic"><?ditaot gentext?>Attributes View in Author Mode</xref> topic.</dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_fkl_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Edit Profiling Attributes</uicontrol> (only available for
+                      relationship table nodes)</dt>
+                    <dd class="- topic/dd ">Allows you to change the <xref class="- topic/xref " href="profiling-conditional-text.dita#profiling-conditional-text" type="topic"><?ditaot usertext?>profiling
+                        attributes</xref> defined on the selected node.</dd>
+                  </dlentry>
+                </dl>
+              </p>
+            </dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="section_tnc_t2f_w5b">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_gkl_dgk_54b">For more information about the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol>
+        view and many of its features, watch our video demonstration:</p>
+      <p class="- topic/p " id="p_hkl_dgk_54b"><object class="- topic/object " data="https://www.youtube.com/embed/ozFZz6YZMCY" height="250" outputclass="iframe" width="450">
+          <param class="- topic/param " name="allowfullscreen" value="true"/>
+        </object></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="eppo-pathfinder-documents.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working with DITA Maps</linktext></link><link class="- topic/link " format="dita" href="creating-dita-map.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating a Map</linktext></link></linkpool>
+      <link class="- topic/link " collection-type="sequence" href="dita-map-validate.dita" keyref="dita_validate-and-check-for-completeness" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">DITA Map Validation and Completeness Check</linktext></link>
+      <link class="- topic/link " href="author-dita-map-extensions.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">DITA Map Author Mode Actions</linktext></link>
+      <link class="- topic/link " href="find-and-replace-text-in-files.dita#find-and-replace-text-in-files" product="author editor" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Find/Replace in Multiple Files</linktext></link>
+  </related-links>
+</topic>

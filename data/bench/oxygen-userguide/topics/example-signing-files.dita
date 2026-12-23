@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Task//EN?><?doctype-system task.dtd?><task xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic task/task " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="example-signing-files" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Example of How to Digitally Sign XML Files or Content</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Digital Signatures <indexterm class="- topic/indexterm ">Example of how to digitally sign XML
+            content</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <taskbody class="- topic/body task/taskbody ">
+    <context class="- topic/section task/context ">
+      <p class="- topic/p " id="p_v41_cgk_54b">Suppose you want to digitally sign an XML document, but more specifically, suppose you have
+        multiple instances of the same element in the document and you just want to sign a specific
+        ID. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes a signature tool that allows you to digitally sign XML
+        documents or specific content.</p>
+      <p class="- topic/p " id="p_w41_cgk_54b">The <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> installation directory includes a <filepath class="+ topic/ph sw-d/filepath ">samples</filepath>
+        folder that contains a file called <filepath class="+ topic/ph sw-d/filepath ">personal.xml</filepath>. For the purposes of
+        this example, this file will be used to demonstrate how to digitally sign specific content.
+        Notice that this file has multiple <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">person</xmlelement> elements inside the
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">personnel</xmlelement> element. Suppose you want to digitally sign the
+        specific <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">person</xmlelement> element that contains the
+          <codeph class="+ topic/ph pr-d/codeph ">id=robert.taylor</codeph>. To do this, follow this procedure:</p>
+    </context>
+    <steps class="- topic/ol task/steps ">
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Open the <filepath class="+ topic/ph sw-d/filepath ">personal.xml</filepath> file in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> in
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> editing mode.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Right-click anywhere in the editor and select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Sign</uicontrol> action
+          from the <uicontrol class="+ topic/ph ui-d/uicontrol ">Source</uicontrol> submenu.</cmd>
+        <stepresult class="- topic/itemgroup task/stepresult ">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Sign</uicontrol> dialog box is displayed.<note class="- topic/note " id="note_x41_cgk_54b" product="author developer editor developerEclipse editorEclipse" type="tip">If you want to sign a
+            file but create a new output file so that the original file remains unchanged, use the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Sign</uicontrol> action from the <uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor">Tools</uicontrol> menu. Selecting the
+            action from this menu will allow you to choose an input file and output file in the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Sign</uicontrol> dialog box.</note></stepresult>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">If <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> cannot find a valid certificate, click the link at the top of
+          the dialog box to <uicontrol class="+ topic/ph ui-d/uicontrol ">configure a valid certificate</uicontrol>. This opens the
+            <xref class="- topic/xref " href="preferences-certificates.dita#preferences-certificates" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">XML Signing Certificates</uicontrol> preferences page</xref> that allows
+          you to configure and validate a certificate.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Once a valid certificate is recognized, continue to configure the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Sign</uicontrol> dialog box.</cmd>
+        <substeps class="- topic/ol task/substeps " id="substeps_ilx_1dr_cs">
+          <substep class="- topic/li task/substep ">
+            <cmd class="- topic/ph task/cmd ">Select one of <xref class="- topic/xref " href="signing-files.dita#signing-files/transformation-options-li" type="li"><?ditaot usertext?>the
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Transformation Options</uicontrol></xref>. For the purposes of this
+              example, select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Inclusive with comments</uicontrol> option.</cmd>
+          </substep>
+          <substep class="- topic/li task/substep ">
+            <cmd class="- topic/ph task/cmd ">Specify the appropriate <uicontrol class="+ topic/ph ui-d/uicontrol ">XPath</uicontrol> expression for the specific
+              element that needs to be signed. For this example, type
+                <codeph class="+ topic/ph pr-d/codeph ">/personnel/person</codeph> in the <uicontrol class="+ topic/ph ui-d/uicontrol ">XPath</uicontrol> text
+              box.</cmd>
+          </substep>
+          <substep class="- topic/li task/substep ">
+            <cmd class="- topic/ph task/cmd ">Enter the specific <uicontrol class="+ topic/ph ui-d/uicontrol ">ID</uicontrol> that needs to be signed. For this
+              example, type <codeph class="+ topic/ph pr-d/codeph ">robert.taylor</codeph> in the <uicontrol class="+ topic/ph ui-d/uicontrol ">ID</uicontrol>
+              field.</cmd>
+          </substep>
+          <substep class="- topic/li task/substep ">
+            <cmd class="- topic/ph task/cmd ">Select <xref class="- topic/xref " href="signing-files.dita#signing-files/envelope-li" type="li"><?ditaot usertext?>the
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Envelope</uicontrol> option</xref> and leave the other options as their
+              default values.</cmd>
+          </substep>
+        </substeps>
+        <stepresult class="- topic/itemgroup task/stepresult ">The digital signature is added at the end of the XML document, just before the
+          end tag. It is always added at the end of the document, even if you only sign specific
+          content within the document. </stepresult>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">You can verify the signature by choosing the <uicontrol class="+ topic/ph ui-d/uicontrol ">Verify Signature</uicontrol>
+          action from the <uicontrol class="+ topic/ph ui-d/uicontrol ">Source</uicontrol> submenu of the contextual menu.</cmd>
+      </step>
+    </steps>
+  </taskbody>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="digital-signature.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XML Digital Signatures</linktext></link><link class="- topic/link " format="dita" href="verifying-signature.dita" mapclass="- map/topicref " product="editor editorEclipse author authorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Verifying Signature</linktext></link></linkpool>
+    <linklist class="- topic/linklist "><title class="- topic/title ">Related Information:</title><link class="- topic/link " href="digital-signature-overview.dita#digital-signature-overview" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Digital Signatures Overview</linktext></link>
+    <link class="- topic/link " href="signing-files.dita#signing-files" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Signing Files</linktext></link>
+    <link class="- topic/link " href="verifying-signature.dita#verifying-signature" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Verifying Signature</linktext></link></linklist>
+  </related-links>
+</task>

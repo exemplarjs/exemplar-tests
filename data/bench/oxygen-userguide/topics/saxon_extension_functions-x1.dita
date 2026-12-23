@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="saxon_extension_functions" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Using Saxon Integrated Extension Functions</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_m3z_bgk_54b">Saxon, the transformation and validation engine used by <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, can be
+      customized by adding custom functions (called <xref class="- topic/xref " format="html" href="https://www.saxonica.com/documentation9.5/extensibility/integratedfunctions/" scope="external"><?ditaot usertext?>Integrated Extension Functions</xref>) that can be called
+      from XPath.</p>
+    <p class="- topic/p " id="p_n3z_bgk_54b">To define such a function, follow these steps:<ol class="- topic/ol " id="ol_smm_sk2_nfb">
+        <li class="- topic/li " id="li_o3z_bgk_54b">Create a file with a Java class that extends
+            <codeph class="+ topic/ph pr-d/codeph ">net.sf.saxon.lib.ExtensionFunctionDefinition</codeph>. Here is an
+          example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_p3z_bgk_54b" outputclass="language-java" xml:space="preserve">private static class ShiftLeft extends ExtensionFunctionDefinition {
+  @Override
+  public StructuredQName getFunctionQName() {
+    return new StructuredQName("eg", "http://example.com/saxon-extension", "shift-left");
+  }
+
+  @Override
+  public SequenceType[] getArgumentTypes() {
+    return new SequenceType[] {SequenceType.SINGLE_INTEGER, SequenceType.SINGLE_INTEGER};
+  }
+
+  @Override
+  public SequenceType getResultType(SequenceType[] suppliedArgumentTypes) {
+    return SequenceType.SINGLE_INTEGER;
+  }
+
+  @Override
+  public ExtensionFunctionCall makeCallExpression() {
+    return new ExtensionFunctionCall() {
+      public SequenceIterator call(SequenceIterator[] arguments, XPathContext context)
+                    throws XPathException {
+        long v0 = ((IntegerValue)arguments[0].next()).longValue();
+        long v1 = ((IntegerValue)arguments[1].next()).longValue();
+        long result = v0&lt;&lt;v1;
+        return Value.asIterator(Int64Value.makeIntegerValue(result));
+      }
+    };
+  }
+}</codeblock></li>
+        <li class="- topic/li " id="li_q3z_bgk_54b">Compile the class and add it to a JAR file. </li>
+        <li class="- topic/li " id="li_r3z_bgk_54b">Add a file called <b class="+ topic/ph hi-d/b ">net.sf.saxon.lib.ExtensionFunctionDefinition</b> that contains the
+          fully qualified name of the Java class in the <filepath class="+ topic/ph sw-d/filepath ">META-INF/services/</filepath>
+          folder of the JAR file.<note class="- topic/note " id="note_s3z_bgk_54b">To add more function definitions in the same JAR file, you
+            need to add their fully qualified names on different lines.</note></li>
+      </ol></p>
+    <p class="- topic/p " id="p_t3z_bgk_54b">To enable <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> to pick up your custom function definition, the JAR file
+      should be added to the classpath of the transformer. Here are some possibilities:<ul class="- topic/ul " id="ul_kcp_mr2_nfb">
+        <li class="- topic/li " id="li_u3z_bgk_54b">If you develop a framework, you just need to link the JAR file <xref class="- topic/xref " href="document-type-classpath-tab.dita" product="author developer editor authorEclipse developerEclipse editorEclipse" type="topic"><?ditaot usertext?>in the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Classpath</uicontrol> tab</xref>.</li>
+        <li class="- topic/li " id="li_v3z_bgk_54b">In a <xref class="- topic/xref " href="create-validation-scenario.dita" product="author developer editor authorEclipse developerEclipse editorEclipse" type="task"><?ditaot usertext?>validation scenario</xref>, you can use the <uicontrol class="+ topic/ph ui-d/uicontrol ">Extensions</uicontrol> button to
+          open a dialog box where you can add libraries.</li>
+        <li class="- topic/li " id="li_w3z_bgk_54b">In a transformation scenario, you can use the <xref class="- topic/xref " href="xslt-tab.dita#xslt-tab/extensions" product="author developer editor authorEclipse developerEclipse editorEclipse" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Extensions</uicontrol> button in the <uicontrol class="+ topic/ph ui-d/uicontrol ">XSLT</uicontrol>
+            tab</xref> to open a dialog box where you can add libraries.</li>
+        <li class="- topic/li " id="li_x3z_bgk_54b" product="author developer editor waCustom">You can also create a plugin that <xref class="- topic/xref " href="oxygen-plugin.dita" product="author developer editor" type="concept"><?ditaot usertext?>contributes such a JAR file in the classpath</xref>.</li>
+      </ul></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="xslt-tab.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XSLT Tab</linktext></link><link class="- topic/link " format="dita" href="advanced-saxon-xslt-options.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Advanced Saxon HE/PE/EE XSLT Transformation Options</linktext></link></linkpool></related-links></topic>

@@ -5,15 +5,14 @@ declare module 'saxen' {
 
   /** A push parser with one handler per event name. */
   export class Parser {
-    constructor(options?: { proxy?: boolean });
     on(
       event: 'openTag',
       handler: (name: string, attributes: () => Record<string, string>, decode: Decode, selfClosing: boolean) => void
     ): this;
     on(event: 'closeTag', handler: (name: string, decode: Decode, selfClosing: boolean) => void): this;
     on(event: 'text', handler: (text: string, decode: Decode) => void): this;
-    on(event: 'cdata' | 'comment' | 'question' | 'attention', handler: (text: string) => void): this;
-    on(event: 'error' | 'warn', handler: (error: Error) => void): this;
+    on(event: 'cdata' | 'question', handler: (text: string) => void): this;
+    on(event: 'error', handler: (error: Error) => void): this;
     ns(uriToPrefix?: Readonly<Record<string, string>>): this;
     parse(xml: string): this;
     write(chunk: string): this;

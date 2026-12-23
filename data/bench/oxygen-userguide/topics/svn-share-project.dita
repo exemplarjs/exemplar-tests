@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="svn-share-project" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Share a Project</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">SVN Client<indexterm class="- topic/indexterm ">Share projects</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_uth_dgk_54b">Even if you start developing a new project, or you want to migrate an existing one to
+      Subversion, the <ph class="- topic/ph " keyref="svnProduct" product="author developer editor svnClient">Syncro SVN Client</ph> allows you to easily share it with the rest of your
+      team. The shared project directory is automatically converted to a working copy and added
+      under <ph class="- topic/ph " keyref="svnProduct" product="author developer editor svnClient">Syncro SVN Client</ph> management. The <uicontrol class="+ topic/ph ui-d/uicontrol ">Share project</uicontrol> action is
+      available in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Tools</uicontrol> menu and the contextual menu of the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Repositories</uicontrol> view.</p>
+    <p class="- topic/p " id="p_vth_dgk_54b">
+      <fig class="- topic/fig " id="fig_wth_dgk_54b">
+        <title class="- topic/title ">Share Project Dialog Box</title>
+        <image class="- topic/image " href="../img/svn_share_project.png" id="image_1mm_gs3_hf" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_xth_dgk_54b">The following options can be configured in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Share project</uicontrol> dialog box:<dl class="- topic/dl " id="dl_yth_dgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_zth_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Project</uicontrol></dt>
+          <dd class="- topic/dd "><xref class="- topic/xref " href="entering-local-paths-urls.dita#entering-local-paths-urls/local-path-section" type="section"><?ditaot usertext?>The
+              location of the project folder</xref> on the local disk by using the text box or the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Browse</uicontrol> button. This folder should not be empty or already under
+            version control.<note class="- topic/note " id="note_a5h_dgk_54b" type="important">By default, the SVN system only imports the
+              content of the specified folder, and not the root folder itself. Therefore, it is
+              recommended to use the <uicontrol class="+ topic/ph ui-d/uicontrol ">Browse</uicontrol> button to select the project
+              folder so that the client will automatically append the name of it to the specified
+              URL.</note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_b5h_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">URL</uicontrol></dt>
+          <dd class="- topic/dd "><xref class="- topic/xref " href="entering-local-paths-urls.dita#entering-local-paths-urls/url-section" type="section"><?ditaot usertext?>The
+              new location of the project</xref> (inside the repository) that will be used to access
+                it.<note class="- topic/note " id="note_c5h_dgk_54b"><i class="+ topic/ph hi-d/i ">Peg revisions</i> have no effect for this operation since it is
+              used to send information to the repository.  </note><note class="- topic/note " id="note_d5h_dgk_54b" type="attention">If the new
+              location already exists, make sure that it is an empty directory to avoid mixing your
+              project content with other files (if items exist with the same name, an error will
+              occur and the operation will not proceed). Otherwise, if the address does not exist,
+              it is created automatically.</note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_e5h_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Format</uicontrol></dt>
+          <dd class="- topic/dd ">The SVN format of the working copy. You can choose between <uicontrol class="+ topic/ph ui-d/uicontrol ">SVN
+              1.8</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">SVN 1.7</uicontrol>.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="share-files-dlentry">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Share files matching global ignore patterns</uicontrol></dt>
+          <dd class="- topic/dd ">When selected, the file names that match the patterns defined in either of the
+            following locations are also imported into the repository:<ul class="- topic/ul " id="ul_xgf_cck_4r">
+              <li class="- topic/li " id="li_f5h_dgk_54b">The <codeph class="+ topic/ph pr-d/codeph ">global-ignores</codeph> property in <xref class="- topic/xref " href="svn-preferences.dita#svn-preferences" type="topic"><?ditaot usertext?>the SVN configuration
+                file</xref>.</li>
+              <li class="- topic/li " id="li_g5h_dgk_54b">The <xref class="- topic/xref " href="preferences-svn-working-copy.dita#preferences-svn-working-copy/svn-options-app-global-ignores" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">File name ignore patterns</uicontrol> option</xref> in the <xref class="- topic/xref " href="preferences-svn-working-copy.dita#preferences-svn-working-copy" type="topic"><?ditaot usertext?><menucascade class="+ topic/ph ui-d/menucascade ">
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">SVN</uicontrol>
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">Working Copy</uicontrol>
+                  </menucascade> preferences page</xref>.</li>
+            </ul></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="enable-disable-auto-dlentry">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Enable automatic properties</uicontrol>/<uicontrol class="+ topic/ph ui-d/uicontrol ">Disable automatic
+              properties</uicontrol></dt>
+          <dd class="- topic/dd ">Enables or disables automatic property assignment (per runtime configuration rules),
+            overriding the <codeph class="+ topic/ph pr-d/codeph ">enable-auto-props</codeph> runtime configuration directive,
+            defined in <xref class="- topic/xref " href="svn-preferences.dita#svn-preferences" type="topic"><?ditaot usertext?>the SVN configuration
+              file</xref>.<note class="- topic/note " id="note_h5h_dgk_54b">This option is available only when there are defined properties to
+              be applied automatically for newly added items under version control. You can define
+              these properties in the SVN <codeph class="+ topic/ph pr-d/codeph ">config</codeph> file (in the
+                <codeph class="+ topic/ph pr-d/codeph ">auto-props</codeph> section). Based on the value of the
+                <codeph class="+ topic/ph pr-d/codeph ">enable-auto-props</codeph> runtime configuration directive, the presented
+              option is either <uicontrol class="+ topic/ph ui-d/uicontrol ">Enable automatic properties</uicontrol>, or
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Disable automatic properties</uicontrol>.</note></dd>
+        </dlentry>
+      </dl></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="svn-getting-started.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Getting Started</linktext></link><link class="- topic/link " format="dita" href="svn-repository-location.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>SVN Repository Location</linktext></link><link class="- topic/link " format="dita" href="define-working-copy.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Defining a Working Copy</linktext></link></linkpool></related-links></topic>

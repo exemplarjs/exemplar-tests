@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="wa-mermaid">
+  <title>Editing Mermaid Diagrams</title>
+  <body>
+    <p id="p_e3h_d4q_dkc">A free plugin is available for editing <xref
+        href="https://mermaid.js.org/" format="html" scope="external">Mermaid</xref> diagrams and
+      charts embedded in your XML documents. Mermaid uses Markdown-inspired text definitions to
+      dynamically create and modify diagrams.</p>
+    <p id="p_v1s_wv3_bzb">The rendering support is implemented as a custom form control with the
+      renderer class <codeph>com.oxygenxml.webapp.mermaid.WebappMermaidRenderer</codeph>.</p>
+    <p id="p_w1s_wv3_bzb">By default, it is added to elements with
+        <codeph>outputclass="mermaid-diagram"</codeph> or
+        <codeph>outputclass="embed-mermaid-diagram"</codeph>.</p>
+    <p id="p_x1s_wv3_bzb">To add it to another element, you can add a CSS rule to your framework
+      similar to
+      this:<codeblock xml:space="preserve" outputclass="language-css">  my-diagram-element {
+    visibility: -oxy-collapse-text;
+    content: oxy_editor(
+      webappRendererClassName, "com.oxygenxml.webapp.mermaid.WebappMermaidRenderer"
+      edit, "custom");
+  }</codeblock></p>
+    <p id="p_nlt_lk3_lzb">To quickly insert a diagram in the editor, right-click at the location
+      where you want to insert it and select <uicontrol>Insert Mermaid Diagram</uicontrol> from the
+        <uicontrol>Insert</uicontrol> submenu.</p>
+    <p id="p_cvq_fy3_bzb">To edit the diagram, the user needs to click the
+        <uicontrol>Edit</uicontrol> button located in the bottom-left corner of the diagram.</p>
+    <p id="p_phw_wx3_bzb"><image href="../img/mermaid_diagram.png"/></p>
+    <p id="p_y1s_wv3_bzb">A pane opens on the left side of the diagram, where you can make edits,
+      and the results are reflected in the diagram preview at the same time.</p>
+    <p id="p_d4d_1zk_bzb"><image href="../img/mermaid_diagram_edit.png"/></p>
+  </body>
+</topic>

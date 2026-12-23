@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Concept//EN?><?doctype-system concept.dtd?><concept xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic concept/concept " ditaarch:DITAArchVersion="1.3" domains="(topic concept) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-replace-function" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Replace: oxy_replace() Function</title>
+  <shortdesc class="- topic/shortdesc ">This function is used to replace a string of text.</shortdesc>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">CSS extensions<indexterm class="- topic/indexterm ">Custom
+            functions<indexterm class="- topic/indexterm ">oxy_replace</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <conbody class="- topic/body  concept/conbody ">
+    <p class="- topic/p " id="p_t2d_dgk_54b">The <codeph class="+ topic/ph pr-d/codeph ">oxy_replace()</codeph> function has two signatures:</p>
+    <p class="- topic/p " id="p_u2d_dgk_54b">
+      <dl class="- topic/dl " id="dl_v2d_dgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_w2d_dgk_54b">
+          <dt class="- topic/dt ">Syntax 1:</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_x2d_dgk_54b">
+              <syntaxdiagram class="+ topic/fig pr-d/syntaxdiagram ">
+                <groupseq class="+ topic/figgroup pr-d/groupseq ">
+                  <kwd class="+ topic/keyword pr-d/kwd ">oxy_replace</kwd>
+                  <sep class="+ topic/ph pr-d/sep ">(</sep>
+                  <kwd class="+ topic/keyword pr-d/kwd ">text</kwd>
+                  <sep class="+ topic/ph pr-d/sep ">,</sep>
+                  <kwd class="+ topic/keyword pr-d/kwd ">target</kwd>
+                  <sep class="+ topic/ph pr-d/sep ">,</sep>
+                  <kwd class="+ topic/keyword pr-d/kwd ">replacement</kwd>
+                  <sep class="+ topic/ph pr-d/sep ">)</sep>
+                </groupseq>
+              </syntaxdiagram>
+            </p>
+            <p class="- topic/p " id="p_y2d_dgk_54b">This function replaces each substring of the text that matches the literal target
+              string with the specified literal replacement string.</p>
+            <p class="- topic/p " id="p_z2d_dgk_54b">
+              <dl class="- topic/dl " id="dl_afd_dgk_54b">
+                <dlentry class="- topic/dlentry " id="dlentry_bfd_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">text</uicontrol></dt>
+                  <dd class="- topic/dd ">The text in which the replace will occur.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_cfd_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">target</uicontrol></dt>
+                  <dd class="- topic/dd ">The target string to be replaced.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_dfd_dgk_54b">
+                  <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">replacement</uicontrol></dt>
+                  <dd class="- topic/dd ">The string replacement.</dd>
+                </dlentry>
+              </dl>
+            </p>
+            <p class="- topic/p " id="p_efd_dgk_54b"><u class="+ topic/ph hi-d/u "><uicontrol class="+ topic/ph ui-d/uicontrol ">Example:</uicontrol></u> Suppose that you have image
+              references but you want to see other thumbnail images that reside in the same folder
+              in the visual <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> editing
+              mode:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ffd_dgk_54b" outputclass="language-css" xml:space="preserve">image[href]{
+ content:oxy_url(oxy_base-uri(), oxy_replace(attr(href), 
+    '.jpeg', 'Thumbnail.jpeg'));
+}</codeblock></p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_gfd_dgk_54b">
+          <dt class="- topic/dt ">Syntax 2:</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_hfd_dgk_54b">
+              <syntaxdiagram class="+ topic/fig pr-d/syntaxdiagram ">
+                <groupseq class="+ topic/figgroup pr-d/groupseq ">
+                  <kwd class="+ topic/keyword pr-d/kwd ">oxy_replace</kwd>
+                  <sep class="+ topic/ph pr-d/sep ">(</sep>
+                  <kwd class="+ topic/keyword pr-d/kwd ">text</kwd>
+                  <sep class="+ topic/ph pr-d/sep ">,</sep>
+                  <kwd class="+ topic/keyword pr-d/kwd ">target</kwd>
+                  <sep class="+ topic/ph pr-d/sep ">,</sep>
+                  <kwd class="+ topic/keyword pr-d/kwd ">replacement</kwd>
+                  <sep class="+ topic/ph pr-d/sep ">,</sep>
+                  <kwd class="+ topic/keyword pr-d/kwd ">isRegExp</kwd>
+                  <sep class="+ topic/ph pr-d/sep ">)</sep>
+                </groupseq>
+              </syntaxdiagram>
+            </p>
+            <p class="- topic/p " id="p_ifd_dgk_54b">This function replaces each substring of the text that matches the target string with
+              the specified replacement string.</p>
+            <p class="- topic/p " id="p_jfd_dgk_54b">
+              <dl class="- topic/dl " id="dl_kfd_dgk_54b">
+                <dlentry class="- topic/dlentry " id="dlentry_lfd_dgk_54b">
+                  <dt class="- topic/dt ">
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">text</uicontrol></dt>
+                  <dd class="- topic/dd ">The text in which the replace will occur.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_mfd_dgk_54b">
+                  <dt class="- topic/dt ">
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">target</uicontrol></dt>
+                  <dd class="- topic/dd ">The target string to be replaced.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_nfd_dgk_54b">
+                  <dt class="- topic/dt ">
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">replacement</uicontrol></dt>
+                  <dd class="- topic/dd ">The string replacement.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_ofd_dgk_54b">
+                  <dt class="- topic/dt ">
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">isRegExp</uicontrol></dt>
+                  <dd class="- topic/dd ">If <i class="+ topic/ph hi-d/i ">true</i> the target and replacement arguments are considered regular
+                    expressions, if <i class="+ topic/ph hi-d/i ">false</i> they are considered literal strings.</dd>
+                </dlentry>
+              </dl>
+            </p>
+            <p class="- topic/p " id="p_pfd_dgk_54b"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Example:</b></u> Suppose that you want to use a regular
+              expression to replace all space sequences with an
+              underscore:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qfd_dgk_54b" outputclass="language-css" xml:space="preserve">image[title]{
+ content:oxy_replace(attr(title), "\\s+", "_", true)
+}</codeblock></p>
+          </dd>
+        </dlentry>
+      </dl>
+    </p>
+  </conbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-oxygen-css-functions.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Custom CSS Functions</linktext></link><link class="- topic/link " format="dita" href="dg-parent-url-function.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="concept"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Parent URL: oxy_parent-url() Function</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This function evaluates the parent URL of a URL received as string.</desc></link><link class="- topic/link " format="dita" href="dg-substring-function.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="concept"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Substring of Text: oxy_substring() Function</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This function is used to return a string of text.</desc></link></linkpool></related-links></concept>

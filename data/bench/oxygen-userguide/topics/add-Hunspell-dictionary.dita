@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="add-Hunspell-dictionary" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Adding Custom Spell Check Dictionaries</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Spell checking<indexterm class="- topic/indexterm ">Add dictionaries</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_sk5_bgk_54b">There are three possible scenarios for adding Hunspell dictionaries to the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> spell checker:<ul class="- topic/ul " id="ul_tk5_bgk_54b">
+        <li class="- topic/li " id="li_uk5_bgk_54b">You can download a pre-built Hunspell dictionary and add it to the spell checking
+          mechanism.</li>
+        <li class="- topic/li " id="li_vk5_bgk_54b">You can create a custom Hunspell dictionary file that defines your own list of words and
+          add it to the spell checking mechanism.</li>
+        <li class="- topic/li " id="li_wk5_bgk_54b">You can build your own full Hunspell dictionary and add it to the spell checking
+          mechanism.</li>
+      </ul></p>
+    <section class="- topic/section " id="download_and_add_a_prebuilt_hunspell_dictionary">
+      <title class="- topic/title ">Download and Add a Pre-Built Hunspell Dictionary</title>
+      <p class="- topic/p " id="p_xk5_bgk_54b">To add a downloaded pre-built dictionary, follow these steps:<ol class="- topic/ol " id="ol_yk5_bgk_54b">
+          <li class="- topic/li " id="li_zk5_bgk_54b">Download the files needed for your dictionary. You will need a
+              <i class="+ topic/ph hi-d/i ">dictionary</i> file (with a <filepath class="+ topic/ph sw-d/filepath ">.dic</filepath> file extension) and an
+              <i class="+ topic/ph hi-d/i ">affix</i> file (with the <filepath class="+ topic/ph sw-d/filepath ">.aff</filepath> file extension). If the
+            dictionary does not include an affix file (<filepath class="+ topic/ph sw-d/filepath ">.aff</filepath>), you can create
+            one and leave it empty, but it is needed for the mechanism to work properly. For a
+            website that includes numerous dictionary files, see: <xref class="- topic/xref " format="html" href="https://extensions.openoffice.org/" scope="external"/>.<note class="- topic/note " id="note_al5_bgk_54b" type="important">The name of the files should begin with a two
+      letter prefix for the language code, followed by an underscore or hyphen, then two letters
+      that indicate the country code, followed by another underscore or hyphen, and then a
+      descriptive name (for example, <filepath class="+ topic/ph sw-d/filepath ">en_US_medical.dic</filepath> for a medical dictionary
+      in the US version of the English language, or for a less specific English medical dictionary,
+      you could omit the country code like this: <filepath class="+ topic/ph sw-d/filepath ">en_medical.dic</filepath>). For a list of
+      language codes, see <xref class="- topic/xref " format="html" href="https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes" scope="external"/>.</note></li>
+          <li class="- topic/li " id="li_bl5_bgk_54b"><ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>Open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and go to
+              <xref class="- topic/xref " href="dictionaries-preferences-page.dita#dictionaries-preferences-page" type="topic"><?ditaot usertext?><menucascade class="+ topic/ph ui-d/menucascade ">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Editor</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Spell Check</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Dictionaries</uicontrol>
+              </menucascade></xref>.</li>
+          <li class="- topic/li " id="li_cl5_bgk_54b">Choose one of the following two options for adding the downloaded files.<ol class="- topic/ol " id="ol_dl5_bgk_54b">
+              <li class="- topic/li " id="li_el5_bgk_54b">Copy both files (<filepath class="+ topic/ph sw-d/filepath ">.dic</filepath> and <filepath class="+ topic/ph sw-d/filepath ">.aff</filepath>) to the
+                default directory displayed in the <xref class="- topic/xref " href="dictionaries-preferences-page.dita#dictionaries-preferences-page/dictionary-folder" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Dictionaries and term lists default folder</uicontrol>
+                option</xref>.</li>
+              <li class="- topic/li " id="li_fl5_bgk_54b">Copy both files (<filepath class="+ topic/ph sw-d/filepath ">.dic</filepath> and <filepath class="+ topic/ph sw-d/filepath ">.aff</filepath>) to any
+                other directory, select the <xref class="- topic/xref " href="dictionaries-preferences-page.dita#dictionaries-preferences-page/include-dictionaries-term-lists" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Include dictionaries and term list from</uicontrol> option</xref>,
+                and select that directory. If you choose this option, make sure you read <xref class="- topic/xref " href="dictionaries-preferences-page.dita#dictionaries-preferences-page/dictionary-note" type="note"><?ditaot usertext?>this important note</xref>.</li>
+            </ol></li>
+          <li class="- topic/li " id="li_gl5_bgk_54b">Restart the application for the spell checker to start using the new dictionary.</li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="create_a_custom_hunspell_dictionary_that_defines_">
+      <title class="- topic/title ">Create a Custom Hunspell Dictionary that Defines a List of Words</title>
+      <p class="- topic/p " id="p_hl5_bgk_54b">To create a custom Hunspell dictionary that defines your own list of words, follow these steps:<ol class="- topic/ol " id="ol_il5_bgk_54b">
+          <li class="- topic/li " id="li_jl5_bgk_54b">Create a <i class="+ topic/ph hi-d/i ">dictionary</i> file (with a <filepath class="+ topic/ph sw-d/filepath ">.dic</filepath> file extension) and
+            an <i class="+ topic/ph hi-d/i ">affix</i> file (with the <filepath class="+ topic/ph sw-d/filepath ">.aff</filepath> file extension). The affix file
+              (<filepath class="+ topic/ph sw-d/filepath ">.aff</filepath>) can be left empty, but it is needed for the mechanism to
+            work properly.<note class="- topic/note " id="note_kl5_bgk_54b" type="important">The name of the files should begin with a two
+      letter prefix for the language code, followed by an underscore or hyphen, then two letters
+      that indicate the country code, followed by another underscore or hyphen, and then a
+      descriptive name (for example, <filepath class="+ topic/ph sw-d/filepath ">en_US_medical.dic</filepath> for a medical dictionary
+      in the US version of the English language, or for a less specific English medical dictionary,
+      you could omit the country code like this: <filepath class="+ topic/ph sw-d/filepath ">en_medical.dic</filepath>). For a list of
+      language codes, see <xref class="- topic/xref " format="html" href="https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes" scope="external"/>.</note></li>
+          <li class="- topic/li " id="li_ll5_bgk_54b">In the dictionary file (<filepath class="+ topic/ph sw-d/filepath ">.dic</filepath> extension), add the words you want
+            to be included in your custom dictionary. Add one word per row and the first line needs
+            to contain the number of words, as in the following
+              example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ml5_bgk_54b" outputclass="language-ini" xml:space="preserve">     2
+     parabola
+     asimptotic</codeblock><note class="- topic/note " id="note_nl5_bgk_54b" type="tip">Words stored in dictionaries are not handled as case-sensitive. Therefore,
+              you do not need to include both uppercase and lowercase versions of the
+              words.</note><note class="- topic/note " id="note_ol5_bgk_54b">If you save the <filepath class="+ topic/ph sw-d/filepath ">.dic</filepath> file using UTF-8
+              encoding, then the corresponding <filepath class="+ topic/ph sw-d/filepath ">.aff</filepath> file should specify the
+              encoding as a property inside it (if you do not specify the encoding, the default
+              platform encoding will be
+              used):<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_pl5_bgk_54b" outputclass="language-javascript" xml:space="preserve">SET UTF-8</codeblock></note></li>
+          <li class="- topic/li " id="li_ql5_bgk_54b"><ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>Open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and go to
+              <xref class="- topic/xref " href="dictionaries-preferences-page.dita#dictionaries-preferences-page" type="topic"><?ditaot usertext?><menucascade class="+ topic/ph ui-d/menucascade ">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Editor</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Spell Check</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Dictionaries</uicontrol>
+              </menucascade></xref>.</li>
+          <li class="- topic/li " id="li_rl5_bgk_54b">Choose one of the following two options for saving the files.<ol class="- topic/ol " id="ol_sl5_bgk_54b">
+              <li class="- topic/li " id="li_tl5_bgk_54b">Save both files (<filepath class="+ topic/ph sw-d/filepath ">.dic</filepath> and <filepath class="+ topic/ph sw-d/filepath ">.aff</filepath>) to the
+                default directory displayed in the <xref class="- topic/xref " href="dictionaries-preferences-page.dita#dictionaries-preferences-page/dictionary-folder" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Dictionaries and term lists default folder</uicontrol>
+                option</xref>.</li>
+              <li class="- topic/li " id="li_ul5_bgk_54b">Save both files (<filepath class="+ topic/ph sw-d/filepath ">.dic</filepath> and <filepath class="+ topic/ph sw-d/filepath ">.aff</filepath>) to any
+                other directory, select the <xref class="- topic/xref " href="dictionaries-preferences-page.dita#dictionaries-preferences-page/include-dictionaries-term-lists" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Include dictionaries and term list from</uicontrol> option</xref>,
+                and select that directory. If you choose this option, make sure you read <xref class="- topic/xref " href="dictionaries-preferences-page.dita#dictionaries-preferences-page/dictionary-note" type="note"><?ditaot usertext?>this important note</xref>.</li>
+            </ol></li>
+          <li class="- topic/li " id="li_vl5_bgk_54b">Restart the application for the spell checker to start using the new dictionary.</li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="build_and_add_a_full_hunspell_dictionary">
+      <title class="- topic/title ">Build and Add a Full Hunspell Dictionary</title>
+      <p class="- topic/p " id="p_wl5_bgk_54b">To build and add a full Hunspell dictionary, follow these steps:<ol class="- topic/ol " id="ol_xl5_bgk_54b">
+          <li class="- topic/li " id="li_yl5_bgk_54b">
+            <p class="- topic/p " id="p_zl5_bgk_54b">Create your Hunspell dictionary. For more information on how to do this, see: <xref class="- topic/xref " format="html" href="https://www.chromium.org/developers/how-tos/editing-the-spell-checking-dictionaries" scope="external"><?ditaot usertext?>Editing the Spell Checking Dictionaries</xref>.</p>
+            <p class="- topic/p " id="p_am5_bgk_54b"><b class="+ topic/ph hi-d/b ">Step Result:</b> You should end up with a <i class="+ topic/ph hi-d/i ">dictionary</i> file (with a
+                <filepath class="+ topic/ph sw-d/filepath ">.dic</filepath> file extension) and an <i class="+ topic/ph hi-d/i ">affix</i> file (with an
+                <filepath class="+ topic/ph sw-d/filepath ">.aff</filepath> file extension). The affix file
+              (<filepath class="+ topic/ph sw-d/filepath ">.aff</filepath>) can be empty, but it is needed for the mechanism to work
+                properly.<note class="- topic/note " id="note_bm5_bgk_54b" type="important">The name of the files should begin with a two
+      letter prefix for the language code, followed by an underscore or hyphen, then two letters
+      that indicate the country code, followed by another underscore or hyphen, and then a
+      descriptive name (for example, <filepath class="+ topic/ph sw-d/filepath ">en_US_medical.dic</filepath> for a medical dictionary
+      in the US version of the English language, or for a less specific English medical dictionary,
+      you could omit the country code like this: <filepath class="+ topic/ph sw-d/filepath ">en_medical.dic</filepath>). For a list of
+      language codes, see <xref class="- topic/xref " format="html" href="https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes" scope="external"/>.</note></p>
+          </li>
+          <li class="- topic/li " id="li_cm5_bgk_54b"><ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>Open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and go to
+              <xref class="- topic/xref " href="dictionaries-preferences-page.dita#dictionaries-preferences-page" type="topic"><?ditaot usertext?><menucascade class="+ topic/ph ui-d/menucascade ">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Editor</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Spell Check</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Dictionaries</uicontrol>
+              </menucascade></xref>.</li>
+          <li class="- topic/li " id="li_dm5_bgk_54b">Choose one of the following two options for saving the files.<ol class="- topic/ol " id="ol_em5_bgk_54b">
+              <li class="- topic/li " id="li_fm5_bgk_54b">Save both files (<filepath class="+ topic/ph sw-d/filepath ">.dic</filepath> and <filepath class="+ topic/ph sw-d/filepath ">.aff</filepath>) to the
+                default directory displayed in the <xref class="- topic/xref " href="dictionaries-preferences-page.dita#dictionaries-preferences-page/dictionary-folder" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Dictionaries and term lists default folder</uicontrol>
+                option</xref>.</li>
+              <li class="- topic/li " id="li_gm5_bgk_54b">Save both files (<filepath class="+ topic/ph sw-d/filepath ">.dic</filepath> and <filepath class="+ topic/ph sw-d/filepath ">.aff</filepath>) to any
+                other directory, select the <xref class="- topic/xref " href="dictionaries-preferences-page.dita#dictionaries-preferences-page/include-dictionaries-term-lists" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Include dictionaries and term list from</uicontrol> option</xref>,
+                and select that directory. If you choose this option, make sure you read <xref class="- topic/xref " href="dictionaries-preferences-page.dita#dictionaries-preferences-page/dictionary-note" type="note"><?ditaot usertext?>this important note</xref>.</li>
+            </ol></li>
+          <li class="- topic/li " id="li_hm5_bgk_54b">Restart the application for the spell checker to start using the new dictionary.</li>
+        </ol></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="spell-dictionary-Hunspell.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Adding Custom Dictionaries and Term Lists</linktext></link><link class="- topic/link " format="dita" href="add-terms-list.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Adding Custom Spell Check Term Lists</linktext></link></linkpool>
+      <link class="- topic/link " href="add-terms-list.dita#add-terms-list" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Adding Custom Spell Check Term Lists</linktext></link>
+      <link class="- topic/link " format="html" href="https://www.chromium.org/developers/how-tos/editing-the-spell-checking-dictionaries" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">Editing the Spell Checking Dictionaries</linktext></link>
+  </related-links>
+</topic>

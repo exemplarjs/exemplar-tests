@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="author-whitespace-handling" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Whitespace Handling in Author Mode</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Author editing mode<indexterm class="- topic/indexterm ">Handling whitespaces</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Whitespace handling in Author mode</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_yww_bgk_54b">When you edit a document in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> must
+      serialize the resulting document as XML. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> serializes the document when
+      you save it or switch to another editing mode. When the document is serialized, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+      <xref class="- topic/xref " href="format-and-indent-xml.dita#format-and-indent-xml" type="topic"><?ditaot usertext?>formats and indents
+        the XML document</xref> according to the current <xref class="- topic/xref " collection-type="sequence" href="preferences-editor-format.dita" keyref="options_editor_format" type="topic"><?ditaot usertext?>format
+        and indent settings</xref>.</p>
+    <section class="- topic/section " id="minimizing_whitespace_differences_between_version">
+      <title class="- topic/title ">Minimizing Whitespace Differences Between Versions</title>
+      <p class="- topic/p " id="p_zww_bgk_54b">When serializing a document to XML, <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode will only format and
+        indent those elements of the document that have been edited. Any element that has not been
+        edited will be serialized exactly as it was loaded from disk. This is useful when your
+        content is managed in a version control systems, as it avoids introducing insignificant
+        whitespace differences between version, which in turn makes diff output easier to read. </p>
+    </section>
+    <section class="- topic/section " id="entering_whitespace_in_author_mode">
+      <title class="- topic/title ">Entering Whitespace in Author Mode</title>
+      <p class="- topic/p " id="p_axw_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> controls the entry of whitespace characters in
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode according the <xref class="- topic/xref " href="format-and-indent-xml.dita#format-and-indent-xml" type="topic"><?ditaot usertext?>XML whitespace
+          rules</xref>, which means it will not let you insert insignificant whitespace. This means
+        that it will not let you insert extra line-breaks or spaces inside a typical paragraph
+        element, for instance. (Any such whitespace would be normalized away when the document was
+        serialized to XML, so <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> is saving you from any surprises when this
+        happens.)</p>
+      <p class="- topic/p " id="p_bxw_bgk_54b">Of course, you will legitimately want to enter additional spaces and returns in some cases,
+        such as code samples. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will allow this in elements that are configured
+        as preserve space elements according to the XML whitespace rules. For all of its <xref class="- topic/xref " href="doc-type.dita" type="topic"><?ditaot usertext?>built-in document types</xref>, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> is <xref class="- topic/xref " collection-type="sequence" href="preferences-editor-format-xml.dita" keyref="options_editor_format_xml" product="author developer editor" type="topic"><?ditaot usertext?>correctly configured to recognize preserve space
+          elements</xref> and to allow you to enter additional spaces in them. </p>
+      <p class="- topic/p " id="p_cxw_bgk_54b">If you are using a built-in document type and you are unable to enter additional
+        whitespace, make sure that you are using an element from that document type that is intended
+        to be a preserve-space element.</p>
+      <p class="- topic/p " id="p_dxw_bgk_54b">If you are using a custom document type, make sure that it is <xref class="- topic/xref " collection-type="sequence" href="author-devel-guide-intro.dita" keyref="chapter_authoring-customization-guide" type="topic"><?ditaot usertext?>configured correctly</xref> so that <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> recognizes that the current element is a preserve-space element.</p>
+    </section>
+    <section class="- topic/section " id="serialization_options_author">
+      <title class="- topic/title ">Serialization Options for Author Mode</title>
+      <p class="- topic/p " id="p_exw_bgk_54b">The <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Editor</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit modes</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Serialization</uicontrol>
+        </menucascade> page contains some options that control how the formatting and indenting is
+        applied when a document is saved in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode or when switching
+        from <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> to <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> mode. It also includes a
+          <xref class="- topic/xref " href="preferences-author-serialization.dita#preferences-author-serialization/compatibility_with_other_tools" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Compatibility with other tools</uicontrol> option</xref> that controls how
+        line breaks are handled when a document is serialized to help obtain better compatibility
+        with other applications.</p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="editing-xml-documents-author.dita" mapclass="- map/topicref " product="author editor authorEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing XML Documents in Author Mode</linktext></link><link class="- topic/link " format="dita" href="author-position-information.dita" mapclass="- map/topicref " product="author editor authorEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Visual Hints for the Cursor Position</linktext></link><link class="- topic/link " format="dita" href="editing-content-author.dita" mapclass="- map/topicref " product="author editor authorEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing Content in Author Mode</linktext></link></linkpool></related-links></topic>

@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="xslt-refactoring-actions" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">XSLT Refactoring Actions</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">XSLT<indexterm class="- topic/indexterm ">Refactoring actions</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_t1b_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> offers a set of actions that allow you to change the structure of an
+      XSLT stylesheet without changing the results of running it in an XSLT transformation.
+      Depending on the selected text, the following XSLT refactoring actions are available from the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Refactoring</uicontrol> submenu of the contextual menu<ph class="- topic/ph " product="developer editor"> (or from the <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Document</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Refactoring</uicontrol>
+        </menucascade> menu)</ph>:</p>
+    <p class="- topic/p " id="p_u1b_cgk_54b">
+      <dl class="- topic/dl " id="dl_v1b_cgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_w1b_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/CreateTemplate16.png" id="image_ptf_4fn_wr" placement="inline"/>Extract
+              template</uicontrol> (Active only when the selection contains well-formed
+            elements)</dt>
+          <dd class="- topic/dd "><ph class="- topic/ph ">Extracts the selected XSLT instructions sequence into a
+        new template.</ph> It opens a
+            dialog box that allows you to specify the name of the new template to be created. The
+            possible changes to perform on the document can be previewed before altering the
+            document. After pressing OK, the template is created and the selection is replaced with
+            the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:call-template</xmlelement> instruction referencing the newly created
+              template.<note class="- topic/note " id="note_x1b_cgk_54b">The newly created template is indented and its name is highlighted in
+              the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:call-template</xmlelement> element.</note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_y1b_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/XSLCreateFunction16.png" placement="inline"/>Extract
+            function</uicontrol></dt>
+          <dd class="- topic/dd ">Extracts the selected XSLT instructions sequence into a new function. It opens a
+            dialog box that allows you to specify the name of the new function. It then moves the
+            selected lines to a newly created XSLT function and inserts a function call in the place
+            of the selected lines. XPath expressions are rebuilt based on the current context and
+            the context is passed as parameters in the new functions. You can also use parts of an
+            XPath expression to create the new functions.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_z1b_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/XSLCreateLocalVariable16.png" placement="inline"/>Create local
+              variable</uicontrol></dt>
+          <dd class="- topic/dd ">Creates an XSLT variable, wrapped around the selection. It opens a dialog box that
+            allows you to specify the name of the new variable. It then wraps the selection in the
+            variable and you can reference it at anytime in the code.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_abb_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/CreateStylesheet16.png" id="image_dwx_gfn_wr" placement="inline"/>Move to
+              another stylesheet</uicontrol> (Active only when entire components are selected)</dt>
+          <dd class="- topic/dd "><ph class="- topic/ph ">Allows you to move one or more XSLT global
+        components (templates, functions, or parameters) to another stylesheet.</ph> It
+            opens a dialog box that allows you to specify where the selected components will be
+            moved to. Follow these steps when using the dialog box:<ol class="- topic/ol " id="ul_u1t_d3b_c4">
+              <li class="- topic/li " id="li_bbb_cgk_54b">Choose whether you want to move the selected components to a new stylesheet or an
+                existing one.</li>
+              <li class="- topic/li " id="li_cbb_cgk_54b">If you choose to move the components to an existing one, select the destination
+                stylesheet. Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Choose</uicontrol> button to select the destination
+                stylesheet file. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will automatically check if the destination
+                stylesheet is already contained by the hierarchy of the current stylesheet. If it is
+                not contained, choose whether or not the destination stylesheet will be referenced
+                (imported or included) from the current stylesheet. The following options are
+                  available:<ul class="- topic/ul " id="ul_byx_fhb_c4">
+                  <li class="- topic/li " id="li_dbb_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Include</uicontrol> - The current stylesheet will use an
+                      <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:include</xmlelement> instruction to reference the destination
+                    stylesheet.</li>
+                  <li class="- topic/li " id="li_ebb_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Import</uicontrol> - The current stylesheet will use an
+                      <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:import</xmlelement> instruction to reference the destination
+                    stylesheet.</li>
+                  <li class="- topic/li " id="li_fbb_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">None</uicontrol> - There will be created no relation between the
+                    current and destination stylesheets.</li>
+                </ul></li>
+              <li class="- topic/li " id="li_gbb_cgk_54b">Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Move</uicontrol> button to move the components to the
+                destination. The moved components are highlighted in the destination
+                stylesheet.</li>
+            </ol></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="xsl-attributes-to-attributes">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert attributes to xsl:attributes</uicontrol></dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_hbb_cgk_54b">Converts the attributes from the selected element and represents each of them with an
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:attribute</xmlelement> instruction. For example, the following
+              element:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ibb_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;person id="Big{test}Boss"/&gt;</codeblock></p>
+            <p class="- topic/p " id="p_jbb_cgk_54b">is converted
+              to:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_kbb_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;person&gt;
+    &lt;xsl:attribute name="id"&gt;
+        &lt;xsl:text&gt;Big&lt;/xsl:text&gt;
+        &lt;xsl:value-of select="test"/&gt;
+        &lt;xsl:text&gt;Boss&lt;/xsl:text&gt;
+    &lt;/xsl:attribute&gt;
+&lt;/person&gt;</codeblock></p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="convert-xsl-if-to-xsl-choose">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert xsl:attributes to attributes</uicontrol></dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_lbb_cgk_54b">Converts <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:attribute</xmlelement> elements to inline attributes for
+              elements outside the XSL namespace. For example, the following element: It is the
+              reverse of the <uicontrol class="+ topic/ph ui-d/uicontrol ">Convert attributes to xsl:attributes</uicontrol> action with
+              the following limitations:<ul class="- topic/ul " id="ul_bsv_mhb_1jb">
+                <li class="- topic/li " id="li_mbb_cgk_54b">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:attribute</xmlelement> element is "text only".</li>
+                <li class="- topic/li " id="li_nbb_cgk_54b">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:attribute</xmlelement> element has a single
+                    <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:text</xmlelement> child element.</li>
+                <li class="- topic/li " id="li_obb_cgk_54b">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:attribute</xmlelement> element has a single
+                    <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:value-of</xmlelement> child element. In this case, the value of
+                  the attribute will be the XPath expression from the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">select</xmlatt>
+                  attribute surrounded by curly brackets (<i class="+ topic/ph hi-d/i ">text value template</i>).</li>
+              </ul><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_pbb_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;person&gt;
+  &lt;xsl:attribute name="id"&gt;john.doe&lt;/xsl:attribute&gt;
+  &lt;xsl:attribute name="email"&gt;&lt;xsl:text&gt;john.doe@example.com&lt;/xsl:text&gt;
+  &lt;/xsl:attribute&gt;
+  &lt;xsl:attribute name="manager"&gt;&lt;xsl:value-of select="person[@id='boss']/name"/&gt;
+  &lt;/xsl:attribute&gt;
+&lt;/person&gt;</codeblock></p>
+            <p class="- topic/p " id="p_qbb_cgk_54b">is converted
+              to:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rbb_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;person id="john.doe" email="john.doe@example.com" manager="{person[@id='boss']/name}"/&gt;</codeblock></p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_sbb_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert xsl:if into xsl:choose/xsl:when</uicontrol></dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_tbb_cgk_54b">Converts one or more <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:if</xmlelement> element blocks into one or more
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:when</xmlelement> blocks surrounded by an
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:choose</xmlelement> element. If it is invoked on a selection, the
+              selection must contain a well-formed fragment. If there is no selection, the
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:if</xmlelement> element that surrounds the content at the current
+              cursor position is converted.</p>
+            <p class="- topic/p " id="p_ubb_cgk_54b">For example, the following
+              block:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_vbb_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xsl:if test="a"&gt;
+  &lt;!-- XSLT code --&gt;
+&lt;/xsl:if&gt;</codeblock></p>
+            <p class="- topic/p " id="p_wbb_cgk_54b">is converted
+              to:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xbb_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xsl:choose&gt;
+    &lt;xsl:when test="a"&gt;
+        &lt;!-- XSLT code --&gt;
+    &lt;/xsl:when&gt;
+    &lt;xsl:otherwise&gt;
+        |
+    &lt;/xsl:otherwise&gt;
+&lt;/xsl:choose&gt;</codeblock></p>
+            <p class="- topic/p " id="p_ybb_cgk_54b">where the <codeph class="+ topic/ph pr-d/codeph ">|</codeph> character is the current cursor position.</p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_zbb_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Convert xsl:choose/xsl:when into xsl:if</uicontrol></dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_acb_cgk_54b">Converts each <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:when</xmlelement> block into an
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:if</xmlelement> block. For the
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xsl:otherwise</xmlelement> branch, it also adds an <i class="+ topic/ph hi-d/i ">and</i> statement
+              to each negated form of the conditions. For example, the following
+              block:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_bcb_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xsl:choose&gt;
+    &lt;xsl:when test="c1"&gt;
+        &lt;!-- XSLT statement 1 --&gt;
+    &lt;/xsl:when&gt;
+    &lt;xsl:when test="c2"&gt;
+        &lt;!-- XSLT statement 2 --&gt;
+    &lt;/xsl:when&gt;
+    &lt;xsl:when test="c3"&gt;
+        &lt;!-- XSLT statement 3 --&gt;
+    &lt;/xsl:when&gt;
+    &lt;xsl:otherwise&gt;
+        &lt;!-- XSLT "otherwise" statement--&gt;
+    &lt;/xsl:otherwise&gt;
+&lt;/xsl:choose&gt;</codeblock></p>
+            <p class="- topic/p " id="p_ccb_cgk_54b">is converted
+              to:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_dcb_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xsl:if test="c1"&gt;
+    &lt;!-- XSLT statement 1 --&gt;
+&lt;/xsl:if&gt;
+&lt;xsl:if test="c2"&gt;
+    &lt;!-- XSLT statement 2 --&gt;
+&lt;/xsl:if&gt;
+&lt;xsl:if test="c3"&gt;
+    &lt;!-- XSLT statement 3 --&gt;
+&lt;/xsl:if&gt;
+&lt;xsl:if test="not(c1) and not(c2) and not(c3)"&gt;
+    &lt;!-- XSLT "otherwise" statement--&gt;
+&lt;/xsl:if&gt;</codeblock></p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_ecb_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/XSLLocalVariable16.png" placement="inline"/>Extract local
+              variable</uicontrol> (Active on a selection made inside an attribute that contains an
+            XPath expression)</dt>
+          <dd class="- topic/dd "><ph class="- topic/ph ">Allows you to create a new local variable by extracting
+        the selected XPath expression.</ph> After creating
+            the new local variable before the current element, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> allows you to
+            edit the name of the variable.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_fcb_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/XSLVariable16.png" placement="inline"/>Extract global variable</uicontrol>
+            (Active on a selection made inside an attribute that contains an XPath expression)</dt>
+          <dd class="- topic/dd "><ph class="- topic/ph ">Allows you to create a new global variable by extracting
+        the selected XPath expression.</ph> After
+            creating the new global variable, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> allows you to edit the name of
+            the variable.<note class="- topic/note " id="note_gcb_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> checks if the selected expression depends on
+              local variables or parameters that are not available in the global context where the
+              new variable is created.</note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_hcb_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/XSLLocalParam16.png" placement="inline"/>Extract template
+              parameter</uicontrol> (Active on a selection made inside an attribute that contains an
+            XPath expression)</dt>
+          <dd class="- topic/dd "><ph class="- topic/ph ">Allows you to create a new template parameter by
+        extracting the selected XPath expression.</ph> After
+            creating the new parameter, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> allows you to edit the name of the
+            parameter.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_icb_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/XSLParam16.png" placement="inline"/>Extract global parameter</uicontrol>
+            (Active on a selection made inside an attribute that contains an XPath expression)</dt>
+          <dd class="- topic/dd "><ph class="- topic/ph ">Allows you to create a new global parameter by
+        extracting the selected XPath expression.</ph> After
+            creating the new parameter, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> allows you to edit the name of the
+                parameter.<note class="- topic/note " id="note_jcb_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> checks if the selected expression depends on
+              local variables or parameters that are not available in the global context where the
+              new parameter is created.</note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_kcb_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Rename Component</uicontrol></dt>
+          <dd class="- topic/dd ">Allows you to rename the current component (in-place). The component and all its
+            references in the document are highlighted with a thin border and the changes you make
+            to the component at the cursor position are updated in real time to all occurrences of
+            the component. To exit the in-place editing, press the
+                <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Esc</shortcut></uicontrol> or
+                <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Enter</shortcut></uicontrol> key on your keyboard.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_lcb_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/RenameXSLResource16.png" id="image_zx4_kv1_5r" placement="inline"/>Rename Component in</uicontrol></dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_lpk_bgk_54b">Opens a dialog box that allows you to rename the selected component by specifying the
+              new component name and the files to be affected by the modification. If you click the
+                <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Preview</uicontrol> button, you can view the files to be affected by the
+              action.</p>
+            <p class="- topic/p " id="p_mpk_bgk_54b">
+              <fig class="- topic/fig " id="fig_bjd_ghb_lr" product="developer editor json">
+                <title xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/title ">Rename Identity Constraint Dialog Box </title>
+                <image class="- topic/image " href="../img/sa_rename_component.png" id="image_qjd_ghb_lr" placement="inline"/>
+              </fig>
+            </p>
+            <p class="- topic/p " id="p_npk_bgk_54b">
+              
+            </p>
+          </dd>
+        </dlentry>
+      </dl>
+    </p>
+    <note class="- topic/note " id="note_mcb_cgk_54b">Many of these refactoring actions are also proposed by the <xref class="- topic/xref " href="xslt-quick-assist.dita#xslt-quick-assist" type="topic"><?ditaot usertext?><term class="- topic/term ">Quick Assist</term>
+      support</xref>.</note>
+    <section class="- topic/section " id="section_epn_y52_w5b">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_ncb_cgk_54b">For more information about XSLT refactoring, watch our video
+        demonstration:</p>
+      <p class="- topic/p " id="p_ocb_cgk_54b"><object class="- topic/object " data="https://www.youtube.com/embed/4ir5XWyp8Zo" height="250" outputclass="iframe" width="450">
+          <param class="- topic/param " name="allowfullscreen" value="true"/>
+        </object></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="editing-xslt-stylesheets.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing XSLT Stylesheets</linktext></link><link class="- topic/link " format="dita" href="XSLT-packages.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XSLT 3.0 Packages (xsl:package Element)</linktext></link><link class="- topic/link " format="dita" href="xslt-quick-assist.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XSLT Quick Assist Support</linktext></link></linkpool></related-links></topic>

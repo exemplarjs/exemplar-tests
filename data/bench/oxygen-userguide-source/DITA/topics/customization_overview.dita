@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="customization_overview">
+  <title>Customization and Integration</title>
+  <prolog>
+    <metadata>
+      <keywords>
+        <indexterm>Customization and Integration Guide</indexterm>
+        <indexterm>Customizing Web Author</indexterm>
+        <indexterm>Integrating Web Author</indexterm>
+      </keywords>
+    </metadata>
+  </prolog>
+  <body>
+    <section id="intended_audience">
+      <title>Intended Audience</title>
+      <p id="p_wsr_dgk_54b">This customization guide helps integrators and system administrators
+        find information about integrating and customizing <ph keyref="webappProduct"/>.</p>
+      <p id="p_xsr_dgk_54b">For information about using the <ph keyref="webappProduct"/>
+        application, see the <xref href="https://www.oxygenxml.com/doc/ug-webauthor/" format="html"
+          scope="external">Oxygen XML Web Author User Guide</xref>.</p>
+    </section>
+    <section id="introduction">
+      <title>Introduction</title>
+      <p id="p_ysr_dgk_54b">A main benefit of <ph keyref="webappProduct"/> is that it can integrate
+        with your existing content ecosystem, allowing anyone in your organization to access content
+        wherever they have an internet connection. <ph keyref="webappProduct"/> is highly versatile
+        and can be customized to work with any XML vocabulary and file repository system. It uses
+        the same extension points, <xref keyref="glossentry_framework"
+          ><term>frameworks</term></xref>, options, and <xref keyref="glossentry_plugin"
+            ><term>plugins</term></xref> as the standalone version of <term>Oxygen XML
+          Editor/Author</term>.</p>
+      <p id="p_zsr_dgk_54b">Depending on your requirements, you may need to integrate <ph
+          keyref="webappProduct"/> with several components. The complexity of the integration can
+        range from simple configuration to developing custom extensions with the API.</p>
+    </section>
+    <section id="section_gqp_ppm_b1b">
+      <title>Integration with File Storage Systems</title>
+      <p id="p_atr_dgk_54b">If you want your content contributors to be able to open and save files, you need to <xref
+          href="webauthor-integrating-file-storage.dita#webauthor-integrating-file-storage"
+          >integrate <ph keyref="webappProduct"/> with your file storage system</xref>. For example,
+        it can be integrated into a CMS or a versioning control system.</p>
+    </section>
+    <section id="section_y4d_wpm_b1b">
+      <title>Integration with a User Management System</title>
+      <p id="p_btr_dgk_54b">You can also <xref
+          href="webauthor-user-management-integration.dita#webauthor-user-management-integration"
+          >integrate <ph keyref="webappProduct"/> with a user management system</xref>. This allows
+        you to manage permissions and authentication, display the name of the user in comments and
+        tracked changes, or customize the interface according to a user profile.</p>
+    </section>
+    <section id="section_wmh_p4f_c1b">
+      <title>Integration in a CMS or Another Web Application</title>
+      <p id="p_ctr_dgk_54b">Web Author can be integrated as an <xref
+          href="webauthor-integrate-with-another-app.dita#webauthor-integrate-with-another-app"
+          >embedded XML editor in your Content Management System or another web application</xref>.
+        You can also <xref href="customizing_ui.dita#customizing_ui">customize the Web Author
+          interface using the JavaScript API</xref>.</p>
+    </section>
+    <section id="configure_web_author_to_launch_from_an_embedded_l">
+      <title>Integrate Web Author in Your Workflow</title>
+      <p id="p_dtr_dgk_54b"><ph keyref="webappProduct"/> can be configured to <xref
+          href="webauthor-integrate-embedded-launch.dita#webauthor-integrate-embedded-launch">launch
+          from an embedded link</xref> (for example, a link that appears in a web page, email
+        message, or published output). You can also control the workflow by <xref
+          href="webauthor-embed-custom-action.dita#webauthor-embed-custom-action">embedding a custom
+          action in the toolbar or contextual menu</xref> (for example, an action to check a file
+        in/out or mark a reviewed file as being resolved). </p>
+    </section>
+    <section id="section_tjt_5pm_b1b">
+      <title>Customizing Web Author for Your Content</title>
+      <p id="p_etr_dgk_54b">There are various ways to <xref
+          href="customizing_frameworks.dita#customizing_frameworks">customize Web Author to meet
+          your structured-content requirements</xref>:</p>
+      <ul id="ul_icv_vpm_b1b">
+        <li id="li_ftr_dgk_54b">Web Author supports any XML schema in any schema language. It also
+          provides <xref href="webauthor-predefined-frameworks.dita#webauthor-predefined-frameworks"
+            >built-in support for DITA, DocBook, TEI, and XHTML</xref>.</li>
+        <li id="li_gtr_dgk_54b"><xref href="customizing_frameworks.dita#customizing_frameworks">Customized
+              <term>frameworks</term></xref> can be reused interchangeably between <term>Oxygen XML
+            Editor/Author</term> and <ph keyref="webappProduct"/>.</li>
+        <li id="li_htr_dgk_54b"><ph keyref="webappProduct"/> supports inline form controls, making
+          it easier to edit complex XML structures.</li>
+        <li id="li_itr_dgk_54b">You can impose business rules through Schematron validation and quick fixes. For more
+          information, see the <xref
+            href="https://www.oxygenxml.com/doc/ug-editor/topics/schematron-quick-fixes.html"
+            format="html" scope="external">Schematron Quick Fixes (SQF) section in the Oxygen XML
+            Editor User Manual</xref>.</li>
+        <li id="li_jtr_dgk_54b"><ph keyref="webappProduct"/> includes automatic spell checking, and
+          you can customize the words it detects by <xref
+            href="wa-custom-dictionaries.dita#wa-custom-dictionaries">adding custom
+            dictionaries</xref>. Web Author also supports third-party solutions for checking
+          grammar.</li>
+        <li id="li_ktr_dgk_54b">When customizing a framework in <term>Oxygen XML
+            Editor/Author</term>, you can <xref
+            href="https://www.oxygenxml.com/doc/ug-editor/topics/create-your-own-templates.html"
+            format="html" scope="external">create custom document templates</xref>. After you upload
+          the framework to Web Author, users can access the templates when creating a new
+          document.</li>
+        <li id="li_ltr_dgk_54b"><ph keyref="webappProduct"/> can be <xref
+            href="customizing_plugins.dita#customizing_plugins">customized with a variety of
+              <term>plugin</term> types</xref> or by using <xref
+            href="customizing_js.dita#customizing_js">the Java or JavaScript API</xref>.</li>
+        <li id="li_mtr_dgk_54b">You can <xref href="customizing-options.dita#customizing-options"
+            >customize various options</xref> that are shared by <ph keyref="webappProduct"/> and
+            <term>Oxygen XML Editor/Author</term>. This allows you to configure a consistent editing
+          experience for all users.</li>
+      </ul>
+    </section>
+    <section id="section_x2n_vhh_vrb">
+      <title>Resources</title>
+      <p id="p_orm_dgk_54b">For more information about customizing Web Author, see the following
+          resources:<ul id="ul_kdg_v5v_tvb">
+          <li id="li_fj4_nd5_mbc">Webinar: <xref
+              href="https://www.oxygenxml.com/events/2024/webinar_web_author_customizations_getting_started.html"
+              format="html" scope="external"><b>Web Author Customizations - Getting
+              Started</b></xref></li>
+          <li id="li_nr1_cjn_tkc">Webinar: <xref
+              href="https://www.oxygenxml.com/events/2026/webinar_oxygen_xml_web_author_customizations_with_ai.html"
+              format="html" scope="external"><b>Web Author Customizations with AI</b></xref></li>
+          <li id="li_oxd_f25_mbc">Webinar: <xref
+              href="https://www.oxygenxml.com/events/2020/webinar_explore_web_author_beyond_technical_documentation.html"
+              format="html" scope="external"><b>Explore Web Author Beyond Technical
+                Documentation</b></xref></li>
+          <li id="li_ldg_v5v_tvb">Video: <xref
+              href="https://www.oxygenxml.com/demo/wa_web_author_into_your_documentation_review_workflow.html"
+              format="html" scope="external"><b>Integrating Oxygen XML Web Author Into Your
+                Documentation Review Workflow</b></xref></li>
+        </ul></p>
+    </section>
+  </body>
+</topic>

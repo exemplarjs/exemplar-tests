@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="hotspots-view" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Hotspots View</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Debugging XSLT<indexterm class="- topic/indexterm ">Profiling<indexterm class="- topic/indexterm ">Hotspots
+            view</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XSLT Debugger perspective<indexterm class="- topic/indexterm ">Profiling<indexterm class="- topic/indexterm ">Hotspots
+            view</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Debugging XQuery<indexterm class="- topic/indexterm ">Profiling<indexterm class="- topic/indexterm ">Hotspots
+            view</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XQuery Debugger perspective<indexterm class="- topic/indexterm ">Profiling<indexterm class="- topic/indexterm ">Hotspots
+              view</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_arz_cgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Hotspots</uicontrol> view displays a list of all instruction calls that lie
+      above the threshold defined in the <xref class="- topic/xref " href="preferences-profiler.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">XSLT/XQuery profiler settings</uicontrol></xref>. <ph class="- topic/ph ">If the view is not displayed, it can be opened by selecting it from the <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Window</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Show View</uicontrol>
+        </menucascade> menu.</ph></p>
+    <p class="- topic/p " id="p_brz_cgk_54b">
+      <fig class="- topic/fig " id="figure-hotspots-view-oxygen" product="editor developer">
+        <title class="- topic/title ">Hotspots View</title>
+        <image class="- topic/image " href="../img/sa_hotspots_view.png" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_crz_cgk_54b">
+      
+    </p>
+    <p class="- topic/p " id="p_drz_cgk_54b">By opening a hotspot instruction entry, the tree of back-traces leading to that instruction
+      call are calculated and shown.</p>
+    <p class="- topic/p " id="p_erz_cgk_54b">Every hotspot is described by the values from the following columns: </p>
+    <ul class="- topic/ul " id="ul_frz_cgk_54b">
+      <li class="- topic/li " id="li_grz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Instruction</uicontrol> - The name of the instruction.</li>
+      
+      <li class="- topic/li " id="li_irz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Time</uicontrol> - The inherent time in milliseconds or microseconds of how
+        much time has been spent in the hotspot<ph class="- topic/ph " product="developer editor">, along with a bar
+          whose length is proportional to this value</ph>. All calls into this instruction are
+        summed up regardless of the particular call sequence.</li>
+      <li class="- topic/li " id="li_jrz_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol " product="developer editor">Hits</uicontrol> - The invocation count of the
+        hotspot entry.</li>
+    </ul>
+    <p class="- topic/p " id="p_krz_cgk_54b">If you click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Hotspot16.png" id="image_rhj_rdn_wr" placement="inline"/></uicontrol> handle on the left side of a hotspot, a tree of back-traces will be
+      shown.</p>
+    <p class="- topic/p " id="p_lrz_cgk_54b">Every entry in the backtrace tree has textual information attached to it that depends on the
+        <xref class="- topic/xref " href="preferences-profiler.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">XSLT/XQuery profiler
+        settings</uicontrol></xref>: </p>
+    <ul class="- topic/ul " id="ul_mrz_cgk_54b">
+      <li class="- topic/li " id="li_nrz_cgk_54b">A percentage number that is calculated with respect to either the total time or the called
+        instruction.</li>
+      <li class="- topic/li " id="li_orz_cgk_54b">A time measured in milliseconds or microseconds of how much time has been contributed to
+        the parent hotspot on this call-path.</li>
+      <li class="- topic/li " id="li_prz_cgk_54b">An invocation count that shows how often the hotspot has been invoked on this
+          call-path.<note class="- topic/note " id="note_qrz_cgk_54b">This is not the number of invocations of this instruction.</note></li>
+      <li class="- topic/li " id="li_rrz_cgk_54b">An instruction name that also contains its attributes.</li>
+    </ul>
+    <p class="- topic/p " id="p_srz_cgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Hotspots</uicontrol> view also includes the following contextual menu
+        actions:<dl class="- topic/dl " id="dl_trz_cgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_qjl_bgk_54b">
+          <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">Export to HTML</dt>
+          <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Selecting this option will save the profiling data as XML and then apply an XSLT
+            stylesheet to render the report as HTML. These stylesheets are included in the
+            subfolder: <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/frameworks/profiler/</filepath>. You can use them to customize your own report
+            based on the profiling raw data.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_rjl_bgk_54b">
+          <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">Export to XML</dt>
+          <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Use this option to save the profiling data as an XML file in a specified
+            location.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_sjl_bgk_54b">
+          <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">View settings</dt>
+          <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Opens the <xref class="- topic/xref " href="preferences-profiler.dita#preferences-profiler" type="topic"><?ditaot usertext?>XSLT/XQuery Profiler preferences page</xref> that allows you to configure various
+            profiling settings.</dd>
+        </dlentry>
+      </dl></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="performance-profiling.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse editor editorEclipse developer developerEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Performance Profiling of XSLT Stylesheets and XQuery Documents</linktext></link><link class="- topic/link " format="dita" href="invocation-tree-view.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse editor editorEclipse developer developerEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Invocation Tree View</linktext></link></linkpool></related-links></topic>

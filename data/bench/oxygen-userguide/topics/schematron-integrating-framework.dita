@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="schematron-integrating-framework" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Integrating Schematron Rules in a Framework and Sharing Them</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Schematron<indexterm class="- topic/indexterm ">Integrating in a framework</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Schematron<indexterm class="- topic/indexterm ">Sharing</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Integrate Schematron rules in a framework</indexterm>
+        <indexterm class="- topic/indexterm ">Sharing Schematron rules</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_nwg_cgk_54b">Custom <b class="+ topic/ph hi-d/b ">Schematron</b> rules are a great way to ensure consistency for XML authoring,
+      especially when there is a large team working on the same set of documents. You can use
+        <b class="+ topic/ph hi-d/b ">Schematron</b> for numerous use cases. For example, to restrict certain elements from
+      being used, to impose restrictions on the amount of text for an element, or to impose
+      restrictions on certain elements based on various attribute values or text content set in
+      other elements. Furthermore, you can <xref class="- topic/xref " href="customizing-sqf.dita" type="topic"><?ditaot usertext?>define quick fixes for
+        each <b class="+ topic/ph hi-d/b ">Schematron</b> rule</xref> to offer technical writers proposed solutions for
+      reported problems.</p>
+    <p class="- topic/p " id="p_owg_cgk_54b">Once you define the <b class="+ topic/ph hi-d/b ">Schematron</b> rules, they can be shared with the other members of
+      your team by integrating them in a <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref> (document type) configuration.</p>
+    <section class="- topic/section " id="how_to_integrate_sqf_in_a_framework">
+      <title class="- topic/title ">How to Integrate Schematron Rules in a Framework</title>
+      <p class="- topic/p " id="p_pwg_cgk_54b">To integrate a Schematron rule in an existing framework bundled with the application,
+        follow these steps:<ol class="- topic/ol " id="ol_qwg_cgk_54b">
+          <li class="- topic/li " id="li_rwg_cgk_54b">Create a folder structure for an extended framework and save it somewhere on
+        disk where you have full write access (for example,
+          <filepath class="+ topic/ph sw-d/filepath ">custom_frameworks/dita-extension</filepath>).</li>
+          <li class="- topic/li " id="li_swg_cgk_54b">In that new folder structure, create another folder that will contain all of
+        your custom Schematron files (for example,
+          <filepath class="+ topic/ph sw-d/filepath ">custom_frameworks/dita-extension/rules</filepath>).</li>
+          <li class="- topic/li " id="li_twg_cgk_54b">Define the Schematron rules in an existing or new Schematron file and save it in the
+            folder you created in step 2. There are numerous online resources out there to help you
+            get started with writing Schematron rules. Here are just a few that might help you:<ul class="- topic/ul " id="ul_uwg_cgk_54b">
+              <li class="- topic/li " id="li_vwg_cgk_54b"><xref class="- topic/xref " format="html" href="http://dh.newtfire.org/explainSchematron.html" scope="external"><?ditaot usertext?>Guide to Schema Writing with Schematron</xref></li>
+              <li class="- topic/li " id="li_wwg_cgk_54b"><xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/events/2014/oXygen-user-meetup-Prague.html#Schematron_development_with_oXygen" scope="external"><?ditaot usertext?>Presentation: Schematron Development with
+                  Oxygen</xref></li>
+            </ul></li>
+          <li class="- topic/li " id="li_xwg_cgk_54b"><ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>Open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and go
+        to <xref class="- topic/xref " href="framework-location.dita#framework-location" type="topic"><?ditaot usertext?><menucascade class="+ topic/ph ui-d/menucascade ">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type Association</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Locations</uicontrol>
+          </menucascade></xref>. In this preferences page, add the path to your
+          <filepath class="+ topic/ph sw-d/filepath ">custom_frameworks</filepath> folder in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Additional frameworks
+          directories</uicontrol> list, then click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> or
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Apply</uicontrol> to save your changes.</li>
+          <li class="- topic/li " id="li_ywg_cgk_54b">Go to the <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences-document-type-association.dita" keyref="options_document-type-associations" product="author developer editor json" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type
+            Association</uicontrol> preferences page</xref></ph> and select
+        a <term class="- topic/term ">framework</term> configuration (for example, <b class="+ topic/ph hi-d/b ">DITA</b>) and use the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Extend</uicontrol> button to create an extension for it.</li>
+          <li class="- topic/li " id="li_zwg_cgk_54b">Give the extension an appropriate name (for example, <i class="+ topic/ph hi-d/i ">DITA - Custom</i>),
+        select <uicontrol class="+ topic/ph ui-d/uicontrol ">External</uicontrol> for the <uicontrol class="+ topic/ph ui-d/uicontrol ">Storage</uicontrol> option, and
+        specify an appropriate path to your framework configuration file (for example,
+          <filepath class="+ topic/ph sw-d/filepath ">path/to/.../custom_frameworks/dita-extension/dita-extension.framework</filepath>).</li>
+          <li class="- topic/li " id="step8">Make whatever changes you desire to the extension, then go to the
+              <b class="+ topic/ph hi-d/b ">Validation</b> tab, edit the default validation scenario (select the scenario and
+            click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Wrench16.png" placement="inline"/>Edit</uicontrol> button), and
+            add an extra validation unit to it (one that uses your custom Schematron file).<ph class="- topic/ph " product="author editor authorEclipse editorEclipse"> For more details about editing
+              validation scenarios, see <xref class="- topic/xref " href="dg-validation-scenarios.dita" type="task"><?ditaot gentext?>Configuring Validation Scenarios for a Framework</xref>.</ph></li>
+          <li class="- topic/li " id="li_axg_cgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to close the dialog box and then
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">Apply</uicontrol> to save the changes to the <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences-document-type-association.dita" keyref="options_document-type-associations" product="author developer editor json" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type
+            Association</uicontrol> preferences page</xref></ph>.</li>
+          <li class="- topic/li " id="li_bxg_cgk_54b">Open an XML document that matches your framework configuration and test the new
+            rule.</li>
+          <li class="- topic/li " id="li_cxg_cgk_54b">You can continue to refine the Schematron and develop additional rules as
+        needed.</li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="sharing_schematron_quick_fixes">
+      <title class="- topic/title ">Sharing Schematron Rules</title>
+      <p class="- topic/p " id="p_dxg_cgk_54b">To share Schematron rules with other members of your team, you simply need to share the
+        framework where you integrated the Schematron rules.<ph class="- topic/ph " product="editor editorEclipse">
+          There are several methods for sharing frameworks and you can find details here: <xref class="- topic/xref " href="author-document-type-extension-sharing.dita" type="topic"><?ditaot gentext?>Sharing a Framework</xref>.</ph></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="editing-schematron.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing Schematron Schemas</linktext></link><link class="- topic/link " format="dita" href="validate-xml-with-sch.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Presenting Schematron Validation Issues</linktext></link><link class="- topic/link " format="dita" href="schematron-validation.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Validating Schematron Documents</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="customizing-sqf.dita#customizing-sqf" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Defining Schematron Quick Fixes</linktext></link>
+      <link class="- topic/link " href="associate-schema-framework-validation.dita#associate-schema-framework-validation" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Associating a Schema in Validation Scenarios Defined in the Document Type</linktext></link>
+      <link class="- topic/link " href="author-document-type-extension-sharing.dita" product="editor editorEclipse" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Sharing a Framework</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

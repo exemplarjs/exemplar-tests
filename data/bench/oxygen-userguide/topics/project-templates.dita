@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="project-templates" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Creating Project Templates</title>
+  <titlealts class="- topic/titlealts ">
+    <navtitle class="- topic/navtitle ">Project Templates</navtitle>
+  </titlealts>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Project templates</indexterm>
+        <indexterm class="- topic/indexterm ">Framework customization<indexterm class="- topic/indexterm ">Project templates</indexterm></indexterm>
+        <indexterm class="- topic/indexterm "><filepath class="+ topic/ph sw-d/filepath ">.zxpr</filepath></indexterm>
+        <indexterm class="- topic/indexterm "><filepath class="+ topic/ph sw-d/filepath ">.dxpr</filepath></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_q1m_1xw_hfc">You can create custom project templates and attach them to a custom <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref>. This makes them available in
+      the <xref class="- topic/xref " href="create-new-project.dita#create-new-project/creating_a_new_project" type="section"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/NewProject16.png" id="image_q1m_1xw_hfc" placement="inline"/>New
+          Project</uicontrol> wizard</xref> so users can create projects from a predefined
+      structure.</p>
+    <p class="- topic/p " id="p_r1m_1xw_hfc">Project templates are stored in the <filepath class="+ topic/ph sw-d/filepath ">templates</filepath>
+      directory inside a framework. In addition to the archive-based <filepath class="+ topic/ph sw-d/filepath ">.zxpr</filepath>
+      format, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> also supports directory-based project templates that use a
+        <filepath class="+ topic/ph sw-d/filepath ">.dxpr</filepath> folder. The directory-based format is useful when developing or
+      maintaining templates because you can edit the files directly without repackaging an archive.</p>
+    <p class="- topic/p " id="p_s1m_1xw_hfc">To create a project template, follow these steps:<ol class="- topic/ol " id="ol_t1m_1xw_hfc">
+        <li class="- topic/li " id="li_u1m_1xw_hfc">Create the project structure that you want to use as a starting
+          point for new projects. The template content should include the project
+            <filepath class="+ topic/ph sw-d/filepath ">.xpr</filepath> file and any other resources that need to be copied when the
+          project is created.</li>
+        <li class="- topic/li " id="li_v1m_1xw_hfc">Save the template in the <filepath class="+ topic/ph sw-d/filepath ">templates</filepath> directory of
+          your framework by using one of the following formats:<ul class="- topic/ul " id="ul_w1m_1xw_hfc">
+            <li class="- topic/li " id="li_x1m_1xw_hfc"><i class="+ topic/ph hi-d/i ">Archive-based format</i> - Create a ZIP archive with a
+                <filepath class="+ topic/ph sw-d/filepath ">.zxpr</filepath> extension. The archive should contain the
+                <filepath class="+ topic/ph sw-d/filepath ">.xpr</filepath> file at the first level, along with the other resources
+              used by the template.</li>
+            <li class="- topic/li " id="li_y1m_1xw_hfc"><i class="+ topic/ph hi-d/i ">Directory-based format</i> - Create a folder whose name ends
+              with <filepath class="+ topic/ph sw-d/filepath ">.dxpr</filepath>. Place the <filepath class="+ topic/ph sw-d/filepath ">.xpr</filepath> file and the
+              other template resources directly inside that folder.</li>
+          </ul></li>
+        <li class="- topic/li " id="li_z1m_1xw_hfc">Create or edit the sibling <filepath class="+ topic/ph sw-d/filepath ">.properties</filepath> file for
+          the template to configure how it is displayed in the <uicontrol class="+ topic/ph ui-d/uicontrol ">New Project</uicontrol>
+          wizard. The properties file should have the same base name as the template. For example,
+          use <filepath class="+ topic/ph sw-d/filepath ">Sample Project.properties</filepath> for either
+            <filepath class="+ topic/ph sw-d/filepath ">Sample Project.zxpr</filepath> or <filepath class="+ topic/ph sw-d/filepath ">Sample Project.dxpr</filepath>.</li>
+        <li class="- topic/li " id="li_a2m_1xw_hfc">Optionally, add properties such as <codeph class="+ topic/ph pr-d/codeph ">displayName</codeph> or
+            <codeph class="+ topic/ph pr-d/codeph ">description</codeph> to control the label and description shown in the wizard.
+          You can also configure icons using the same method as for document templates. For details,
+          see <xref class="- topic/xref " href="customizing-templates.dita" type="topic"><?ditaot usertext?>Customizing Document Templates</xref>.</li>
+        <li class="- topic/li " id="li_b2m_1xw_hfc">Test the template by opening the <xref class="- topic/xref " href="create-new-project.dita#create-new-project/creating_a_new_project" type="section"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/NewProject16.png" id="image_c2m_1xw_hfc" placement="inline"/>New
+              Project</uicontrol> wizard</xref> and selecting your template.</li>
+      </ol></p>
+    <note class="- topic/note " id="note_d2m_1xw_hfc" type="important">For both <filepath class="+ topic/ph sw-d/filepath ">.zxpr</filepath> archives and
+        <filepath class="+ topic/ph sw-d/filepath ">.dxpr</filepath> folders, the template content should not be wrapped in an extra
+      top-level folder. The project <filepath class="+ topic/ph sw-d/filepath ">.xpr</filepath> file and the other resources should be
+      placed directly at the first level of the template.</note>
+    <p class="- topic/p " id="p_e2m_1xw_hfc">When a user creates a project from a template, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+      copies the template resources into the selected project directory. The proposed project file
+      name is determined from the <filepath class="+ topic/ph sw-d/filepath ">.xpr</filepath> file inside the template. If no
+        <filepath class="+ topic/ph sw-d/filepath ">.xpr</filepath> file is found, the template name is used.</p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="author-devel-guide-intro.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating and Configuring Custom Frameworks</linktext></link><link class="- topic/link " format="dita" href="dg-file-templates.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing New Document Templates for a Framework</linktext></link><link class="- topic/link " format="dita" href="dg-xml-catalogs.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Configuring XML Catalogs</linktext></link></linkpool>
+    <link class="- topic/link " href="create-new-project.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Creating a New Project</linktext></link>
+    <link class="- topic/link " href="customizing-templates.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Customizing Document Templates</linktext></link>
+  </related-links>
+</topic>

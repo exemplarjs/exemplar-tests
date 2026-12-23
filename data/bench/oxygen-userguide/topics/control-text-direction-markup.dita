@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="control-text-direction-markup" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Controlling the Text Direction Using XML Markup</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_x5y_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> Supports the following CSS properties that control the direction of
+      text:</p>
+    <table class="- topic/table " colsep="1" frame="all" id="table_y5y_bgk_54b" rowsep="1">
+      <title class="- topic/title ">CSS Properties Controlling Text Direction</title>
+      <tgroup class="- topic/tgroup " cols="2">
+        <colspec class="- topic/colspec " colname="col1" colnum="1" colsep="1" colwidth="1*" rowsep="1"/>
+        <colspec class="- topic/colspec " colname="col2" colnum="2" colsep="1" colwidth="6.39*" rowsep="1"/>
+        <tbody class="- topic/tbody ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="1"><b class="+ topic/ph hi-d/b ">direction</b></entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="1">Specifies the writing direction of the text. The possible values are <b class="+ topic/ph hi-d/b ">ltr</b>
+              (the text direction is left to right), <b class="+ topic/ph hi-d/b ">rtl</b> (the text direction is right to
+              left, and <b class="+ topic/ph hi-d/b ">inherit</b> (the direction property is inherited from the parent
+              element). </entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2"><b class="+ topic/ph hi-d/b ">unicodeBidi</b></entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2">Used along with the <b class="+ topic/ph hi-d/b ">direction</b> property to create levels of embedded text
+              with different text directions in the same document. The possible values of this
+              property are <b class="+ topic/ph hi-d/b ">bidi-override</b> (creates an additional level of embedding and forces
+              all strong characters to the direction specified in the <b class="+ topic/ph hi-d/b ">direction</b>),
+                <b class="+ topic/ph hi-d/b ">embed</b> (creates an additional level of embedding), <b class="+ topic/ph hi-d/b ">normal</b> (does not use
+              an additional level of embedding), and <b class="+ topic/ph hi-d/b ">inherit</b> (the value of the
+                <b class="+ topic/ph hi-d/b ">unicodeBidi</b> property is inherited from parent element).</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+    <p class="- topic/p " id="p_z5y_bgk_54b">For instance, to declare an element as being Right to Left, you could use a stylesheet like
+      this:</p>
+    <p class="- topic/p " id="p_avy_bgk_54b">XML
+      File:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_bvy_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;article&gt;
+  &lt;myRTLpara&gt;RIGHT TO LEFT TEXT&lt;/myRTLPara&gt;
+&lt;/article&gt;</codeblock></p>
+    <p class="- topic/p " id="p_cvy_bgk_54b">Associated CSS
+      File:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_dvy_bgk_54b" outputclass="language-css" xml:space="preserve">myRTLpara{
+    direction:rtl;
+    unicode-bidi:embed;
+}</codeblock></p>
+    <p class="- topic/p " id="p_evy_bgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> recognizes the <b class="+ topic/ph hi-d/b ">dir</b> attribute on any XML document. The supported
+      values are:<table class="- topic/table " colsep="1" frame="all" id="table_fvy_bgk_54b" rowsep="1">
+        <tgroup class="- topic/tgroup " cols="2">
+          <colspec align="center" class="- topic/colspec " colname="col1" colnum="1" colwidth="70pt"/>
+          <colspec class="- topic/colspec " colname="col2" colnum="2" colwidth="330pt"/>
+          <thead class="- topic/thead ">
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="1">Values</entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="1">Description</entry>
+            </row>
+          </thead>
+          <tbody class="- topic/tbody ">
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2"><b class="+ topic/ph hi-d/b ">ltr</b></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2">The text from the current element is Left to Right, embedded.</entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="3"><b class="+ topic/ph hi-d/b ">rtl</b></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3">The text from the current element is Right to Left, embedded.</entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="4"><b class="+ topic/ph hi-d/b ">lro</b></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="4">The text from the current element is Left to Right, embedded.</entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="5"><b class="+ topic/ph hi-d/b ">rlo</b></entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="5">The text from the current element is Right to Left, embedded.</entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table></p>
+    <p class="- topic/p " id="p_gvy_bgk_54b">The following XML document types make use of the <b class="+ topic/ph hi-d/b ">dir</b> attribute with the above
+      values:</p>
+    <ul class="- topic/ul " id="ul_hvy_bgk_54b">
+      <li class="- topic/li " id="li_ivy_bgk_54b">DITA</li>
+      <li class="- topic/li " id="li_jvy_bgk_54b">DocBook</li>
+      <li class="- topic/li " id="li_kvy_bgk_54b">TEI</li>
+      <li class="- topic/li " id="li_lvy_bgk_54b">XHTML</li>
+    </ul>
+    <note class="- topic/note " id="note_mvy_bgk_54b">When the <xref class="- topic/xref " href="../glossary/inline-element.dita" keyref="glossentry_inline-element" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">inline element</term></xref> tags
+      are visible, the text in the line is arranged according to the BIDI algorithm after replacing
+      the tags symbols with Object Replacement Characters. This makes it possible to get a different
+      text arrangement when viewing a document in the <uicontrol class="+ topic/ph ui-d/uicontrol ">No Tags</uicontrol> mode versus
+      viewing it in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Full Tags</uicontrol> mode. </note>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="bidi-support.dita" mapclass="- map/topicref " product="author editor authorEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Special Character Support in Author Mode</linktext></link><link class="- topic/link " format="dita" href="control-text-direction-dfc.dita" mapclass="- map/topicref " product="author editor authorEclipse editorEclipse author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Controlling the Text Direction Using the Unicode Direction Formatting Codes</linktext></link></linkpool></related-links></topic>

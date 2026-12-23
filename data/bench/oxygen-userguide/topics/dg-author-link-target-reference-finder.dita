@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-author-link-target-reference-finder" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Customizing the Link Target Reference Finder</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Framework customization<indexterm class="- topic/indexterm ">Extensions<indexterm class="- topic/indexterm ">Link Target Element
+              Finder</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Framework customization<indexterm class="- topic/indexterm ">Extensions<indexterm class="- topic/indexterm ">Element Locator
+              Provider</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_dmb_dgk_54b">The link target reference finder represents the support for finding references from links
+      that indicate specific elements inside an XML document. This support will only be available if
+      a schema is associated with the document type.</p>
+    <p class="- topic/p " id="p_emb_dgk_54b">If you do not define a custom link target reference finder, the <xref class="- topic/xref " href="dg-DefaultElementLocatorProvider-implem.dita" type="topic"><?ditaot usertext?><codeph class="+ topic/ph pr-d/codeph ">DefaultElementLocatorProvider</codeph> implementation</xref> will be used by
+      default. The interface that should be implemented for a custom link target reference finder is
+        <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/link/ElementLocatorProvider.html" scope="external"><?ditaot usertext?><codeph class="+ topic/ph pr-d/codeph ">ro.sync.ecss.extensions.api.link.ElementLocatorProvider</codeph></xref>. As an
+      alternative, the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/commons/DefaultElementLocatorProvider.html" scope="external"><?ditaot usertext?><codeph class="+ topic/ph pr-d/codeph ">ro.sync.ecss.extensions.commons.DefaultElementLocatorProvider</codeph></xref>
+      implementation can also be extended.</p>
+    <p class="- topic/p " id="p_fmb_dgk_54b">The used <codeph class="+ topic/ph pr-d/codeph ">ElementLocatorProvider</codeph> will be queried for an
+        <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/link/ElementLocator.html" scope="external"><?ditaot usertext?><codeph class="+ topic/ph pr-d/codeph ">ElementLocator</codeph></xref> when a link location
+      must be determined (when a link is clicked). Then, to find the corresponding (linked) element,
+      the obtained <codeph class="+ topic/ph pr-d/codeph ">ElementLocator</codeph> will be queried for each element from the
+      document.</p>
+    <note class="- topic/note " id="note_gmb_dgk_54b">The complete source code for <term class="- topic/term ">framework</term> customization
+      examples can be found in the <b class="+ topic/ph hi-d/b ">oxygen-sample-framework</b> module of the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_sdk.html" scope="external"><?ditaot usertext?>Oxygen
+        SDK</xref>, available as a Maven archetype <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/developer.html" scope="external"><?ditaot usertext?>on the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> website</xref>. </note>
+    <section class="- topic/section " id="creating_a_custom_link_target_reference_finder">
+      <title class="- topic/title ">Creating a Custom Link Target Reference Finder</title>
+      <p class="- topic/p " id="p_hmb_dgk_54b">If you need to create a custom link target reference finder you can do
+        so by creating the class that will implement the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/link/ElementLocatorProvider.html" scope="external"><?ditaot usertext?><codeph class="+ topic/ph pr-d/codeph ">ro.sync.ecss.extensions.api.link.ElementLocatorProvider</codeph></xref>
+        interface. As an alternative, your class could extend <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/commons/DefaultElementLocatorProvider.html" scope="external"><?ditaot usertext?><codeph class="+ topic/ph pr-d/codeph ">ro.sync.ecss.extensions.commons.DefaultElementLocatorProvider</codeph></xref>,
+        the default implementation.<note class="- topic/note " id="note_imb_dgk_54b">The complete source code of the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/commons/DefaultElementLocatorProvider.html" scope="external"><?ditaot usertext?><codeph class="+ topic/ph pr-d/codeph ">ro.sync.ecss.extensions.commons.DefaultElementLocatorProvider</codeph></xref>,
+        <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/commons/IDElementLocator.html" scope="external"><?ditaot usertext?><codeph class="+ topic/ph pr-d/codeph ">ro.sync.ecss.extensions.commons.IDElementLocator</codeph></xref> or <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/commons/XPointerElementLocator.html" scope="external"><?ditaot usertext?><codeph class="+ topic/ph pr-d/codeph ">ro.sync.ecss.extensions.commons.XPointerElementLocator</codeph></xref> can be
+      found in the <b class="+ topic/ph hi-d/b ">oxygen-sample-framework</b> project.</note></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="customize-author-mode-with-sdk.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Framework Java Extensibility Guide</linktext></link><link class="- topic/link " format="dita" href="customize-profiling-conditions.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing Elements that Wrap Profiled Content</linktext></link><link class="- topic/link " format="dita" href="configuring-xml-node-renderer-customizer.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing XML Node Rendering</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="dg-DefaultElementLocatorProvider-implem.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Default Link Target Reference Finder</linktext></link></linkpool></linkpool></related-links></topic>

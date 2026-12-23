@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="edit-dita-content-reference" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Editing DITA Content References</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Reusing content<indexterm class="- topic/indexterm ">Edit Content
+            References</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+    <p class="- topic/p " id="p_knm_dgk_54b">When you reference reusable content using a <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt> or
+        <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt> attribute, by default, the content is grayed out in the document
+      and can only be edited from the source document. To edit the source of the referenced content,
+      click the <image class="- topic/image " href="../img/editContent.png" id="image_p2t_wwm_wr" placement="inline"/> icon at the beginning
+      of the inserted content. This will open the source document where you can edit the referenced
+      content.</p>
+      <p class="- topic/p " id="p_mnm_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> also includes some actions that allow you to quickly edit existing
+      content references. When the element that contains a content reference
+        (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt> or <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt>) is selected, the following actions
+      are available in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol> menu and the <uicontrol class="+ topic/ph ui-d/uicontrol ">Reuse</uicontrol>
+      submenu of the contextual menu:<dl class="- topic/dl " id="dl_nnm_dgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_onm_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Edit Content Reference</uicontrol></dt>
+          <dd class="- topic/dd ">This action is available for elements with a <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt> or
+              <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt> attribute. It opens the <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit Content
+              Reference</uicontrol> dialog box that allows you to edit the source location (or key)
+            and source element of a content reference (or content key reference), and the reference
+            details (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt>/<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt> and
+              <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conrefend</xmlatt> attributes).<ph class="- topic/ph " product="author editor authorEclipse editorEclipse"> For more information, see <xref class="- topic/xref " href="insert-dita-content-reference.dita#insert-dita-content-reference" type="topic"><?ditaot gentext?>Reuse Content Dialog Box</xref>.</ph></dd>
+        </dlentry><dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Replace Reference with Content</uicontrol></dt>
+          <dd class="- topic/dd ">Replaces the referenced fragment (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt> or
+              <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt>) at the cursor position with its content from it source.
+            This action is useful if you want to make changes to the content in the currently edited
+            document without changing the referenced fragment in its source location. If the source
+            content includes references to other topics/resources (<i class="+ topic/ph hi-d/i ">hrefs</i>), the operation also
+            resolves those references relative to the new location. Attributes are preserved
+            according to the following priority:<ol class="- topic/ol " id="ol_fp3_bgk_54b">
+              <li class="- topic/li " id="li_gp3_bgk_54b">Attributes from the elements in the current document that reference other content
+                are preserved except for attributes with a <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">-dita-use-conref-target</codeph>
+                value.</li>
+              <li class="- topic/li " id="li_hp3_bgk_54b">Attributes from the referenced content are brought into the replaced elements in
+                the current document except for <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">id</xmlatt> attributes.</li>
+            </ol></dd>
+        </dlentry><dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Replace All References with Content</uicontrol></dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_jp3_bgk_54b">Replaces all referenced fragments (<xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt>, <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt>,
+              or <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt>) in the current document with the content. Attributes
+              are preserved according to the following priority:<ol class="- topic/ol " id="ol_vbd_fmq_y3b">
+                <li class="- topic/li " id="li_kp3_bgk_54b">Attributes from the elements in the current document that reference other
+                  content are preserved except for attributes with a
+                    <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">-dita-use-conref-target</codeph> value.</li>
+                <li class="- topic/li " id="li_lp3_bgk_54b">Attributes from the referenced content are brought into the replaced elements in
+                  the current document except for <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">id</xmlatt> attributes.</li>
+              </ol></p>
+            <p class="- topic/p " id="p_mp3_bgk_54b">For <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">keyrefs</i> inside <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xref</xmlelement> or
+                <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">link</xmlelement> elements, the <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attribute is
+              changed to an <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">href</xmlatt> attribute, while the rest of the content for the
+                <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">keyref</i> is replaced with its source content.</p>
+            <p class="- topic/p " id="p_np3_bgk_54b">If the source content includes references to other topics/resources (<i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">hrefs</i>),
+              the operation also resolves those references relative to the new location.</p>
+          </dd>
+        </dlentry><dlentry class="- topic/dlentry ">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Remove Content Reference</uicontrol></dt>
+          <dd class="- topic/dd ">Removes the content reference (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt> or <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt>)
+            inside the element at the cursor position.</dd>
+        </dlentry>
+      </dl></p>
+    <section class="- topic/section " id="converting_conrefs_to_conkeyrefs">
+      <title class="- topic/title ">Converting Conrefs to Conkeyrefs</title>
+      <p class="- topic/p " id="p_pnm_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes a DITA refactoring operation called <uicontrol class="+ topic/ph ui-d/uicontrol ">Convert
+          conrefs to conkeyrefs</uicontrol> that will find all <term class="- topic/term ">content references</term> (that
+        reference content outside the current document) and convert them to <term class="- topic/term ">content key
+          references</term>. You can also use it to quickly convert all <term class="- topic/term ">content
+          references</term> in the current document or multiple documents at once.</p>
+      <p class="- topic/p " id="p_qnm_dgk_54b">To access the <uicontrol class="+ topic/ph ui-d/uicontrol ">Convert conrefs to conkeyrefs</uicontrol> operation, use one of
+        the following methods:</p>
+      <p class="- topic/p " id="p_rnm_dgk_54b">
+        <dl class="- topic/dl " id="dl_snm_dgk_54b">
+          <dlentry class="- topic/dlentry " id="single-documents">
+            <dt class="- topic/dt ">Single Document Method</dt>
+            <dd class="- topic/dd ">With the document opened in the editor, right-click anywhere in the main editing
+              pane (or right-click the topic reference in the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+                  Manager</uicontrol></xref>), go to the <uicontrol class="+ topic/ph ui-d/uicontrol ">Refactoring</uicontrol> submenu,
+              and choose <uicontrol class="+ topic/ph ui-d/uicontrol ">Convert conrefs to conkeyrefs</uicontrol>.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="multiple-documents">
+            <dt class="- topic/dt ">Multiple Documents At Once Method</dt>
+            <dd class="- topic/dd ">Select <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/XMLRefactoring16.png" id="image_mv4_ptt_kr" placement="inline"/>XML Refactoring</uicontrol> from the <uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor">Tools</uicontrol> menu (or from
+              the <uicontrol class="+ topic/ph ui-d/uicontrol ">Refactoring</uicontrol> submenu when you right-click a document in the
+                <xref class="- topic/xref " href="using-the-project-view.dita#using-the-project-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor">Project</uicontrol>
+                view</xref>or the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol> view</xref>). Then select
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Convert conrefs to conkeyrefs</uicontrol> from the
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol> section and click <uicontrol class="+ topic/ph ui-d/uicontrol ">Next</uicontrol>.</dd>
+          </dlentry>
+        </dl>
+      </p>
+      <p class="- topic/p " id="p_tnm_dgk_54b">Either method will proceed to the <uicontrol class="+ topic/ph ui-d/uicontrol ">XML Refactoring Wizard</uicontrol>. If you
+        used the <xref class="- topic/xref " format="dita" href="#edit-dita-content-reference/multiple-documents" type="dlentry"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Multiple Documents At Once Method</b></xref>, the wizard page allows you to choose a
+        scope for the operation and some filtering options:<ul class="- topic/ul " id="ul_unm_dgk_54b">
+          <li class="- topic/li " id="li_vnm_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Scope</uicontrol> - Select from a variety of options to define the scope
+            that will have resources affected by the operation. For example, you can choose to
+            affect all resources in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Project</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">All opened
+              files</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Entire DITA map hierarchy</uicontrol>, or just the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Current file</uicontrol>.</li>
+          <li class="- topic/li " id="li_wnm_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Filters</uicontrol> section<ul class="- topic/ul " id="ul_xnm_dgk_54b">
+              <li class="- topic/li " id="li_ynm_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Include files</uicontrol> - Specifies files to be excluded from the
+                operation. You can specify multiple files by separating them with commas and the
+                patterns can include wildcards (such as <b class="+ topic/ph hi-d/b ">*</b> or <b class="+ topic/ph hi-d/b ">?</b>).</li>
+              <li class="- topic/li " id="li_znm_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Restrict to known XML file types only</uicontrol> - Excludes non-XML
+                file types from the operation.</li>
+              <li class="- topic/li " id="li_a4m_dgk_54b" product="author developer editor"><uicontrol class="+ topic/ph ui-d/uicontrol ">Look inside archives</uicontrol> - If
+                this option is selected, the scope of the operation will include files inside
+                archives.</li>
+            </ul></li>
+        </ul></p>
+      <p class="- topic/p " id="p_b4m_dgk_54b">If you used the <xref class="- topic/xref " format="dita" href="#edit-dita-content-reference/single-documents" type="dlentry"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Single Document Method</b></xref>, the scope will be the current file so the scope
+        and filtering options are not displayed. </p>
+      <p class="- topic/p " id="p_c4m_dgk_54b">You can then use one of the following buttons to proceed with the operation: <dl class="- topic/dl " id="dl_d4m_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_e4m_dgk_54b">
+            <dt class="- topic/dt ">Preview</dt>
+            <dd class="- topic/dd ">You can use the <uicontrol class="+ topic/ph ui-d/uicontrol ">Preview</uicontrol> button to open a comparison panel
+              where you can review all the changes that will be made by the refactoring operation
+              before applying the changes.<note class="- topic/note " id="note_f4m_dgk_54b" type="warning">It is always recommended to use the
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Preview</uicontrol> button to make sure the operation is not going to
+                do something unexpected and after you click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Finish</uicontrol>
+                button, any <uicontrol class="+ topic/ph ui-d/uicontrol ">Undo</uicontrol> action will only revert changes on the
+                current document.</note></dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_g4m_dgk_54b">
+            <dt class="- topic/dt ">Finish</dt>
+            <dd class="- topic/dd ">When you use the <uicontrol class="+ topic/ph ui-d/uicontrol ">Finish</uicontrol> button, the operation will be
+              processed and all <term class="- topic/term ">content references</term> will be converted to <term class="- topic/term ">content
+                key references</term> (either all <term class="- topic/term ">content references</term> in the current
+              document or all <term class="- topic/term ">content references</term> in all of the documents specified in
+              the scope). The file name for each converted document is used as the value for its new
+              key. However, the operation does NOT automatically add the key to the <xref class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA Map</term></xref>, so you still need to
+              manually <xref class="- topic/xref " href="insert-define-keys.dita#insert-define-keys" type="topic"><?ditaot usertext?>define each key in
+                your <term class="- topic/term ">DITA map</term></xref>. </dd>
+          </dlentry>
+        </dl></p>
+    </section>
+    </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="working-with-content-references.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working with Content References</linktext></link><link class="- topic/link " format="dita" href="eppo-create-conkeyref.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating a DITA Content Key Reference</linktext></link><link class="- topic/link " format="dita" href="insert-dita-content-reference.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Reuse Content Dialog Box</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="eppo-create-conref.dita#eppo-create-conref" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Creating a DITA Content Reference</linktext></link>
+      <link class="- topic/link " href="eppo-create-conkeyref.dita#eppo-create-conkeyref" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Creating a DITA Content Key Reference</linktext></link>
+      <link class="- topic/link " href="insert-define-keys.dita#insert-define-keys" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Defining Keys in DITA Maps</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

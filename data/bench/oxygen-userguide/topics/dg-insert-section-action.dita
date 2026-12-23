@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Task//EN?><?doctype-system task.dtd?><task xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic task/task " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="dg-insert-section-action" specializations="@props/deliveryTarget">
+  <title class="- topic/title "><?oxy_comment_start author="Steven" timestamp="20200415T000110-0400" comment="This needs some work."?>Example:
+    Configuring the Insert Section Action for a Framework<?oxy_comment_end?></title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <taskbody class="- topic/body task/taskbody ">
+    <context class="- topic/section task/context ">
+      <p class="- topic/p " id="p_mp1_dgk_54b">This topic describes the procedure for defining the <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert Section</uicontrol> action for a custom <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref>. It is assumed that the icon files, <image class="- topic/image " href="../img/Section16.gif" id="image_i2x_p1z_tr" placement="inline"/> (<filepath class="+ topic/ph sw-d/filepath ">Section16.gif</filepath>) for the menu item and <image class="- topic/image " href="../img/Section20.png" id="image_mq4_r1z_tr" placement="inline"/> (<filepath class="+ topic/ph sw-d/filepath ">Section20.gif</filepath>) for the toolbar, are already available. Although you could use the same icon size for both the menu and toolbar, usually the icons from the toolbars are larger than the ones found in the menus. These files should be placed in your custom <term class="- topic/term ">framework</term> directory (<filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>\frameworks\[CUSTOM_FRAMEWORK_DIR]</filepath>).</p>
+      <p class="- topic/p " id="p_np1_dgk_54b">
+        <fig class="- topic/fig " id="fig_op1_dgk_54b">
+          <title class="- topic/title ">Action Dialog Box</title>
+          <image class="- topic/image " href="../img/the-action-dialog.png" placement="inline"/>
+        </fig>
+      </p>
+    </context>
+    <steps class="- topic/ol task/steps ">
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Set the <b class="+ topic/ph hi-d/b ">ID</b> field to <b class="+ topic/ph hi-d/b ">insert_section</b>. This is a unique action
+          identifier.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Set the <b class="+ topic/ph hi-d/b ">Name</b> field to <b class="+ topic/ph hi-d/b ">Insert Section</b>. This will be the action's name,
+          displayed as a tooltip when the action is placed in the toolbar, or as the menu item
+          name.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Set the <b class="+ topic/ph hi-d/b ">Menu access key</b> to <b class="+ topic/ph hi-d/b ">i</b>. On Windows, the menu items can be accessed
+          using <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Alt+letter</shortcut></uicontrol> keys combination, when the
+          menu is visible. The <i class="+ topic/ph hi-d/i ">letter</i> is visually represented by underlining the first letter
+          from the menu item name having the same value.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Add a <b class="+ topic/ph hi-d/b ">Description</b>. </cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Set the <uicontrol class="+ topic/ph ui-d/uicontrol ">Large icon (20x20)</uicontrol> field to <codeph class="+ topic/ph pr-d/codeph ">${framework}/Section20.gif</codeph>. A good practice is to store the image files inside the <term class="- topic/term ">framework</term> directory and use <xref class="- topic/xref " href="editor-variables.dita#editor-variables" type="topic"><?ditaot usertext?>editor variable</xref> <b class="+ topic/ph hi-d/b ">${framework}</b> to make the image relative to the <term class="- topic/term ">framework</term> location.</cmd>
+        <info class="- topic/itemgroup task/info ">If the images are bundled in a <xref class="- topic/xref " href="../glossary/jar.dita" keyref="glossentry_jar" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse waCustom fusion fusion-cloud chemistry json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">JAR</term></xref> archive together with some Java operations implementation, for instance, it might be convenient for you to reference the images not by the file name, but by their relative path location in the class-path.<p class="- topic/p " id="p_pp1_dgk_54b">If the image file <filepath class="+ topic/ph sw-d/filepath ">Section20.gif</filepath> is located in the <b class="+ topic/ph hi-d/b ">images</b> directory inside the <term class="- topic/term ">JAR</term> archive, you can reference it by using <b class="+ topic/ph hi-d/b ">/images/Section20.gif</b>. The <term class="- topic/term ">JAR</term> file must be added into the <uicontrol class="+ topic/ph ui-d/uicontrol ">Classpath</uicontrol> list.</p></info>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Set the <uicontrol class="+ topic/ph ui-d/uicontrol ">Small icon (16x16)</uicontrol> field to <codeph class="+ topic/ph pr-d/codeph ">${framework}/Section16.gif</codeph>.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Click the text field next to <b class="+ topic/ph hi-d/b ">Shortcut key</b> and set it to <b class="+ topic/ph hi-d/b ">Ctrl+Shift+S
+            (Meta+Shift+S on macOS)</b>. This will be the key combination to trigger the action
+          using the keyboard only.</cmd>
+        <info class="- topic/itemgroup task/info ">The shortcut is enabled only by <xref class="- topic/xref " href="dg-configuring-author-menu.dita#dg-configuring-author-menu" type="task"><?ditaot usertext?>adding the action to
+            the main menu of <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode</xref>, which contains all the
+          actions that the author will have in a menu for the current document type.</info>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">At this time the action has no functionality added to it. Next you must define how this
+          action operates. An action can have multiple operation modes. The first action mode
+          enabled by the evaluation of its associated XPath expression will be executed when the
+          action is triggered by the user. The XPath expression needs to be version 2.0 and its
+          scope must be only element and attribute nodes of the edited document. Otherwise, the
+          expression will not return a match and will not trigger the action. If the expression is
+          left empty, the action will be enabled anywhere in the scope of the root element. For this
+          example, suppose you want the action to add a section only if the current element is
+          either a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">book</xmlelement>, <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">article</xmlelement>, or another
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">section</xmlelement>.</cmd>
+        <substeps class="- topic/ol task/substeps " id="substeps_fafb419f-187b-4bbf-8986-48ee0120f0b0">
+          <substep class="- topic/li task/substep ">
+            <cmd class="- topic/ph task/cmd ">Set the XPath expression field to:</cmd>
+            <info class="- topic/itemgroup task/info ">
+              <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qp1_dgk_54b" outputclass="language-ini" xml:space="preserve">local-name()='section' or local-name()='book' or 
+ local-name()='article'</codeblock>
+            </info>
+          </substep>
+          <substep class="- topic/li task/substep ">
+            <cmd class="- topic/ph task/cmd ">Set the <b class="+ topic/ph hi-d/b ">invoke operation</b> field to <i class="+ topic/ph hi-d/i ">InsertFragmentOperation</i> built-in
+              operation, designed to insert an XML fragment at the cursor position. This belongs to a
+              set of built-in operations, a complete list of which can be found in the <xref class="- topic/xref " format="dita" href="dg-default-author-operations.dita#dg-default-author-operations" type="topic"><?ditaot usertext?>Author Default Operations</xref> section. This set can be expanded with your own
+              Java operation implementations. </cmd>
+          </substep>
+          <substep class="- topic/li task/substep ">
+            <cmd class="- topic/ph task/cmd ">Configure the arguments section as follows:</cmd>
+            <info class="- topic/itemgroup task/info ">
+              <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rp1_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;section xmlns=
+"http://www.oxygenxml.com/sample/documentation"&gt;
+     &lt;title/&gt;
+&lt;/section&gt;</codeblock>
+              <p class="- topic/p " id="p_sp1_dgk_54b"><codeph class="+ topic/ph pr-d/codeph ">insertLocation</codeph> - leave it empty. This means the location will be
+                at the cursor position.</p>
+              <p class="- topic/p " id="p_tp1_dgk_54b"><codeph class="+ topic/ph pr-d/codeph ">insertPosition</codeph> - select "<b class="+ topic/ph hi-d/b ">Inside</b>".</p>
+            </info>
+          </substep>
+        </substeps>
+      </step>
+    </steps>
+  </taskbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-create-custom-actions.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating and Customizing Author Mode Actions for a Framework</linktext></link><link class="- topic/link " format="dita" href="dg-default-author-operations.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Built-in Author Mode Operations</linktext></link><link class="- topic/link " format="dita" href="dg-insert-table-action.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Example: Configuring the Insert Table Action for a Framework</linktext></link></linkpool></related-links></task>

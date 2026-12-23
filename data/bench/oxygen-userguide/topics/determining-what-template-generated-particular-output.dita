@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Task//EN?><?doctype-system task.dtd?><task xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic task/task " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="determining-what-template-generated-particular-output" specializations="@props/deliveryTarget">
+  <title class="- topic/title " id="determine-template-for-output-title">Identify the XSLT / XQuery Expression that
+    Generated Particular Output</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Debugging XSLT<indexterm class="- topic/indexterm ">Identify expressions</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XSLT Debugger perspective<indexterm class="- topic/indexterm ">Identify expressions</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Debugging XQuery<indexterm class="- topic/indexterm ">Identify expressions</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XQuery Debugger perspective<indexterm class="- topic/indexterm ">Identify
+          expressions</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <taskbody class="- topic/body task/taskbody ">
+    <context class="- topic/section task/context ">
+      <p class="- topic/p " id="p_f4z_cgk_54b">To quickly spot the XSLT templates or XQuery expressions with problems, it is important to
+        know what XSLT template in the XSLT stylesheet (or XQuery expression in the XQuery document)
+        and what element in the source XML document generated a specified area in the output.</p>
+      <p class="- topic/p " id="p_g4z_cgk_54b">Some of the debugging capabilities (for example, <b class="+ topic/ph hi-d/b ">Step in</b>) can be used for this
+        purpose. Using <b class="+ topic/ph hi-d/b ">Step in</b>, you can see how output is generated and link it with the
+        XSLT/XQuery element being executed in the current source context. However, this can become
+        difficult on complex XSLT stylesheets or XQuery documents that generate a large output.</p>
+      <p class="- topic/p " id="p_h4z_cgk_54b">You can click particular text in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Output</uicontrol> view <ph class="- topic/ph " product="developer editor">or <uicontrol class="+ topic/ph ui-d/uicontrol ">XHTML</uicontrol> output view </ph>and the editor
+        will select the XML source context and the XSLT template/XQuery element that generated that
+        text. Also, inspecting the whole stack of XSLT templates/XQuery elements that determined the
+        state of the XSLT/XQuery processor at the moment of generating the specified output area
+        speeds up the debugging process.</p>
+      <p class="- topic/p " id="p_i4z_cgk_54b">This is an example of a typical procedure for identifying an expression that generated
+        particular output:</p>
+    </context>
+    <steps class="- topic/ol task/steps " id="procedure-determine-template-for-output">
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Switch to the <uicontrol class="+ topic/ph ui-d/uicontrol ">XSLT Debugger</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">XQuery
+            Debugger</uicontrol>
+          <xref class="- topic/xref " href="../glossary/perspective.dita" keyref="glossentry_perspective" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse" type="glossentry"><?ditaot usertext?><term class="- topic/term ">perspective</term></xref> with one of the
+          following actions:</cmd>
+        <choices class="- topic/ul task/choices ">
+          <choice class="- topic/li task/choice ">Select <ph class="- topic/ph " product="editor developer"><menucascade class="+ topic/ph ui-d/menucascade ">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Window</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Open perspective</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">XSLT Debugger/XQuery Debugger</uicontrol>
+              </menucascade> or the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Debugger18.png" placement="inline"/>XSLT
+                Debugger</uicontrol>/<uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DebuggerXQuery18.png" placement="inline"/>XQuery
+                Debugger</uicontrol> button in the top-right corner of the
+              interface</ph>.</choice>
+          <choice class="- topic/li task/choice ">Select <ph class="- topic/ph " product="editor developer"><menucascade class="+ topic/ph ui-d/menucascade ">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Document</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">XML Document</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Debug scenario</uicontrol>
+              </menucascade> or use the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/DebugScenario16.png" placement="inline"/>Debug
+                scenario</uicontrol> action on the toolbar.</ph>. This action initializes the
+            Debugger <xref class="- topic/xref " href="../glossary/perspective.dita" keyref="glossentry_perspective" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse" type="glossentry"><?ditaot usertext?><term class="- topic/term ">perspective</term></xref> with the
+            parameters of the transformation scenario. Any modification applied to the scenario
+            parameters (the transformer engine, XSLT parameters, transformer extensions, etc.) will
+            be saved back in the scenario when exiting from the Debugger
+            <term class="- topic/term ">perspective</term>.</choice>
+        </choices>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Select the source XML document in the <xref class="- topic/xref " href="debug-control-toolbar.dita#debug-control-toolbar/debug-xml-selector" type="dlentry"><?ditaot usertext?>XML source
+            selector of the Control toolbar</xref>. In the case of XQuery debugging, if your XQuery
+          document has no implicit source, set the source selector value to
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">NONE</uicontrol>.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Select the XSLT/XQuery document in the <xref class="- topic/xref " href="debug-control-toolbar.dita#debug-control-toolbar/debug-xsl-selector" type="dlentry"><?ditaot usertext?>XSL/XQuery
+            selector of the Control toolbar</xref>.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Select the appropriate engine in the <xref class="- topic/xref " href="debug-control-toolbar.dita#debug-control-toolbar/debug-engine-selector" type="dlentry"><?ditaot usertext?>XSLT/XQuery engine selector of the Control toolbar</xref>.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Set XSLT/XQuery parameters using the <xref class="- topic/xref " href="debug-control-toolbar.dita#debug-control-toolbar/debug-parameters" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Configure parameters</uicontrol> button on the Control
+          toolbar</xref>.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Apply the XSLT stylesheet or XQuery transformation using the <xref class="- topic/xref " href="debug-control-toolbar.dita#debug-control-toolbar/debug-run-to-end" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/RunToEnd16.gif" id="image_ljy_qsf_wr" placement="inline"/>Run to
+              end</uicontrol> button that is available on the Control toolbar</xref>.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Inspect the mapping by clicking a section of the output <ph class="- topic/ph " product="editor developer">in either the <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> tab or <uicontrol class="+ topic/ph ui-d/uicontrol ">XHTML</uicontrol> tab of
+            the <xref class="- topic/xref " href="xslt-debugger-perspective.dita#xslt-debugger-perspective/debug-output-view" type="uicontrol"><?ditaot usertext?>Output view</xref></ph>.</cmd>
+        <info class="- topic/itemgroup task/info ">
+          <p class="- topic/p " id="p_j4z_cgk_54b">
+            <fig class="- topic/fig " id="xhtml-mapping" product="editor developer">
+              <title class="- topic/title ">XHTML Output to Source Mapping</title>
+              <image class="- topic/image " href="../img/sa_debugger_xhtml_mapping.png" placement="inline"/>
+            </fig>
+          </p>
+          <p class="- topic/p " id="p_k4z_cgk_54b">
+            <fig class="- topic/fig " id="text-mapping-oxygen" product="editor developer">
+              <title class="- topic/title ">Text Output to Source Mapping</title>
+              <image class="- topic/image " href="../img/sa_debugger_text_mapping.png" placement="inline"/>
+            </fig>
+          </p>
+          <p class="- topic/p " id="p_l4z_cgk_54b">
+            
+          </p>
+        </info>
+        <stepresult class="- topic/itemgroup task/stepresult ">This action will highlight the XSLT / XQuery element and the XML source context.
+          This XSLT template/XQuery element that is highlighted in the XSLT/XQuery editor represents
+          only the top of the stack of XSLT templates/XQuery elements that determined the state of
+          the XSLT/XQuery processor at the moment of generating the clicked output section. In the
+          case of complex transformations, inspecting the whole stack of XSLT templates/XQuery
+          elements speeds up the debugging process. This stack is available in the <xref class="- topic/xref " format="dita" href="debug-output-mapping-stack-view.dita#debug-output-mapping-stack-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Output Mapping Stack</uicontrol> view</xref>.</stepresult>
+      </step>
+    </steps>
+  </taskbody>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="debugging.dita" mapclass="- map/topicref bookmap/chapter " product="editor editorEclipse developer developerEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Debugging XSLT Stylesheets and XQuery Documents</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">The debugging interface that detects problems with XSLT and XQuery
+        transformations</desc></link><link class="- topic/link " format="dita" href="steps-in-typical-debug-process.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Steps in a Typical Debugging Process</linktext></link><link class="- topic/link " format="dita" href="using-breakpoints.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Using Breakpoints</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="debug-output-mapping-stack-view.dita#debug-output-mapping-stack-view" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Output Mapping Stack View</linktext></link>
+      <link class="- topic/link " href="debug-trace-view.dita#debug-trace-view" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Trace View</linktext></link>
+      <link class="- topic/link " href="debug-templates-view.dita#debug-templates-view" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Templates View</linktext></link>
+    </linklist>
+  </related-links>
+</task>

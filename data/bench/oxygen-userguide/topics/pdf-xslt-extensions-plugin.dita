@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><dita xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" ditaarch:DITAArchVersion="2.0"><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="pdf-xslt-extensions-plugin" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Use XSLT Extension Points for PDF Output from a DITA-OT Plugin</title>
+  <shortdesc class="- topic/shortdesc ">The examples in this section demonstrate how to use XSLT extension points from a <xref class="- topic/xref " format="html" href="http://www.dita-ot.org/dev/topics/custom-plugins.html" keyref="dot-custom-plugins" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css ope" scope="external"><?ditaot usertext?>DITA-OT plugin</xref>.</shortdesc><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p ">Instead of directly adding plugins inside the embedded DITA-OT, it is highly recommended to
+      use an external <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/publishing_engine/download.html" scope="external"><?ditaot usertext?>Oxygen Publishing Engine</xref> so that you will not lose any
+      of your customizations anytime you upgrade the product in the future.</p>
+    <p class="- topic/p ">You just need to follow these steps before starting your custom DITA-OT plugins:<ol class="- topic/ol " id="ol_y4r_jhy_lrb">
+        <li class="- topic/li ">Download the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/publishing_engine/download.html" scope="external"><?ditaot usertext?>Oxygen Publishing Engine</xref> and unzip it inside a
+          folder where you have full write access.</li>
+        <li class="- topic/li ">Create your custom plugin(s) inside the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>\plugins\</filepath> folder.</li>
+        <li class="- topic/li ">Go to <menucascade class="+ topic/ph ui-d/menucascade ">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol>
+          </menucascade>, set the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Open Toolkit</uicontrol> option to
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Custom</uicontrol>, and specify the path to the unzipped folder.<note class="- topic/note " id="note_xfm_f3y_lrb" type="warning">The path must end with:
+              <codeph class="+ topic/ph pr-d/codeph ">oxygen-publishing-engine</codeph>.</note></li>
+      </ol></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="pdf-xslt-extensions.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XSLT Extensions for PDF Transformations</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Information about using XSLT extensions to customize PDF output</desc></link><link class="- topic/link " format="dita" href="pdf-xslt-extensions-pub-template.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Use XSLT Extension Points for PDF Output from a Publishing Template</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This section contains some common examples of customizations using both XSLT and CSS     stylesheets. These stylesheets must be used as CSS resources and XSLT extension points inside an       <term class="- topic/term ">Oxygen Publishing Template</term>.</desc></link><linkpool class="- topic/linkpool "><link class="- topic/link " format="dita" href="pdf-xslt-extensions-plugin.dita#pdf-xslt-extensions-plugin_use-case_1_styling_codeblocks_with_a_zebra_effect" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Style Codeblocks with a Zebra Effect</linktext></link><link class="- topic/link " format="dita" href="pdf-xslt-extensions-plugin.dita#pdf-xslt-extensions-plugin_use-case_2_removing_the_related_links_section" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Remove the Related Links Section</linktext></link><link class="- topic/link " format="dita" href="pdf-xslt-extensions-plugin.dita#pdf-xslt-extensions-plugin_use-case_3_use_custom_parameters_in_xslt" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Use Custom Parameters in XSLT Stylesheets</linktext></link></linkpool></linkpool></related-links><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="pdf-xslt-extensions-plugin_use-case_1_styling_codeblocks_with_a_zebra_effect" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Style Codeblocks with a Zebra Effect</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_o2q_cgk_54b">Suppose you want your <i class="+ topic/ph hi-d/i ">codeblocks</i> to have a particular background color for one line,
+      and another color for the next line. One advantage of this coloring technique is that you can
+      clearly see when text from the <i class="+ topic/ph hi-d/i ">codeblock</i> is wrapped.</p>
+    <p class="- topic/p " id="p_p2q_cgk_54b">This effect can be done by altering the HTML5 output, creating a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">div</xmlelement>
+      for each line from the code block, then styling them.</p>
+    <p class="- topic/p " id="p_q2q_cgk_54b">To add this functionality using a DITA-OT plugin, follow these steps:</p>
+    <ol class="- topic/ol " id="ol_p3y_cxz_njb">
+      <li class="- topic/li " id="li_r2q_cgk_54b">In the <filepath class="+ topic/ph sw-d/filepath ">
+          <term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>\plugins\</filepath> folder, create a folder for
+        this plugin (for example, <filepath class="+ topic/ph sw-d/filepath ">com.oxygenxml.pdf.custom.codeblocks</filepath>).</li>
+      <li class="- topic/li " id="li_s2q_cgk_54b">Create a <b class="+ topic/ph hi-d/b ">plugin.xml</b> file (in the folder you created in step 1) that specifies the
+        extension point and your customization stylesheet. For
+        example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_t2q_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;plugin id="com.oxygenxml.pdf.custom.codeblocks"&gt;
+  &lt;feature extension="com.oxygenxml.pdf.css.xsl.merged2html5"
+              file="custom_codeblocks.xsl"/&gt;    
+&lt;/plugin&gt;</codeblock></li>
+      <li class="- topic/li " id="li_u2q_cgk_54b">Create your customization stylesheet (for example,
+          <b class="+ topic/ph hi-d/b ">custom_codeblocks.xsl</b>) with the following
+        content:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_v2q_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    exclude-result-prefixes="xs"
+    version="3.0"&gt;
+   
+    &lt;xsl:template match="*[contains(@class, ' pr-d/codeblock ')]"&gt;
+       &lt;div class='zebra'&gt;       
+          &lt;xsl:analyze-string regex="\n" select="."&gt;
+            &lt;xsl:matching-substring/&gt;
+            &lt;xsl:non-matching-substring&gt;
+               &lt;div&gt;&lt;xsl:value-of select="."/&gt;&lt;/div&gt;
+            &lt;/xsl:non-matching-substring&gt;
+          &lt;/xsl:analyze-string&gt;
+       &lt;/div&gt;
+    &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;</codeblock></li>
+      <li class="- topic/li " id="li_w2q_cgk_54b">Use the <xref class="- topic/xref " href="ditamap-run-dita-ot-integrator-2.dita" keyref="ditamap-run-dita-ot-integrator" product="author developer editor authorEclipse developerEclipse editorEclipse" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Integrate/Install DITA-OT Plugins</uicontrol> transformation
+          scenario</xref> found in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA
+          Map</uicontrol> section in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Configure Transformation Scenario(s)</uicontrol>
+        dialog box.</li>
+      <li class="- topic/li " id="li_x2q_cgk_54b">Create a custom CSS file with rules that style the <i class="+ topic/ph hi-d/i ">codeblock</i> structure. For
+        example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_y2q_cgk_54b" outputclass="language-css" xml:space="preserve">div.zebra {
+  font-family:courier, fixed, monospace;        
+  white-space:pre-wrap;
+}
+
+div.zebra &gt; *:nth-of-type(odd){        
+  background-color: silver;
+}     </codeblock></li>
+      <li class="- topic/li " id="li_z2q_cgk_54b">Edit a <b class="+ topic/ph hi-d/b "><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph></b> transformation
+        scenario and reference your custom CSS file (using the <codeph class="+ topic/ph pr-d/codeph ">args.css</codeph>
+        parameter).</li>
+      <li class="- topic/li " id="li_afq_cgk_54b">Run the transformation scenario.</li>
+    </ol>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="pdf-xslt-extensions-plugin.dita#pdf-xslt-extensions-plugin" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Use XSLT Extension Points for PDF Output from a DITA-OT Plugin</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">The examples in this section demonstrate how to use XSLT extension points from a <xref class="- topic/xref " format="html" href="http://www.dita-ot.org/dev/topics/custom-plugins.html" keyref="dot-custom-plugins" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css ope" scope="external"><?ditaot usertext?>DITA-OT plugin</xref>.</desc></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="pdf-xslt-extensions-plugin_use-case_2_removing_the_related_links_section" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Remove the Related Links Section</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_ffq_cgk_54b">Suppose you want the <i class="+ topic/ph hi-d/i ">related links</i> sections to be removed from the PDF output.</p>
+    <p class="- topic/p " id="p_gfq_cgk_54b">To add this functionality using a DITA-OT plugin, follow these steps:<ol class="- topic/ol " id="ol_r3y_cxz_njb">
+        <li class="- topic/li " id="li_hfq_cgk_54b">In the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>\plugins\</filepath> folder,
+          create a folder for this plugin (for example,
+            <filepath class="+ topic/ph sw-d/filepath ">com.oxygenxml.pdf.custom.codeblocks</filepath>).</li>
+        <li class="- topic/li " id="li_ifq_cgk_54b">Create a <b class="+ topic/ph hi-d/b ">plugin.xml</b> file (in the folder you created in step
+          1) that specifies the extension point and your customization stylesheet. For
+          example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jfq_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;plugin id="com.oxygenxml.pdf.custom.related.links"&gt;
+  &lt;feature extension="com.oxygenxml.pdf.css.xsl.merged2merged"
+  file="custom_related_links.xsl"/&gt;    
+&lt;/plugin&gt;</codeblock></li>
+        <li class="- topic/li " id="li_kfq_cgk_54b">Create your customization stylesheet (for example,
+            <b class="+ topic/ph hi-d/b ">custom_related_links.xsl</b>) with the following
+          content:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_lfq_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    exclude-result-prefixes="xs"
+    version="3.0"&gt;
+
+    &lt;xsl:template match="*[contains(@class, ' topic/related-links ')]"&gt;
+        &lt;!-- Remove. --&gt;
+    &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;</codeblock></li>
+        <li class="- topic/li " id="li_mfq_cgk_54b">Use the <xref class="- topic/xref " href="ditamap-run-dita-ot-integrator-2.dita" keyref="ditamap-run-dita-ot-integrator" product="author developer editor authorEclipse developerEclipse editorEclipse" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Integrate/Install DITA-OT Plugins</uicontrol> transformation
+            scenario</xref> found in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA
+            Map</uicontrol> section in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Configure Transformation
+            Scenario(s)</uicontrol> dialog box.</li>
+        <li class="- topic/li " id="li_nfq_cgk_54b"> Run the <b class="+ topic/ph hi-d/b "><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph></b> transformation scenario.</li>
+      </ol>
+    </p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="pdf-xslt-extensions-plugin.dita#pdf-xslt-extensions-plugin" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Use XSLT Extension Points for PDF Output from a DITA-OT Plugin</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">The examples in this section demonstrate how to use XSLT extension points from a <xref class="- topic/xref " format="html" href="http://www.dita-ot.org/dev/topics/custom-plugins.html" keyref="dot-custom-plugins" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css ope" scope="external"><?ditaot usertext?>DITA-OT plugin</xref>.</desc></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="pdf-xslt-extensions-plugin_use-case_3_use_custom_parameters_in_xslt" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Use Custom Parameters in XSLT Stylesheets</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p ">Suppose you want to add an attribute with a custom value inside a
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">div</xmlelement> element.</p>
+    <p class="- topic/p ">To add this functionality using a DITA-OT plugin, follow these steps:<ol class="- topic/ol ">
+        <li class="- topic/li " id="li_hfq_cgk_54b">In the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>\plugins\</filepath> folder, create a folder for this plugin (for example,
+            <filepath class="+ topic/ph sw-d/filepath ">com.oxygenxml.pdf.css.param</filepath>).</li>
+        <li class="- topic/li " id="li_ifq_cgk_54b">Create a <b class="+ topic/ph hi-d/b ">plugin.xml</b> file (in the folder you created in step
+          1) that specifies the extension points, your parameter file, and your customization
+          stylesheet. For
+            example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jfq_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;plugin id="com.oxygenxml.pdf.css.param"&gt;
+  &lt;feature extension="com.oxygenxml.pdf.css.xsl.merged2html5.parameters" file="params.xml"/&gt;
+  &lt;feature extension="com.oxygenxml.pdf.css.xsl.merged2html5" file="custom.xsl"/&gt;
+&lt;/plugin&gt;</codeblock><note class="- topic/note " id="note_tgw_xqx_lrb">The
+              <codeph class="+ topic/ph pr-d/codeph ">com.oxygenxml.pdf.css.xsl.merged2html5</codeph> extension point can also be
+            called from a Publishing Template.</note></li>
+        <li class="- topic/li ">Create a <b class="+ topic/ph hi-d/b ">params.xml</b> file that specifies the name of the custom attribute with the
+          following
+          content:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_dzx_5px_lrb" outputclass="language-xml" xml:space="preserve">&lt;dummy xmlns:if="ant:if"&gt;
+  &lt;param name="custom-param" expression="${custom.param}" if:set="custom.param"/&gt;
+&lt;/dummy&gt;</codeblock></li>
+        <li class="- topic/li " id="li_kfq_cgk_54b">Create your customization stylesheet (for example,
+          <b class="+ topic/ph hi-d/b ">custom.xsl</b>) with the following
+          content:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_lfq_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  exclude-result-prefixes="xs"
+  version="3.0"&gt;
+  &lt;xsl:param name="custom-param"/&gt;
+
+  &lt;xsl:template match="*[contains(@class, ' topic/div ')]"&gt;
+    &lt;div&gt;
+      &lt;xsl:call-template name="commonattributes"/&gt;
+      &lt;xsl:call-template name="setid"/&gt;
+      &lt;xsl:if test="$custom-param"&gt;
+        &lt;xsl:attribute name="custom" select="$custom-param"/&gt;
+      &lt;/xsl:if&gt;
+      &lt;xsl:apply-templates/&gt;
+    &lt;/div&gt;
+  &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;</codeblock></li>
+        <li class="- topic/li " id="li_mfq_cgk_54b">Use the <xref class="- topic/xref " href="ditamap-run-dita-ot-integrator-2.dita" keyref="ditamap-run-dita-ot-integrator" product="author developer editor authorEclipse developerEclipse editorEclipse" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Integrate/Install DITA-OT Plugins</uicontrol> transformation
+            scenario</xref> found in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA
+            Map</uicontrol> section in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Configure Transformation
+            Scenario(s)</uicontrol> dialog box.</li>
+        <li class="- topic/li " id="li_nfq_cgk_54b">Duplicate the <b class="+ topic/ph hi-d/b "><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph></b>
+          transformation scenario, then in the <b class="+ topic/ph hi-d/b ">Parameters</b> tab click
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> to create a new parameter (e.g. named
+            <term class="- topic/term ">custom.param</term> with the value of <uicontrol class="+ topic/ph ui-d/uicontrol ">customValue</uicontrol>).</li>
+        <li class="- topic/li " id="li_afq_cgk_54b">Run the transformation scenario.</li>
+      </ol></p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="pdf-xslt-extensions-plugin.dita#pdf-xslt-extensions-plugin" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Use XSLT Extension Points for PDF Output from a DITA-OT Plugin</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">The examples in this section demonstrate how to use XSLT extension points from a <xref class="- topic/xref " format="html" href="http://www.dita-ot.org/dev/topics/custom-plugins.html" keyref="dot-custom-plugins" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css ope" scope="external"><?ditaot usertext?>DITA-OT plugin</xref>.</desc></link></linkpool>
+    <link class="- topic/link " format="html" href="https://www.dita-ot.org/dev/topics/plugin-xsltparams" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">Adding parameters to existing XSLT steps</linktext></link>
+  </related-links>
+</topic></topic></dita>

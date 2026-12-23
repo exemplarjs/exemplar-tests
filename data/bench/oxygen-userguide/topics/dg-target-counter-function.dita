@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-target-counter-function" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">CSS Level 3 target-counter() and target-counters() Functions</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">CSS target-counter() function</indexterm>
+        <indexterm class="- topic/indexterm ">CSS target-counters() function</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_ugc_dgk_54b">The CSS Level 3 functions <term class="- topic/term ">target-counter</term> and
+        <term class="- topic/term ">target-counters</term> can be used as values for the <codeph class="+ topic/ph pr-d/codeph ">content</codeph> property
+      to retrieve counter values and display information obtained from a target at the end of a
+      link.</p>
+    <section class="- topic/section " id="section_w3m_5zh_thb">
+      <title class="- topic/title ">The <term class="- topic/term ">target-counter</term> Function</title>
+      <p class="- topic/p " id="p_vgc_dgk_54b">This function retrieves the value of the innermost counter with a given name.</p>
+      <p class="- topic/p " id="p_wgc_dgk_54b">
+        <syntaxdiagram class="+ topic/fig pr-d/syntaxdiagram " id="syntaxdiagram_nq4_vzh_thb">
+          <groupseq class="+ topic/figgroup pr-d/groupseq ">
+            <kwd class="+ topic/keyword pr-d/kwd ">target-counter</kwd>
+            <sep class="+ topic/ph pr-d/sep ">(</sep>
+            <kwd class="+ topic/keyword pr-d/kwd ">&lt;fragment&gt;</kwd>
+            <sep class="+ topic/ph pr-d/sep ">,</sep>
+            <kwd class="+ topic/keyword pr-d/kwd ">&lt;counter-name&gt;</kwd>
+            <sep class="+ topic/ph pr-d/sep ">[ ,</sep>
+            <kwd class="+ topic/keyword pr-d/kwd ">&lt;counter-style&gt;</kwd>
+            <sep class="+ topic/ph pr-d/sep ">] ? )</sep>
+          </groupseq>
+        </syntaxdiagram>
+      </p>
+      <p class="- topic/p " id="p_xgc_dgk_54b">
+        <dl class="- topic/dl " id="dl_ygc_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_zgc_dgk_54b">
+            <dt class="- topic/dt ">fragment</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_ahc_dgk_54b">The URI fragment pointing to the ID of the target element.</p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_bhc_dgk_54b">
+            <dt class="- topic/dt ">counter-name</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_chc_dgk_54b">The name of the counter. This argument is required.</p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_dhc_dgk_54b">
+            <dt class="- topic/dt ">counter-style</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_ehc_dgk_54b">This optional argument can be used to format the result.</p>
+            </dd>
+          </dlentry>
+        </dl>
+      </p>
+      <p class="- topic/p " id="p_fhc_dgk_54b"><b class="+ topic/ph hi-d/b ">Example:</b></p>
+      <p class="- topic/p " id="p_ghc_dgk_54b">HTML:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_hhc_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;nav&gt;
+  &lt;ol&gt;
+    &lt;li class="frontmatter"&gt;&lt;a href="#pref_01"&gt;Preface&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="frontmatter"&gt;&lt;a href="#intr_01"&gt;Introduction&lt;/a&gt;&lt;/li&gt;
+    &lt;li class="bodymatter"&gt;&lt;a href="#chap_01"&gt;Chapter One&lt;/a&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</codeblock></p>
+      <p class="- topic/p " id="p_ihc_dgk_54b">CSS:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jhc_dgk_54b" outputclass="language-css" xml:space="preserve">.frontmatter a::after { content: leader('.') target-counter(attr(href), page, lower-roman) }
+.bodymatter a::after { content: leader('.') target-counter(attr(href), page, decimal) }</codeblock></p>
+      <p class="- topic/p " id="p_khc_dgk_54b">Result:</p>
+      <p class="- topic/p " id="p_lhc_dgk_54b"><image class="- topic/image " href="../img/target-counter-example.png" id="image_djc_k13_thb" placement="inline"/></p>
+    </section>
+    <section class="- topic/section " id="section_vvb_wzh_thb">
+      <title class="- topic/title ">The <term class="- topic/term ">target-counters</term> Function</title>
+      <p class="- topic/p " id="p_mhc_dgk_54b">This function fetches the value of all counters of a given name from the end of a link and
+        formats them by inserting a given string between the value of each nested counter.</p>
+      <p class="- topic/p " id="p_nhc_dgk_54b">
+        <syntaxdiagram class="+ topic/fig pr-d/syntaxdiagram " id="syntaxdiagram_ofy_gzh_thb">
+          <groupseq class="+ topic/figgroup pr-d/groupseq ">
+            <kwd class="+ topic/keyword pr-d/kwd ">target-counter</kwd>
+            <sep class="+ topic/ph pr-d/sep ">(</sep>
+            <kwd class="+ topic/keyword pr-d/kwd ">&lt;fragment&gt;</kwd>
+            <sep class="+ topic/ph pr-d/sep ">,</sep>
+            <kwd class="+ topic/keyword pr-d/kwd ">&lt;counter-name&gt;</kwd>
+            <sep class="+ topic/ph pr-d/sep ">,</sep>
+            <kwd class="+ topic/keyword pr-d/kwd ">&lt;delimiter&gt;</kwd>
+            <sep class="+ topic/ph pr-d/sep ">[ ,</sep>
+            <kwd class="+ topic/keyword pr-d/kwd ">&lt;counter-style&gt;</kwd>
+            <sep class="+ topic/ph pr-d/sep ">] ? )</sep>
+          </groupseq>
+        </syntaxdiagram>
+      </p>
+      <p class="- topic/p " id="p_ohc_dgk_54b">
+        <dl class="- topic/dl " id="dl_phc_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_qhc_dgk_54b">
+            <dt class="- topic/dt ">fragment</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_rhc_dgk_54b">The URI fragment pointing to the ID of the target element.</p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_shc_dgk_54b">
+            <dt class="- topic/dt ">counter-name</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_thc_dgk_54b">The name of the counter. This argument is required.</p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_uhc_dgk_54b">
+            <dt class="- topic/dt ">delimiter</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_vhc_dgk_54b">The string to be inserted between the value of each nested counter. This argument
+                is required.</p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_whc_dgk_54b">
+            <dt class="- topic/dt ">counter-style</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_xhc_dgk_54b">This optional argument can be used to format the result.</p>
+            </dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-properties-support.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Supported CSS Properties</linktext></link><link class="- topic/link " format="dita" href="dg-attr-function.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>attr() Function: Properties Values Collected from the Edited Document</linktext></link><link class="- topic/link " format="dita" href="dg_calc_function.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>calc() Function</linktext></link></linkpool>
+      <link class="- topic/link " format="html" href="https://www.w3.org/TR/css-gcpm-3/#target-counter" scope="external"/>
+      <link class="- topic/link " format="html" href="https://www.w3.org/TR/css-gcpm-3/#target-counters" scope="external"/>
+  </related-links>
+</topic>

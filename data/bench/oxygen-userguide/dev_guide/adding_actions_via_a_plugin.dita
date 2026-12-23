@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD LIGHTWEIGHT DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="2.0" domains="" id="adding_actions_via_a_plugin" specializations="">
+    <title class="- topic/title ">Adding Toolbar and Menu Actions</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+    <body class="- topic/body ">
+        <p class="- topic/p " id="p_h4f_dgk_54b">A <xref class="- topic/xref " href="../topics/workspace-access-plugin.dita" type="concept"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">Workspace Access</i> plugin
+        extension<?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> allows you to     contribute actions to the main menu and toolbars, create custom views, interact with the     application workspace, make modifications to opened documents, and add listeners for various     events.</desc></xref> can contribute custom actions to the contextual menu, main menus, or to the
+      general toolbars. </p>
+        <ul class="- topic/ul " id="ul_yrl_ytz_pgb">
+            <li class="- topic/li " id="li_i4f_dgk_54b">
+                <p class="- topic/p " id="p_j4f_dgk_54b"><b class="+ topic/ph hi-d/b ">Contributing a new toolbar action:</b></p>
+                <p class="- topic/p " id="p_k4f_dgk_54b">This <xref class="- topic/xref " format="html" href="https://github.com/oxygenxml/sample-plugin-workspace-access" scope="external"><?ditaot usertext?>sample Workspace Access plugin</xref> contributes a new
+          toolbar called <b class="+ topic/ph hi-d/b ">SampleWorkspaceAccessToolbarID</b>. The <xref class="- topic/xref " format="html" href="https://github.com/oxygenxml/sample-plugin-workspace-access/blob/master/src/main/java/com/oxygenxml/sdksamples/workspace/CustomWorkspaceAccessPluginExtension.java" scope="external"><?ditaot usertext?>java code</xref> of the sample plugin will use the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/exml/workspace/api/standalone/StandalonePluginWorkspace.html#addToolbarComponentsCustomizer(ro.sync.exml.workspace.api.standalone.ToolbarComponentsCustomizer)" scope="external"><?ditaot usertext?>toolbar components customizer API</xref>.</p>
+            </li>
+            <li class="- topic/li " id="li_l4f_dgk_54b">
+                <p class="- topic/p " id="p_m4f_dgk_54b"><b class="+ topic/ph hi-d/b ">Contributing an action on the main menu:</b></p>
+                <p class="- topic/p " id="p_n4f_dgk_54b">As exemplified in the <xref class="- topic/xref " format="html" href="https://github.com/oxygenxml/sample-plugin-workspace-access" scope="external"><?ditaot usertext?>sample plugin</xref>, the <b class="+ topic/ph hi-d/b ">addMenuBarCustomizer</b> API can be used
+          either to add a new menu or to customize the existing main menu.</p>
+            </li>
+            <li class="- topic/li " id="li_o4f_dgk_54b">
+                <p class="- topic/p " id="p_p4f_dgk_54b"><b class="+ topic/ph hi-d/b ">Contributing a contextual menu action:</b></p>
+                <p class="- topic/p " id="p_q4f_dgk_54b">The same <xref class="- topic/xref " format="html" href="https://github.com/oxygenxml/sample-plugin-workspace-access" scope="external"><?ditaot usertext?>sample plugin</xref> uses the
+            <b class="+ topic/ph hi-d/b ">addMenusAndToolbarsContributorCustomizer</b> API to contribute a contextual menu
+          customizer. Such a customizer can be contributed either for the <b class="+ topic/ph hi-d/b ">Text</b> or
+            <b class="+ topic/ph hi-d/b ">Author</b> editing modes.</p>
+            </li>
+        </ul>
+        <p class="- topic/p " id="p_r4f_dgk_54b">Once an action is added, you can define a new shortcut key for it using the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/exml/workspace/api/standalone/StandalonePluginWorkspace.html#getActionsProvider()" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">ActionProvider</b></xref> API. The action can use the
+          <b class="+ topic/ph hi-d/b "><xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/exml/workspace/api/editor/WSEditor.html" scope="external"><?ditaot usertext?>WSEditor API</xref></b> to make changes to an open XML
+      document.</p>
+        <p class="- topic/p " id="p_s4f_dgk_54b">The same customizer API can be used to remove actions from the main menu, toolbars,
+      framework-specific menus, and contextual menus.</p>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="workspace_access_plugin.dita" mapclass="- map/topicref " product="author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Workspace Access Plugin Extension</linktext></link></linkpool></related-links></topic>

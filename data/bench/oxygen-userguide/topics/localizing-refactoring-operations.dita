@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="localizing-refactoring-operations" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Localizing XML Refactoring Operations</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">XML documents<indexterm class="- topic/indexterm ">Refactoring<indexterm class="- topic/indexterm ">Localizing
+            operations</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XML Refactoring tool<indexterm class="- topic/indexterm ">Localizing operations</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Localizing XML refactoring operations</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_jl1_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes localization support for the XML refactoring operations.</p>
+    <p class="- topic/p " id="p_kl1_cgk_54b">The translation keys for the built-in refactoring operations are located in <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/refactoring/i18n/translation.xml</filepath>.</p>
+    <p class="- topic/p " id="p_ll1_cgk_54b" product="developer editor developerEclipse editorEclipse">The localization support is also
+      available for custom refactoring operations. The following information can be translated:<ul class="- topic/ul " id="ul_zjx_pnv_nr">
+        <li class="- topic/li " id="li_ml1_cgk_54b">The operation <codeph class="+ topic/ph pr-d/codeph ">name</codeph>, <codeph class="+ topic/ph pr-d/codeph ">description</codeph>, and
+            <codeph class="+ topic/ph pr-d/codeph ">category</codeph>.</li>
+        <li class="- topic/li " id="li_nl1_cgk_54b">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">description</xmlelement> of the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">parameters</xmlelement>
+          element.</li>
+        <li class="- topic/li " id="li_ol1_cgk_54b">The <codeph class="+ topic/ph pr-d/codeph ">label</codeph>, <codeph class="+ topic/ph pr-d/codeph ">description</codeph>, and
+            <codeph class="+ topic/ph pr-d/codeph ">possibleValues</codeph> for each <codeph class="+ topic/ph pr-d/codeph ">parameter</codeph>.</li>
+      </ul></p>
+    <p class="- topic/p " id="p_pl1_cgk_54b" product="developer editor developerEclipse editorEclipse">Translated refactoring information
+      uses the following
+      form:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ql1_cgk_54b" outputclass="language-xml" xml:space="preserve">${i18n(translation_key)}</codeblock></p>
+    <p class="- topic/p " id="p_rl1_cgk_54b" product="developer editor developerEclipse editorEclipse"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> scans the
+      following locations to find the <filepath class="+ topic/ph sw-d/filepath ">translation.xml</filepath> files that are used to
+      load the translation keys: <ul class="- topic/ul " id="ul_rtp_v5m_kr">
+        <li class="- topic/li " id="li_sl1_cgk_54b">A <filepath class="+ topic/ph sw-d/filepath ">refactoring/i18n</filepath> folder, created inside a directory that is
+          associated to a customized <term class="- topic/term ">framework</term>.</li>
+        <li class="- topic/li " id="li_tl1_cgk_54b">A <filepath class="+ topic/ph sw-d/filepath ">i18n</filepath> folder, created inside a directory that is associated to a
+          customized <term class="- topic/term ">framework</term>.</li>
+        <li class="- topic/li " id="li_ul1_cgk_54b">An <filepath class="+ topic/ph sw-d/filepath ">i18n</filepath> folder inside any specified folder. In this case, you need
+          to <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph>, go to <menucascade class="+ topic/ph ui-d/menucascade ">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">XML</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">XML Refactoring</uicontrol>
+          </menucascade>, and specify the folder in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Load additional refactoring
+            operations from</uicontrol> text box.</li>
+        <li class="- topic/li " id="li_vl1_cgk_54b" product="developer editor">An <filepath class="+ topic/ph sw-d/filepath ">i18n</filepath> folder located in directories
+          specified through the <xref class="- topic/xref " href="refactoring-plugin-extension.dita" type="concept"><?ditaot usertext?>XML
+            Refactoring Operations Plugin Extension<?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> allows you to     specify one or more directories where the XML Refactoring operation resources are     loaded.</desc></xref>.</li>
+        <li class="- topic/li " id="li_wl1_cgk_54b">The <filepath class="+ topic/ph sw-d/filepath ">refactoring/i18n</filepath> folder from the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+          installation directory (<filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/refactoring/i18n</filepath>).</li>
+      </ul></p>
+    <p class="- topic/p " id="p_xl1_cgk_54b" product="developer editor developerEclipse editorEclipse"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example: Refactoring
+          Operation Descriptor File with <i class="+ topic/ph hi-d/i ">i18n</i>
+      Support</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_yl1_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+
+&lt;refactoringOperationDescriptor
+    xmlns="http://www.oxygenxml.com/ns/xmlRefactoring" id="remove_text_content" 
+           name="${i18n(Remove_text_content)}"&gt;
+    &lt;description&gt;${i18n(Remove_text_content_description)}&lt;/description&gt;
+    &lt;script type="XQUERY_UPDATE" href="remove_text_content.xq"/&gt;
+    &lt;parameters&gt;
+        &lt;description&gt;${i18n(parameters_description)}&lt;/description&gt;
+        &lt;parameter label="${i18n(Element_name)}" name="element_localName" 
+                      type="NC_NAME"&gt;
+            &lt;description&gt;${i18n(Element_name_descriptor)}&lt;/description&gt;
+            &lt;possibleValues&gt;
+                &lt;value default="true" name="value1"&gt;${i18n(value_1)}&lt;/value&gt;
+                &lt;value name="value2"&gt;${i18n(value_2)}&lt;/value&gt;
+            &lt;/possibleValues&gt;
+        &lt;/parameter&gt;
+    &lt;/parameters&gt;
+&lt;/refactoringOperationDescriptor&gt;</codeblock></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="refactoring-xml-documents.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Refactoring XML Documents</linktext></link><link class="- topic/link " format="dita" href="sharing-custom-refactoring-operations.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Storing and Sharing Refactoring Operations</linktext></link></linkpool></related-links></topic>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Task//EN?><?doctype-system task.dtd?><task xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic task/task " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="configuring_calabash_with_xep" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Calabash XProc Processor for Generating PDF Output</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Configure Calabash with XEP</indexterm>
+        <indexterm class="- topic/indexterm ">PDF output using Calabash XProc processor</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <taskbody class="- topic/body task/taskbody ">
+    <context class="- topic/section task/context ">
+      <p class="- topic/p " id="p_kbm_cgk_54b">To generate PDF output from your XProc pipeline (when using the Calabash XProc processor),
+        follow these steps:</p>
+    </context>
+    <steps class="- topic/ol task/steps ">
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Open the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/lib/xproc/calabash/engine.xml</filepath> file.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Uncomment the <codeph class="+ topic/ph pr-d/codeph ">&lt;system-property name="com.xmlcalabash.fo-processor"
+            value="com.xmlcalabash.util.FoXEP"/&gt;</codeph> system property.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Uncomment the <codeph class="+ topic/ph pr-d/codeph ">&lt;system-property name="com.renderx.xep.CONFIG"
+            file="../../../tools/xep/xep.xml"/&gt;</codeph> system property. Edit the
+            <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">file</xmlatt> attribute to point to the configuration file that is usually
+          located in the XEP installation folder.</cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Uncomment the references to the XEP libraries. Edit them to point to the matching
+          library names from the XEP installation directory. </cmd>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Restart <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.</cmd>
+      </step>
+    </steps>
+  </taskbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="xproc-transformation-scenario.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XProc Transformation</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of transformation specifies the parameters and location of an XProc     script.</desc></link><link class="- topic/link " format="dita" href="xproc-transformation-options-tab.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Options Tab (XProc Transformations)</linktext></link><link class="- topic/link " format="dita" href="xproc-API-external-engine.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Integrating an External XProc Engine</linktext></link></linkpool></related-links></task>

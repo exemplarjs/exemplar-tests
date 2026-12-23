@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="file-comparison-command-line" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Starting File Comparison Tool from a Command Line</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Compare Files tool<indexterm class="- topic/indexterm ">Command-line arguments</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_f1v_bgk_54b">The file comparison tool can be started by using command-line arguments. In the installation
+      folder there is an executable shell (<filepath class="+ topic/ph sw-d/filepath ">diffFiles.bat</filepath> on Windows,
+        <filepath class="+ topic/ph sw-d/filepath ">diffFiles.sh</filepath> on macOS and Linux). To specify the files to compare, you
+      can pass command-line arguments using the following construct:
+        <codeph class="+ topic/ph pr-d/codeph ">diffFiles.bat/diffFiles.sh [path to left file] [path to right file] [path to 3-way
+        base file]</codeph>.</p>
+    <p class="- topic/p " id="p_g1v_bgk_54b">If three files are specified, the tool will start in the <xref class="- topic/xref " href="file-comparison.dita#file-comparison/threeway_comparisons" type="section"><?ditaot usertext?>3-way comparison
+        mode</xref>. If only two files are specified, the tool will start in the <xref class="- topic/xref " href="file-comparison.dita#file-comparison/twoway_comparisons" type="section"><?ditaot usertext?>2-way comparison mode</xref>.
+      The first specified file will be added to the left panel in the comparison tool, the second
+      file to the right panel, and the optional third file will be the base (ancestor) file used for
+      a 3-way comparison. If you pass only one argument, you are prompted to manually choose another
+      file.</p>
+    <p class="- topic/p " id="p_h1v_bgk_54b">If you want to launch the file comparison tool from an external application with specified
+      files and you want the file browsing buttons at the top of both panels to be hidden, you
+      should use the <codeph class="+ topic/ph pr-d/codeph ">-ext</codeph> argument as the first command. There are some additional
+      arguments that are allowed and to see all the details for the command-line construct, type
+        <userinput class="+ topic/ph sw-d/userinput ">diffFiles.bat --help</userinput> in the command line.</p>
+    <p class="- topic/p " id="p_i1v_bgk_54b"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Example:</b></u></p>
+    <p class="- topic/p " id="p_j1v_bgk_54b">To do a 3-way comparison, the command line might look like this:<dl class="- topic/dl " id="dl_k1v_bgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_l1v_bgk_54b">
+          <dt class="- topic/dt ">Windows</dt>
+          <dd class="- topic/dd ">
+            <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_m1v_bgk_54b" outputclass="language-ini" xml:space="preserve">diffFiles.bat "c:\docs\file 1" "c:\docs\file 2" c:\docs\basefile</codeblock>
+            <note class="- topic/note " id="note_n1v_bgk_54b" type="tip">If there are spaces in the path names, surround the paths with
+              quotes.</note>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_o1v_bgk_54b">
+          <dt class="- topic/dt ">Linux</dt>
+          <dd class="- topic/dd ">
+            <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_p1v_bgk_54b" outputclass="language-ini" xml:space="preserve">diffFiles.sh home/file1 home/file2 home/basefile</codeblock>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_q1v_bgk_54b">
+          <dt class="- topic/dt ">macOS</dt>
+          <dd class="- topic/dd ">
+            <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_r1v_bgk_54b" outputclass="language-ini" xml:space="preserve">diffFiles.sh documents/file1 documents/file2 documents/basefile</codeblock>
+          </dd>
+        </dlentry>
+      </dl></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="file-comparison.dita" mapclass="- map/topicref " product="author developer editor json author developer editor json author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Compare Files Tool</linktext></link><link class="- topic/link " format="dita" href="file-comparison-integrate-git.dita" mapclass="- map/topicref " product="author developer editor json author developer editor json author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Integrate the File Comparison Tool with Git</linktext></link></linkpool></related-links></topic>

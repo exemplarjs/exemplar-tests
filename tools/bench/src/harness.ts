@@ -1,20 +1,20 @@
-import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { type Workload, decode, detectedEncoding } from '@exemplarjs/adapters';
+import { type Workload, decode } from '@exemplarjs/adapters';
+import { BYTES_PER_MB, NANOSECONDS_PER_MILLISECOND, runCommand, sum } from '@exemplarjs/test-common';
 import type { Correctness } from './correctness.ts';
 import type { Dataset } from './datasets.ts';
-import { library } from './libraries.ts';
+import { getAdapter } from './libraries.ts';
 import type { Measurement } from './worker.ts';
 
 /** A library timed only on the documents it reads correctly. */
-export interface Fair {
+export interface FairTiming {
   /** The documents this workload reads that the reference accepts and, for other libraries, read while timed; and their size. */
-  readonly eligible: number;
+  readonly eligibleDocuments: number;
   readonly eligibleBytes: number;
   /** Of those, the documents the library read correctly without throwing, and their size. */
   readonly documents: number;
   /** Of the eligible documents, those whose timed count differed from exemplar's, in the workloads whose counts are checked. */
-  readonly miscounted?: number;
+  readonly miscounted?: number | undefined;
   readonly bytes: number;
   /** The library's best round over those documents. */
   readonly bestMs: number;
@@ -26,7 +26,7 @@ export interface Summary {
   readonly version: string;
   readonly workload: Workload;
   readonly dataset: string;
-  readonly rounds: readonly Measurement[];
+  readonly rounds: readonly Omit<Measurement, 'perDocument' | 'queryMs'>[];
   readonly bestMs: number;
   readonly medianMs: number;
   /** The spread between rounds, as a share of the best. */
@@ -35,204 +35,164 @@ export interface Summary {
   /** Documents the library threw on. */
   readonly errors: number;
   /** Left out when the library threw on every document, since the time then measures nothing. */
-  readonly nsPerEvent?: number;
+  readonly nsPerEvent?: number | undefined;
   /** For `tree` and `xdm`: the least memory the dataset's trees held in any round, in MB. */
-  readonly retainedMB?: number;
+  readonly retainedMB?: number | undefined;
   /** Speed on the documents the library reads correctly; left out when output was not checked. */
-  readonly fair?: Fair;
-  /** For `compile`: how many expressions one pass compiled. */
-  readonly compiled?: number;
+  readonly fair?: FairTiming | undefined;
+  /** For `compile` and `xslt-compile`: how many expressions or stylesheets one pass compiled. */
+  readonly compilations?: number | undefined;
   /** For `axes`: each query's best time over the rounds, in ms. */
-  readonly queryMs?: readonly number[];
+  readonly queryMs?: readonly number[] | undefined;
+}
+
+/** The rounds each library runs, unless the bench is told otherwise. */
+export const DEFAULT_ROUNDS = 3;
+
+/** How many rounds each library runs, and how many untimed passes each round makes before its timed one. */
+export interface Timing {
+  readonly rounds: number;
+  readonly warmups: number;
 }
 
 /** Room for the largest datasets' trees, which the default heap limit does not hold. */
 const HEAP_LIMIT = '--max-old-space-size=16384';
+/** The heap a worker starts with, as Saxon-HE's JVM does, so a short timed pass does not depend on when V8 first grows it. */
+const INITIAL_HEAP = '--initial-old-space-size=1024';
 
 /** Runs a script of this package in a fresh process, with any input on its stdin, and parses the JSON it prints. */
-export function runScript<T>(script: string, args: readonly string[], input?: string): Promise<T> {
-  return new Promise((resolve, reject) => {
-    const child = spawn(
-      process.execPath,
-      ['--expose-gc', HEAP_LIMIT, fileURLToPath(new URL(script, import.meta.url)), ...args],
-      {
-        stdio: ['pipe', 'pipe', 'inherit'],
-      }
-    );
-    child.stdin.end(input);
-    let stdout = '';
-    child.stdout.setEncoding('utf8');
-    child.stdout.on('data', (chunk: string) => {
-      stdout += chunk;
-    });
-    child.on('error', reject);
-    child.on('close', (code) => {
-      if (code === 0) resolve(JSON.parse(stdout) as T);
-      else reject(new Error(`${script} ${args.join(' ')} exited with ${code}`));
-    });
-  });
+export async function runScript<T>(script: string, args: readonly string[], input?: string): Promise<T> {
+  const file = fileURLToPath(new URL(script, import.meta.url));
+  const command = ['--expose-gc', HEAP_LIMIT, INITIAL_HEAP, file, ...args];
+  return JSON.parse(await runCommand(process.execPath, command, input)) as T;
 }
 
-/** Runs one round in a fresh process, so no library's compiled code or heap affects another's. */
-function round(name: string, workload: Workload, dataset: string): Promise<Measurement> {
-  return runScript('worker.ts', [name, workload, dataset]);
-}
-
-/** Counts each markup start and each non-blank text run in a document. */
-function eventsIn(text: string): number {
-  let events = 0;
-  let inText = false;
-  let blank = true;
-  for (let i = 0; i < text.length; i++) {
-    // eslint-disable-next-line prefer-code-point -- ASCII is never half a surrogate pair
-    const code = text.charCodeAt(i);
-    if (code === 0x3c) {
-      events += inText && !blank ? 2 : 1;
-      inText = false;
-    } else if (code === 0x3e) {
-      [inText, blank] = [true, true];
-    } else if (inText && code > 0x20) {
-      blank = false;
-    }
-  }
-  return events;
-}
+/** A markup start, and a text run between markup that holds anything but blanks and control characters. */
+const MARKUP_START = /</g;
+const TEXT_RUN = />[^!-\uFFFF]*[!-;=?-\uFFFF][^<>]*</g;
 
 /** Counts a document's events by a rule no library supplies: each markup start and each non-blank text run. */
 export function countEvents(bytes: Uint8Array): number {
   try {
-    return eventsIn(decode(bytes, detectedEncoding(bytes)));
+    const text = decode(bytes);
+    // eslint-disable-next-line prefer-regexp-exec -- false positive, expressions use /g
+    return [MARKUP_START, TEXT_RUN].reduce((events, pattern) => events + (text.match(pattern)?.length ?? 0), 0);
   } catch {
     // A document no decoder accepts has no events to count.
     return 0;
   }
 }
 
-/** The middle value of a list of numbers. */
+/** What a list is split in two by, to find its middle, and the middle two values averaged by. */
+const HALVES = 2;
+
+/** The middle value of a list of numbers, or the mean of the middle two. */
 function median(values: readonly number[]): number {
   const sorted = values.toSorted((a, b) => a - b);
-  const middle = Math.floor(sorted.length / 2);
-  return sorted.length % 2 === 1 ? (sorted[middle] ?? 0) : ((sorted[middle - 1] ?? 0) + (sorted[middle] ?? 0)) / 2;
-}
-
-/** The best round's total time over the chosen documents. */
-function bestOver(rounds: readonly Measurement[], chosen: ReadonlySet<number>): number {
-  const totals = rounds.map(({ perDocument: times }) => {
-    let total = 0;
-    if (times) for (const [k, index] of times.index.entries()) if (chosen.has(index)) total += times.ms[k] as number;
-    return total;
-  });
-  return Math.min(...totals);
-}
-
-/** The documents, by index in the dataset, that a library threw on in any round. */
-function thrown(rounds: readonly Measurement[]): Set<number> {
-  const failed = new Set<number>();
-  for (const times of rounds.flatMap((measurement) => measurement.perDocument ?? [])) {
-    for (const [k, index] of times.index.entries()) if (times.failed[k] === 1) failed.add(index);
-  }
-  return failed;
+  const middle = (sorted.length - 1) / HALVES;
+  return ((sorted[Math.floor(middle)] ?? 0) + (sorted[Math.ceil(middle)] ?? 0)) / HALVES;
 }
 
 /** The workloads whose timed counts must equal exemplar's: those that follow the rule in the adapters' `content.ts`, `xpath`'s item counts and the sum of `axes`'s results. */
-const COUNTED: ReadonlySet<Workload> = new Set(['read', 'small', 'stream', 'dtd', 'xpath', 'axes']);
+export const COUNTED_WORKLOADS: ReadonlySet<Workload> = new Set(['read', 'small', 'stream', 'dtd', 'xpath', 'axes']);
 
-/** The documents, by index, whose count in the first round differs from the reference's, where counts are checked. */
-function miscounted(workload: Workload, own: readonly Measurement[], reference: readonly Measurement[]): Set<number> {
-  const differ = new Set<number>();
-  const mine = own[0]?.perDocument;
-  const theirs = reference[0]?.perDocument;
-  if (!COUNTED.has(workload) || mine === undefined || theirs === undefined) return differ;
-  const expected = new Map(theirs.index.map((index, k) => [index, theirs.counts[k]]));
-  for (const [k, index] of mine.index.entries()) if (mine.counts[k] !== expected.get(index)) differ.add(index);
-  return differ;
+/** Whether a library threw on a document, by its position in `perDocument`, in any round. */
+function anyRoundThrew(rounds: readonly Measurement[], position: number): boolean {
+  return rounds.some(({ perDocument }) => perDocument[position]?.failed);
 }
 
-/** Times a library on the documents it reads correctly. */
-function fairly(
+/**
+ * Times a library on the documents it reads correctly. Every library reads the same documents in the same order in
+ * every round, so one position in `perDocument` is one document throughout.
+ */
+function fairTiming(
   name: string,
   workload: Workload,
-  measured: ReadonlyMap<string, readonly Measurement[]>,
-  correctness: Correctness
-): Fair | undefined {
-  const own = measured.get(name) ?? [];
-  const times = own[0]?.perDocument;
-  const right = correctness.correct.get(name);
-  if (times === undefined || right === undefined) return undefined;
-  const reference = measured.get('exemplar') ?? [];
-  const failed = thrown(own);
-  // A document the reference threw on while timed counts against the reference only: it judges no other library.
-  const unjudged = name === 'exemplar' ? new Set<number>() : thrown(reference);
-  const counts = miscounted(workload, own, reference);
-  const chosen = new Set<number>();
-  let eligible = 0;
-  let wrongCount = 0;
-  let eligibleBytes = 0;
-  let bytes = 0;
-  for (const [k, index] of times.index.entries()) {
-    if (correctness.accepted[index] !== true || unjudged.has(index)) continue;
-    eligible++;
-    eligibleBytes += times.bytes[k] as number;
-    if (counts.has(index) && !failed.has(index)) wrongCount++;
-    if (right[index] !== true || failed.has(index) || counts.has(index)) continue;
-    chosen.add(index);
-    bytes += times.bytes[k] as number;
-  }
+  measurementsByLibrary: ReadonlyMap<string, readonly Measurement[]>,
+  { accepted, correct }: Correctness
+): FairTiming | undefined {
+  const own = measurementsByLibrary.get(name) ?? [];
+  const reference = measurementsByLibrary.get('exemplar') ?? [];
+  // A library that reads as another is judged by that one's output.
+  const correctDocuments = correct.get(getAdapter(name).parsesAs ?? name);
+  if (own[0] === undefined || correctDocuments === undefined) return undefined;
+  const countsChecked = COUNTED_WORKLOADS.has(workload) && reference.length > 0;
+  const eligible = own[0].perDocument
+    .map(({ index, bytes, count }, position) => {
+      const failed = anyRoundThrew(own, position);
+      const miscounted = countsChecked && count !== reference[0]?.perDocument[position]?.count;
+      return {
+        index,
+        position,
+        bytes,
+        miscounted: miscounted && !failed,
+        read: correctDocuments[index] && !failed && !miscounted,
+      };
+    })
+    // A document the reference threw on while timed counts against the reference only: it judges no other library.
+    .filter(({ index, position }) => accepted[index] && (name === 'exemplar' || !anyRoundThrew(reference, position)));
+  const read = eligible.filter((document) => document.read);
   return {
-    eligible,
-    eligibleBytes,
-    documents: chosen.size,
-    ...(COUNTED.has(workload) && reference.length > 0 && { miscounted: wrongCount }),
-    bytes,
-    bestMs: bestOver(own, chosen),
+    eligibleDocuments: eligible.length,
+    eligibleBytes: sum(eligible.map(({ bytes }) => bytes)),
+    documents: read.length,
+    miscounted: countsChecked ? eligible.filter(({ miscounted }) => miscounted).length : undefined,
+    bytes: sum(read.map(({ bytes }) => bytes)),
+    bestMs: Math.min(...own.map(({ perDocument }) => sum(read.map(({ position }) => perDocument[position]?.ms ?? 0)))),
   };
 }
 
-/** Each query's best time over the rounds that timed queries. */
-function bestByQuery(rounds: readonly Measurement[]): number[] {
-  const timed = rounds.flatMap((measurement) => (measurement.queryMs === undefined ? [] : [measurement.queryMs]));
-  return (timed[0] ?? []).map((_, index) => Math.min(...timed.map((times) => times[index] ?? Infinity)));
+/** Each query's best time over the rounds, where queries were timed. */
+function bestByQuery(rounds: readonly Measurement[]): number[] | undefined {
+  const timed = rounds.flatMap(({ queryMs }) => (queryMs === undefined ? [] : [queryMs]));
+  return timed[0]?.map((_, index) => Math.min(...timed.map((times) => times[index] ?? Infinity)));
 }
 
 /** Runs every library's round 1, then every library's round 2, and so on, and summarizes each library. */
-export async function measure(
+export async function measureLibraries(
   libraries: readonly string[],
   workload: Workload,
   dataset: Dataset,
-  rounds: number,
-  events?: number,
+  { rounds, warmups }: Timing,
   correctness?: Correctness
 ): Promise<Summary[]> {
-  const measured = new Map<string, Measurement[]>(libraries.map((name) => [name, []]));
-  for (let r = 0; r < rounds; r++) {
-    for (const name of libraries) measured.get(name)?.push(await round(name, workload, dataset.name));
+  const measurementsByLibrary = new Map<string, Measurement[]>(libraries.map((name) => [name, []]));
+  for (let round = 0; round < rounds; round++) {
+    // Each round starts one library further on, so that no library always runs first.
+    const start = round % libraries.length;
+    for (const name of [...libraries.slice(start), ...libraries.slice(0, start)]) {
+      // A fresh process for each, so that no library's compiled code or heap affects another's.
+      const args = [name, workload, dataset.name, `${warmups}`];
+      // eslint-disable-next-line no-await-in-loop -- each measurement is timed alone
+      measurementsByLibrary.get(name)?.push(await runScript<Measurement>('worker.ts', args));
+    }
   }
+  const events = correctness?.events ?? 0;
   return libraries.map((name) => {
-    const list = measured.get(name) ?? [];
-    const times = list.map((measurement) => measurement.ms);
+    const measurements = measurementsByLibrary.get(name) ?? [];
+    const times = measurements.map(({ ms }) => ms);
     const bestMs = Math.min(...times);
-    const { documents = 0, errors = 0 } = list[0] ?? {};
+    const { documents = 0, errors = 0, perDocument = [] } = measurements[0] ?? {};
     const parsed = errors < documents;
-    const retained = list.flatMap((measurement) => measurement.retained ?? []);
-    const fair = correctness && fairly(name, workload, measured, correctness);
+    const retained = measurements.flatMap((measurement) => measurement.retained ?? []);
+    // For `compile` and `xslt-compile`, each document's count is the expressions or stylesheets it compiled.
+    const isCompileWorkload = workload === 'compile' || workload === 'xslt-compile';
     return {
       library: name,
-      version: library(name).version,
+      version: getAdapter(name).version,
       workload,
       dataset: dataset.name,
-      rounds: list.map(({ perDocument: _times, queryMs: _queries, ...measurement }) => measurement),
+      rounds: measurements.map(({ perDocument: _documents, queryMs: _queries, ...measurement }) => measurement),
       bestMs,
       medianMs: median(times),
       noise: (Math.max(...times) - bestMs) / bestMs,
       documents,
       errors,
-      ...(parsed && events !== undefined && events > 0 && { nsPerEvent: (bestMs * 1e6) / events }),
-      ...(parsed && retained.length > 0 && { retainedMB: Math.min(...retained) / 1e6 }),
-      ...(fair && { fair }),
-      // For `compile`, each document's count is the expressions it compiled.
-      ...(workload === 'compile' &&
-        parsed && { compiled: (list[0]?.perDocument?.counts ?? []).reduce((sum, n) => sum + n, 0) }),
-      ...(list.some((measurement) => measurement.queryMs !== undefined) && { queryMs: bestByQuery(list) }),
+      nsPerEvent: parsed && events > 0 ? (bestMs * NANOSECONDS_PER_MILLISECOND) / events : undefined,
+      retainedMB: parsed && retained.length > 0 ? Math.min(...retained) / BYTES_PER_MB : undefined,
+      fair: correctness && fairTiming(name, workload, measurementsByLibrary, correctness),
+      compilations: parsed && isCompileWorkload ? sum(perDocument.map(({ count }) => count)) : undefined,
+      queryMs: bestByQuery(measurements),
     };
   });
 }

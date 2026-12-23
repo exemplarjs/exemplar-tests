@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="debug-plugin" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Debugging a Plugin Using the Eclipse Workbench</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Oxygen SDK<indexterm class="- topic/indexterm ">Debugging a plugin</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Plugins<indexterm class="- topic/indexterm ">Debugging</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_k1f_dgk_54b">To use the Eclipse workbench to debug problems in the code of a <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> without having to re-bundle the
+      plugin's Java classes in a <xref class="- topic/xref " href="../glossary/jar.dita" keyref="glossentry_jar" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse waCustom fusion fusion-cloud chemistry json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">JAR</term></xref> library,
+      follow these steps:<ol class="- topic/ol " id="ol_ops_m3p_hj">
+        <li class="- topic/li " id="li_l1f_dgk_54b"><xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/xml_editor/download_oxygenxml_editor.html" scope="external"><?ditaot usertext?>Download</xref> and install <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.</li>
+        <li class="- topic/li " id="li_m1f_dgk_54b">Set up the <i class="+ topic/ph hi-d/i ">Oxygen SDK</i> following <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_sdk/download.html" scope="external"><?ditaot usertext?>this set of instructions</xref>.</li>
+        <li class="- topic/li " id="li_n1f_dgk_54b">Create an Eclipse Java Project (for example, <filepath class="+ topic/ph sw-d/filepath ">MyPluginProject</filepath>) from
+          one of the sample plugins (for example, the Workspace Access plugin). </li>
+        <li class="- topic/li " id="li_o1f_dgk_54b">
+          <p class="- topic/p " id="p_p1f_dgk_54b">In the <filepath class="+ topic/ph sw-d/filepath ">MyPluginProject</filepath> folder, create a folder called
+              <filepath class="+ topic/ph sw-d/filepath ">myPlugin</filepath>. In this new folder, copy the
+              <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath> file from the sample <term class="- topic/term ">plugin</term>. Modify the
+            added <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath> to add a library reference to the directory where
+            Eclipse copies the compiled output. To find out where this directory is located, invoke
+            the contextual menu of the project (in the <xref class="- topic/xref " href="using-the-project-view.dita#using-the-project-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Project</uicontrol> view</xref>), and go to <menucascade class="+ topic/ph ui-d/menucascade ">
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Build Path</uicontrol>
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Configure Build Path</uicontrol>
+            </menucascade>. Then inspect the value of the <uicontrol class="+ topic/ph ui-d/uicontrol ">Default output
+              folder</uicontrol> text box.</p>
+          <p class="- topic/p " id="p_q1f_dgk_54b"><b class="+ topic/ph hi-d/b ">Example:</b> If the compiled output folder is <filepath class="+ topic/ph sw-d/filepath ">classes</filepath>, then in
+            the <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath>, you need to add the following library reference:
+            <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_r1f_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;library name="../classes"/&gt;</codeblock></p>
+        </li>
+        <li class="- topic/li " id="li_s1f_dgk_54b">Copy the <filepath class="+ topic/ph sw-d/filepath ">plugin.dtd</filepath> from the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/plugins</filepath> folder in the
+          root <filepath class="+ topic/ph sw-d/filepath ">MyPluginProject</filepath> folder.</li>
+        <li class="- topic/li " id="li_t1f_dgk_54b">In the <filepath class="+ topic/ph sw-d/filepath ">MyPluginProject</filepath> build path, add external <term class="- topic/term ">JAR</term>
+          references to all the <term class="- topic/term ">JAR</term> libraries in the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/lib</filepath> folder. Now your
+            <filepath class="+ topic/ph sw-d/filepath ">MyPluginProject</filepath> should compile successfully.</li>
+        <li class="- topic/li " id="li_u1f_dgk_54b">
+          <p class="- topic/p ">In the Eclipse IDE, create a new <term class="- topic/term ">Java Application</term> configuration for
+            debugging. Set the <uicontrol class="+ topic/ph ui-d/uicontrol ">Main class</uicontrol> box to
+              <codeph class="+ topic/ph pr-d/codeph ">ro.sync.exml.Oxygen</codeph>. Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Arguments</uicontrol> tab
+            and add the following code snippet in the <uicontrol class="+ topic/ph ui-d/uicontrol ">VM arguments</uicontrol> input box,
+            making sure that the path to the <filepath class="+ topic/ph sw-d/filepath ">plugins</filepath> directory is the correct
+            one:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_v1f_dgk_54b" outputclass="language-ini" xml:space="preserve">-Dcom.oxygenxml.app.descriptor=ro.sync.exml.EditorFrameDescriptor 
+-Dcom.oxygenxml.editor.plugins.dir=D:\projects\MyPluginProject</codeblock></p>
+          
+          <p class="- topic/p ">In the <b class="+ topic/ph hi-d/b ">Dependencies</b> tab, you should only add dependencies to two JAR libraries:
+                <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/lib/oxygen.jar</filepath> and <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/lib/oxygen-basic-utilities.jar</filepath>.</p>
+        </li>
+        <li class="- topic/li " id="li_x1f_dgk_54b" product="developer editor"><xref class="- topic/xref " href="using-breakpoints.dita#using-breakpoints/inserting_breakpoints" type="section"><?ditaot usertext?>Add a
+              <term class="- topic/term ">breakpoint</term></xref> in the source of one of your Java classes.</li>
+        <li class="- topic/li " id="li_y1f_dgk_54b" product="developer editor">Debug the created configuration. When the code reaches your
+            <xref class="- topic/xref " href="using-breakpoints.dita#using-breakpoints" type="topic"><?ditaot usertext?><term class="- topic/term ">breakpoint</term></xref>,
+          the Eclipse IDE debugging perspective should take over.</li>
+      </ol></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="testing-plugins-extensions.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Testing Plugins and Java Extensions</linktext></link><link class="- topic/link " format="dita" href="debug-plugin-intelliJ.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Debugging a Plugin Using IntelliJ IDEA</linktext></link><link class="- topic/link " format="dita" href="debug-sdk.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Debugging an Oxygen SDK Extension Using the Eclipse Workbench</linktext></link></linkpool></related-links></topic>

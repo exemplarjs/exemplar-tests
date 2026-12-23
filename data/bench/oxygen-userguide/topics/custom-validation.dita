@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="custom-validation" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Custom Validators</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">XML documents<indexterm class="- topic/indexterm ">Validation<indexterm class="- topic/indexterm ">Custom
+            validators</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Validating XML Documents<indexterm class="- topic/indexterm ">Custom validators</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_ghz_bgk_54b">If you need to validate the edited document with a validation engine that is different from
+      the built-in engine, you can configure external validators in the <xref class="- topic/xref " href="preferences-editor-custom-validation.dita#preferences-editor-custom-validation" type="topic"><?ditaot usertext?>Custom
+        Validation Engines preferences page</xref>. After a custom validation engine is <xref class="- topic/xref " href="preferences-editor-custom-validation.dita" type="topic"><?ditaot usertext?>properly configured</xref>, it can be
+      applied on the current document by selecting it from the list of custom validation engines in
+      the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ValidateDrop.png" id="image_bwv_p1w_sr" placement="inline"/>Validation</uicontrol> toolbar drop-down menu. The document is validated against the
+      schema declared in the document. </p>
+    <p class="- topic/p " id="p_hhz_bgk_54b">Some validators are configured by default but there are third-party processors that do not
+      support the <xref class="- topic/xref " format="dita" href="linked-output-messages-of-external-engine.dita#linked-output-messages-of-external-engine" type="topic"><?ditaot usertext?>output message format</xref> of <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> for linked
+      messages:</p>
+    <ul class="- topic/ul " id="ul_ihz_bgk_54b">
+      <li class="- topic/li " id="li_jhz_bgk_54b"><b class="+ topic/ph hi-d/b ">Saxon-EE</b> - Included in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>. It is associated to XML Editor and
+        XSD Editor. It is able to validate XML Schema schemas and XML documents against XML Schema
+        schemas. The validation is done according to the W3C XML Schema 1.0 or 1.1. This can be
+          <xref class="- topic/xref " href="xml-schema-preferences-page.dita" type="topic"><?ditaot usertext?>configured in Preferences</xref>.</li>
+      <li class="- topic/li " id="li_mhz_bgk_54b">
+        <p class="- topic/p " id="p_nhz_bgk_54b"><b class="+ topic/ph hi-d/b ">LIBXML</b> - Not included in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> and, depending on your operating
+          system, the libraries need to be downloaded and installed separately from <xref class="- topic/xref " format="html" href="http://xmlsoft.org/downloads.html" scope="external"/>. Afterward,
+          the <codeph class="+ topic/ph pr-d/codeph ">PATH</codeph> environment variable needs to be updated to contain the parent
+          folder of the <filepath class="+ topic/ph sw-d/filepath ">xmllint</filepath> executable. Alternatively, you can go to <menucascade class="+ topic/ph ui-d/menucascade ">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Editor</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Custom Validation Engines</uicontrol>
+          </menucascade>, edit the <b class="+ topic/ph hi-d/b ">LIBXML</b> validation engine and set a custom path to the
+            <filepath class="+ topic/ph sw-d/filepath ">xmllint</filepath> executable.</p>
+        <p class="- topic/p " id="p_ohz_bgk_54b">The LIBXML validator is associated with the XML Editor. It is able to validate the edited
+          document against XML Schema, Relax NG schema full syntax, internal DTD (included in the
+          XML document) or a custom schema type. Support for <xref class="- topic/xref " href="../glossary/xml-catalog.dita" keyref="glossentry_xml-catalog" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">XML Catalogs</term></xref> (the <codeph class="+ topic/ph pr-d/codeph ">--catalogs</codeph> parameter) and
+          XInclude processing (<codeph class="+ topic/ph pr-d/codeph ">--xinclude</codeph>) are enabled by default in the
+          preconfigured LIBXML validator. The <codeph class="+ topic/ph pr-d/codeph ">--postvalid</codeph> parameter is also set by
+          default and it allows LIBXML to validate correctly the main document even if the XInclude
+          fragments contain IDREFS to ID's located in other fragments.</p>
+        <p class="- topic/p " id="p_phz_bgk_54b">For validation against an external DTD specified by URI in the XML document, add the
+            <codeph class="+ topic/ph pr-d/codeph ">--dtdvalid ${ds}</codeph> parameter manually to the DTD validation command line.
+            <codeph class="+ topic/ph pr-d/codeph ">${ds}</codeph> represents the detected DTD declaration in the XML document.<note class="- topic/note " id="note_qhz_bgk_54b" type="caution">File paths containing spaces are not handled correctly in the LIBXML
+            processor. For example, the built-in <xref class="- topic/xref " href="../glossary/xml-catalog.dita" keyref="glossentry_xml-catalog" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">XML
+                Catalog</term></xref> files of the built-in document types (DocBook, TEI, DITA,
+            etc.) are not handled by LIBXML if <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> is installed in the default
+            location on Windows (<filepath class="+ topic/ph sw-d/filepath ">C:\Program Files</filepath>) because the built-in
+              <term class="- topic/term ">XML catalog</term> files are stored in the <filepath class="+ topic/ph sw-d/filepath ">frameworks</filepath>
+            subfolder of the installation folder and in this case, the file path contains at least
+            one space character.</note><note class="- topic/note " id="note_rhz_bgk_54b" type="attention">On macOS, if the full path to the
+            LIBXML executable file is not specified in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Executable path</uicontrol>
+            text field, some errors may occur during validation against a W3C XML Schema, such
+              as:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_shz_bgk_54b" outputclass="language-ini" xml:space="preserve">Unimplemented block at ... xmlschema.c</codeblock><p class="- topic/p " id="p_thz_bgk_54b">To
+              avoid these errors, specify the full path to the LIBXML executable
+          file.</p></note></p>
+      </li>
+    </ul>
+    <p class="- topic/p " id="p_whz_bgk_54b" product="editor author developer">A custom validator cannot be applied on files loaded
+      through an <xref class="- topic/xref " href="custom-protocol-plugin.dita#custom-protocol-plugin" type="concept"><?ditaot usertext?><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> custom protocol plugin<?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> allows you to     work with a custom designed protocol for retrieving and storing files.</desc></xref> developed independently and added to <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> after installation.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="validating-XML-documents-against-schema.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Validating XML Documents Against a Schema</linktext></link><link class="- topic/link " format="dita" href="customizing-assert-error-messages.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing Assert Error Messages</linktext></link><link class="- topic/link " format="dita" href="validation-scenario.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="concept"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Validation Scenarios</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="linked-output-messages-of-external-engine.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Linked Output Messages of an External Engine</linktext></link><link class="- topic/link " format="dita" href="saxon_extension_functions.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Using Saxon Integrated Extension Functions</linktext></link></linkpool></linkpool></related-links></topic>

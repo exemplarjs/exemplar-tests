@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="extension-functions-convert-json-xml-from-xslt" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Convert Between JSON and XML from XSLT</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Editing XSLT<indexterm class="- topic/indexterm ">Convert between JSON and XML from
+          XSLT</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Convert between JSON and XML from XSLT</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_ihb_cgk_54b">Two XPath extension functions are available as built-in <b class="+ topic/ph hi-d/b ">Oxygen</b>
+      functions for converting between JSON and XML formats from an XSLT file:</p>
+    <ul class="- topic/ul " id="ul_vgn_fhb_3gc">
+      <li class="- topic/li " id="li_wgn_fhb_3gc">
+        <p class="- topic/p " id="p_xgn_fhb_3gc"><b class="+ topic/ph hi-d/b ">xs:string xml-to-json(xs:string jsonText)</b> - Converts the input
+            <codeph class="+ topic/ph pr-d/codeph ">jsonText</codeph> to XML, using the <xref class="- topic/xref " href="convert-JSON-to-XML.dita" type="topic"><?ditaot usertext?>JSON
+            to XML conversion tool</xref> provided by <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.</p>
+      </li>
+      <li class="- topic/li " id="li_zgn_fhb_3gc">
+        <p class="- topic/p " id="p_ahn_fhb_3gc"><b class="+ topic/ph hi-d/b ">xs:string json-to-xml(xs:string xmlText)</b> - Converts the input
+            <codeph class="+ topic/ph pr-d/codeph ">xmlText</codeph> to JSON, using the <xref class="- topic/xref " href="convert-XML-to-JSON.dita" type="topic"><?ditaot usertext?>XML to
+            JSON conversion tool</xref> provided by <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>.<note class="- topic/note " id="note_pqd_4jb_3gc" type="tip">These functions are available in the list of content
+            completion proposals when editing XPath expressions in XSLT 3.0 (or later).</note></p>
+      </li>
+    </ul>
+    <p class="- topic/p " id="p_chn_fhb_3gc">The namespace of the functions is:
+        <codeph class="+ topic/ph pr-d/codeph ">xmlns:oxy=http://www.oxygenxml.com/extension</codeph> (content completion is
+      available for the <codeph class="+ topic/ph pr-d/codeph ">xmlns:oxy</codeph> prefix).</p>
+    <p class="- topic/p " id="p_dhn_fhb_3gc">Examples of XSLT files that perform a conversion:</p>
+    <p class="- topic/p " id="p_ehn_fhb_3gc"><u class="+ topic/ph hi-d/u " id="xml-to-json">XML to JSON</u></p>
+    <codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"    
+                xmlns:oxy="http://www.oxygenxml.com/extension" version="3.0"&gt;
+
+    &lt;xsl:output method="text" indent="false" omit-xml-declaration="true"/&gt;
+    &lt;xsl:template match="/"&gt;
+        &lt;xsl:value-of select="oxy:xml-to-json(serialize(node()))"/&gt;
+    &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;</codeblock>
+    <p class="- topic/p " id="p_fhn_fhb_3gc"><u class="+ topic/ph hi-d/u " id="json-to-xml">JSON to XML</u></p>
+    <codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"    
+                xmlns:oxy="http://www.oxygenxml.com/extension" version="3.0"&gt;
+
+    &lt;xsl:template match="."&gt;
+        &lt;xsl:variable name="xmlContent" 
+select="oxy:json-to-xml(serialize(., map { 'method' : 'json', 'indent' : true() }))"/&gt;
+        &lt;xsl:value-of select="$xmlContent" disable-output-escaping="true"/&gt;
+    &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;</codeblock>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="editing-xslt-stylesheets.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing XSLT Stylesheets</linktext></link><link class="- topic/link " format="dita" href="compile-xsl-for-saxon.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Compiling an XSL Stylesheet for Saxon</linktext></link></linkpool></related-links></topic>

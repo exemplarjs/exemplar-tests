@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dita-integrate-specialization" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Integrating a DITA Specialization</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Specialization<indexterm class="- topic/indexterm ">Integration</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_ksn_dgk_54b">A DITA specialization can have its document type defined with any of the following::<ul class="- topic/ul " id="ul_lsn_dgk_54b">
+        <li class="- topic/li " id="li_msn_dgk_54b"><b class="+ topic/ph hi-d/b ">DTD</b> - For configuration and specialization tutorials, see
+            <xref class="- topic/xref " format="html" href="http://dita4practitioners.github.io/dita-specialization-tutorials/" scope="external"/>. A small sample plugin is also available here: <xref class="- topic/xref " format="html" href="https://github.com/oxygenxml-incubator/dita-ot-specialization-plugin-sample/" scope="external"/>.</li>
+        <li class="- topic/li " id="li_nsn_dgk_54b"><b class="+ topic/ph hi-d/b ">XSD</b> - For configuration and specialization tutorials, see <xref class="- topic/xref " format="html" href="http://dita4practitioners.github.io/dita-specialization-tutorials/" scope="external"/>.</li>
+        <li class="- topic/li " id="li_osn_dgk_54b"><b class="+ topic/ph hi-d/b ">Relax NG</b> - For more information, see the following presentation: <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/events/2015/dita-ot_day.html#Creating_DITA_OT_constraint_specialisation_plugins" scope="external"><?ditaot usertext?>Creating DITA-OT Constraint/Specialization
+          Plugins</xref>. For Relax NG coding requirements, see <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/dita/1.3/specs/archSpec/base/relax-ng-requirements.html" scope="external"/>.</li>
+      </ul></p>
+    <p class="- topic/p " id="p_psn_dgk_54b">A DITA specialization may optionally include specialized processing, that is new XSLT
+      template rules that match the extension part of the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">class</xmlatt> attribute values of
+      the new elements, and thus extend the default processing available in the DITA Open
+      Toolkit.</p>
+    <p class="- topic/p " id="p_qsn_dgk_54b">To integrate a DITA specialization into <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, use one of the following
+      methods:</p>
+    <section class="- topic/section " id="ditaot_plugin_method">
+      <title class="- topic/title ">DITA-OT Plugin Method</title>
+      <note class="- topic/note " id="note_njq_b4z_ctb" type="caution"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> support
+      engineers do not officially offer support and troubleshooting assistance for custom DITA-OT
+      distributions or custom installed DITA-OT plugins. If you discover any issues or inconsistent
+      behavior while using a custom DITA-OT or a DITA-OT that contains custom DITA-OT plugins, you
+      should revert to the default built-in DITA-OT.</note>
+      <p class="- topic/p " id="p_rsn_dgk_54b">If the DITA specialization is available as a DITA Open Toolkit plugin, follow this procedure:<ol class="- topic/ol " id="ol_ssn_dgk_54b">
+          <li class="- topic/li " id="li_tsn_dgk_54b">Copy the additional <term class="- topic/term ">plugin</term> to the location of the DITA-OT version you are
+            using (by default, <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>\plugins</filepath>
+              directory).<note class="- topic/note " id="note_usn_dgk_54b" type="important">The application needs to have full write access
+              permissions to the DITA-OT directory.</note></li>
+          <li class="- topic/li " id="li_vsn_dgk_54b">If <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> was installed in the default location, you may need to
+            restart and run it as an administrator.</li>
+          <li class="- topic/li " id="li_wsn_dgk_54b">Select the <xref class="- topic/xref " href="configure-transformation-dialog.dita#configure-transformation-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/TransformConfig16.png" placement="inline"/>Configure Transformation
+                Scenario(s)</uicontrol></xref> action from the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+              Manager</uicontrol> toolbar (you could also use the same action on the main toolbar or
+            open the <xref class="- topic/xref " href="scenarios-view.dita#scenarios-view" type="topic"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Transformation Scenarios</b>
+              view</xref>).</li>
+          <li class="- topic/li " id="li_xsn_dgk_54b">Select the <xref class="- topic/xref " href="ditamap-run-dita-ot-integrator.dita#ditamap-run-dita-ot-integrator" type="topic"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Integrate/Install DITA-OT Plugins</b> transformation scenario</xref>.<note class="- topic/note " id="note_ysn_dgk_54b" type="tip">If you don't see that scenario in the <xref class="- topic/xref " href="configure-transformation-dialog.dita#configure-transformation-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/TransformConfig16.png" placement="inline"/>Configure Transformation
+                  Scenario(s)</uicontrol></xref> dialog box or <xref class="- topic/xref " href="scenarios-view.dita#scenarios-view" type="topic"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Transformation Scenarios</b>
+                view</xref>, click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Settings16.png" id="image_tff_ryk_1r" placement="inline"/>Settings</uicontrol> button and select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Show
+                all scenarios</uicontrol> option, but don't forget to change it back to
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Show only the scenarios available for the editor</uicontrol> after you
+              are finished with this procedure.</note></li>
+          <li class="- topic/li " id="li_zsn_dgk_54b"><xref class="- topic/xref " href="apply-transformation-scenarios.dita#apply-transformation-scenarios" type="topic"><?ditaot usertext?>Apply
+              the scenario</xref>.</li>
+          <li class="- topic/li " id="li_atn_dgk_54b">Check the <uicontrol class="+ topic/ph ui-d/uicontrol ">Results</uicontrol> panel at the bottom of the application to
+            make sure the build was successful.</li>
+          <li class="- topic/li " id="li_btn_dgk_54b">Restart <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> with your normal permissions.</li>
+        </ol></p>
+      <note class="- topic/note " id="note_ctn_dgk_54b" type="tip"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> detects <xref class="- topic/xref " href="create-your-own-templates.dita#create-your-own-templates" type="topic"><?ditaot usertext?>new document
+          templates</xref> contributed by the DITA-OT plugin as long as you do the following:<ol class="- topic/ol " id="ol_dtn_dgk_54b">
+          <li class="- topic/li " id="li_etn_dgk_54b">Create a new folder called <b class="+ topic/ph hi-d/b ">template_folders</b> inside your DITA OT plugin's
+            folder. For example: <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>\plugins\my_custom_plugin\template_folders</filepath>.</li>
+          <li class="- topic/li " id="li_ftn_dgk_54b">Create one or more subfolders inside the <b class="+ topic/ph hi-d/b ">template_folders</b> directory that
+            contain the new document templates. The new document templates found in those subfolders
+            will be available in the <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> document wizard.</li>
+        </ol></note>
+    </section>
+    <section class="- topic/section " id="alternative_method">
+      <title class="- topic/title ">Alternative Methods</title>
+      <p class="- topic/p " id="p_gtn_dgk_54b">If the DITA specialization is not available as a DITA-OT plugin, you have the following
+          options:<ul class="- topic/ul " id="ul_ddb_2g5_zn">
+          <li class="- topic/li " id="li_htn_dgk_54b">If the DTDs that define the extension elements are located in a folder outside the
+            DITA Open Toolkit folder, add new rules to the DITA-OT catalog file. These rules are
+            meant for resolving the DTD references from the DITA files that use the specialized
+            elements to that folder. This allows for correct resolution of DTD references to your
+            local DTD files and is needed for both validation and transformation of the <term class="- topic/term ">DITA
+              maps</term> or topics. The DITA-OT catalog file is called
+              <filepath class="+ topic/ph sw-d/filepath ">catalog-dita.xml</filepath> and is located in the root folder of the DITA
+            Open Toolkit.</li>
+          <li class="- topic/li " id="li_itn_dgk_54b">If there is specialized processing provided by XSLT stylesheets that override the
+            default stylesheets from DITA-OT, these new stylesheets must be called from the DITA-OT
+            Ant build scripts. <note class="- topic/note " id="note_jtn_dgk_54b" type="important">If you are using DITA specialization elements
+              in your DITA files, it is recommended that you activate the <uicontrol class="+ topic/ph ui-d/uicontrol ">Enable DTD/XML
+                Schema processing in document type detection</uicontrol> option in the <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences-document-type-association.dita" keyref="options_document-type-associations" product="author developer editor json" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type
+            Association</uicontrol> preferences page</xref></ph>.
+            </note></li>
+          <li class="- topic/li " id="li_ktn_dgk_54b">You could <xref class="- topic/xref " href="create-your-own-templates.dita#create-your-own-templates" type="topic"><?ditaot usertext?>create
+              your own document templates</xref>, store them in a custom directory, then add that
+            directory to the list of template directories that <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> uses by adding
+            the directory to the list in the <xref class="- topic/xref " href="preferences-editor-document-templates.dita#preferences-editor-document-templates" type="topic"><?ditaot gentext?>Document Templates Preferences</xref> page.</li>
+        </ul></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dita-specialization-support.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA Specialization Support</linktext></link><link class="- topic/link " format="dita" href="dita-map-edit-map-specializations.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing DITA Map Specializations</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " format="html" href="http://dita4practitioners.github.io/dita-specialization-tutorials/" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">DITA Configuration and Specialization Tutorials</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

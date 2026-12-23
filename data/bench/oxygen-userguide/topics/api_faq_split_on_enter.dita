@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="api_faq_split_on_enter" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Split Paragraph on Enter (Instead of Showing Content Completion List)</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <section class="- topic/section " id="question">
+      <title class="- topic/title ">Use Case</title>
+      <p class="- topic/p " id="p_sqg_dgk_54b">You want to split the paragraph on
+          <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Enter</shortcut></uicontrol> instead of showing the content
+        completion list.</p>
+    </section>
+    <section class="- topic/section " id="answer">
+      <title class="- topic/title ">Solution</title>
+      <p class="- topic/p " id="p_tqg_dgk_54b">Yes, it is possible by creating your own custom operation.</p>
+      <p class="- topic/p " id="p_uqg_dgk_54b">To obtain this behavior, follow this procedure:<ol class="- topic/ol " id="ol_vqg_dgk_54b">
+          <li class="- topic/li " id="li_wqg_dgk_54b">Create a <xref class="- topic/xref " href="addCustomActionHowTo.dita#addCustomActionHowTo" type="task"><?ditaot usertext?>custom
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode operation</xref> that handles the split. You can
+            use the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/AuthorDocumentController.html#split(ro.sync.ecss.extensions.api.node.AuthorNode,int)" scope="external"><?ditaot usertext?><codeph class="+ topic/ph pr-d/codeph ">AuthorDocumentController.split</codeph>
+              API</xref> to achieve this.</li>
+          <li class="- topic/li " id="li_xqg_dgk_54b">Create a JAR library that contains its compiled version.</li>
+          <li class="- topic/li " id="li_yqg_dgk_54b"><ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>Open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph>, go to
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Document Types Association</uicontrol>, and select your
+              <term class="- topic/term ">framework</term>.</li>
+          <li class="- topic/li " id="li_zqg_dgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit</uicontrol> and in the <xref class="- topic/xref " href="the-document-type-dialog.dita#the-document-type-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document
+                Type</uicontrol> configuration dialog box</xref>, go to the <xref class="- topic/xref " href="document-type-classpath-tab.dita#document-type-classpath-tab" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Classpath</uicontrol> tab</xref> and add a reference to the JAR library
+            for your custom operation.</li>
+          <li class="- topic/li " id="li_arg_dgk_54b">Go to the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> tab, then go to the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Actions</uicontrol> subtab.</li>
+          <li class="- topic/li " id="li_brg_dgk_54b">Click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Add16.png" id="image_p55_2t4_5r" placement="inline"/>New</uicontrol> button and use the <xref class="- topic/xref " href="the-action-dialog.dita#the-action-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Action</uicontrol> dialog
+              box</xref> to create your own paragraph split action.</li>
+          <li class="- topic/li " id="li_crg_dgk_54b">Make sure you assign <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Enter</shortcut></uicontrol> as the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Shortcut Key</uicontrol> and specify your custom operation in the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Operations</uicontrol> section.</li>
+        </ol></p>
+      <p class="- topic/p " id="p_drg_dgk_54b"><b class="+ topic/ph hi-d/b ">Result:</b> Now, when you press <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Enter</shortcut></uicontrol>, your
+        Java operation will be invoked to split the paragraph instead of opening the <term class="- topic/term ">Content
+          Completion Assistant</term>.</p>
+      <note class="- topic/note " id="note_erg_dgk_54b" type="tip">The <term class="- topic/term ">Content Completion Assistant</term> can still be invoked by using
+        the <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Ctrl+Space</shortcut></uicontrol> keyboard shortcut.</note>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="api_faq_introduction.dita" mapclass="- map/topicref " product="author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>SDK Common Use Cases</linktext></link><link class="- topic/link " format="dita" href="api_faq_save_untitled.dita" mapclass="- map/topicref " product="author developer editor author developer editor" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Save a New Document with a Predefined File Name Pattern</linktext></link><link class="- topic/link " format="dita" href="api-faq-style-entities.dita" mapclass="- map/topicref " product="author editor author developer editor author developer editor" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Use Custom Rendering Styles for Entity References, Comments, or PIs</linktext></link></linkpool></related-links></topic>

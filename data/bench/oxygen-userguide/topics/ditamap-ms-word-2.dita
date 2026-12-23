@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="ditamap-ms-word" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">DITA Map MS Office Word Transformation</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Transformation Scenarios<indexterm class="- topic/indexterm ">DITA Map to MS Office
+          Word</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">DITA Map to MS Office Word transformation</indexterm>
+        <indexterm class="- topic/indexterm ">Transform DITA document to MS Word</indexterm>
+        <indexterm class="- topic/indexterm ">DITA to Word</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_b1l_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> comes bundled with a transformation scenario that
+      allows you to convert <xref class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA maps</term></xref> to
+      Microsoft Office Word documents. It utilizes the <xref class="- topic/xref " format="html" href="https://github.com/jelovirt/com.elovirta.ooxml" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">DITA
+          to Word plugin</b> created by Jarno Elovirta</xref>. This <term class="- topic/term ">plugin</term> contains a
+      Word document named <b class="+ topic/ph hi-d/b ">Normal.docx</b> (located in: <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/frameworks/dita/<term class="- topic/term ">DITA-OT</term>/plugins/com.elovirta.ooxml/resources</filepath>) that is used by the transformation
+      scenario as a template to generate the final Word document.<note class="- topic/note " id="note_c1l_cgk_54b" type="tip">You can make general modifications to the <b class="+ topic/ph hi-d/b ">Normal.docx</b> template
+        file to alter the published output. The Word application used to edit the <b class="+ topic/ph hi-d/b ">Normal.docx</b>
+        should be configured with English locale as the style names for each Word element must be in
+        English.</note></p>
+    <section class="- topic/section " id="creating_the_transformation_scenario">
+      <title class="- topic/title ">Configuring the Transformation Scenario</title>
+      <p class="- topic/p " id="p_d1l_cgk_54b">To configure a <b class="+ topic/ph hi-d/b ">DITA Map to MS Office Word</b> transformation scenario, follow these
+          steps:<ol class="- topic/ol " id="ol_z3j_gxq_vr">
+          <li class="- topic/li " id="li_e1l_cgk_54b">Open the DITA map<ph class="- topic/ph " product="author editor authorEclipse editorEclipse"> in the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+                  Manager</uicontrol></xref></ph>.</li>
+          <li class="- topic/li " id="li_f1l_cgk_54b">Click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/TransformConfig16.png" id="image_d3c_lxq_vr" placement="inline"/>Configure Transformation Scenario(s)</uicontrol> button<ph class="- topic/ph " product="author editor authorEclipse editorEclipse"> from the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+                  Manager</uicontrol></xref> toolbar</ph>.</li>
+          <li class="- topic/li " id="li_g1l_cgk_54b">Select <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Map MS Office Word</uicontrol>.</li>
+          <li class="- topic/li " id="li_h1l_cgk_54b">For advanced customizations, in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab you can use
+            any of the following parameters that are unique to this transformation scenario to
+            specify paths to files that affect the output in various ways:<ul class="- topic/ul " id="ul_uqz_txq_vr">
+              <li class="- topic/li " id="li_i1l_cgk_54b"><b class="+ topic/ph hi-d/b ">dotx.file</b> - Specifies the path to a Word template file
+                  (<filepath class="+ topic/ph sw-d/filepath ">.docx</filepath>) that will be used in the transformation to generate
+                the final Word document. Set this parameter if you want to use a different template
+                file other than the <b class="+ topic/ph hi-d/b ">Normal.docx</b> file that is used by default.</li>
+              <li class="- topic/li " id="li_j1l_cgk_54b"><b class="+ topic/ph hi-d/b ">document.flat.xsl</b> - Specifies the path to a pre-process clean-up
+                stylesheet.</li>
+              <li class="- topic/li " id="li_k1l_cgk_54b"><b class="+ topic/ph hi-d/b ">core.xsl</b> - Specifies the path to a core metadata stylesheet.</li>
+              <li class="- topic/li " id="li_l1l_cgk_54b"><b class="+ topic/ph hi-d/b ">custom.xsl</b> - Specifies the path to a custom metadata stylesheet.</li>
+              <li class="- topic/li " id="li_m1l_cgk_54b"><b class="+ topic/ph hi-d/b ">document.xsl</b> - Specifies the path to a main document stylesheet.</li>
+              <li class="- topic/li " id="li_n1l_cgk_54b"><b class="+ topic/ph hi-d/b ">comments.xsl</b> - Specifies the path to a comments stylesheet.</li>
+              <li class="- topic/li " id="li_o1l_cgk_54b"><b class="+ topic/ph hi-d/b ">numbering.xsl</b> - Specifies the path to a list and title numbering
+                stylesheet.</li>
+              <li class="- topic/li " id="li_p1l_cgk_54b"><b class="+ topic/ph hi-d/b ">footnotes.xsl</b> - Specifies the path to a footnote stylesheet.</li>
+              <li class="- topic/li " id="li_q1l_cgk_54b"><b class="+ topic/ph hi-d/b ">document.xml.xsl</b> - Specifies the path to a document relations metadata
+                stylesheet.</li>
+              <li class="- topic/li " id="li_r1l_cgk_54b"><b class="+ topic/ph hi-d/b ">inkscape.exec</b> - Specifies the path to an Inkscape (open-source vector
+                graphics editor) executable file.</li>
+            </ul></li>
+          <li class="- topic/li " id="li_s1l_cgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> and run the transformation scenario.</li>
+        </ol></p>
+      <p class="- topic/p " id="p_t1l_cgk_54b"><b class="+ topic/ph hi-d/b ">Result:</b> The result of the transformation will automatically be opened in your
+        system's default word processing application (such as Microsoft Word).</p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="author-dita-map-transformation-scenarios-2.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA Map Transformation Scenarios</linktext></link><link class="- topic/link " format="dita" href="dita-pdf-transformation-2.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA Map PDF - based on XSL-FO Transformation</linktext></link><link class="- topic/link " format="dita" href="dita_map_markdown_transformation.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA Map Markdown Transformation</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="edit-scenario-dialog.dita#edit-scenario-dialog" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Editing a Transformation Scenario</linktext></link>
+      <link class="- topic/link " href="configure-transformation-dialog.dita#configure-transformation-dialog" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Configure Transformation Scenario(s) Dialog Box</linktext></link>
+      <link class="- topic/link " href="ooxml-to-dita.dita#ooxml-to-dita" product="author editor authorEclipse editorEclipse" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Migrating MS Office Documents to DITA</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dita-topic-transformation-scenarios" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">DITA Topic Transformation Scenarios</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Transformation Scenarios<indexterm class="- topic/indexterm ">DITA topic</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">DITA topic<indexterm class="- topic/indexterm ">Transformation scenarios</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">DITA topic transformations</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_bdl_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes built-in transformation scenarios for transforming individual
+      DITA Topics to HTML5, XHTML, or PDF output. They can be found in the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol> section in the <xref class="- topic/xref " href="configure-transformation-dialog.dita#configure-transformation-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Configure Transformation Scenario(s)</uicontrol> dialog box</xref>.</p>
+    <p class="- topic/p " id="p_cdl_cgk_54b">The available transformations scenarios for individual DITA topics include:<ul class="- topic/ul " id="ul_ddl_cgk_54b">
+        <li class="- topic/li " id="li_edl_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA HTML5</uicontrol> - This DITA-OT transformation scenario generates HTML5
+          output from a single DITA topic.</li>
+        <li class="- topic/li " id="li_fdl_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA XHTML</uicontrol> - This DITA-OT transformation scenario generates XHTML
+          output from a single DITA topic. This was the first transformation scenario created for
+          the DITA Open Toolkit and it originally served as the basis for all HTML-based
+          transformations.</li>
+        <li class="- topic/li " id="HTML5-CSS"><uicontrol class="+ topic/ph ui-d/uicontrol " keyref="single-topic-pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css ope">DITA PDF - based on HTML5 &amp; CSS</uicontrol> - This
+          transformation scenario converts individual DITA topics to PDF using a CSS-based
+          processing engine and an HTML5 intermediate format. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> comes bundled
+          with a built-in CSS-based PDF processing engine called <b class="+ topic/ph hi-d/b ">Oxygen PDF Chemistry</b>. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> also supports some third-party processors.<p class="- topic/p " id="p_gdl_cgk_54b">For those who are
+            familiar with CSS, this makes it very easy to style and customize the PDF output of your
+            DITA projects without having to work with <i class="+ topic/ph hi-d/i ">xsl:fo</i> customizations. Another
+            advantage of this transformation scenario is that you can use the same <xref class="- topic/xref " href="dcpp_the_customization_css.dita" type="topic"><?ditaot usertext?>customization CSS</xref> or <xref class="- topic/xref " href="whr-publishing-template.dita" type="topic"><?ditaot usertext?>publishing template</xref> that you use for
+            converting entire DITA maps.</p><p class="- topic/p " id="p_hdl_cgk_54b" product="author editor authorEclipse editorEclipse">The transformation scenario automatically detects the currently selected <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager/root-map" type="dlentry"><?ditaot usertext?>context DITA map (root
+              map)</xref> so that keys and references are properly resolved (the detected context
+            map is set as the value of the <codeph class="+ topic/ph pr-d/codeph ">args.root.map</codeph> parameter (this can be
+            changed in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab). It also automatically detects the
+            currently <xref class="- topic/xref " href="dita-apply-profiling-conditional-set.dita" type="topic"><?ditaot usertext?>applied profiling
+              condition set</xref> to be used as the default filtering option in the transformation
+            scenario (this can be changed in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Filters</uicontrol> tab). </p><p class="- topic/p " id="p_idl_cgk_54b" product="author editor authorEclipse editorEclipse">The transformation scenario also
+            supports a parameter named <codeph class="+ topic/ph pr-d/codeph ">args.enable.root.map.key.processing</codeph> that can
+            be used to specify whether or not the values for <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> and
+              <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt> attributes within the transformed topics are resolved. The
+            possible values are:<ul class="- topic/ul " id="ul_bls_5hs_rjb">
+              <li class="- topic/li " id="li_jdl_cgk_54b"><b class="+ topic/ph hi-d/b ">no</b> - This means that the values for all <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> and
+                  <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt> attributes are ignored in the transformation. This
+                results in lower processing times.</li>
+              <li class="- topic/li " id="li_kdl_cgk_54b"><b class="+ topic/ph hi-d/b ">yes</b> - This means that the values for any <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> and
+                  <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt> attributes found in the transformed topic are processed
+                and resolved using the value of the <codeph class="+ topic/ph pr-d/codeph ">args.root.map</codeph> parameter.</li>
+              <li class="- topic/li " id="li_ldl_cgk_54b"><b class="+ topic/ph hi-d/b ">auto</b> - This means that the process will search for any
+                  <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> and <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt> attributes within the
+                transformed topic and if any are found, the values will be processed and resolved
+                using the value of the <codeph class="+ topic/ph pr-d/codeph ">args.root.map</codeph> parameter. If none are found,
+                the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> and <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt> attributes are
+                ignored.</li>
+            </ul></p></li>
+        <li class="- topic/li " id="li_mdl_cgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA PDF - based on XSL-FO</uicontrol> - This DITA-OT transformation scenario
+          converts individual DITA topics to PDF using an <i class="+ topic/ph hi-d/i ">xsl:fo</i> processor.</li>
+      </ul></p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dita-map-transform.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Publishing DITA Output</linktext></link><link class="- topic/link " format="dita" href="author-dita-map-transformation-scenarios.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA Map Transformation Scenarios</linktext></link><link class="- topic/link " format="dita" href="dita-running-transformation.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Running a DITA Transformation Scenario</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="edit-scenario-dialog.dita#edit-scenario-dialog" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Editing a Transformation Scenario</linktext></link>
+      <link class="- topic/link " href="configure-transformation-dialog.dita#configure-transformation-dialog" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Configure Transformation Scenario(s) Dialog Box</linktext></link>
+      <link class="- topic/link " href="apply-transformation-scenarios.dita#apply-transformation-scenarios" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Applying Associated Transformation Scenarios</linktext></link>
+      <link class="- topic/link " href="author-dita-map-transformation-scenarios.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">DITA Map Transformation Scenarios</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

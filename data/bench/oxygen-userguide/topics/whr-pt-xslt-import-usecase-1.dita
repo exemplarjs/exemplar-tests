@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr-pt-xslt-import-usecase-1" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Use Case 1: Add Copyright Information Extracted from a DITA Bookmap</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        
+        
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+    <p class="- topic/p " id="p_k4w_4nq_pwb">Suppose you want to customize the WebHelp Responsive main page by adding
+      information about the legal rights associated with the book in the footer (for example,
+      copyright dates and owner). This information is specified in the
+      bookmap:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_vm4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;bookrights&gt;            
+  &lt;copyrfirst&gt;
+    &lt;year&gt;2002&lt;/year&gt;
+  &lt;/copyrfirst&gt;
+  &lt;copyrlast&gt;
+    &lt;year&gt;2017&lt;/year&gt;
+  &lt;/copyrlast&gt;
+  &lt;bookowner&gt;
+    &lt;organization&gt;SyncRO Soft SRL&lt;/organization&gt;                
+  &lt;/bookowner&gt;
+&lt;/bookrights&gt;</codeblock></p>
+    <p class="- topic/p ">
+      <fig class="- topic/fig " id="fig_zdk_x3b_ycb">
+        <title class="- topic/title ">Example: Copyright Information Added in the WebHelp Footer</title>
+        <image class="- topic/image " href="../img/WH-XSLT-customization.png" id="image_a2k_x3b_ycb" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_xm4_cgk_54b">The XSLT stylesheet that generates the main page is located in:
+          <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>\plugins\com.oxygenxml.webhelp.responsive\xsl\mainFiles\createMainPage.xsl</filepath>.
+      This XSLT stylesheet declares the <codeph class="+ topic/ph pr-d/codeph ">copy_template</codeph> mode that processes the <xref class="- topic/xref " href="html_page_templates.dita#html_page_templates/main-page" type="section"><?ditaot usertext?>main page template</xref> to
+      expand its components. The main page template declares a component for the footer section that
+      looks like
+      this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ym4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;div class=" footer-container text-center "&gt;
+  &lt;whc:include_html href="${webhelp.fragment.footer}"/&gt;
+&lt;/div&gt;</codeblock></p>
+    <p class="- topic/p " id="p_bn4_cgk_54b">To add this functionality using a <abbreviated-form class="+ topic/term abbrev-d/abbreviated-form " href="glossentry-wh-publishing-template.dita" keyref="glossentry-wh-publishing-template" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>Oxygen Publishing Template</abbreviated-form>, follow these steps:<ol class="- topic/ol " id="ol_kzc_tnq_pwb">
+        <li class="- topic/li " id="li_lzc_tnq_pwb">If you have not already created a Publishing Template, see <xref class="- topic/xref " href="ope-create-publishing-template.dita" type="topic"><?ditaot usertext?>How to Create a Publishing
+          Template</xref>.</li>
+        <li class="- topic/li " id="li_nf1_5nq_pwb">Link the folder associated with the publishing template to your
+          current project in the <uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor webhelp-responsive ope">Project</uicontrol> view.<p class="- topic/p " id="p_a2j_5nq_pwb"><b class="+ topic/ph hi-d/b ">Step Result:</b> You should
+            have the <filepath class="+ topic/ph sw-d/filepath ">custom_footer_template</filepath> folder linked in your
+          project.</p></li>
+        <li class="- topic/li " id="li_pkp_vnq_pwb">Using the <uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor webhelp-responsive ope">Project</uicontrol>
+          view, create an <filepath class="+ topic/ph sw-d/filepath ">xsl</filepath> folder inside the project root folder.<p class="- topic/p " id="p_fpl_wnq_pwb"><b class="+ topic/ph hi-d/b ">Step Result:</b> You should have the
+              <filepath class="+ topic/ph sw-d/filepath ">custom_footer_template/xsl</filepath> folder in your project.</p></li>
+        <li class="- topic/li " id="li_evp_xnq_pwb">Create your customization stylesheet (for example,
+            <b class="+ topic/ph hi-d/b ">customMainPage.xsl</b>) in the <filepath class="+ topic/ph sw-d/filepath ">custom_footer_template/xsl</filepath>
+          folder. Edit it to override the template that produces the footer
+          section:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_cn4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  xmlns:oxygen="http://www.oxygenxml.com/functions"
+  exclude-result-prefixes="xs"
+  version="3.0"&gt;
+  
+  &lt;xsl:template match="*:div[contains(@class, 'footer-container')]" mode="copy_template"&gt;
+    &lt;!-- Apply the default processing --&gt;
+    &lt;xsl:next-match/&gt;
+    
+    &lt;!-- Add a div containing the copyright information --&gt;
+    &lt;div class="copyright_info"&gt;        
+      &lt;xsl:choose&gt;
+        &lt;!-- Adds the start-end years if they are defined --&gt;
+        &lt;xsl:when test="exists($toc/*:topicmeta/*:bookrights/*:copyrfirst) and 
+          exists($toc/*:topicmeta/*:bookrights/*:copyrlast)"&gt;
+          &lt;span class="copyright_years"&gt;
+            &amp;#xa9;&lt;xsl:value-of select="$toc/*:topicmeta/*:bookrights/*:copyrfirst"/&gt;
+            -&lt;xsl:value-of select="$toc/*:topicmeta/*:bookrights/*:copyrlast"/&gt;
+          &lt;/span&gt;
+        &lt;/xsl:when&gt;
+        
+        &lt;!-- Adds only the first year if last is not defined. --&gt;
+        &lt;xsl:when test="exists($toc/*:topicmeta/*:bookrights/*:copyrfirst)"&gt;
+          &lt;span class="copyright_years"&gt;
+            &amp;#xa9;&lt;xsl:value-of select="$toc/*:topicmeta/*:bookrights/*:copyrfirst"/&gt;
+          &lt;/span&gt;
+        &lt;/xsl:when&gt;
+      &lt;/xsl:choose&gt;
+      
+      
+      &lt;xsl:if test="exists($toc/*:topicmeta/*:bookrights/*:bookowner/*:organization)"&gt;
+        &lt;span class="organization"&gt;
+          &lt;xsl:text&gt; &lt;/xsl:text&gt;&lt;xsl:value-of 
+            select="$toc/*:topicmeta/*:bookrights/*:bookowner/*:organization"/&gt;
+          &lt;xsl:text&gt;. All rights reserved.&lt;/xsl:text&gt;
+        &lt;/span&gt;
+      &lt;/xsl:if&gt;
+    &lt;/div&gt;
+  &lt;/xsl:template&gt;
+  
+&lt;/xsl:stylesheet&gt;</codeblock></li>
+        <li class="- topic/li " id="li_lgx_ynq_pwb">Open the <xref class="- topic/xref " href="whr_publishing_template_contents.dita#template_descritpor_file" type="topic"><?ditaot usertext?>template
+            descriptor file</xref> associated with your publishing template and set the XSLT
+          stylesheet created in the previous step with the
+            <term class="- topic/term ">com.oxygenxml.webhelp.xsl.createMainPage</term> XSLT extension
+          point.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_dn4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+    ...
+    &lt;webhelp&gt;
+        ...        
+        &lt;xslt&gt;
+            &lt;extension 
+            file="xslt/customMainPage.xsl" 
+            id="com.oxygenxml.webhelp.xsl.createMainPage"/&gt;</codeblock></li>
+        <li class="- topic/li " id="li_bvd_14q_pwb">Open the <term class="- topic/term ">DITA Map WebHelp Responsive</term> transformation
+          scenario.</li>
+        <li class="- topic/li " id="li_g3p_14q_pwb">Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Choose Custom Publishing Template</uicontrol>
+          link and select your template.</li>
+        <li class="- topic/li " id="li_cfk_b4q_pwb">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to save the changes to the
+          transformation scenario.</li>
+        <li class="- topic/li " id="li_zsy_b4q_pwb">Run the transformation scenario.</li>
+      </ol></p>
+    <section class="- topic/section " id="section_w2t_c4q_pwb">
+      <title class="- topic/title ">Bonus: Add Generation Time in the Output Footer</title>
+      <p class="- topic/p " id="p_x2t_c4q_pwb">An additional customization for the main page is to add the generation
+        time in its footer. A transformation parameter is used to control whether or not this
+        customization is active.<note class="- topic/note " id="note_zbv_xhx_dcc">This can also be done directly by using
+          an <xref class="- topic/xref " href="whr_publishing_template_contents.dita#html_fragment_extension_points" type="topic"><?ditaot usertext?>HTML
+            fragment</xref>. You can see a <xref class="- topic/xref " format="html" href="https://github.com/oxygenxml/oxygen-publishing-template-samples/tree/master/templates/generation-time-with-macros" scope="external"><?ditaot usertext?>sample project on GitHub</xref> that uses an HTML
+          fragment to show the generation time.</note></p>
+      <p class="- topic/p " id="p_fn4_cgk_54b">
+        <fig class="- topic/fig " id="fig_wjy_ldz_2bb">
+          <title class="- topic/title ">Generation Time Added in the WebHelp Footer</title>
+          <image class="- topic/image " href="../img/WH-XSLT-customization-gen-date.png" id="image_jlh_hdz_2bb" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_gn4_cgk_54b">To add this functionality, follow these steps:<ol class="- topic/ol " id="ol_csm_f4q_pwb">
+          <li class="- topic/li " id="li_dsm_f4q_pwb">In the customization stylesheet that you just created (for
+            example, <b class="+ topic/ph hi-d/b ">customMainPage.xsl</b>), modify the template by adding the following XSLT
+            code at the end (before the closing <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">/div</xmlelement>
+              element).<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_hn4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xsl:if test="oxygen:getParameter('webhelp.footer.add.generation.time') = 'yes'"&gt;
+  &lt;div class="generation_time"&gt;
+    Generation date: &lt;xsl:value-of 
+      select="format-dateTime(
+      current-dateTime(), 
+      '[h1]:[m01] [P] on [M01]/[D01]/[Y0001].')"/&gt;
+  &lt;/div&gt;
+&lt;/xsl:if&gt;</codeblock><p class="- topic/p " id="p_hhq_34q_pwb">
+              <note class="- topic/note " id="note_nts_34q_pwb">The <codeph class="+ topic/ph pr-d/codeph ">oxygen:getParameter(param.name)</codeph>
+                function can be called to get the value of any WebHelp transformation parameter.
+                Just make sure the
+                  <codeph class="+ topic/ph pr-d/codeph ">xmlns:oxygen="http://www.oxygenxml.com/functions"</codeph> namespace is
+                declared in the stylesheet.</note>
+            </p></li>
+          <li class="- topic/li " id="li_fsd_j4q_pwb">Open the <xref class="- topic/xref " href="whr_publishing_template_contents.dita#template_descritpor_file" type="topic"><?ditaot usertext?>template
+              descriptor file</xref> associated with your publishing template and set the
+              <codeph class="+ topic/ph pr-d/codeph ">webhelp.footer.add.generation.time</codeph> parameter to the default
+            value.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jn4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+    ...    
+    &lt;webhelp&gt;
+      ...
+      &lt;parameters&gt;
+        &lt;parameter 
+          name="webhelp.footer.add.generation.time" 
+          value="yes"/&gt;</codeblock></li>
+          <li class="- topic/li " id="li_dkc_k4q_pwb">Open the <term class="- topic/term ">DITA Map WebHelp Responsive</term> transformation
+            scenario.</li>
+          <li class="- topic/li " id="li_uwy_k4q_pwb">In the <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab, you can change the
+            value of the <codeph class="+ topic/ph pr-d/codeph ">webhelp.footer.add.generation.time</codeph> parameter.</li>
+          <li class="- topic/li " id="li_qd2_l4q_pwb">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to save the changes to the
+            transformation scenario.</li>
+          <li class="- topic/li " id="li_vgr_l4q_pwb">Run the transformation scenario.</li>
+        </ol></p>
+    </section>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr-pt-xslt-import.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Use XSLT Extension Points from a Publishing Template</linktext></link></linkpool></related-links></topic>

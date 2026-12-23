@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_why_using_a_bookmap" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Why Use a Bookmap</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph><indexterm class="- topic/indexterm ">Bookmap</indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_q3v_cgk_54b">Using a plain DITA map, the transformation will produce a publication with
+      a front page, a table of contents, chapters with content, and an index at the end. This is
+      appropriate for most cases, but there are some use cases where some adjustments are necessary.
+      For example, if you want to do one of the following: <ul class="- topic/ul " id="ul_llc_h3b_rfb">
+        <li class="- topic/li " id="li_r3v_cgk_54b">Remove the TOC or index.</li>
+        <li class="- topic/li " id="li_s3v_cgk_54b">Add a glossary.</li>
+        <li class="- topic/li " id="li_t3v_cgk_54b">Change the position of the TOC or the index relative to the sibling
+          topics.</li>
+        <li class="- topic/li " id="li_u3v_cgk_54b">Add a <term class="- topic/term ">preface</term>, <term class="- topic/term ">frontmatter</term>, or
+            <term class="- topic/term ">backmatter</term> with copyright notices, abstracts, list of tables, list of
+          figures, etc.</li>
+      </ul>All of these can be achieved using a DITA <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">bookmap</xmlelement> element.</p>
+    <p class="- topic/p " id="p_v3v_cgk_54b">A bookmap has a more elaborate structure than a regular map. You should
+      start by defining the title structure, with a main title and alternative
+      title:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_w3v_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;!DOCTYPE bookmap PUBLIC "-//OASIS//DTD DITA BookMap//EN"  "bookmap.dtd"&gt;
+&lt;bookmap id="taskbook"&gt;
+  &lt;booktitle&gt;
+    &lt;mainbooktitle&gt;Publication Title&lt;/mainbooktitle&gt;
+    &lt;booktitlealt&gt;A very short description of the publication&lt;/booktitlealt&gt;
+  &lt;/booktitle&gt;</codeblock></p>
+    <p class="- topic/p " id="p_x3v_cgk_54b">Then you may define a <term class="- topic/term ">frontmatter</term>. For this, you can link the
+      topics that need to appear before the main content. You can also define the location where the
+      table of contents will be placed. In the example below, it appears between the
+        <filepath class="+ topic/ph sw-d/filepath ">abstract.dita</filepath> and <filepath class="+ topic/ph sw-d/filepath ">foreword.dita</filepath>
+        topics:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_y3v_cgk_54b" outputclass="language-xml" xml:space="preserve">  &lt;frontmatter&gt;
+    &lt;topicref href="topics/abstract.dita"/&gt;
+    &lt;booklists&gt;
+      &lt;toc/&gt;
+    &lt;/booklists&gt;
+    &lt;topicref href="topics/foreword.dita"/&gt;
+  &lt;/frontmatter&gt;</codeblock><note class="- topic/note " id="note_z3v_cgk_54b">To remove the TOC from the
+        publication, just omit the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">toc</xmlelement> element from the
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">booklists</xmlelement> element.</note></p>
+    <p class="- topic/p " id="p_ajv_cgk_54b">Next, the topics are grouped into
+        chapters:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_bjv_cgk_54b" outputclass="language-xml" xml:space="preserve">  ...
+  &lt;chapter href="topics/installation.dita" /&gt;
+  ...</codeblock><note class="- topic/note " id="note_xlc_thx_hdc">If you need more levels, you can use the
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">part</xmlelement> element and then group your chapters under it.</note></p>
+    <p class="- topic/p " id="p_cjv_cgk_54b">At the end, you could define the structure of the <term class="- topic/term ">backmatter</term>.
+      Just like for the <term class="- topic/term ">frontmatter</term>, you can include some topics and some generated
+      content (such as the index). In the example below, the glossary is defined to come after the
+      index, followed by a list of figures, and a list of tables. At the very end, there is a topic
+      with some thank you
+      notes:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_djv_cgk_54b" outputclass="language-xml" xml:space="preserve">  &lt;backmatter&gt;
+    &lt;topicref href="topics/conclusion.dita"/&gt;
+    &lt;booklists&gt;
+      &lt;indexlist/&gt;
+
+      &lt;glossarylist&gt;
+        &lt;topicref href="topics/xp.dita" keys="xp" print="yes" /&gt;
+        &lt;topicref href="topics/anti_lock_braking_system.dita" keys="abs" print="yes" /&gt;
+      &lt;/glossarylist&gt;
+
+      &lt;figurelist/&gt;
+      &lt;tablelist/&gt;     
+    &lt;/booklists&gt;
+    &lt;topicref href="topics/thanks.dita"/&gt;
+  &lt;/backmatter&gt;</codeblock></p>
+    <p class="- topic/p " id="p_ejv_cgk_54b">As you can see, the bookmap offers more control over the final content of
+      the publication than a regular map. It also offers more options for controlling the metadata
+      that will go in the PDF (see the <xref class="- topic/xref " href="dcpp_metadata.dita" type="topic"><?ditaot gentext?>Metadata</xref> topic).</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_controlling_the_publication_content.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Controlling the Publication Content</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Explains how to control the output using a bookmap or additional
+        parameters</desc></link><link class="- topic/link " format="dita" href="dcpp_how_to_omit_the_front_page__table_of_contents__etc_for_a_plain_dita_map.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Omit the Front Page, TOC, Glossary, Index for a Plain DITA Map</linktext></link></linkpool></related-links></topic>

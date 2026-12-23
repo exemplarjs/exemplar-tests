@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Concept//EN?><?doctype-system concept.dtd?><concept xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic concept/concept " ditaarch:DITAArchVersion="1.3" domains="(topic concept) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-action-list-function" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Action Lists: oxy_action_list() Function</title>
+  <shortdesc class="- topic/shortdesc ">This function allows you to define a sequential list of actions directly in the CSS,
+    rather than referencing them from the associated framework.</shortdesc>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">CSS extensions<indexterm class="- topic/indexterm ">Custom
+            functions<indexterm class="- topic/indexterm ">oxy_action_list</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <conbody class="- topic/body  concept/conbody ">
+    <p class="- topic/p " id="p_mtc_dgk_54b">The <codeph class="+ topic/ph pr-d/codeph ">oxy_action_list()</codeph> function is used from the <xref class="- topic/xref " href="button-group-editor.dita" type="topic"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">oxy_buttonGroup()</i> function<?ditaot genshortdesc?><desc class="- topic/desc ">The <codeph class="+ topic/ph pr-d/codeph ">oxy_buttonGroup</codeph> built-in form control is used for a graphical user     interface group of buttons that invokes one of several custom <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode     actions (defined in the associated Document Type) referencing it by its ID, or directly in the     CSS.</desc></xref> that provides a
+      graphical group of buttons with multiple custom actions. These actions are normally defined in
+      the associated Document Type (<term class="- topic/term ">framework</term> configuration) but the
+        <codeph class="+ topic/ph pr-d/codeph ">oxy_action_list()</codeph> function allows you to define the actions directly in the
+      CSS instead of the <term class="- topic/term ">framework</term> configuration.</p>
+    <p class="- topic/p " id="p_ntc_dgk_54b">The arguments received by the <codeph class="+ topic/ph pr-d/codeph ">oxy_action_list()</codeph> function are a list of
+      actions (executed sequentially) that are defined with the <xref class="- topic/xref " href="dg-action-function.dita" type="concept"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">oxy_action()</i> function<?ditaot genshortdesc?><desc class="- topic/desc ">This function allows you to define actions directly in the CSS, rather than referencing     them from the associated framework.</desc></xref>. The following properties are supported in the
+        <codeph class="+ topic/ph pr-d/codeph ">oxy_action()</codeph> function:</p>
+    <p class="- topic/p " id="oxy-action-properties1">
+      <ul class="- topic/ul " id="ul_otc_dgk_54b">
+        <li class="- topic/li " id="li_ptc_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">name</uicontrol> - The name of the action. The name of
+          the first defined action will be displayed as the label for the button or menu item.</li>
+        <li class="- topic/li " id="li_qtc_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">description</uicontrol> (optional) - A short description
+          with details about the result of the action. The description of the first defined action
+          will be displayed in a tooltip. </li>
+        <li class="- topic/li " id="li_rtc_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">icon</uicontrol> (optional) - A path relative to the CSS
+          pointing to an image (the icon for the action). The path can point to resources that are
+          packed in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> (<filepath class="+ topic/ph sw-d/filepath ">oxygen.jar</filepath>) by starting its value
+          with <codeph class="+ topic/ph pr-d/codeph ">/</codeph> (for example, <filepath class="+ topic/ph sw-d/filepath ">/images/Remove16.png</filepath>). It can
+          also be expressed using an <xref class="- topic/xref " href="editor-variables.dita" type="topic"><?ditaot usertext?><term class="- topic/term ">editor
+              variable</term></xref>.</li>
+        <li class="- topic/li " id="li_stc_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">operation</uicontrol> - The name of the Java class
+          implementing the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/AuthorOperation.html" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">ro.sync.ecss.extensions.api.AuthorOperation</i></xref>
+          interface. There is also a variety of <xref class="- topic/xref " href="dg-default-author-operations.dita" type="topic"><?ditaot usertext?>predefined operations</xref> that
+          can be used. <note class="- topic/note " id="note_j1j_bgk_54b">If the name of the operation specified in the CSS
+            is not qualified (has no Java package name), then it is considered to be one of the
+            built-in <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="dg-default-author-operations.dita" type="topic"><?ditaot usertext?><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> operations</xref>. If the class is not found in this package,
+            then it will be loaded using the specified name.</note></li>
+        <li class="- topic/li " id="li_ttc_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">arg-&lt;string&gt;</uicontrol> - All arguments with the
+            <codeph class="+ topic/ph pr-d/codeph ">arg-</codeph> prefix are passed to the operation (the string that follows the
+            <codeph class="+ topic/ph pr-d/codeph ">arg-</codeph> prefix is passed). The argument value supports <xref class="- topic/xref " href="editor-variables.dita" type="topic"><?ditaot usertext?>editor variables</xref>.</li>
+        <li class="- topic/li " id="li_utc_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">ID</uicontrol> - (optional) - The ID of the action from the
+            <term class="- topic/term ">framework</term>. If this is specified, all others parameters are
+          disregarded.</li>
+      </ul>
+    </p>
+    <p class="- topic/p " id="p_vtc_dgk_54b"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Example: <term class="- topic/term ">oxy_action_list</term>
+      Function</b></u><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_wtc_dgk_54b" outputclass="language-css" xml:space="preserve">p:after {
+    content: oxy_buttonGroup(
+    label, 'A group of actions', 
+    icon, url('http://www.oxygenxml.com/img/icn_oxy20.png'),
+    actions, 
+      oxy_action_list(
+          oxy_action(
+                name, 'Insert a new paragraph', 
+                description, 'Insert an element after the current one', 
+                operation, 'InsertFragmentOperation', 
+                arg-fragment, '&lt;p&gt;&lt;/p&gt;',
+                arg-insertLocation, '.',
+                arg-insertPosition, 'After'
+          ),
+          oxy_action(
+                name, 'Delete', 
+                description, 'Deletes the current element', 
+                operation, 'DeleteElementOperation' 
+          )
+      )
+  )
+}</codeblock></p>
+    <note class="- topic/note " id="note_xtc_dgk_54b" type="tip">A code template is available to make it easy to add the
+        <codeph class="+ topic/ph pr-d/codeph ">oxy_action_list</codeph> function with the <xref class="- topic/xref " href="../glossary/content-completion-assistant.dita" keyref="glossentry_content-completion-assistant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Content Completion
+        Assistant</term></xref> by pressing <uicontrol class="+ topic/ph ui-d/uicontrol "><shortcut class="+ topic/keyword ui-d/shortcut ">Ctrl +
+                Space</shortcut></uicontrol> and select the <image class="- topic/image " href="../img/CodeTemplates12.gif" id="image_x12_g2h_5r" placement="inline"/>
+      <codeph class="+ topic/ph pr-d/codeph ">oxy_action_list</codeph> code template.</note>
+  </conbody>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-oxygen-css-functions.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Custom CSS Functions</linktext></link><link class="- topic/link " format="dita" href="dg-action-function.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="concept"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Actions: oxy_action() Function</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This function allows you to define actions directly in the CSS, rather than referencing     them from the associated framework.</desc></link><link class="- topic/link " format="dita" href="dg-attributes-function.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="concept"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Attributes Concatenation: oxy_attributes() Function</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This function concatenates the attributes for an element and returns the     serialization.</desc></link></linkpool>
+      <link class="- topic/link " href="dg-action-function.dita#dg-action-function" type="concept"><?ditaot gentext?><linktext class="- topic/linktext ">Actions: oxy_action() Function</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This function allows you to define actions directly in the CSS, rather than referencing     them from the associated framework.</desc></link>
+      <link class="- topic/link " href="button-group-editor.dita#button-group-editor" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Button Group Form Control</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">The <codeph class="+ topic/ph pr-d/codeph ">oxy_buttonGroup</codeph> built-in form control is used for a graphical user     interface group of buttons that invokes one of several custom <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode     actions (defined in the associated Document Type) referencing it by its ID, or directly in the     CSS.</desc></link>
+  </related-links>
+</concept>

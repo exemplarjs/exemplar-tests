@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="eppo-create-conkeyref" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Creating a DITA Content Key Reference</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Reusing
+          content<indexterm class="- topic/indexterm ">Conkeyref</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Conkeyref</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <section class="- topic/section " id="dita_content_key_reference">
+      <title class="- topic/title ">DITA Content Key Reference</title>
+      <p class="- topic/p " id="p_nmm_dgk_54b">A DITA content key reference, or <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt>, is a mechanism for inserting a
+        piece of content from one topic into another. It is a version of the <xref class="- topic/xref " href="eppo-create-conref.dita" keyref="dita_insert-conref" type="topic"><?ditaot usertext?>DITA content reference mechanism</xref> that uses <xref class="- topic/xref " href="eppo-background-keys.dita" keyref="dita_background_keys" type="topic"><?ditaot usertext?>keys</xref> to locate the content to reuse rather than
+        direct references to topics that contain reused content. </p>
+      <p class="- topic/p " id="p_omm_dgk_54b">As with a <i class="+ topic/ph hi-d/i ">conref</i>, a <i class="+ topic/ph hi-d/i ">conkeyref</i> requires that the element to be reused has an
+          <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">id</xmlatt> attribute. It also requires the topic that contains the reusable
+        content to be assigned a <xref class="- topic/xref " href="eppo-background-keys.dita" keyref="dita_background_keys" type="topic"><?ditaot usertext?>key</xref> in a map. As with
+        all uses of keys, you can substitute multiple maps or <xref class="- topic/xref " collection-type="sequence" href="dita-profiling-conditional-text.dita" keyref="dita_profiling" type="topic"><?ditaot usertext?>use
+          profiling</xref> to create multiple definitions of keys in a single map. This allows the
+        same <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt> to pull in content from various sources, depending on how
+        your build is configured. This can make it easier to create and manage sophisticated content
+        reuse scenarios.</p>
+    </section>
+    <section class="- topic/section " id="creating_a_content_key_reference">
+      <title class="- topic/title ">Creating a Content Key Reference</title>
+      <p class="- topic/p " id="p_pmm_dgk_54b">To create a content key reference (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt>), follow these steps:</p>
+      <ol class="- topic/ol " id="ol_ocz_fcb_bq">
+        <li class="- topic/li " id="li_qmm_dgk_54b">Make sure the topic that contains the reusable content is assigned a key in the
+            <term class="- topic/term ">DITA map</term> and the element you want to reference has an <i class="+ topic/ph hi-d/i ">ID</i> assigned to
+          it.</li>
+        <li class="- topic/li " id="li_rmm_dgk_54b">In <xref class="- topic/xref " href="author-editor.dita#author-editor" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol>
+            mode</xref>, place the cursor at the location where you want the reused content to be
+          inserted.</li>
+        <li class="- topic/li " id="li_smm_dgk_54b">Select <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Conref20.png" id="image_gmv_hrx_xr" placement="inline"/>Reuse
+            Content</uicontrol> on the main toolbar (or from the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol> menu or
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Reuse</uicontrol> submenu of the contextual menu). The <xref class="- topic/xref " href="insert-dita-content-reference.dita#insert-dita-content-reference" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Reuse
+              Content</uicontrol> dialog box</xref> is displayed.</li>
+        <li class="- topic/li " id="li_tmm_dgk_54b">Select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Key</uicontrol> radio button for the content source and use the
+              <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Conkeyref20.png" id="image_yml_whf_ws" placement="inline"/>Choose Key
+            Reference</uicontrol> button to select the key for the topic that contains the reusable
+          content (you can also select one from the drop-down list in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Key</uicontrol>
+          field). The elements that you can reference from the source are presented in the table in
+          the middle of the <uicontrol class="+ topic/ph ui-d/uicontrol ">Reuse Content</uicontrol> dialog box.</li>
+        <li class="- topic/li " id="li_umm_dgk_54b">Select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Target ID</uicontrol> of the element (or elements) that you want
+          to insert, and verify the content in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Preview</uicontrol> pane. The
+            <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">id</xmlatt> value of the element that you select is automatically added to the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Reference to (conkeyref)</uicontrol> field. </li>
+        <li class="- topic/li " id="li_vmm_dgk_54b">Make any other selections you need in the <xref class="- topic/xref " href="insert-dita-content-reference.dita#insert-dita-content-reference/conkeyref-section" type="section"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Reuse Content</uicontrol> dialog box</xref>. If you select multiple
+          elements, the <uicontrol class="+ topic/ph ui-d/uicontrol ">Expand to (conrefend)</uicontrol> field is automatically filled
+          with the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">id</xmlatt> value of the last element in your selection.</li>
+        <li class="- topic/li " id="li_wmm_dgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert and close</uicontrol> to create
+          the content reference.</li>
+      </ol>
+      <note class="- topic/note " id="IDs-cc-note">If you are using <xref class="- topic/xref " href="text-mode-editor.dita#text-mode-editor" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> mode</xref>, when you insert a <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt>
+        attribute, after you enter the first quote (<codeph class="+ topic/ph pr-d/codeph ">conkeyref="</codeph>), the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Content Completion Assistant</uicontrol> will list all the defined keys that
+        you can select from. Also, after you select the key, the <uicontrol class="+ topic/ph ui-d/uicontrol ">Content Completion
+          Assistant</uicontrol> will then list the element IDs from the referenced topic, allowing
+        you to insert an anchor. Note that this only works for local files.</note>
+    </section>
+    <section class="- topic/section " id="using_copypaste_actions_to_create_a_content_refer">
+      <title class="- topic/title ">Using Copy/Paste Actions to Create a Content Key Reference</title>
+      <p class="- topic/p " id="p_xmm_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> also includes support for creating content key references with
+        simple copy/paste actions. When the DITA content is processed, the key references are
+        resolved using key definitions from <term class="- topic/term ">DITA maps</term>. The copied content must be an
+        entire DITA XML element with an ID attribute and the topic that contains the reusable
+        content must have a key assigned in a <term class="- topic/term ">DITA map</term>. Also, the location in the
+        document where you paste the element must be valid, although as long as the <xref class="- topic/xref " href="preferences-schema-aware.dita#preferences-schema-aware/smart-paste-drag-drop" type="li"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Smart paste and drag and drop</uicontrol> option</xref> is selected in the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Schema-Aware</uicontrol> preferences page, if you try to paste it in an invalid
+        location, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will attempt to place it in a valid location, and may
+        prompt you with one or more choices for where to place it.</p>
+      <p class="- topic/p " id="p_ymm_dgk_54b">To create a content key reference (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt>) using copy/paste actions,
+        follow these steps:<ol class="- topic/ol " id="ol_zmm_dgk_54b">
+          <li class="- topic/li " id="li_anm_dgk_54b">In the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+                Manager</uicontrol> view</xref>, make sure that the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager/root-map" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Context</uicontrol> combo box</xref> points to the correct map that
+            stores the keys.</li>
+          <li class="- topic/li " id="li_bnm_dgk_54b">Make sure the topic that contains the content you want to reference has a key assigned
+            to it. To assign a key, right-click the topic with its parent map opened in the <xref class="- topic/xref " href="dita-maps-manager.dita#dita-maps-manager" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+                Manager</uicontrol></xref>, select <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit Properties</uicontrol>, and enter
+            a value in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Keys</uicontrol> field.</li>
+          <li class="- topic/li " id="li_cnm_dgk_54b">In a topic with an assigned key, copy an entire DITA element that has an ID attribute
+            assigned to it.</li>
+          <li class="- topic/li " id="li_dnm_dgk_54b">Place the cursor at a location where the copied element will be valid.</li>
+          <li class="- topic/li " id="li_enm_dgk_54b">Select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Paste as Content Key Reference</uicontrol> action from the
+                <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/PasteSpecialDITA16.png" placement="inline"/>Paste Special</uicontrol>
+            submenu from the contextual menu.</li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="other_ways_to_reuse_content">
+      <title class="- topic/title ">Other Ways to Reuse Content</title>
+      <p class="- topic/p " id="p_fnm_dgk_54b">
+        <ul class="- topic/ul " id="ul_gnm_dgk_54b">
+          <li class="- topic/li " id="li_hnm_dgk_54b">You can use the <xref class="- topic/xref " href="dita-reusable-components-view.dita#dita-reusable-components-view/components_tab" type="section"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Components</uicontrol> tab in the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Reusable
+                Components</uicontrol> view</xref> to easily insert content key references.</li>
+          <li class="- topic/li " id="li_inm_dgk_54b">You can also <xref class="- topic/xref " href="eppo-create-conref.dita#eppo-create-conref" type="topic"><?ditaot usertext?>insert reusable
+              content using content references (<i class="+ topic/ph hi-d/i ">conref)</i></xref>.</li>
+          <li class="- topic/li " id="li_jnm_dgk_54b">Other topics in this section include information about more specialized or advanced
+            ways or reusing content, such as <xref class="- topic/xref " href="coderef.dita#coderef" type="topic"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">code
+                references</i></xref>, the <xref class="- topic/xref " href="conref-push-mechanism.dita#conref-push-mechanism" type="topic"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">conref push
+                mechanism</i></xref>, <xref class="- topic/xref " href="eppo-variables.dita" keyref="dita_variables" type="topic"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">variable
+                text</i></xref>, <xref class="- topic/xref " href="dita-keyscopes.dita#dita-keyscopes" type="topic"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">key
+              scopes</i></xref>, and <xref class="- topic/xref " href="dita-branch-filtering.dita#dita-branch-filtering" type="topic"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">branch filtering</i></xref>.</li>
+        </ul>
+      </p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="working-with-content-references.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working with Content References</linktext></link><link class="- topic/link " format="dita" href="eppo-create-conref.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating a DITA Content Reference</linktext></link><link class="- topic/link " format="dita" href="edit-dita-content-reference.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing DITA Content References</linktext></link></linkpool>
+    <linklist class="- topic/linklist "><title class="- topic/title ">Related Information:</title><link class="- topic/link " href="insert-dita-content-reference.dita#insert-dita-content-reference" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Reuse Content Dialog Box</linktext></link>
+      <link class="- topic/link " href="dita-reusable-components-view.dita#dita-reusable-components-view" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">DITA Reusable Components View</linktext></link>
+      <link class="- topic/link " href="eppo-create-conref.dita#eppo-create-conref" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Creating a DITA Content Reference</linktext></link><link class="- topic/link " href="edit-dita-content-reference.dita#edit-dita-content-reference" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Editing DITA Content References</linktext></link>
+      <link class="- topic/link " href="dita-reusable-components.dita#dita-reusable-components" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Working with Reusable Components</linktext></link>
+      <link class="- topic/link " href="working-with-content-references.dita#working-with-content-references" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Working with Content References</linktext></link></linklist>
+    
+    
+  </related-links>
+</topic>

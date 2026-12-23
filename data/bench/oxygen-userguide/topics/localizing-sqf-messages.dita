@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="localizing-sqf-messages" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Localizing SQF Messages</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Schematron Quick Fixes<indexterm class="- topic/indexterm ">Localization</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">SQF<indexterm class="- topic/indexterm ">Localization</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Localizing SQF messages</indexterm>
+        <indexterm class="- topic/indexterm ">SQF multi-lingual support</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_anh_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> provides support for presenting Schematron Quick Fix messages in
+      multiple languages. The language used for the SQF messages is the language specified in <xref class="- topic/xref " href="schematron-preferences-page.dita#schematron-preferences-page/message-language" type="dlentry"><?ditaot usertext?>the
+          '<uicontrol class="+ topic/ph ui-d/uicontrol ">Message Language</uicontrol> option in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Schematron</uicontrol>
+        preferences page</xref>. If you want to provide an alternative message for a specific
+      language, you can reference IDs or key values for the specific alternate text phrase. In <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, the alternate text phrase is defined in a
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">sch:diagnostic</xmlelement> element and it can be used in conjunction with
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">sch:assert</xmlelement> or <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">sch:report</xmlelement> elements.</p>
+    <p class="- topic/p " id="p_bnh_cgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example:</u></b></p>
+    <p class="- topic/p " id="p_cnh_cgk_54b">The following example presents a quick fix with a different message depending on whether the
+      user's language is English or German.</p>
+    <p class="- topic/p " id="p_dnh_cgk_54b">
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_enh_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;sch:rule context="dog"&gt;
+  &lt;sch:assert test="bone" diagnostics="d_en d_de" sqf:fix="addBone" &gt;
+    A dog should have a bone.&lt;/sch:assert&gt;
+  
+  &lt;sqf:fix id="addBone"&gt;
+    &lt;sqf:description&gt;
+      &lt;sqf:title ref="fix_en fix_de" xml:lang="en"&gt;Add a bone&lt;/sqf:title&gt;
+      &lt;sqf:p ref="fix_desc_en fix_desc_de" xml:lang="en"&gt;Add bone element as child&lt;/sqf:p&gt;
+    &lt;/sqf:description&gt;
+    &lt;sqf:add node-type="element" target="bone"/&gt;
+  &lt;/sqf:fix&gt;
+&lt;/sch:rule&gt;
+....
+&lt;sch:diagnostics xml:lang="en"&gt;
+  &lt;sch:diagnostic id="d_en"&gt; A dog should have a bone. &lt;/sch:diagnostic&gt;
+  &lt;sch:diagnostic id="fix_en"&gt; Add a bone &lt;/sch:diagnostic&gt;
+  &lt;sch:diagnostic id="fix_desc_en"&gt;Add a bone element as child&lt;/sch:diagnostic&gt;
+&lt;/sch:diagnostics&gt;
+&lt;sch:diagnostics xml:lang="de"&gt;
+  &lt;sch:diagnostic id="d_de"&gt; Ein Hund sollte ein Bein haben. &lt;/sch:diagnostic&gt;
+  &lt;sch:diagnostic id="fix_de"&gt; Fugen Sie einen Knochen hinzu &lt;/sch:diagnostic&gt;
+  &lt;sch:diagnostic id="fix_desc_de"&gt; Fugen Sie ein Knochenelement als 
+    untergeordnetes Element hinzu &lt;/sch:diagnostic&gt;
+&lt;/sch:diagnostics&gt;</codeblock>
+    </p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="customizing-sqf.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Defining Schematron Quick Fixes</linktext></link><link class="- topic/link " format="dita" href="sqf-dynamic-fixes.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Generate Multiple Similar Quick Fixes</linktext></link></linkpool></related-links></topic>

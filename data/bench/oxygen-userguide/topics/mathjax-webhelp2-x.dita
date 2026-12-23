@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="mathjax-webhelp2" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Add MathML Equations in WebHelp Output</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">MathML equations in WebHelp output</indexterm>
+      </keywords>
+      <keywords class="- topic/keywords ">
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_xd4_cgk_54b">Currently, the majority of modern browsers have native support to render
+        <b class="+ topic/ph hi-d/b ">MathML</b> equations embedded in the <b class="+ topic/ph hi-d/b ">HTML</b> code. If your browser that does not have
+      support for MathML,<xref class="- topic/xref " format="html" href="http://www.mathjax.org/" scope="external"><?ditaot usertext?>MathJax</xref> is a solution to properly view MathML equations embedded in <b class="+ topic/ph hi-d/b ">HTML</b>
+      content in a variety of browsers.</p>
+    <p class="- topic/p " id="p_yd4_cgk_54b">If you have DITA content that has embedded <b class="+ topic/ph hi-d/b ">MathML</b> equations and you
+      want to properly view the equations in published HTML output types (such as WebHelp), you need
+      to add a reference to the MathJax script in the <b class="+ topic/ph hi-d/b ">head</b> element of all HTML files that
+      have the equation embedded.</p>
+    <p class="- topic/p " id="p_zd4_cgk_54b">For example:
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_a24_cgk_54b" outputclass="language-bourne" xml:space="preserve">&lt;script type="text/javascript" id="MathJax-script" async
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.0.0/es5/latest?tex-mml-chtml.js"&gt;
+&lt;/script&gt;</codeblock></p>
+    <p class="- topic/p " id="p_b24_cgk_54b"><b class="+ topic/ph hi-d/b ">Result:</b> The equation should now be properly rendered in the WebHelp output for other
+      browsers.</p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr-media-resources.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Adding Graphics and Media Resources</linktext></link><link class="- topic/link " format="dita" href="whr-add-videos.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Add Video and Audio Objects in DITA WebHelp Output</linktext></link></linkpool>
+    <link class="- topic/link " href="wh-add-custom-html.dita" product="author developer editor authorEclipse developerEclipse editorEclipse webhelp-responsive ope" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">How to Insert Custom HTML Content</linktext></link>
+    <link class="- topic/link " format="html" href="https://docs.mathjax.org/en/latest/web/start.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">Getting Started with MathJax Components</linktext></link>
+  </related-links>
+</topic>

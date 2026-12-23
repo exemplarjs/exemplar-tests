@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="testing-plugins-extensions" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Testing Plugins and Java Extensions</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Oxygen SDK<indexterm class="- topic/indexterm ">Testing plugins and Java extensions</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Plugins<indexterm class="- topic/indexterm ">Testing</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Testing plugins and Java extensions</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_hy2_dgk_54b">In the various procedures for creating a <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref>, you are usually instructed to copy your plugin folder to the
+          <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/plugins/</filepath>
+      directory. If you want to test the code in your plugin without copying it to that folder,
+      follow this procedure:<ol class="- topic/ol " id="ol_iy2_dgk_54b">
+        <li class="- topic/li ">Close the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> application if it is running.</li>
+        <li class="- topic/li " id="li_jy2_dgk_54b">Create in the folder <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/plugins/</filepath> a subfolder
+          named for example <filepath class="+ topic/ph sw-d/filepath ">myPlugin</filepath> (but it can have any other name).</li>
+        <li class="- topic/li " id="li_ky2_dgk_54b">
+          <p class="- topic/p " id="p_ly2_dgk_54b">In the <filepath class="+ topic/ph sw-d/filepath ">myPlugin</filepath> subfolder create a new text
+            file named <filepath class="+ topic/ph sw-d/filepath ">plugin.redirect</filepath> that contains the full file path
+            references to your project (for example,
+              <filepath class="+ topic/ph sw-d/filepath ">C:\Users\john_doe\Documents\sample-plugin-folder</filepath>).</p>
+          <p class="- topic/p " id="p_my2_dgk_54b"><b class="+ topic/ph hi-d/b ">Step Result:</b>
+            <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will automatically load the plugin from your project location
+            when it starts.</p>
+        </li>
+        <li class="- topic/li " id="li_ny2_dgk_54b">Now you can modify the Java code, the IDE will automatically compile it, and if the
+            <b class="+ topic/ph hi-d/b ">plugin.xml</b> file has a classpath reference to the compiled classes folder, you can
+          restart <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> and test your changes.</li>
+      </ol></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="extend-oxygen-with-plugins.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Extending Oxygen XML Editor with Plugins</linktext></link><link class="- topic/link " format="dita" href="packing-and-deploying-plugins-as-addons.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Packing and Deploying Plugins as Add-ons</linktext></link><link class="- topic/link " format="dita" href="disable-plugin.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Disabling a Plugin</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="automated-tests-x-sdk2.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating and Running Automated Tests</linktext></link><link class="- topic/link " format="dita" href="debug-plugin-intelliJ.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Debugging a Plugin Using IntelliJ IDEA</linktext></link><link class="- topic/link " format="dita" href="debug-plugin.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Debugging a Plugin Using the Eclipse Workbench</linktext></link><link class="- topic/link " format="dita" href="debug-sdk.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Debugging an Oxygen SDK Extension Using the Eclipse Workbench</linktext></link></linkpool></linkpool></related-links></topic>

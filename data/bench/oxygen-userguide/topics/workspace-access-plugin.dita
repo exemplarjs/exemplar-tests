@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Concept//EN?><?doctype-system concept.dtd?><concept xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic concept/concept " ditaarch:DITAArchVersion="1.3" domains="(topic concept) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="workspace-access-plugin" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Workspace Access Plugin Extension</title>
+  <shortdesc class="- topic/shortdesc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> allows you to
+    contribute actions to the main menu and toolbars, create custom views, interact with the
+    application workspace, make modifications to opened documents, and add listeners for various
+    events.</shortdesc>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Plugin extensions<indexterm class="- topic/indexterm ">Workspace Access</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Workspace Access plugin extension</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <conbody class="- topic/body  concept/conbody ">
+    <p class="- topic/p " id="p_lf2_dgk_54b">Many complex integrations (such as integrations with Content Management Systems) usually
+      requires access to some workspace resources such as toolbars, menus, views, and editors. This
+      type of <term class="- topic/term ">plugin</term> is also useful because it allows you to make modifications to the
+      XML content of an open editor.</p>
+    <p class="- topic/p " id="p_mf2_dgk_54b">The <term class="- topic/term ">plugin</term> must implement the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/exml/plugin/workspace/WorkspaceAccessPluginExtension.html" scope="external"><?ditaot usertext?><term class="- topic/term ">WorkspaceAccessPluginExtension</term></xref> interface.
+      The callback method <term class="- topic/term ">applicationStarted</term> of this interface allows access to a
+      parameter of the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/exml/workspace/api/standalone/StandalonePluginWorkspace.html" scope="external"><?ditaot usertext?><term class="- topic/term ">StandalonePluginWorkspace</term></xref> type (allows
+      for API access to the application workspace). <note class="- topic/note " id="note_ar4_sbz_3dc" type="important">For
+        security reasons, if a plugin's <term class="- topic/term ">applicationStarted</term> callback delays the startup
+        of the entire application by more than 15 seconds, it will continue to be loaded on a
+        separate thread and may no longer properly contribute UI customizations.</note></p>
+    <p class="- topic/p " id="p_nf2_dgk_54b">The <term class="- topic/term ">StandalonePluginWorkspace</term> interface has three methods
+      that can be called to customize toolbars, menus, and views:</p>
+    <p class="- topic/p " id="p_of2_dgk_54b">
+      <dl class="- topic/dl " id="dl_pf2_dgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_qf2_dgk_54b">
+          <dt class="- topic/dt "><b class="+ topic/ph hi-d/b "><term class="- topic/term ">addToolbarComponentsCustomizer</term></b></dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_rf2_dgk_54b">Contributes to or modifies existing toolbars. You can specify additional toolbar IDs
+              in the associated <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath> descriptor file using the following
+              construct:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_sf2_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE plugin SYSTEM "../plugin.dtd"&gt;
+&lt;plugin name="CustomWorkspaceAccess" ..............&gt;
+ &lt;runtime&gt;
+  ........
+ &lt;/runtime&gt;
+ 
+ &lt;extension type="WorkspaceAccess" .............../&gt;
+ ...............
+  &lt;toolbar id="SampleID" initialSide="NORTH" initialRow="1"/&gt;
+&lt;/plugin&gt;</codeblock></p>
+            <p class="- topic/p " id="p_tf2_dgk_54b">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">toolbar</xmlelement> element adds a toolbar in the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> interface and allows you to contribute your own
+                <term class="- topic/term ">plugin</term>-specific actions. The following attributes are supported:<ul class="- topic/ul " id="ul_uf2_dgk_54b">
+                <li class="- topic/li " id="li_vf2_dgk_54b"><b class="+ topic/ph hi-d/b ">id</b> - Unique identifier for the toolbar.</li>
+                <li class="- topic/li " id="li_wf2_dgk_54b"><b class="+ topic/ph hi-d/b ">initialSide</b> - Specifies the place where the toolbar is initially
+                  displayed. The allowed values are <codeph class="+ topic/ph pr-d/codeph ">NORTH</codeph> and
+                    <codeph class="+ topic/ph pr-d/codeph ">SOUTH</codeph>.</li>
+                <li class="- topic/li " id="li_xf2_dgk_54b"><b class="+ topic/ph hi-d/b ">initialRow</b> - Specifies the initial row on the specified side where the
+                  toolbar is displayed. For example, the first toolbar has an initial row of
+                    <codeph class="+ topic/ph pr-d/codeph ">0</codeph> and the next toolbar has an initial row of
+                  <codeph class="+ topic/ph pr-d/codeph ">1</codeph>.</li>
+              </ul></p>
+            <p class="- topic/p " id="p_yf2_dgk_54b">The <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/exml/workspace/api/standalone/ToolbarInfo.html" scope="external"><?ditaot usertext?><term class="- topic/term ">ro.sync.exml.workspace.api.standalone.ToolbarInfo</term></xref> toolbar
+              component information with the specified ID will be provided to you by the customizer
+              interface. Therefore, you will be able to provide Swing components that will appear on
+              the toolbar when the application starts.</p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_zf2_dgk_54b">
+          <dt class="- topic/dt "><b class="+ topic/ph hi-d/b "><term class="- topic/term ">addViewComponentCustomizer</term></b></dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_ag2_dgk_54b">Contributes to or modifies existing views, or contributes to the reserved custom
+              view. You can specify additional view IDs in the associated
+                <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath> descriptor using the following construct:
+              <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_bg2_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE plugin SYSTEM "../plugin.dtd"&gt;
+&lt;plugin name="CustomWorkspaceAccess" ..............&gt;
+ &lt;runtime&gt;
+  ........
+ &lt;/runtime&gt;
+ 
+ &lt;extension type="WorkspaceAccess" .............../&gt;
+ ...............
+ &lt;view id="SampleID" initialSide="WEST" initialRow="0"/&gt;
+&lt;/plugin&gt;</codeblock></p>
+            <p class="- topic/p " id="p_cg2_dgk_54b">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">view</xmlelement> element adds a view in the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+              interface and allows you to contribute your own <term class="- topic/term ">plugin</term>-specific UI
+              components. The following attributes are supported:<ul class="- topic/ul " id="ul_dg2_dgk_54b">
+                <li class="- topic/li " id="li_eg2_dgk_54b"><b class="+ topic/ph hi-d/b ">id</b> - Unique identifier of the view component.</li>
+                <li class="- topic/li " id="li_fg2_dgk_54b"><b class="+ topic/ph hi-d/b ">initialSide</b> - Specifies the place where the view is initially displayed.
+                  The allowed values are: <codeph class="+ topic/ph pr-d/codeph ">NORTH</codeph>, <codeph class="+ topic/ph pr-d/codeph ">SOUTH</codeph>,
+                    <codeph class="+ topic/ph pr-d/codeph ">EAST</codeph>, and <codeph class="+ topic/ph pr-d/codeph ">WEST</codeph>.</li>
+                <li class="- topic/li " id="li_gg2_dgk_54b"><b class="+ topic/ph hi-d/b ">initialRow</b> - Specifies the initial row on the specified side where the
+                  view is displayed. For example, in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, the <xref class="- topic/xref " href="using-the-project-view.dita#using-the-project-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Project</uicontrol> view</xref> has an initial row of
+                    <codeph class="+ topic/ph pr-d/codeph ">0</codeph> and the <xref class="- topic/xref " href="outliner-view.dita#outliner-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Outline</uicontrol> view</xref> has an initial row of
+                    <codeph class="+ topic/ph pr-d/codeph ">1</codeph>. Both views are in the <option class="+ topic/keyword pr-d/option ">WEST</option> part of the
+                  workbench.</li>
+                <li class="- topic/li " id="li_hg2_dgk_54b"><b class="+ topic/ph hi-d/b ">initialState</b> - Specifies the initial state of the view. The allows values
+                  are: <codeph class="+ topic/ph pr-d/codeph ">hidden</codeph>, <codeph class="+ topic/ph pr-d/codeph ">docked</codeph>, <codeph class="+ topic/ph pr-d/codeph ">autohide</codeph>,
+                  and <codeph class="+ topic/ph pr-d/codeph ">floating</codeph>. By default, the view is visible and docked.</li>
+              </ul></p>
+            <p class="- topic/p " id="p_ig2_dgk_54b">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">view</xmlelement> element also supports an optional
+                <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">perspective</xmlelement> child element so that you can show or hide a
+              certain view for a specified perspective. The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">perspective</xmlelement>
+              element supports the following attributes:<ul class="- topic/ul " id="ul_j1m_kmy_jkb">
+                <li class="- topic/li " id="li_jg2_dgk_54b"><b class="+ topic/ph hi-d/b ">id</b> (required) - Unique identifier for the perspective. The possible
+                  values are: <codeph class="+ topic/ph pr-d/codeph ">editor</codeph>, <codeph class="+ topic/ph pr-d/codeph ">dita</codeph>, <ph class="- topic/ph " product="developer editor"><codeph class="+ topic/ph pr-d/codeph ">xslt_debugger</codeph>,
+                      <codeph class="+ topic/ph pr-d/codeph ">xquery_debugger</codeph>,</ph> and <codeph class="+ topic/ph pr-d/codeph ">database</codeph>.</li>
+                <li class="- topic/li " id="li_kg2_dgk_54b"><b class="+ topic/ph hi-d/b ">initState</b> (optional) - Specifies the initial state of the perspective.
+                  The allows values are: <codeph class="+ topic/ph pr-d/codeph ">hidden</codeph>, <codeph class="+ topic/ph pr-d/codeph ">docked</codeph>,
+                    <codeph class="+ topic/ph pr-d/codeph ">autohide</codeph>, and <codeph class="+ topic/ph pr-d/codeph ">floating</codeph>. By default, the view
+                  is visible and docked.</li>
+              </ul></p>
+            <p class="- topic/p " id="p_lg2_dgk_54b">The <term class="- topic/term ">ro.sync.exml.workspace.api.standalone.ViewInfo</term>
+              view component information with the specified ID will be provided to you by the
+              customizer interface. Therefore, you will be able to provide Swing components that
+              will appear on the view when the application starts.</p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_mg2_dgk_54b">
+          <dt class="- topic/dt "><b class="+ topic/ph hi-d/b "><term class="- topic/term ">addMenuBarCustomizer</term></b></dt>
+          <dd class="- topic/dd ">Contributes to or modifies existing menu components.</dd>
+        </dlentry>
+      </dl>
+    </p>
+    <p class="- topic/p " id="p_ng2_dgk_54b">Access to the open editors can be done by first getting access to all URLs
+      opened in the workspace using the <term class="- topic/term ">StandalonePluginWorkspace.getAllEditorLocations(int
+        editingArea)</term> API method. <ph class="- topic/ph " product="author editor">There are two available editing
+        areas: the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol> editing area and the main editing area.
+      </ph>Using the URL of an open resource, you can gain access to it using the
+        <term class="- topic/term ">StandalonePluginWorkspace.getEditorAccess(URL location, int editingArea)</term> API
+      method. A <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/exml/workspace/api/editor/WSEditor.html" scope="external"><?ditaot usertext?><term class="- topic/term ">ro.sync.exml.workspace.api.editor.WSEditor</term></xref> then allows access to the
+      current editing page.</p>
+    <p class="- topic/p " id="p_og2_dgk_54b">A special editing API is supported for the <b class="+ topic/ph hi-d/b ">Text</b> mode (<xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/exml/workspace/api/editor/page/text/WSTextEditorPage.html" scope="external"><?ditaot usertext?><term class="- topic/term ">ro.sync.exml.workspace.api.editor.page.text.WSTextEditorPage</term></xref>)<ph class="- topic/ph " product="author  editor"> and the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode (<xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/exml/workspace/api/editor/page/author/WSAuthorEditorPage.html" scope="external"><?ditaot usertext?><term class="- topic/term ">ro.sync.exml.workspace.api.editor.page.author.WSAuthorEditorPage</term></xref>)</ph>.</p>
+    <p class="- topic/p " id="p_pg2_dgk_54b">To be notified when editors are opened, selected, and closed, you can use
+      the <term class="- topic/term ">StandalonePluginWorkspace.addEditorChangeListener</term> API method to add a
+      listener.</p>
+    <p class="- topic/p " id="p_qg2_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Examples:</u></b>
+      <ul class="- topic/ul " id="ul_rg2_dgk_54b">
+        <li class="- topic/li " id="li_sg2_dgk_54b">A simple Maven-based sample of a workspace access plugin is available here: <xref class="- topic/xref " format="html" href="https://github.com/oxygenxml/sample-plugin-workspace-access" scope="external"/>.</li>
+        <li class="- topic/li " id="li_tg2_dgk_54b">A more complex sample of a workspace access plugin mimicking a CMS integration is
+          available in the Author SDK: <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_sdk.html" scope="external"/>.</li>
+      </ul></p>
+  </conbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="pluginTypes.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Types of Plugin Extensions Available with the SDK</linktext></link><link class="- topic/link " format="dita" href="workspace-access-plugin-js.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Workspace Access Plugin Extension (JavaScript-Based)</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This is a JavaScript-based <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref>     extension that allows you to contribute actions to the main menu and toolbars, create custom     views, interact with the application workspace, make modifications to opened documents, and add     listeners for various events. </desc></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="adding-oxygen-custom-view.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Example: Adding a Custom View in Oxygen XML Editor</linktext></link></linkpool></linkpool></related-links></concept>

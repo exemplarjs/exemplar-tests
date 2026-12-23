@@ -1,8 +1,13 @@
-import { READS_RESOURCES } from '@exemplarjs/adapters';
-import { type Dependency, type EnvironmentSpec, RESOURCE_DECLARATIONS, type TestCase } from './catalog.ts';
+import { pathToFileURL } from 'node:url';
+import { type Claims, unmetNote } from '../claims.ts';
+import type { Dependency } from '../test-sets/catalog.ts';
+import type { Qt3Test } from './catalog.ts';
 
 /** The XPath version the runner tests, as QT3 spec dependencies number it. */
 const XPATH_VERSION = 31;
+
+/** The feature a test whose documents must be schema-validated needs, as QT3 names it. */
+const SCHEMA_VALIDATION = 'feature:schemaValidation';
 
 /** Whether one token of a spec dependency, such as `XP30+` or `XQ31`, includes XPath 3.1. */
 function includesXPath31(token: string): boolean {
@@ -12,51 +17,74 @@ function includesXPath31(token: string): boolean {
   return match[2] === '+' ? version <= XPATH_VERSION : version === XPATH_VERSION;
 }
 
-/** Whether a processor with these capabilities meets one dependency, before `satisfied` is applied. */
-function meets(dependency: Dependency, capabilities: ReadonlySet<string>): boolean {
-  const tokens = dependency.value.split(/\s+/);
-  if (dependency.type === 'spec') return tokens.some((token) => includesXPath31(token));
+/** Whether an XPath 3.1 processor with these features is one a dependency asks for. */
+export function isMet({ type, value, satisfied }: Dependency, features: readonly string[]): boolean {
+  const tokens = value.split(/\s+/);
   // Every runtime the libraries run on has a later Unicode than any version QT3 names.
-  if (dependency.type === 'unicode-version') return true;
-  return tokens.some((token) => capabilities.has(`${dependency.type}:${token}`));
+  if (type === 'unicode-version') return satisfied;
+  const has = type === 'spec' ? includesXPath31 : (token: string) => features.includes(`${type}:${token}`);
+  return tokens.some((token) => has(token)) === satisfied;
 }
 
 /**
- * Why a test does not apply to an XPath 3.1 processor with these capabilities, or undefined
- * when it applies: an XQuery-only test, or a feature, language or version the processor lacks.
+ * Why the suite rules a test out for every XPath 3.1 processor, or undefined: it is for XQuery
+ * or for another version of XPath.
  */
-export function notApplicable(test: TestCase, capabilities: ReadonlySet<string>): string | undefined {
-  for (const dependency of test.dependencies) {
-    if (meets(dependency, capabilities) === dependency.satisfied) continue;
-    if (dependency.type === 'spec')
-      return dependency.satisfied ? 'XQuery or another XPath version only' : 'not for XPath 3.1';
-    return `${dependency.satisfied ? 'needs' : 'excludes'} ${dependency.type} ${dependency.value}`;
-  }
-  return schemaValidated(test.environment) ? 'needs schema validation' : undefined;
+export function specExclusionReason(dependencies: readonly Dependency[]): string | undefined {
+  const other = dependencies.find((dependency) => dependency.type === 'spec' && !isMet(dependency, []));
+  if (other === undefined) return undefined;
+  return other.satisfied ? 'XQuery or another XPath version only' : 'not for XPath 3.1';
 }
 
-/** Whether an environment's documents must be schema-validated, which needs a schema-aware processor. */
-function schemaValidated(environment: EnvironmentSpec): boolean {
-  return environment.sources.some((source) => source.validation === 'strict' || source.validation === 'lax');
+/** What a dependency is about, as the claims and a note name it. */
+function dependencyName({ type, value }: Dependency): string {
+  return `${type}:${value.split(/\s+/)[0]}`;
 }
+
+/** Why the suite rules a test out: for every XPath 3.1 processor, or for one that has what the test is to be run without. */
+export function exclusionReason({ dependencies }: Qt3Test, { features }: Claims): string | undefined {
+  const unwanted = dependencies.find((dependency) => !dependency.satisfied && !isMet(dependency, features));
+  return specExclusionReason(dependencies) ?? (unwanted && `for a processor without ${dependencyName(unwanted)}`);
+}
+
+/** What a test needs that a processor does not claim: each dependency it does not meet, with the reason the claims give. */
+export function unmetNotes({ dependencies, environment }: Qt3Test, claims: Claims): string[] {
+  const notes = dependencies
+    .filter((dependency) => dependency.type !== 'spec' && dependency.satisfied && !isMet(dependency, claims.features))
+    .map((dependency) => unmetNote(claims, dependencyName(dependency)));
+  const isValidated = environment.sources.some(({ validation }) => validation === 'strict' || validation === 'lax');
+  if (isValidated && !claims.features.includes(SCHEMA_VALIDATION)) notes.push(unmetNote(claims, SCHEMA_VALIDATION));
+  return notes;
+}
+
+/** The collation the suite defines for itself, which no processor has. */
+const SUITE_COLLATION = 'qt-fots-catalog/collation/caseblind';
 
 /**
  * Why the runner cannot set up a test's environment through an XPath adapter, or undefined when it
- * can: declarations such as decimal formats, or, for an adapter that does not read resources,
- * resources, collections and documents the test reads by URI.
+ * can: declarations the adapter does not set up, a collation of the suite's own, or, for an adapter
+ * that reads no resources, what the test reads by a URI other than its file's.
  */
-export function cannotRun(test: TestCase, capabilities: ReadonlySet<string>): string | undefined {
-  const environment = test.environment;
-  const readsResources = capabilities.has(READS_RESOURCES);
-  const declared = environment.otherDeclarations.filter((name) => !readsResources || !RESOURCE_DECLARATIONS.has(name));
-  if (declared.length > 0) return `environment declares ${declared.join(', ')}`;
-  if (readsResources) return undefined;
-  // The test's own text and its parameters' expressions are where a URI it reads would be written.
-  const texts = [test.expression, ...environment.params.map((param) => param.select ?? '')];
-  const byURI = environment.sources.some(
-    (source) =>
-      source.role === undefined ||
-      (source.uri !== undefined && texts.some((text) => text.includes(source.uri as string)))
-  );
-  return byURI ? 'reads a document by URI' : undefined;
+export function notRunReason(
+  { environment, expression, testSetURI }: Pick<Qt3Test, 'environment' | 'expression' | 'testSetURI'>,
+  capabilities: ReadonlySet<string>
+): string | undefined {
+  const { sources, resources, collections } = environment;
+  const unsupported = environment.otherDeclarations.filter((name) => !capabilities.has(name));
+  if (unsupported.length > 0) return `environment declares ${unsupported.join(', ')}`;
+  // The test's own text and its variables' expressions are where a URI it reads would be written.
+  const text = [expression, ...environment.bindings].join('\n');
+  if (environment.hasDefaultCollation || text.includes(SUITE_COLLATION)) return 'environment declares collation';
+  if (capabilities.has('resource')) return undefined;
+  /** Whether the test names a URI: as its base, or by its last segment, as it may be written relative to the base. */
+  const isNamed = (uri: string) =>
+    uri === environment.staticBaseURI || text.includes(uri === '' ? 'collection' : uri.slice(uri.lastIndexOf('/') + 1));
+  if (resources.some(({ uri }) => isNamed(uri))) return 'reads a text resource by URI';
+  if (collections.some(({ uri }) => isNamed(uri))) return 'reads a collection';
+  const isRead = sources.some(({ role, uri, file }) => {
+    if (uri === undefined) return role === undefined;
+    const isOwn = URL.parse(uri, testSetURI)?.href === pathToFileURL(file).href;
+    return !isOwn && (role === undefined || isNamed(uri));
+  });
+  return isRead ? 'reads a document by URI' : undefined;
 }

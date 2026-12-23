@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="custom-refactoring-operations" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Custom Refactoring Operations</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">XML documents<indexterm class="- topic/indexterm ">Refactoring<indexterm class="- topic/indexterm ">Custom
+            operations</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XML Refactoring tool<indexterm class="- topic/indexterm ">Custom operations</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Custom XML refactoring operations</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_of1_cgk_54b">While <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes a variety of built-in XML refactoring operations to
+      help you accomplish particular tasks, you can also create custom operations according to your
+      specific needs. For example, you could create a custom refactoring operation to convert an
+      attribute to an element and insert the element as the first child of the parent element.</p>
+    <p class="- topic/p " id="p_pf1_cgk_54b">An XML Refactoring operation is defined as a pair of resources:<ul class="- topic/ul " id="ul_gwv_s4c_jr">
+        <li class="- topic/li " id="li_qf1_cgk_54b">An <i class="+ topic/ph hi-d/i ">XQuery Update script</i> or <i class="+ topic/ph hi-d/i ">XSLT stylesheet</i> that <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+          will run to refactor the XML files.</li>
+        <li class="- topic/li " id="li_rf1_cgk_54b">An <i class="+ topic/ph hi-d/i ">XML Operation Descriptor</i> file that contains information about the operation
+          (such as the name, description, and parameters).</li>
+      </ul></p>
+    <p class="- topic/p " id="p_sf1_cgk_54b">
+      <fig class="- topic/fig " id="fig_dgt_f4c_jr">
+        <title class="- topic/title ">Diagram of an XML Refactoring Operation</title>
+        <image class="- topic/image " href="../img/xml_refactoring_diagram.png" id="image_ktw_k4c_jr" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_tf1_cgk_54b">All the defined custom operations are loaded by the <b class="+ topic/ph hi-d/b ">XML Refactoring Tool</b> and presented
+      in <xref class="- topic/xref " href="refactoring-xml-documents.dita#refactoring-xml-documents/refactoring_operations_dlentry" type="dlentry"><?ditaot usertext?>the <uicontrol class="+ topic/ph ui-d/uicontrol ">Refactoring Operations</uicontrol> wizard page</xref>, along with the
+      built-in operations. </p>
+    <p class="- topic/p " id="p_uf1_cgk_54b">After the user chooses an operation and specifies its parameters, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+      processes an XQuery Update or XSLT transformation over the input file. This transformation is
+      executed in a <b class="+ topic/ph hi-d/b ">safe mode</b>, which implies the following:<ul class="- topic/ul " id="ul_psd_jpm_kr">
+        <li class="- topic/li " id="li_vf1_cgk_54b">When loading the document:<ul class="- topic/ul " id="ul_jgd_kpm_kr">
+            <li class="- topic/li " id="li_wf1_cgk_54b">The <b class="+ topic/ph hi-d/b ">XInclude</b> mechanism is disabled. This means that the resources included by
+              using XInclude will not be visible in the transformation.</li>
+            <li class="- topic/li " id="li_xf1_cgk_54b">The DTD entities will be processed without being expanded.</li>
+            <li class="- topic/li " id="li_yf1_cgk_54b">The associated DTD will be not loaded, so the default attributes declared in the DTD
+              will not be visible in the transformation.</li>
+          </ul></li>
+        <li class="- topic/li " id="li_zf1_cgk_54b">When saving the updated XML document:<ul class="- topic/ul " id="ul_bcl_ppm_kr">
+            <li class="- topic/li " id="li_ag1_cgk_54b">The <codeph class="+ topic/ph pr-d/codeph ">DOCTYPE</codeph> will be preserved.<note class="- topic/note " id="note_bg1_cgk_54b">This can be changed using <xref class="- topic/xref " href="custom_operation_sample.dita#custom_operation_sample/using_saxon_extension_functions_to_allow_custom_r" type="section"><?ditaot usertext?>Saxon extension functions in XSLT</xref>.</note></li>
+            <li class="- topic/li " id="li_cg1_cgk_54b">The DTD entities will be preserved as they are in the original document when the
+              document is saved.</li>
+            <li class="- topic/li " id="li_dg1_cgk_54b">The attribute values will be kept in their original form without being
+              normalized.</li>
+            <li class="- topic/li " id="li_eg1_cgk_54b">The spaces between attributes are preserved. Basically, the spaces are lost by a
+              regular XML serialization since they are not considered important.</li>
+          </ul></li>
+      </ul></p>
+    <p class="- topic/p " id="p_fg1_cgk_54b">The result of this transformation overrides the initial input file.<note class="- topic/note " id="note_gg1_cgk_54b">To achieve some of
+        the previous goals, the XML Refactoring mechanism adds several attributes that are
+        interpreted internally. The attributes belong to the
+          <filepath class="+ topic/ph sw-d/filepath ">http://www.oxygenxml.com/ns/xmlRefactoring/additional_attributes</filepath>
+        namespace. These attributes should not be taken into account when processing the input XML
+        document since they are discarded when the transformed document is serialized.</note><note class="- topic/note " id="note_hg1_cgk_54b" type="restriction"><i class="+ topic/ph hi-d/i ">Comments</i> or <i class="+ topic/ph hi-d/i ">processing instructions</i> that are in any node
+        before or after the root element cannot be modified by an XML Refactoring operation. In
+        other words, XML Refactoring operations can only be applied on the root element and the
+        nodes inside it. However, as a work around to this limitation, you can use <xref class="- topic/xref " href="custom_operation_sample.dita#custom_operation_sample/using_saxon_extension_functions_to_allow_custom_r" type="section"><?ditaot usertext?>Saxon extension functions and the XSLT stylesheet method</xref> to implement the new
+        custom XML refactoring operation.</note></p>
+    <section class="- topic/section " id="creating_a_custom_refactoring_operation">
+      <title class="- topic/title ">Creating a Custom Refactoring Operation</title>
+      <p class="- topic/p " id="p_ig1_cgk_54b">To create a custom refactoring operation, follow these steps:<ol class="- topic/ol " id="ol_swm_crc_jr">
+          <li class="- topic/li " id="li_jg1_cgk_54b">Create an <xref class="- topic/xref " href="custom_operation_sample_xquery.dita#custom_operation_sample_xquery" type="topic"><?ditaot usertext?>XQuery
+              Update script</xref> or <xref class="- topic/xref " href="custom_operation_sample.dita#custom_operation_sample" type="topic"><?ditaot usertext?>XSLT stylesheet
+              file</xref>.</li>
+          <li class="- topic/li " id="li_kg1_cgk_54b">Create an XML refactoring operation descriptor file, that
+            references the above script, as explained in these sections:  <xref class="- topic/xref " href="custom_operation_sample_xquery.dita#custom_operation_sample_xquery/descriptor-example-section" type="section"><?ditaot usertext?>Example descriptor file for an XQuery Update script</xref> or <xref class="- topic/xref " href="custom_operation_sample.dita#custom_operation_sample/descriptor-example-section" type="section"><?ditaot usertext?>Example descriptor file for an XSLT stylesheet</xref>.</li>
+          <li class="- topic/li " id="li_lg1_cgk_54b">
+            <p class="- topic/p " id="p_mg1_cgk_54b">Store both files in <xref class="- topic/xref " href="sharing-custom-refactoring-operations.dita#sharing-custom-refactoring-operations" type="topic"><?ditaot usertext?>one of the locations that <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></xref> scans when loading the
+              custom operations.</p>
+            <p class="- topic/p " id="p_ng1_cgk_54b"><b class="+ topic/ph hi-d/b ">Result:</b> Once you run the <uicontrol class="+ topic/ph ui-d/uicontrol ">XML Refactoring</uicontrol> tool again,
+              the custom operation appears in <xref class="- topic/xref " href="refactoring-xml-documents.dita#refactoring-xml-documents/refactoring_operations_dlentry" type="dlentry"><?ditaot usertext?>the <uicontrol class="+ topic/ph ui-d/uicontrol ">Refactoring Operations</uicontrol> wizard page</xref>.</p>
+          </li>
+        </ol></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="refactoring-xml-documents-x-tools.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Refactoring XML Documents</linktext></link><link class="- topic/link " format="dita" href="predefined-refactoring-operations-x-tools.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Built-in Refactoring Operations</linktext></link><link class="- topic/link " format="dita" href="sharing-custom-refactoring-operations-x-tools.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Storing and Sharing Refactoring Operations</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="custom-refactoring-xquery-script-x-tools.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Custom Refactoring Script</linktext></link><link class="- topic/link " format="dita" href="xml-refactoring-operation-descriptor-x-tools.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Custom Refactoring Operation Descriptor File</linktext></link><link class="- topic/link " format="dita" href="custom_operation_sample-x-tools.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XSLT Stylesheet for Creating a Custom Operation</linktext></link></linkpool></linkpool>
+      <link class="- topic/link " href="sharing-custom-refactoring-operations.dita#sharing-custom-refactoring-operations" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Storing and Sharing Refactoring Operations</linktext></link>
+  </related-links>
+</topic>

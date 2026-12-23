@@ -1,9 +1,10 @@
 /** Runs the benchmarks on another machine over SSH: syncs this checkout and the sibling exemplar there, builds both, runs them, and copies the reports back. */
-import { spawnSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { REPORTS, ROOT } from './paths.ts';
-import { exemplarVersion } from './report.ts';
+import { commandArguments, ROOT } from '@exemplarjs/test-common';
+import { REPORTS } from './paths.ts';
+import { exemplarCommit } from './report.ts';
 
 /** The SSH host the benchmarks run on. */
 const TARGET = process.env['SSH_BENCH_TARGET'] ?? 'bench';
@@ -15,7 +16,7 @@ const REMOTE_EXEMPLAR = 'exemplar';
 /** The sibling exemplar checkout, whose build is benchmarked. */
 const EXEMPLAR = path.resolve(ROOT, '..', 'exemplar');
 
-/** What the remote builds itself or never needs; the datasets are synced so it fetches none, and it scores conformance itself. */
+/** What the remote builds itself or never needs; the datasets are synced so it fetches none. */
 const EXCLUDED = [
   'node_modules',
   'dist',
@@ -30,32 +31,32 @@ const EXCLUDED = [
 ];
 
 /** Quotes a string for a POSIX shell. */
-function quote(s: string): string {
-  return "'" + s.replaceAll("'", String.raw`'\''`) + "'";
+function quote(text: string): string {
+  return "'" + text.replaceAll("'", String.raw`'\''`) + "'";
 }
 
 /** Runs a command, throwing if it fails. */
 function run(command: string, args: readonly string[]): void {
-  const { status } = spawnSync(command, args, { stdio: 'inherit' });
-  if (status !== 0) throw new Error(`${command} failed with exit code ${status}`);
+  execFileSync(command, args, { stdio: 'inherit' });
 }
 
 /** Copies a checkout to the remote, deleting what it no longer has. */
 function sync(local: string, remote: string): void {
   console.log(`Syncing ${local} to ${TARGET}:${remote}`);
-  run('rsync', ['-az', '--delete', ...EXCLUDED.map((p) => `--exclude=${p}`), `${local}/`, `${TARGET}:${remote}/`]);
+  run('rsync', [
+    '-az',
+    '--delete',
+    ...EXCLUDED.map((pattern) => `--exclude=${pattern}`),
+    `${local}/`,
+    `${TARGET}:${remote}/`,
+  ]);
 }
 
 if (!existsSync(path.join(EXEMPLAR, 'packages'))) {
   throw new Error(`bench:remote benchmarks the exemplar checkout at ${EXEMPLAR}, which is missing`);
 }
 
-/** The bench commands whose report shows conformance scores; `quick` is the default. */
-const SCORED_COMMANDS = new Set(['quick', 'full', 'run']);
-const command = process.argv.slice(2).find((arg) => !arg.startsWith('-')) ?? 'quick';
-
-const benchArgs = process.argv
-  .slice(2)
+const benchArgs = commandArguments()
   .map((arg) => quote(arg))
   .join(' ');
 const steps = [
@@ -65,9 +66,7 @@ const steps = [
   `(cd ../${REMOTE_EXEMPLAR} && pnpm install --frozen-lockfile && pnpm compile)`,
   'pnpm install --frozen-lockfile',
   'pnpm compile',
-  // Scores every library on the XML suite with this build, for the report's conformance section.
-  ...(SCORED_COMMANDS.has(command) ? ['pnpm --filter @exemplarjs/conformance exec node src/cli.ts'] : []),
-  `EXEMPLAR_COMMIT=${quote(exemplarVersion())} pnpm --filter @exemplarjs/bench bench ${benchArgs}`,
+  `EXEMPLAR_COMMIT=${quote(exemplarCommit())} pnpm --filter @exemplarjs/bench bench ${benchArgs}`,
 ];
 
 sync(EXEMPLAR, REMOTE_EXEMPLAR);

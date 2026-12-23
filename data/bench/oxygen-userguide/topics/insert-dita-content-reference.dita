@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="insert-dita-content-reference" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Reuse Content Dialog Box</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">DITA<indexterm class="- topic/indexterm ">Reusing content<indexterm class="- topic/indexterm ">Reuse Content dialog
+            box</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_h4m_dgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">Reuse Content</uicontrol> dialog box provides a mechanism for reusing content
+      fragments. DITA <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt>, <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt>, and
+        <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attributes can be used to insert references to reusable content. The
+        <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt> attribute stores a reference to another element and is processed to
+      replace the referencing element with the referenced element. The <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt>
+      attribute uses <xref class="- topic/xref " href="eppo-background-keys.dita" keyref="dita_background_keys" type="topic"><?ditaot usertext?>keys</xref> to locate the content to reuse
+      rather than direct references to the topic that contains the reusable content. The
+        <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attribute also uses <xref class="- topic/xref " href="eppo-background-keys.dita" keyref="dita_background_keys" type="topic"><?ditaot usertext?>keys</xref>
+      and can be used to indirectly reference metadata that may have different values in various
+      circumstances.</p>
+    <p class="- topic/p " id="p_i4m_dgk_54b">
+      <note class="- topic/note " id="note_j4m_dgk_54b">For a <i class="+ topic/ph hi-d/i ">conref</i> or <i class="+ topic/ph hi-d/i ">conkeyref</i>, to reference the content inside a DITA element,
+        the source element must have an <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">id</xmlatt> attribute assigned to it. The element
+        containing the content reference acts as a placeholder for the referenced element. For more
+        details about DITA <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt> and <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt> attributes, go to
+          <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/dita/1.3/specs/archSpec/base/conref.html" scope="external"/>.</note>
+      <note class="- topic/note " id="note_k4m_dgk_54b">For the purposes of using a <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt>, keys are defined at map level and
+        referenced afterward. For more information about the DITA <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt>
+        attribute, go to <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/dita/1.3/specs/langRef/attributes/thekeyrefattribute.html" scope="external"/>.</note>
+    </p>
+    <p class="- topic/p " id="p_l4m_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+      <xref class="- topic/xref " href="author-displaying-referenced-content.dita" type="topic"><?ditaot usertext?>displays the referenced content</xref>
+      of a DITA content reference if it can resolve it to a valid resource. If you use URIs instead
+      of local paths in your XML documents and your DITA-OT transformation needs an <xref class="- topic/xref " href="../glossary/xml-catalog.dita" keyref="glossentry_xml-catalog" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">XML Catalog</term></xref> to map the URIs to local
+      paths, you need to <xref class="- topic/xref " href="using-XML-Catalogs.dita" type="topic"><?ditaot usertext?>add the catalog in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></xref>. If the URIs can be resolved, the referenced content is
+      displayed in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode and in the transformation output.</p>
+    <p class="- topic/p " id="p_m4m_dgk_54b">In <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, a reference to reusable content
+        (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt>, <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt>, or <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt>) can easily
+      be inserted at the cursor position by using the <uicontrol class="+ topic/ph ui-d/uicontrol ">Reuse Content</uicontrol> dialog
+      box. It can be opened with any of the following methods:<ul class="- topic/ul " id="ul_n4m_dgk_54b">
+        <li class="- topic/li " id="li_o4m_dgk_54b">Click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Conref20.png" id="image_jgl_grx_xr" placement="inline"/>Reuse
+            Content</uicontrol> action on the main toolbar.</li>
+        <li class="- topic/li " id="li_p4m_dgk_54b">In the contextual menu of the editing area, go to <menucascade class="+ topic/ph ui-d/menucascade ">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Reuse</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Conref16.png" id="image_yd4_zvx_sr" placement="inline"/>Reuse
+              Content</uicontrol>
+          </menucascade>.</li>
+        <li class="- topic/li " id="li_q4m_dgk_54b">Go to <menucascade class="+ topic/ph ui-d/menucascade ">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Conref16.png" id="image_mdc_zvx_sr" placement="inline"/>Reuse
+              Content</uicontrol>
+          </menucascade>.</li>
+      </ul></p>
+    <p class="- topic/p " id="p_r4m_dgk_54b">Your selection at the top of the dialog box for choosing the content source determines
+      whether <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will insert a <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt>,
+        <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt>, or <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt>.</p>
+    <p class="- topic/p " id="p_s4m_dgk_54b">If you select <uicontrol class="+ topic/ph ui-d/uicontrol ">Location</uicontrol> for the content source, a <i class="+ topic/ph hi-d/i ">content
+        reference</i> (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt>) will be inserted. If you select
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Key</uicontrol> for the content source, keys will be used to insert a <i class="+ topic/ph hi-d/i ">content
+        key reference</i> (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt>) or a <i class="+ topic/ph hi-d/i ">key reference</i>
+        (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt>).</p>
+    <section class="- topic/section " id="conref-section">
+      <title class="- topic/title ">Content Reference (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt>) Options Using the Reuse Content Dialog
+        Box</title>
+      <p class="- topic/p " id="p_t4m_dgk_54b">
+        <fig class="- topic/fig " id="fig_tmn_2cc_xs" product="editor author">
+          <title class="- topic/title ">Reuse Content Dialog Box (with the Default Insert Content Reference Options
+            Displayed)</title>
+          <image class="- topic/image " href="../img/sa_dita_insert_conref.png" id="image_umn_2cc_xs" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_u4m_dgk_54b">
+        
+      </p>
+      <p class="- topic/p " id="p_v4m_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Choose the content source</uicontrol> Section</p>
+      <p class="- topic/p " id="p_w4m_dgk_54b">When <uicontrol class="+ topic/ph ui-d/uicontrol ">Location</uicontrol> is selected for the content source, a <i class="+ topic/ph hi-d/i ">content
+          reference</i> (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt>) will be inserted. Here you can specify the path of
+        the topic that contains the content you want to reference. </p>
+      <p class="- topic/p " id="p_x4m_dgk_54b">The dialog box offers the following options:<dl class="- topic/dl " id="dl_y4m_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_z4m_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Select an element from the content source</uicontrol> Section</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_vq3_bgk_54b">
+              <dl class="- topic/dl " id="dl_wq3_bgk_54b">
+                <dlentry class="- topic/dlentry " id="dlentry_xq3_bgk_54b">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Show elements of type</uicontrol></dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">You can use this drop-down list to select specific types of elements to be
+                    displayed in the subsequent table. This can help you narrow down the list of
+                    possible source elements that you can select.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_yq3_bgk_54b">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">Text Filter Field</dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">You can also use the text filter field to narrow down the list of possible
+                    source elements to be displayed in the subsequent table.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_zq3_bgk_54b">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">Element Table</dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Presents all the element IDs defined in the source topic. Use this table to
+                    select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Target ID</uicontrol> of the element that you want to
+                    reference. You can select multiple contiguous elements to reference a block of
+                    content.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_ar3_bgk_54b">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Preview</uicontrol> Pane</dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Displays the content that will be references. If you select multiple elements
+                    in the element table, the content from all the selected elements is
+                    displayed.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_br3_bgk_54b">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Source</uicontrol> Pane</dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Displays the source code of the element to be referenced.</dd>
+                </dlentry>
+              </dl>
+            </p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_apm_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Reference details</uicontrol> Section</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_bpm_dgk_54b">
+                <dl class="- topic/dl " id="dl_cpm_dgk_54b">
+                  <dlentry class="- topic/dlentry " id="dlentry_dpm_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Reference to (conref)</uicontrol></dt>
+                    <dd class="- topic/dd "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> automatically fills this text field with the value of
+                      the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt> attribute to be inserted. However, you can edit
+                      this value if need be.</dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_epm_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Reference to range end (conrefend)</uicontrol></dt>
+                    <dd class="- topic/dd ">If you select multiple elements (of the same type) in the element table, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> automatically fills this text field with the
+                        <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">id</xmlatt> value of the last element in your selection. This value
+                      will be inserted as a <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conrefend</xmlatt> attribute, defining the end
+                      of the <i class="+ topic/ph hi-d/i ">conref</i> range. </dd>
+                  </dlentry>
+                </dl>
+              </p>
+            </dd>
+          </dlentry>
+        </dl></p>
+    </section>
+    <section class="- topic/section " id="conkeyref-section">
+      <title class="- topic/title ">Content Key Reference (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt>) Options Using the Reuse Content
+        Dialog Box</title>
+      <p class="- topic/p " id="p_fpm_dgk_54b">
+        <fig class="- topic/fig " id="fig_ayf_wbc_xs">
+          <title class="- topic/title ">Insert Content Key Reference Options</title>
+          <image class="- topic/image " href="../img/conkeyref_options.png" id="image_qh4_1cc_xs" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_gpm_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Choose the content source</uicontrol> Section</p>
+      <p class="- topic/p " id="p_hpm_dgk_54b">When <uicontrol class="+ topic/ph ui-d/uicontrol ">Key</uicontrol> is selected for the content source, you can
+      use keys to reference content. You can use the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Conkeyref20.png" placement="inline"/>Choose Key Reference</uicontrol>
+      button to open the <uicontrol class="+ topic/ph ui-d/uicontrol ">Choose Key</uicontrol> dialog box that allows you to select one
+      from a list of all the keys that are gathered from the <xref class="- topic/xref " href="../glossary/root-map_glossentry.dita" keyref="glossentry_root-map" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webhelp-responsive ope" type="glossentry"><?ditaot usertext?><term class="- topic/term ">root map</term></xref> (you can also select one from the drop-down list in the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Key</uicontrol> field).<note class="- topic/note " id="note_cr3_bgk_54b">If the current <term xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/term ">DITA map</term> is not selected
+        as the <term xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/term ">root map</term>, no keys will be listed.</note><note class="- topic/note " id="note_dr3_bgk_54b" type="tip">You can also
+        use the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="dita-reusable-components-view.dita#dita-reusable-components-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Reusable Components</uicontrol> view</xref> for similar purposes.<p class="- topic/p " id="p_er3_bgk_54b">
+          <fig class="- topic/fig " id="insert-key-ref-image">
+            <title xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/title ">Choose Key Dialog Box</title>
+            <image xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/image " href="../img/insert_key_ref_dialog.png" placement="inline"/>
+          </fig>
+        </p><p class="- topic/p " id="p_fr3_bgk_54b">The <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Choose Key</uicontrol> dialog box includes the following:<ul class="- topic/ul " id="ul_gr3_bgk_54b">
+            <li class="- topic/li " id="li_hr3_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">Change Root Map</b> - Opens a small dialog box that allows you to <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="root-map.dita" keyref="dita_root-map" type="topic"><?ditaot usertext?>select a <term class="- topic/term ">root map</term></xref>.</li>
+            <li class="- topic/li " id="li_ir3_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">Search Filter</b> - You can enter text in the filter field at the top of the
+              dialog box to filter the list and search for a specific key.</li>
+            <li class="- topic/li " id="li_jr3_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">Sortable Columns</b> - The dialog box includes the following columns that can be
+              sorted by clicking on the heading:<ul class="- topic/ul " id="ul_kr3_bgk_54b">
+                <li class="- topic/li " id="li_lr3_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Key</uicontrol> - The name of the key (the value of the
+                    <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keys</xmlatt> attribute).</li>
+                <li class="- topic/li " id="li_mr3_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Description</uicontrol> - The description of the key that is obtained
+                  from its definition. Keys that are defined with a text value in the
+                  <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">navtitle</xmlelement> or <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">keyword</xmlelement> element have that value
+                  listed in this column.</li>
+                <li class="- topic/li " id="li_nr3_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Href</uicontrol> - Keys that are defined with a value in an
+                    <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">href</i> attribute have that href value listed in this column.</li>
+                <li class="- topic/li " id="li_or3_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Definition Location</uicontrol> - The name of the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA map</term></xref> where the key is
+                  defined.</li>
+              </ul></li>
+            <li class="- topic/li " id="li_pr3_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b "><uicontrol class="+ topic/ph ui-d/uicontrol ">Group by Definition Location</uicontrol></b> - A contextual menu
+              action that can be used to group (and sort) all the keys based upon the value in the
+                <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Definition Location</uicontrol> column.</li>
+          </ul></p></note></p>
+      <p class="- topic/p " id="p_ipm_dgk_54b">To insert a <i class="+ topic/ph hi-d/i ">content key reference</i> (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt>), select the key that
+        contains the content you want to reference. Notice that the file path is shown in the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Href</uicontrol> column. Keys that do not have a value in the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Href</uicontrol> column are for referencing metadata with a
+          <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attribute. Therefore, to insert a <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt>, you
+        need to select a key that does have a value (file path) in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Href</uicontrol>
+        column.</p>
+      <p class="- topic/p " id="p_jpm_dgk_54b">After you select a key, click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to return to the <uicontrol class="+ topic/ph ui-d/uicontrol ">Reuse
+          Content</uicontrol> dialog box.</p>
+      <p class="- topic/p " id="p_kpm_dgk_54b">When a key that is defined as a <i class="+ topic/ph hi-d/i ">content key reference</i> has been selected, the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Reuse Content</uicontrol> dialog box offers the following additional options
+        for inserting a <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt>:</p>
+      <p class="- topic/p " id="p_lpm_dgk_54b">
+        <dl class="- topic/dl " id="dl_mpm_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_npm_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Select an element from the content source</uicontrol> Section</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="d612e596">
+              <dl class="- topic/dl " id="d612e598">
+                <dlentry class="- topic/dlentry " id="d612e600">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Show elements of type</uicontrol></dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">You can use this drop-down list to select specific types of elements to be
+                    displayed in the subsequent table. This can help you narrow down the list of
+                    possible source elements that you can select.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="d612e610">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">Text Filter Field</dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">You can also use the text filter field to narrow down the list of possible
+                    source elements to be displayed in the subsequent table.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="d612e619">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt ">Element Table</dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Presents all the element IDs defined in the source topic. Use this table to
+                    select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Target ID</uicontrol> of the element that you want to
+                    reference. You can select multiple contiguous elements to reference a block of
+                    content.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="d612e631">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Preview</uicontrol> Pane</dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Displays the content that will be references. If you select multiple elements
+                    in the element table, the content from all the selected elements is
+                    displayed.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="d612e642">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Source</uicontrol> Pane</dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Displays the source code of the element to be referenced.</dd>
+                </dlentry>
+              </dl>
+            </p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_opm_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Reference details</uicontrol> Section</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_ppm_dgk_54b">
+                <dl class="- topic/dl " id="dl_qpm_dgk_54b">
+                  <dlentry class="- topic/dlentry " id="dlentry_rpm_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Reference type</uicontrol></dt>
+                    <dd class="- topic/dd ">The type of reference that will be inserted. If you selected a key that
+                      references a DITA resource, you will notice that
+                        <uicontrol class="+ topic/ph ui-d/uicontrol ">conkeyref</uicontrol> value is automatically selected.</dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_spm_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Reference to</uicontrol></dt>
+                    <dd class="- topic/dd "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> automatically fills this text field with the value of
+                      the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt> attribute to be inserted. However, you can edit
+                      this value if need be.</dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_tpm_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Fallback to (conref)</uicontrol></dt>
+                    <dd class="- topic/dd ">You can select this option to define a <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt> attribute to
+                      be used as a fallback to determine the content reference relationship if the
+                      specified <i class="+ topic/ph hi-d/i ">conkeyref</i> cannot be resolved.</dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_upm_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Reference to range end (conrefend)</uicontrol></dt>
+                    <dd class="- topic/dd ">If you select multiple elements (of the same type) in the element table, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> automatically fills this text field with the
+                        <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">id</xmlatt> value of the last element in your selection. This value
+                      will be inserted as a <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conrefend</xmlatt> attribute, defining the end
+                      of the <i class="+ topic/ph hi-d/i ">conkeyref</i> range. </dd>
+                  </dlentry>
+                </dl>
+              </p>
+            </dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+    <section class="- topic/section " id="key-ref-options-section">
+      <title class="- topic/title ">Key Reference to Metadata (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt>) Options Using the Reuse Content
+        Dialog Box</title>
+      <p class="- topic/p " id="p_vpm_dgk_54b">
+        <fig class="- topic/fig " id="fig_wpm_dgk_54b">
+          <title class="- topic/title ">Insert Key Reference Options</title>
+          <image class="- topic/image " href="../img/keyref_options.png" placement="inline"/>
+        </fig>
+      </p>
+      <p class="- topic/p " id="p_xpm_dgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Choose the content source</uicontrol> Section</p>
+      <p class="- topic/p " id="p_ypm_dgk_54b">When <uicontrol class="+ topic/ph ui-d/uicontrol ">Key</uicontrol> is selected for the content source, you can
+      use keys to reference content. You can use the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Conkeyref20.png" placement="inline"/>Choose Key Reference</uicontrol>
+      button to open the <uicontrol class="+ topic/ph ui-d/uicontrol ">Choose Key</uicontrol> dialog box that allows you to select one
+      from a list of all the keys that are gathered from the <xref class="- topic/xref " href="../glossary/root-map_glossentry.dita" keyref="glossentry_root-map" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webhelp-responsive ope" type="glossentry"><?ditaot usertext?><term class="- topic/term ">root map</term></xref> (you can also select one from the drop-down list in the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Key</uicontrol> field).<note class="- topic/note " id="d612e679">If the current <term xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/term ">DITA map</term> is not selected
+        as the <term xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/term ">root map</term>, no keys will be listed.</note><note class="- topic/note " id="d612e687" type="tip">You can also
+        use the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="dita-reusable-components-view.dita#dita-reusable-components-view" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Reusable Components</uicontrol> view</xref> for similar purposes.<p class="- topic/p " id="d612e694">
+          <fig class="- topic/fig " id="d612e696">
+            <title xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/title ">Choose Key Dialog Box</title>
+            <image xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/image " href="../img/insert_key_ref_dialog.png" placement="inline"/>
+          </fig>
+        </p><p class="- topic/p " id="d612e704">The <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Choose Key</uicontrol> dialog box includes the following:<ul class="- topic/ul " id="d612e709">
+            <li class="- topic/li " id="d612e711"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">Change Root Map</b> - Opens a small dialog box that allows you to <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="root-map.dita" keyref="dita_root-map" type="topic"><?ditaot usertext?>select a <term class="- topic/term ">root map</term></xref>.</li>
+            <li class="- topic/li " id="d612e721"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">Search Filter</b> - You can enter text in the filter field at the top of the
+              dialog box to filter the list and search for a specific key.</li>
+            <li class="- topic/li " id="d612e726"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">Sortable Columns</b> - The dialog box includes the following columns that can be
+              sorted by clicking on the heading:<ul class="- topic/ul " id="d612e730">
+                <li class="- topic/li " id="d612e732"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Key</uicontrol> - The name of the key (the value of the
+                    <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keys</xmlatt> attribute).</li>
+                <li class="- topic/li " id="d612e740"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Description</uicontrol> - The description of the key that is obtained
+                  from its definition. Keys that are defined with a text value in the
+                  <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">navtitle</xmlelement> or <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">keyword</xmlelement> element have that value
+                  listed in this column.</li>
+                <li class="- topic/li " id="d612e751"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Href</uicontrol> - Keys that are defined with a value in an
+                    <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">href</i> attribute have that href value listed in this column.</li>
+                <li class="- topic/li " id="d612e759"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Definition Location</uicontrol> - The name of the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA map</term></xref> where the key is
+                  defined.</li>
+              </ul></li>
+            <li class="- topic/li " id="d612e769"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b "><uicontrol class="+ topic/ph ui-d/uicontrol ">Group by Definition Location</uicontrol></b> - A contextual menu
+              action that can be used to group (and sort) all the keys based upon the value in the
+                <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Definition Location</uicontrol> column.</li>
+          </ul></p></note></p>
+      <p class="- topic/p " id="p_zpm_dgk_54b">To insert a <i class="+ topic/ph hi-d/i ">key reference</i> to metadata (<xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt>), select the key you
+        want to reference. Keys that do not have a value in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Href</uicontrol> column
+        are for referencing metadata with a <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attribute. Therefore, to insert
+        a <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt>, you need to select a key that does not have a value (file path)
+        in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Href</uicontrol> column.</p>
+      <p class="- topic/p " id="p_aqm_dgk_54b">After you select a key, click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to return to the <uicontrol class="+ topic/ph ui-d/uicontrol ">Reuse
+          Content</uicontrol> dialog box.</p>
+      <p class="- topic/p " id="p_bqm_dgk_54b">When a key that references metadata has been selected, the <uicontrol class="+ topic/ph ui-d/uicontrol ">Reuse
+          Content</uicontrol> dialog box offers the following additional options for inserting a
+          <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt>:<dl class="- topic/dl " id="dl_cqm_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_dqm_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Select an element from the content source</uicontrol> Section</dt>
+            <dd class="- topic/dd ">This section is not used when referencing metadata.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_eqm_dgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Reference details</uicontrol> Section</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_fqm_dgk_54b">
+                <dl class="- topic/dl " id="dl_gqm_dgk_54b">
+                  <dlentry class="- topic/dlentry " id="dlentry_hqm_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Reference type</uicontrol></dt>
+                    <dd class="- topic/dd ">The type of reference that will be inserted. If you selected a key that does
+                      not reference a DITA resource, you will notice that
+                        <uicontrol class="+ topic/ph ui-d/uicontrol ">keyref</uicontrol> value is automatically selected.</dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_iqm_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Reference to</uicontrol></dt>
+                    <dd class="- topic/dd "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> automatically fills this text field with the value of
+                      the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attribute to be inserted.</dd>
+                  </dlentry>
+                  <dlentry class="- topic/dlentry " id="dlentry_jqm_dgk_54b">
+                    <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Element name</uicontrol></dt>
+                    <dd class="- topic/dd "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> automatically selects the element that is most
+                      commonly used for the selected type of key reference, but you can use the
+                      drop-down list to choose another element to use for the reference.</dd>
+                  </dlentry>
+                </dl>
+              </p>
+            </dd>
+          </dlentry>
+        </dl></p>
+    </section>
+    <section class="- topic/section " id="finalizing_your_content_reference_configuration">
+      <title class="- topic/title ">Finalizing Your Content Reference Configuration</title>
+      <p class="- topic/p " id="p_kqm_dgk_54b">Once you click <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert</uicontrol> or <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert and close</uicontrol>,
+        the configured content reference is inserted into your document. <note class="- topic/note " id="note_lqm_dgk_54b" type="tip">You can
+          easily insert multiple content references by keeping the <uicontrol class="+ topic/ph ui-d/uicontrol ">Reuse
+            Content</uicontrol> dialog box opened, using the <uicontrol class="+ topic/ph ui-d/uicontrol ">Insert</uicontrol>
+          button.</note></p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="working-with-content-references.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working with Content References</linktext></link><link class="- topic/link " format="dita" href="edit-dita-content-reference.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing DITA Content References</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="dita-reusable-components-view.dita#dita-reusable-components-view" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">DITA Reusable Components View</linktext></link>
+      <link class="- topic/link " href="working-with-content-references.dita#working-with-content-references" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Working with Content References</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

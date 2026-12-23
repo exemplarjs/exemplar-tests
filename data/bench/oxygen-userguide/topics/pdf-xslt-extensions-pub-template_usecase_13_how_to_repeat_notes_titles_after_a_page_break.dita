@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="pdf-xslt-extensions-pub-template_usecase_13_how_to_repeat_notes_titles_after_a_page_break" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">How to Repeat Note Titles After a Page Break</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p ">Suppose that you have large notes that split between pages or columns and you want the note
+      icon and title to be displayed on the next page/column. To add this functionality, use an
+        <i class="+ topic/ph hi-d/i ">Oxygen Publishing Template</i> and follow these steps:<ol class="- topic/ol " id="ol_o1m_xrs_qsb">
+        <li class="- topic/li " id="li_jfx_hqd_5xb">If you have not already created a Publishing Template, you need to create one. For
+          details, see <xref class="- topic/xref " href="ope-create-publishing-template.dita" product="author developer editor authorEclipse developerEclipse editorEclipse" type="topic"><?ditaot gentext?>How to Create a Publishing Template</xref>.
+      </li>
+        <li class="- topic/li " id="li_kfx_hqd_5xb">Link the folder associated with the publishing template to your current
+        project in the <uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor pdf-css ope">Project</uicontrol> view.</li>
+        <li class="- topic/li " id="li_lfx_hqd_5xb">Using the <uicontrol class="+ topic/ph ui-d/uicontrol " product="author developer editor pdf-css">Project</uicontrol> view, create an <filepath class="+ topic/ph sw-d/filepath ">xslt</filepath> folder inside the project
+        root folder.</li>
+        <li class="- topic/li " id="li_mfx_hqd_5xb">In the newly created folder, create an XSL file (for example, named
+            <filepath class="+ topic/ph sw-d/filepath ">merged2html5Extension.xsl</filepath>) with the following
+          content:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_p1m_xrs_qsb" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+  exclude-result-prefixes="xs"
+  version="3.0"&gt;
+  
+  &lt;!-- Display notes titles and content in table cells. --&gt;
+  &lt;xsl:template match="*" mode="process.note.common-processing"&gt;
+    &lt;xsl:param name="type" select="@type"/&gt;
+    &lt;xsl:param name="title"&gt;
+      &lt;xsl:call-template name="getVariable"&gt;
+        &lt;xsl:with-param name="id" select="concat(upper-case(substring($type, 1, 1)), 
+substring($type, 2))"/&gt;
+      &lt;/xsl:call-template&gt;
+    &lt;/xsl:param&gt;
+    &lt;table&gt;
+      &lt;xsl:call-template name="commonattributes"&gt;
+        &lt;xsl:with-param name="default-output-class" 
+select="string-join(($type, concat('note_', $type)), ' ')"/&gt;
+      &lt;/xsl:call-template&gt;
+      &lt;xsl:call-template name="setidaname"/&gt;
+ &lt;!-- Normal flags go before the generated title; revision flags only go on the content. --&gt;
+      &lt;xsl:apply-templates select="*[contains(@class, ' ditaot-d/ditaval-startprop ')]
+/prop" mode="ditaval-outputflag"/&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th class="note__title"&gt;
+            &lt;xsl:copy-of select="$title"/&gt;
+            &lt;xsl:call-template name="getVariable"&gt;
+              &lt;xsl:with-param name="id" select="'ColonSymbol'"/&gt;
+            &lt;/xsl:call-template&gt;
+          &lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;td&gt;
+            &lt;xsl:text&gt; &lt;/xsl:text&gt;
+            &lt;xsl:apply-templates select="*[contains(@class, ' ditaot-d/ditaval-startprop ')]
+/revprop" mode="ditaval-outputflag"/&gt;
+            &lt;xsl:apply-templates/&gt;
+            &lt;!-- Normal end flags and revision end flags both go out after the content. --&gt;
+            &lt;xsl:apply-templates select="*[contains(@class, ' ditaot-d/ditaval-endprop ')]" 
+mode="out-of-line"/&gt;
+          &lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/xsl:template&gt;
+  
+&lt;/xsl:stylesheet&gt;</codeblock></li>
+        <li class="- topic/li " id="li_nfx_hqd_5xb">Open the <xref class="- topic/xref " href="pdf_publishing_template_contents.dita#template_descritpor_file_pdf" type="topic"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">template
+              descriptor file</i></xref> associated with your <i class="+ topic/ph hi-d/i ">publishing template</i> (the
+            <i class="+ topic/ph hi-d/i ">.opt</i> file) and set the XSLT stylesheet created in the previous step with the
+            <codeph class="+ topic/ph pr-d/codeph ">com.oxygenxml.pdf.css.xsl.merged2html5</codeph> XSLT extension
+          point:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_q1m_xrs_qsb" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+  ...
+  &lt;pdf&gt;
+    ...        
+    &lt;xslt&gt;
+      &lt;extension
+        id="com.oxygenxml.pdf.css.xsl.merged2html5"
+        file="xslt/merged2html5Extension.xsl"/&gt;
+    &lt;/xslt&gt;</codeblock></li>
+        <li class="- topic/li " id="li_gbq_cgk_54b">Create a <filepath class="+ topic/ph sw-d/filepath ">css</filepath> folder in the publishing template
+          directory. In this directory, save a custom CSS file with rules that style the
+            <i class="+ topic/ph hi-d/i ">glossary</i> structure. For
+          example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_hbq_cgk_54b" outputclass="language-css" xml:space="preserve">table.note th,
+table.note td {
+  text-align: left;
+  padding: .75em .5em .75em 3em;
+}
+
+table.note {
+  background-repeat: no-repeat;
+  background-image: url("../img/note.svg");
+  background-position: .5em .5em;
+  border: 1px solid;
+}
+
+table.note.note_other { background-image: none; }
+table.warning { background-image: url("../img/warning.svg"); }
+table.caution { background-image: url("../img/caution.svg"); }
+table.trouble { background-image: url("../img/troubleshooting.svg"); }
+table.important { background-image: url("../img/important.svg"); }
+table.attention { background-image: url("../img/attention.svg"); }
+table.notice { background-image: url("../img/notice.svg"); }
+table.remember { background-image: url("../img/remember.svg"); }
+table.fastpath { background-image: url("../img/fastpath.svg"); }
+table.restriction { background-image: url("../img/restriction.svg"); }
+table.danger { background-image: url("../img/danger.svg"); }
+table.tip { background-image: url("../img/tip.svg"); }
+
+table.note {
+  background-color: rgba(0, 120, 160, 0.09);
+  border-color: #0078A0;
+}
+table.note_danger,
+table.note_caution {
+  background-color: rgba(255, 202, 45, 0.1);
+  border-color: #606060;
+}
+table.note_warning,
+table.note_attention,
+table.note_important {
+  background-color: rgba(255, 202, 45, 0.1);
+  border-color: #FFCA2D;
+}
+table.note_restriction {
+  background-color: rgba(255, 226, 225, 0.32);
+  border-color: #FF342D;
+}</codeblock></li>
+        <li class="- topic/li " id="li_ibq_cgk_54b">Open the <xref class="- topic/xref " href="pdf_publishing_template_contents.dita#template_descritpor_file_pdf" type="topic"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">template
+              descriptor file</i></xref> associated with your <i class="+ topic/ph hi-d/i ">publishing template</i> (the
+            <filepath class="+ topic/ph sw-d/filepath ">.opt</filepath> file) and reference your custom CSS file in the
+            <codeph class="+ topic/ph pr-d/codeph ">resources</codeph>
+          element:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jbq_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+  ...
+  &lt;pdf&gt;
+    ...                
+    &lt;resources&gt;            
+      &lt;css file="css/custom.css"/&gt;
+    &lt;/resources&gt; </codeblock></li>
+        <li class="- topic/li " id="li_ofx_hqd_5xb">Edit the <b class="+ topic/ph hi-d/b "><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph></b> transformation
+        scenario. </li>
+        <li class="- topic/li " id="li_pfx_hqd_5xb">In the <uicontrol class="+ topic/ph ui-d/uicontrol ">Templates</uicontrol> tab, click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Choose
+          Custom Publishing Template</uicontrol> link and select your template. </li>
+        <li class="- topic/li " id="li_qfx_hqd_5xb">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to save the changes and run the transformation
+        scenario. </li>
+      </ol></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="pdf-xslt-extensions-pub-template.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Use XSLT Extension Points for PDF Output from a Publishing Template</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This section contains some common examples of customizations using both XSLT and CSS     stylesheets. These stylesheets must be used as CSS resources and XSLT extension points inside an       <term class="- topic/term ">Oxygen Publishing Template</term>.</desc></link></linkpool></related-links></topic>

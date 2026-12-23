@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Task//EN?><?doctype-system task.dtd?><task xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic task/task " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="dg-xml-catalogs" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Configuring XML Catalogs</title>
+  <titlealts class="- topic/titlealts ">
+    <navtitle class="- topic/navtitle ">XML Catalogs</navtitle>
+  </titlealts><prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords "><indexterm class="- topic/indexterm ">Framework customization<indexterm class="- topic/indexterm ">Configuring XML catalogs</indexterm></indexterm></keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <taskbody class="- topic/body task/taskbody ">
+    <context class="- topic/section task/context ">
+      <p class="- topic/p " id="p_rdb_dgk_54b">For cases where you need to reference the location of a schema file from a remote web
+        location and an Internet connection may not be available, an <xref class="- topic/xref " href="../glossary/xml-catalog.dita" keyref="glossentry_xml-catalog" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">XML Catalog</term></xref> may be used to map the web
+        location to a local file system entry. The following procedure presents an example of using
+        an <term class="- topic/term ">XML catalog</term> in a custom <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref> by modifying an XML Schema file.</p>
+    </context>
+    <steps class="- topic/ol task/steps ">
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Create a catalog file that will help the parser locate the schema for validating the
+          XML document. The file must map the location of the schema to a local version of the
+          schema.</cmd>
+        <info class="- topic/itemgroup task/info "><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example:</u></b><p class="- topic/p " id="p_sdb_dgk_54b">Create a new XML file called <filepath class="+ topic/ph sw-d/filepath ">catalog.xml</filepath>
+            and save it in your custom <term class="- topic/term ">framework</term> directory (<filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>\frameworks\[CUSTOM_FRAMEWORK_DIR]</filepath>). The content of the file should look
+            like
+            this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_tdb_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0"?&gt; 
+&lt;catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog"&gt;
+    &lt;uri name="http://www.oxygenxml.com/SDF/abs.xsd"
+            uri="schema/abs.xsd"/&gt;
+    &lt;uri name="http://www.oxygenxml.com/SDF/abs.xsd" 
+               uri="schema/abs.xsd"/&gt;
+&lt;/catalog&gt;</codeblock></p></info>
+      </step>
+      <step class="- topic/li task/step ">
+        <cmd class="- topic/ph task/cmd ">Add catalog files to your custom <term class="- topic/term ">framework</term> using the <xref class="- topic/xref " href="document-type-catalogs-tab.dita#document-type-catalogs-tab" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Catalogs</uicontrol> tab</xref> from the <xref class="- topic/xref " href="the-document-type-dialog.dita#the-document-type-dialog" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type</uicontrol> configuration dialog box</xref>.</cmd>
+      </step>
+    </steps>
+    <result class="- topic/section task/result ">
+      <p class="- topic/p " id="p_udb_dgk_54b">To test the catalog settings, restart <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> and try to validate a new
+        sample document for your custom <term class="- topic/term ">framework</term>. There should be no errors.</p>
+      <p class="- topic/p " id="p_vdb_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example:</u></b></p>
+      <p class="- topic/p " id="p_wdb_dgk_54b">The schema that validates the document refers the other file <filepath class="+ topic/ph sw-d/filepath ">abs.xsd</filepath>
+        through an <b class="+ topic/ph hi-d/b ">import</b>
+        element:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_xdb_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xs:import namespace=
+ "http://www.oxygenxml.com/sample/documentation/abstracts" 
+ schemaLocation="http://www.oxygenxml.com/SDF/abs.xsd"/&gt;</codeblock></p>
+      <p class="- topic/p " id="p_ydb_dgk_54b">The <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">schemaLocation</xmlatt> attribute references the <filepath class="+ topic/ph sw-d/filepath ">abs.xsd</filepath>
+        file:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_zdb_dgk_54b" outputclass="language-xml" xml:space="preserve">xsi:schemaLocation="http://www.oxygenxml.com/sample/documentation/abstracts"
+    http://www.oxygenxml.com/SDF/abs.xsd"/&gt;</codeblock></p>
+      <p class="- topic/p " id="p_a2b_dgk_54b">The catalog mapping
+        is:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_b2b_dgk_54b" outputclass="language-ini" xml:space="preserve">http://www.oxygenxml.com/SDF/abs.xsd -&gt; schema/abs.xsd</codeblock></p>
+      <p class="- topic/p " id="p_c2b_dgk_54b">This means that all the references to <ph class="- topic/ph ">http://www.oxygenxml.com/SDF/abs.xsd</ph> must be
+        resolved to the <filepath class="+ topic/ph sw-d/filepath ">abs.xsd</filepath> file located in the <filepath class="+ topic/ph sw-d/filepath ">schema</filepath>
+        directory (note that the <filepath class="+ topic/ph sw-d/filepath ">schema</filepath> directory needs to be in the same
+        folder as the <term class="- topic/term ">XML Catalog</term>). The URI element is used by URI resolvers (for
+        example, to resolve a URI reference used in an XSLT stylesheet).</p>
+    </result>
+  </taskbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="author-devel-guide-intro.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating and Configuring Custom Frameworks</linktext></link><link class="- topic/link " format="dita" href="project-templates.dita" mapclass="- map/topicref " product="author editor editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Creating Project Templates</linktext></link><link class="- topic/link " format="dita" href="localizing_frameworks.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Localizing Frameworks</linktext></link></linkpool></related-links></task>

@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="dg-form-controls-properties-matrix">
+  <title><ph keyref="webappProduct"/> Form Controls</title>
+  <prolog>
+    <metadata>
+      <keywords>
+        <indexterm>Form controls and properties</indexterm>
+      </keywords>
+    </metadata>
+  </prolog>
+  <body>
+    <p id="p_e4s_dgk_54b"><ph keyref="webappProduct"/> supports a variety of built-in form controls that allow users to
+      interact with documents with familiar user interface objects. The <xref
+        href="https://www.oxygenxml.com/doc/ug-editor/topics/dg-oxy-label-function.html"
+        format="html" scope="external"><b>oxy_label</b> function</xref> is also supported and can be
+      used to change the style of generated text.</p>
+    <p id="p_f4s_dgk_54b">For information about implementing custom form controls in Web Author, see <xref
+        keyref="jscript_api_formcontrol">Tutorial: Implementing a Custom Form Control</xref>.</p>
+    <p id="p_g4s_dgk_54b">
+      <table frame="all" colsep="1" rowsep="1" id="table_h4s_dgk_54b">
+        <title>Supported Properties for Form Controls and Functions in <ph keyref="webappProduct"
+          /></title>
+        <tgroup cols="3">
+          <colspec colname="c1" colnum="1" colwidth="1.11*" colsep="1" rowsep="1"/>
+          <colspec colname="c2" colnum="2" colwidth="1.67*" colsep="1" rowsep="1"/>
+          <colspec colname="c3" colnum="3" colwidth="1*" colsep="1" rowsep="1"/>
+          <thead>
+            <row>
+              <entry>Form Control</entry>
+              <entry>Description</entry>
+              <entry>Supported Properties</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row id="button-form-control">
+              <entry><xref href="https://www.oxygenxml.com/doc/ug-editor/topics/button-editor.html"
+                  format="html" scope="external"><b>oxy_button</b> form control</xref></entry>
+              <entry>This form control provides a button that invokes a specific action.</entry>
+              <entry>
+                <lines><b>color</b>
+<b>actionID</b>
+<b>transparent</b></lines>
+                <p>
+                  <note>If you set an action ID as a property, you can also set the property's
+                      <codeph>name</codeph>, <codeph>description</codeph>, and <codeph>icon</codeph>
+                    to override the action name, tooltip, and icon path from the referenced action
+                    id.</note>
+                </p>
+              </entry>
+            </row>
+            <row id="button-group-form-control">
+              <entry><xref
+                  href="https://www.oxygenxml.com/doc/ug-editor/topics/button-group-editor.html"
+                  format="html" scope="external"><b>oxy_buttonGroup</b> form control</xref></entry>
+              <entry>This form control provides a group of buttons that invoke specific
+                actions.</entry>
+              <entry>
+                <lines><b>label</b>
+<b>icon</b>
+<b>actionDisplayStyle</b>
+<b>tooltips</b>
+<b>transparent</b></lines>
+              </entry>
+            </row>
+            <row id="checkbox-form-control">
+              <entry><xref
+                  href="https://www.oxygenxml.com/doc/ug-editor/topics/check-box-editor.html"
+                  format="html" scope="external"><b>oxy_checkbox</b> form control</xref></entry>
+              <entry>This form control offers a single checkbox or multiple checkboxes that can be
+                used to enable or disable an option.</entry>
+              <entry>
+                <lines><b>edit</b>
+<b>resultSeparator</b>
+<b>tooltips</b>
+<b>values</b>
+<b>uncheckedValues</b>
+<b>labels</b>
+<b>color</b></lines>
+              </entry>
+            </row>
+            <row id="combobox-form-control">
+              <entry><xref
+                  href="https://www.oxygenxml.com/doc/ug-editor/topics/combo-box-editor.html"
+                  format="html" scope="external"><b>oxy_combobox</b> form control</xref></entry>
+              <entry>This form control provides a drop-down list of proposed values. It can also
+                combine a drop-down list with an editable single-line text field.</entry>
+              <entry>
+                <lines><b>edit</b>
+<b>columns</b>
+<b>editable</b>
+<b>tooltips</b>
+<b>values</b>
+<b>fontInherit</b> (always true)
+<b>labels</b>
+<b>color</b>
+<b>canRemoveValue</b></lines>
+              </entry>
+            </row>
+            <row>
+              <entry><xref
+                  href="https://www.oxygenxml.com/doc/ug-editor/topics/date-picker-editor.html"
+                  format="html" scope="external"><b>oxy_datePicker</b> form control</xref><note
+                  id="note_i4s_dgk_54b">Some browsers interpret the HTML5 <b>datePicker</b> control
+                  as a text field.</note></entry>
+              <entry>This form control offers a text field that allows the user to choose a date in
+                a specified format. Some browsers include a calendar browsing mechanism along with
+                the text field.</entry>
+              <entry>
+                <lines><b>edit</b>
+<b>columns</b>
+<b>color</b>
+<b>format</b></lines>
+              </entry>
+            </row>
+            <row>
+              <entry><xref
+                  href="https://www.oxygenxml.com/doc/ug-editor/topics/html-content-form-control.html"
+                  format="html" scope="external"><b>oxy_htmlContent</b> form control</xref></entry>
+              <entry>This form control is used for rendering HTML content. It is displayed as a
+                graphical element shaped as a box. The shape of the box is determined by a specified
+                width and the height is computed based on the length of the text.</entry>
+              <entry>
+                <lines><b>href</b>
+<b>ID</b>
+<b>width</b></lines>
+              </entry>
+            </row>
+            <row>
+              <entry><xref href="https://www.oxygenxml.com/doc/ug-editor/topics/pop-up-editor.html"
+                  format="html" scope="external"><b>oxy_popup</b> form control</xref></entry>
+              <entry>This form control offers a contextual menu that provides quick access to
+                various actions. A pop-up form control can display single or multiple
+                selections.</entry>
+              <entry>
+                <lines><b>edit</b>
+<b>color</b>
+<b>tooltips</b>
+<b>values</b>
+<b>resultSeparator</b>
+<b>selectionMode</b>
+<b>labels</b>
+<b>columns</b>
+<b>rendererSort</b> (has to be identical to <b>editorSort</b>)</lines>
+              </entry>
+            </row>
+            <row>
+              <entry><xref
+                  href="https://www.oxygenxml.com/doc/ug-editor/topics/dg-text-area-form-control.html"
+                  format="html" scope="external"><b>oxy_textArea</b> form control</xref></entry>
+              <entry>This form control provides a text box for entering multiple lines of
+                text.</entry>
+              <entry>
+                <lines><b>edit</b>
+<b>columns</b> (in average character width)
+<b>rows</b>
+<b>fontInherit</b>
+<b>color</b></lines>
+              </entry>
+            </row>
+            <row id="text-field-form-control">
+              <entry><xref
+                  href="https://www.oxygenxml.com/doc/ug-editor/topics/text-field-editor.html"
+                  format="html" scope="external"><b>oxy_textfield</b> form control</xref></entry>
+              <entry>This form control provides a text box for entering a single line of
+                text.</entry>
+              <entry>
+                <lines><b>edit</b>
+<b>columns</b>
+<b>fontInherit</b> (always true)
+<b>tooltip</b>
+<b>color</b></lines>
+              </entry>
+            </row>
+            <row>
+              <entry><xref
+                  href="https://www.oxygenxml.com/doc/ug-editor/topics/url-chooser-editor.html"
+                  format="html" scope="external"><b>oxy_urlChooser</b> form control</xref></entry>
+              <entry>This form control provides a dialog box that allows you to select the location
+                of local or remote resources. The inserted reference is made relative to the URL of
+                the currently open editor.</entry>
+              <entry>
+                <lines><b>edit</b>
+<b>columns</b>
+<b>color</b>
+<b>fontInherit</b> (always true)</lines>
+              </entry>
+            </row>
+            <row>
+              <entry><xref
+                  href="https://www.oxygenxml.com/doc/ug-editor/topics/oxy-browser-form-control.html"
+                  format="html" scope="external"><b>oxy_browser</b> form control</xref></entry>
+              <entry>This form control provides a mechanism for integrating HTML frames or
+                interacting with SVG documents directly in the visual editor.<note
+                  id="note_lyy_hws_ryb">This form control renders the page with a "secure" attribute
+                  on the iframe so that the browser will not run any JavaScript from the
+                  page.</note><note id="note_yvd_1td_p4b" type="restriction">This form control only
+                  loads external pages that do not pass through Web Author to load (i.e. files from
+                  a CMS).</note></entry>
+              <entry>
+                <lines id="lines_yz3_wrd_p4b"><b>href</b>
+<b>width</b>
+<b>height</b></lines>
+              </entry>
+            </row>
+            <row id="label-function">
+              <entry><xref
+                  href="https://www.oxygenxml.com/doc/ug-editor/topics/dg-oxy-label-function.html"
+                  format="html" scope="external"><b>oxy_label()</b> function</xref></entry>
+              <entry>This function can be used as a value for the CSS <b>content</b> property to
+                change the style of generated text.</entry>
+              <entry>
+                <lines id="lines_wcz_vrd_p4b"><b>text</b>
+<b>width</b>
+<b>color</b>
+<b>background-color</b>
+<b>inherit</b>
+<b>styles</b></lines>
+              </entry>
+            </row>
+            <row>
+              <entry><xref
+                  href="https://www.oxygenxml.com/doc/ug-editor/topics/oxy-audio-form-control.html"
+                  format="html" scope="external"><b>oxy_audio</b> form control</xref></entry>
+              <entry>This function is used for providing a component that plays audio clips.</entry>
+              <entry><b>href</b>
+                <b>width</b></entry>
+            </row>
+            <row>
+              <entry><xref
+                  href="https://www.oxygenxml.com/doc/ug-editor/topics/oxy-video-form-control.html"
+                  format="html" scope="external"><b>oxy_video</b> form control</xref></entry>
+              <entry>This function is used to provide a component that plays videos.</entry>
+              <entry><b>href</b>
+                <b>width</b>
+                <b>height</b></entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </p>
+    <section id="section_jhq_vr2_w5b">
+      <title>Resources</title>
+      <p id="p_xpd_dgk_54b">Watch this video demonstration for more information about form
+        controls:</p>
+      <p id="p_ypd_dgk_54b"><object width="450" height="250"
+          data="https://www.youtube.com/embed/-WY3wzkMSLM" outputclass="iframe">
+          <param name="allowfullscreen" value="true"/>
+        </object></p>
+    </section>
+  </body>
+</topic>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="scripting_oxygen_dita_validate_and_check_for_completeness" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">DITA Validate and Check For Completeness</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <note class="- topic/note " id="note_hkx_dgk_54b" type="attention"><ph class="- topic/ph " id="ph-scripting-note">This script is
+          bundled with the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="html" href="https://www.oxygenxml.com/xml_scripting/download.html" scope="external"><?ditaot usertext?>all platforms distribution</xref> of <ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>. To run the script, you are required to purchase a special <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_scripting.html" scope="external"><?ditaot usertext?>scripting commercial license</xref>.</ph></note>
+    <p class="- topic/p " id="p_ikx_dgk_54b">The <xref class="- topic/xref " href="dita-map-validate.dita" product="author editor authorEclipse editorEclipse" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Validate and Check For
+          Completeness</uicontrol></xref> action that is available on the toolbar of the
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol> view provides the ability to validate a DITA map or
+      a DITA Open Toolkit project file with a large array of settings. The settings dialog box has
+      an <uicontrol class="+ topic/ph ui-d/uicontrol ">Export settings</uicontrol> option that can be used to export the settings to an
+      XML configuration file. Once the settings are exported, you can use the
+        <filepath class="+ topic/ph sw-d/filepath ">validateCheckDITA.sh</filepath> script (found in the <filepath class="+ topic/ph sw-d/filepath ">scripts</filepath>
+      subfolder inside <b class="+ topic/ph hi-d/b ">Oxygen's</b> installation directory) to run a validation on a DITA map or
+      DITA Open Toolkit project file and report the results in a separate XML document.</p>
+    <example class="- topic/example " id="example_jkx_dgk_54b">
+      <title class="- topic/title ">Sample Command-Line Arguments for the Validate and Check for Completeness
+        Script:</title>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_kkx_dgk_54b" outputclass="language-bourne" xml:space="preserve">sh scripts/validateCheckDITA.sh -i inputFile [-c contextId] [-s settingsFile] [-r reportFile]</codeblock>
+    </example>
+    <p class="- topic/p " id="p_lkx_dgk_54b">A public example of using such a script as a GitHub action for reporting errors in pull
+      requests on DITA project can be found here: <xref class="- topic/xref " format="yml" href="https://github.com/oxygenxml/blog/blob/master/.github/workflows/validate-check-completion.yml" scope="external"/>. The GitHub action calls a Gradle script target named
+        <codeph class="+ topic/ph pr-d/codeph ">runValidation</codeph>: <xref class="- topic/xref " format="gradle" href="https://github.com/oxygenxml/blog/blob/master/build/build.gradle" scope="external"/>.</p>
+    <section class="- topic/section " id="installing_dita_ot_specialization_plugins">
+      <title class="- topic/title ">Installing DITA OT Specialization Plugins</title>
+      <p class="- topic/p ">If you are using specialized DITA XML content, you must install extra plugins in the
+          <filepath class="+ topic/ph sw-d/filepath ">DITA-OT</filepath> publishing engine bundled with the all-platforms distribution
+        of <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>. To do that, you can copy your DITA-OT specialization plugins to
+        the <filepath class="+ topic/ph sw-d/filepath ">OXYGEN_ALL_PLATFORMS_FOLDER/frameworks/dita/DITA-OT/plugins</filepath> folder,
+        then open a command line console in the <filepath class="+ topic/ph sw-d/filepath ">DITA-OT/bin</filepath> folder, and execute
+        the <codeph class="+ topic/ph pr-d/codeph ">dita --install</codeph> command to install the extra plugins in the DITA OT.</p>
+    </section>
+    <section class="- topic/section " id="using_schematron_rules_for_validation">
+      <title class="- topic/title ">Using Schematron Rules For Validation</title>
+      <p class="- topic/p ">In the application's <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps Manager</uicontrol> view, you can configure the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Validate and Check For Completeness</uicontrol> dialog box's settings to
+        reference a custom Schematron schema. The settings dialog box has an <uicontrol class="+ topic/ph ui-d/uicontrol ">Export
+          settings</uicontrol> option that can be used to export the settings to an XML
+        configuration file. Once you have this configuration file, you can provide it as a parameter
+        in the validation script as exemplified above.</p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="scripting_oxygen.dita" mapclass="- map/topicref bookmap/chapter " product="author developer editor authorEclipse developerEclipse editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Scripting Oxygen</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Details about the scripting possibilities that are available with <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></desc></link><link class="- topic/link " format="dita" href="scripting_oxygen_transform.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Transform</linktext></link></linkpool></related-links></topic>

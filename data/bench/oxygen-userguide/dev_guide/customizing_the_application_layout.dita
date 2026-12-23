@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD LIGHTWEIGHT DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="2.0" domains="" id="customizing_the_application_layout" specializations=""> 
+  <title class="- topic/title ">Customizing the Application Layout</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_stf_dgk_54b">There are two main ways to customize the layout of the application:</p>
+    <ul class="- topic/ul " id="ul_w5p_t3k_rgb">
+      <li class="- topic/li " id="li_ttf_dgk_54b">
+        <p class="- topic/p " id="p_utf_dgk_54b">Remove some of the toolbars, actions, menus, or views that <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> shows
+          by default when the application starts. A sample plugin that filters the user interface
+          based on an XML configuration file is available here: <xref class="- topic/xref " format="html" href="https://github.com/oxygenxml/oxygen-components-filter-plugin" scope="external"/>.</p>
+      </li>
+      <li class="- topic/li " id="li_vtf_dgk_54b">
+        <p class="- topic/p " id="p_wtf_dgk_54b">Export the layout of the current views and toolbars in the application using the
+            <b class="+ topic/ph hi-d/b ">Window-&gt;Export Layout</b> action, then use the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/exml/workspace/api/PluginWorkspace.html#getOptionsStorage()" scope="external"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">WorkspaceAccess</i> plugin API</xref> to impose a
+          fixed value for a global option key:</p>
+        <pre class="- topic/pre " xml:space="preserve">File layoutFile = new File(baseDir, "application.layout");
+if (layoutFile.exists()) {
+    PerspectivesLayoutInfo info = new PerspectivesLayoutInfo(true, false, "", layoutFile.getAbsolutePath());
+    pluginWorkspaceAccess.setGlobalObjectProperty("perspectives.layout.info", info);
+...</pre>
+      </li>
+    </ul>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="plugins.dita" mapclass="- map/topicref " product="author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Plugins</linktext></link></linkpool></related-links></topic>

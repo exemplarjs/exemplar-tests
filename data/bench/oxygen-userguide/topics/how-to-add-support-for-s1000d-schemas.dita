@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="how-to-add-support-for-s1000d-schemas" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Configure <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> for Other S1000D Versions </title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> includes built-in support for S1000D 4.x, 5, 6, and 7 versions
+      (issues) by default. It is possible to integrate other S1000D schema versions (2.x or 3.x)
+      with some manual configuration.</p>
+    <p class="- topic/p ">This best practices guide provides instructions for integrating S1000D 2.x or 3.x schemas
+      into <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, covering both the customization of built-in frameworks as well as
+      methods for creating your own catalogs for maximum flexibility and compatibility.</p>
+    <section class="- topic/section " id="step_1_download_the_required_s1000d_schemas">
+      <title class="- topic/title ">Step 1: Download the Required S1000D Schemas</title>
+      <p class="- topic/p ">First, download the official XML schemas directly from <xref class="- topic/xref " format="html" href="https://www.s1000d.org/" scope="external"><?ditaot usertext?>s1000d.org</xref>. The directory structure varies by
+        version:</p>
+      <ul class="- topic/ul ">
+        <li class="- topic/li " id="li_eld_fck_cjc">
+          <p class="- topic/p " id="p_fld_fck_cjc">S1000D 3.0: <filepath class="+ topic/ph sw-d/filepath ">S1000D Issue 3.0\XML-SGML Schema-DTD
+              package\S1000D_3-0_xml_schema\S1000D_3-0\xml_schema_flat</filepath></p>
+        </li>
+        <li class="- topic/li ">
+          <p class="- topic/p ">S1000D 2.x: <filepath class="+ topic/ph sw-d/filepath ">S1000D Issue 2.x\XML-SGML
+              Schema-DTD\package\S1000D_2-x_xml_schema\xml_schema</filepath></p>
+        </li>
+      </ul>
+      <p class="- topic/p ">For legacy data, or certain S1000D 2.x and 3.0 scenarios, you might need to use DTD-based
+        validation.</p>
+      <ul class="- topic/ul ">
+        <li class="- topic/li ">
+          <p class="- topic/p ">S1000D 3.0 (with DTD): Retrieve the following folders:</p>
+          <ul class="- topic/ul ">
+            <li class="- topic/li ">
+              <p class="- topic/p "><filepath class="+ topic/ph sw-d/filepath ">S1000D Issue 3.0\XML-SGML Schema-DTD
+                  package\S1000D_3-0_xml_dtd\S1000D_3-0\ent</filepath></p>
+            </li>
+            <li class="- topic/li ">
+              <p class="- topic/p "><filepath class="+ topic/ph sw-d/filepath ">S1000D Issue 3.0\XML-SGML Schema-DTD
+                  package\S1000D_3-0_xml_dtd\S1000D_3-0\xml_dtd</filepath></p>
+            </li>
+          </ul>
+        </li>
+      </ul>
+      <note class="- topic/note " type="important">Use XML files that conform to the DTD structure. Do not use SGML-based
+        files.</note>
+    </section>
+    <section class="- topic/section " id="step_2_integrate_schemas_with_the_oxygen_xml_edit">
+      <title class="- topic/title ">Step 2: Integrate Schemas with Oxygen</title>
+      <p class="- topic/p "><b class="+ topic/ph hi-d/b ">Method A: Modifying Built-in Frameworks</b></p>
+      <p class="- topic/p ">If you have permissions set to alter <i class="+ topic/ph hi-d/i ">Oxygen’s</i> built-in frameworks, you can redirect
+        schema resolution for a streamlined editing experience:</p>
+      <ol class="- topic/ol ">
+        <li class="- topic/li ">
+          <p class="- topic/p ">Navigate to the built-in schemas directory:
+              <filepath class="+ topic/ph sw-d/filepath ">oxygen/frameworks/s1000d_base/schemas</filepath>.</p>
+        </li>
+        <li class="- topic/li ">
+          <p class="- topic/p ">Create a schema folder per version:</p>
+          <ul class="- topic/ul ">
+            <li class="- topic/li ">
+              <p class="- topic/p ">For example, if working with S1000D 3.0 and your XML uses
+                  <codeph class="+ topic/ph pr-d/codeph ">xsi:noNamespaceSchemaLocation="http://www.s1000d.org/S1000D_3-0/xml_schema_flat/comrep.xsd"</codeph>,
+                then create a folder named <filepath class="+ topic/ph sw-d/filepath ">S1000D_3-0</filepath> under
+                  <filepath class="+ topic/ph sw-d/filepath ">schemas/</filepath>.</p>
+            </li>
+            <li class="- topic/li ">
+              <p class="- topic/p ">Copy your downloaded <filepath class="+ topic/ph sw-d/filepath ">xml_schema_flat</filepath> into this directory.</p>
+            </li>
+          </ul>
+        </li>
+        <li class="- topic/li ">
+          <p class="- topic/p ">Update the schema catalog:</p>
+          <ul class="- topic/ul ">
+            <li class="- topic/li ">
+              <p class="- topic/p ">Open <filepath class="+ topic/ph sw-d/filepath ">oxygen/frameworks/s1000d_base/catalog.xml</filepath>.</p>
+            </li>
+            <li class="- topic/li ">
+              <p class="- topic/p ">Add entries to map the online S1000D namespace to your local schema directory:</p>
+              <codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;rewriteSystem systemIdStartString="http://www.s1000d.org/S1000D_3-0/" 
+     rewritePrefix="schemas/S1000D_3-0/" /&gt;
+&lt;rewriteURI uriStartString="http://www.s1000d.org/S1000D_3-0/"  
+     rewritePrefix="schemas/S1000D_3-0/" /&gt;</codeblock>
+            </li>
+            <li class="- topic/li ">
+              <p class="- topic/p ">Repeat for each version as necessary.</p>
+            </li>
+          </ul>
+        </li>
+      </ol>
+      <p class="- topic/p "><b class="+ topic/ph hi-d/b ">Method B: Creating a Custom XML Catalog</b></p>
+      <p class="- topic/p ">If modifying internal frameworks is not an option, you can create your own catalog and
+        schemas folder in a writable location:</p>
+      <ol class="- topic/ol ">
+        <li class="- topic/li ">
+          <p class="- topic/p ">Create the directory structure:</p>
+          <ul class="- topic/ul ">
+            <li class="- topic/li " id="li_rvp_fdk_cjc">
+              <p class="- topic/p " id="p_svp_fdk_cjc">Make a folder wherever you have write permissions. </p>
+            </li>
+            <li class="- topic/li " id="li_tvp_fdk_cjc">
+              <p class="- topic/p " id="p_uvp_fdk_cjc">Inside the new folder, create a <filepath class="+ topic/ph sw-d/filepath ">schemas</filepath>
+                folder and version-specific subfolders, such as
+                  <filepath class="+ topic/ph sw-d/filepath ">schemas/S1000D_3-0/</filepath>.</p>
+            </li>
+          </ul>
+        </li>
+        <li class="- topic/li ">
+          <p class="- topic/p ">Copy your downloaded <filepath class="+ topic/ph sw-d/filepath ">xml_schema_flat</filepath> file into the relevant
+            subfolders.</p>
+        </li>
+        <li class="- topic/li ">
+          <p class="- topic/p ">Create a <filepath class="+ topic/ph sw-d/filepath ">catalog.xml</filepath> file:</p>
+          <ul class="- topic/ul ">
+            <li class="- topic/li ">
+              <p class="- topic/p ">Add the following content, adjusting versions as needed:</p>
+              <codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog"&gt;
+  &lt;rewriteSystem systemIdStartString="http://www.s1000d.org/S1000D_3-0/" 
+       rewritePrefix="schemas/S1000D_3-0/" /&gt;
+  &lt;rewriteURI uriStartString="http://www.s1000d.org/S1000D_3-0/" 
+       rewritePrefix="schemas/S1000D_3-0/" /&gt;
+&lt;/catalog&gt;</codeblock>
+            </li>
+            <li class="- topic/li ">
+              <p class="- topic/p ">Add entries for each S1000D version needed.</p>
+            </li>
+          </ul>
+        </li>
+        <li class="- topic/li ">
+          <p class="- topic/p ">Register the custom catalog in <i class="+ topic/ph hi-d/i ">Oxygen</i>:</p>
+          <ul class="- topic/ul ">
+            <li class="- topic/li ">
+              <p class="- topic/p ">Go to <menucascade class="+ topic/ph ui-d/menucascade ">
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol>
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol>
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">XML</uicontrol>
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">XML Catalog</uicontrol>
+                </menucascade>.</p>
+            </li>
+            <li class="- topic/li ">
+              <p class="- topic/p ">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">Add</uicontrol>, and enter the path or URL to your custom
+                  <filepath class="+ topic/ph sw-d/filepath ">catalog.xml</filepath>.</p>
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+    <section class="- topic/section " id="step_3_document_type_association_for_legacy_versi">
+      <title class="- topic/title ">Step 3: Document Type Association for Legacy Versions</title>
+      <p class="- topic/p " id="p_g3d_bgs_lkc">The S1000D framework provided by <i class="+ topic/ph hi-d/i ">Oxygen</i> may not fully support
+        these older versions (2.x and 3.x) because of differences in schema syntax. You can improve
+        the support by creating a custom framework with a higher priority than the default
+        framework, which is typically set to <codeph class="+ topic/ph pr-d/codeph ">Low</codeph>.</p>
+      <p class="- topic/p " id="p_zhk_hgs_lkc">For advanced customization:<ul class="- topic/ul " id="ul_h3d_bgs_lkc">
+          <li class="- topic/li " id="li_i3d_bgs_lkc">
+            <p class="- topic/p " id="p_j3d_bgs_lkc">Navigate to <menucascade class="+ topic/ph ui-d/menucascade ">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type Association</uicontrol>
+              </menucascade> in <i class="+ topic/ph hi-d/i ">Oxygen</i>.</p>
+          </li>
+          <li class="- topic/li " id="li_k3d_bgs_lkc">
+            <p class="- topic/p " id="p_l3d_bgs_lkc">You can extend or duplicate the existing S1000D document type.</p>
+          </li>
+          <li class="- topic/li " id="li_m3d_bgs_lkc">
+            <p class="- topic/p " id="p_n3d_bgs_lkc">Increase the priority of your custom framework so that it takes
+              precedence over the default framework.</p>
+          </li>
+          <li class="- topic/li " id="li_o3d_bgs_lkc">
+            <p class="- topic/p " id="p_p3d_bgs_lkc">Customize your framework by updating the CSS and actions.<ph class="- topic/ph " product="author editor authorEclipse editorEclipse"> For more details, see <xref class="- topic/xref " href="dg-simple-customization-tutorial-steps.dita" type="topic"><?ditaot gentext?>Creating and Configuring a Custom Framework</xref>.</ph></p>
+          </li>
+        </ul></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="s1000d-doc-type.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>S1000D® Document Type (Framework)</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">A custom document type used for S1000D technical documentation</desc></link></linkpool></related-links></topic>

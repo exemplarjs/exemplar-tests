@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="pre-merge-checks" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Pre-Merge Checks</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_yl3_dgk_54b">Before performing a merge, it is recommended to make sure that the working copy target item
+      is ready for the merge operation. The SVN Client includes a best practices step that checks
+      various conditions of the working copy target item to ensure that the merge operation will
+      succeed. By selecting the <uicontrol class="+ topic/ph ui-d/uicontrol ">Perform pre-merge best practices checks of the working
+        copy target</uicontrol> option in the first page of the <uicontrol class="+ topic/ph ui-d/uicontrol ">Merge</uicontrol> wizard,
+      the <uicontrol class="+ topic/ph ui-d/uicontrol ">Pre-merge checks</uicontrol> wizard page is displayed to give you a summary of
+      the verified conditions. </p>
+    <p class="- topic/p " id="p_zl3_dgk_54b">
+      <fig class="- topic/fig " id="fig_qrm_sll_4r">
+        <title class="- topic/title ">Pre-Merge Checks Wizard Page</title>
+        <image class="- topic/image " href="../img/svn_pre_merge_checks.png" id="image_psv_5ll_4r" placement="inline"/>
+      </fig>
+    </p>
+    <p class="- topic/p " id="p_am3_dgk_54b">The following conditions are checked in this operation:</p>
+    <p class="- topic/p " id="p_bm3_dgk_54b">
+      <dl class="- topic/dl " id="dl_cm3_dgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_dm3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">No local modifications</uicontrol></dt>
+          <dd class="- topic/dd ">The working copy item (or any of its children) receiving the merge should not contain
+            uncommitted changes, to make it easier to revert merge-generated changes if you
+            encounter unexpected results.<note class="- topic/note " id="note_em3_dgk_54b" type="tip">If this condition fails, you should
+                <i class="+ topic/ph hi-d/i ">commit</i> or <i class="+ topic/ph hi-d/i ">revert</i> the local modifications before merging. </note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_fm3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">No switched children</uicontrol></dt>
+          <dd class="- topic/dd ">None of the children of the working copy item receiving the merge should be switched,
+            to avoid incomplete merges and <i class="+ topic/ph hi-d/i ">subtree mergeinfo</i>.<note class="- topic/note " id="note_gm3_dgk_54b" type="tip">If this
+              condition fails, you should switch back all the children before merging. </note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_hm3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Complete working copy tree</uicontrol></dt>
+          <dd class="- topic/dd ">The working copy item receiving the merge should be a complete directory tree
+            structure with an infinite depth, to avoid incomplete merges and <i class="+ topic/ph hi-d/i ">subtree
+              mergeinfo</i>.<note class="- topic/note " id="note_im3_dgk_54b" type="tip">If this condition fails, you should change the
+                <i class="+ topic/ph hi-d/i ">sticky</i> depth of the working copy item receiving the merge to <i class="+ topic/ph hi-d/i ">infinity</i>
+              value. </note></dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_jm3_dgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">No mixed revisions</uicontrol></dt>
+          <dd class="- topic/dd ">To avoid unexpected merge conflicts, the working copy item that is receiving the merge
+            should not contain items that were updated to other revisions. <note class="- topic/note " id="note_km3_dgk_54b" type="tip">If this
+              condition fails, you should <i class="+ topic/ph hi-d/i ">update</i> the working copy before merging.</note></dd>
+        </dlentry>
+      </dl>
+    </p>
+    <p class="- topic/p " id="p_lm3_dgk_54b">Each condition is marked with an icon that represents the state of the condition. The
+      possible states are as follows:<ul class="- topic/ul " id="ul_k33_pql_4r">
+        <li class="- topic/li " id="li_mm3_dgk_54b"><image class="- topic/image " href="../img/SVNMarkResolved16.png" id="image_hrl_14q_4r" placement="inline"/> (<b class="+ topic/ph hi-d/b ">Successful</b>) -
+          The condition is fulfilled successfully.</li>
+        <li class="- topic/li " id="li_nm3_dgk_54b"><image class="- topic/image " href="../img/Hotspot16.png" id="image_njy_sdn_wr" placement="inline"/> (<b class="+ topic/ph hi-d/b ">Warning</b>) - The
+          condition is not fulfilled, but it is not mandatory. </li>
+        <li class="- topic/li " id="li_om3_dgk_54b"><image class="- topic/image " href="../img/SVNError.png" id="image_tjz_jpq_4r" placement="inline"/> (<b class="+ topic/ph hi-d/b ">Error</b>) - The condition
+          is not fulfilled and is mandatory (therefore, the operation cannot proceed until you solve
+          the error).</li>
+      </ul></p>
+    <note class="- topic/note " id="note_pm3_dgk_54b" type="tip">For each condition state, a message is displayed that gives you additional
+      information about the results and, for warning or errors, a hint that explains how you can
+      solve them.</note>
+    <note class="- topic/note " id="note_qm3_dgk_54b" type="important">After solving any of the warnings or errors, it is recommended that you
+      perform the <i class="+ topic/ph hi-d/i ">pre-merge checks</i> again to make sure your new changes are valid.</note>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="merge-branches.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Merging</linktext></link><link class="- topic/link " format="dita" href="merge-revisions-range.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Merge Revisions</linktext></link></linkpool></related-links></topic>

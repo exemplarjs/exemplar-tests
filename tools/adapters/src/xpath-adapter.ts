@@ -1,19 +1,22 @@
-/** The capability of an adapter that reads documents, text and collections by URI, as `XPathContext.resources` supplies them. */
-export const READS_RESOURCES = 'runner:resources';
+/** A decimal format a context declares: its name, if any, and its properties by `xsl:decimal-format` attribute name. */
+export interface XPathDecimalFormat {
+  readonly name?: string;
+  readonly properties: Readonly<Record<string, string>>;
+}
 
 /** A text resource by URI: the file holding it, and the encoding it declares, as an HTTP charset would. */
 export interface TextResource {
   readonly file: string;
-  readonly encoding?: string;
+  readonly encoding?: string | undefined;
 }
 
 /** A collection: its documents' files, or the expression whose items it holds. */
 export interface CollectionResource {
   readonly files: readonly string[];
-  readonly query?: string;
+  readonly query?: string | undefined;
 }
 
-/** What a test reads by absolute URI, for an adapter with the `runner:resources` capability. */
+/** What a test reads by absolute URI, for an adapter that sets up a test's resources. */
 export interface XPathResources {
   /** Documents, by URI, to the file holding each. */
   readonly documents: ReadonlyMap<string, string>;
@@ -32,6 +35,9 @@ export interface XPathContext {
   readonly namespaces: Readonly<Record<string, string>>;
   readonly staticBaseURI?: string;
   readonly resources?: XPathResources;
+  readonly decimalFormats?: readonly XPathDecimalFormat[];
+  /** Whether expressions are compiled in XPath 1.0 compatibility mode, as a test that depends on it asks. */
+  readonly xpath10Compatible?: boolean;
 }
 
 /**
@@ -41,13 +47,12 @@ export interface XPathContext {
 export interface XPathAdapter {
   readonly name: string;
   readonly version: string;
-  /**
-   * What the processor supports, as QT3 dependencies name it: `type:value`, such as
-   * `feature:higherOrderFunctions`, `language:en` or `xsd-version:1.1`.
-   */
+  /** The declarations of a test's environment it sets up beyond documents and variables, by element name, such as `resource`. */
   readonly capabilities: ReadonlySet<string>;
   /** Parses a document, which a context can then hold as its context item or a variable. */
   parseDocument(text: string, uri: string): Promise<unknown>;
+  /** Reads a file as a document with the processor's own parser, bytes and all; `uri` is the URI a test gives it, for a processor that can take one. */
+  readDocument(file: string, uri: string): Promise<unknown>;
   /** Evaluates an expression; throws the processor's error when evaluation fails. */
   evaluate(expression: string, context: XPathContext): unknown;
   /** Evaluates an expression asynchronously, when the processor can; the runner then judges that result, bound to `$result`. */
@@ -56,17 +61,4 @@ export interface XPathAdapter {
   evaluateBoolean(expression: string, context: XPathContext): boolean;
   /** Evaluates an expression whose result is one string. */
   evaluateString(expression: string, context: XPathContext): string;
-  /** Writes a result from `evaluate` as XML: nodes serialized, atomic values as text separated by spaces. */
-  serialize(result: unknown): string;
-  /** The XPath error code an error thrown by the processor carries, such as `XPTY0004`, if any. */
-  errorCode(error: unknown): string | undefined;
-}
-
-/** The namespace of the standard XPath error codes. */
-const ERROR_NAMESPACE = 'http://www.w3.org/2005/xqt-errors';
-
-/** The code a processor's error carries as `code`, as QT3 writes it: `XPTY0004`, without `err:` or its namespace. */
-export function errorCode(error: unknown): string | undefined {
-  const code = (error as { code?: unknown } | null)?.code;
-  return typeof code === 'string' ? code.replace(/^err:/, '').replace(`Q{${ERROR_NAMESPACE}}`, '') : undefined;
 }

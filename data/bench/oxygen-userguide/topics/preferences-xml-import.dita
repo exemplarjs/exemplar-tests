@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="preferences-xml-import" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Import Preferences</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Preferences<indexterm class="- topic/indexterm ">Import</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Import preferences</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_xmq_bgk_54b">To configure importing options, <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and go to <menucascade class="+ topic/ph ui-d/menucascade ">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">XML</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Import</uicontrol>
+      </menucascade>. This page allows you to configure how empty values and <codeph class="+ topic/ph pr-d/codeph ">null</codeph>
+      values are handled when they are encountered in imported database tables or Excel sheets. Also
+      you can configure the format of date / time values recognized in the imported database tables
+      or Excel sheets.</p>
+    <p class="- topic/p " id="p_ymq_bgk_54b">The following options are available:<dl class="- topic/dl " id="dl_zmq_bgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_anq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Create empty elements for empty values</uicontrol></dt>
+          <dd class="- topic/dd ">If selected, an empty value from a database column or from a text file is imported as
+            an empty element.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_bnq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Create empty elements for null values</uicontrol></dt>
+          <dd class="- topic/dd ">If selected, <codeph class="+ topic/ph pr-d/codeph ">null</codeph> values from a database column are imported as empty
+            elements.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_cnq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Escape XML content</uicontrol></dt>
+          <dd class="- topic/dd ">Selected by default, this option instructs <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> to escape the
+            imported content to an XML-safe form.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_dnq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Add annotations for generated XML Schema</uicontrol></dt>
+          <dd class="- topic/dd ">If selected, the generated XML Schema contains an annotation for each of the imported
+            table columns. The documentation inside the annotation tag contains the remarks of the
+            database columns (if available) and also information about the conversion between the
+            column type and the generated XML Schema type.</dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_enq_bgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Date / Time Format</uicontrol> section</dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_fnq_bgk_54b">Specifies the format used for importing date and time values from Excel spreadsheets
+              or database tables, and in the generated XML schemas. You can choose from the
+              following format types:<ul class="- topic/ul " id="ul_twr_tjy_y3b">
+                <li class="- topic/li " id="li_gnq_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Unformatted</uicontrol> - The date and time formats specific to the
+                  database are used for import. When importing data from Excel a string
+                  representation of date or time values are used. The type used in the generated XML
+                  Schema is <codeph class="+ topic/ph pr-d/codeph ">xs:string</codeph>.</li>
+                <li class="- topic/li " id="li_hnq_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">XML Schema date format</uicontrol> - The XML Schema-specific format
+                  ISO8601 is used for imported date / time data
+                    (<codeph class="+ topic/ph pr-d/codeph ">yyyy-MM-dd'T'HH:mm:ss</codeph> for <codeph class="+ topic/ph pr-d/codeph ">datetime</codeph>,
+                    <codeph class="+ topic/ph pr-d/codeph ">yyyy-MM-dd</codeph> for <codeph class="+ topic/ph pr-d/codeph ">date</codeph> and
+                    <codeph class="+ topic/ph pr-d/codeph ">HH:mm:ss</codeph> for <codeph class="+ topic/ph pr-d/codeph ">time</codeph>). The types used in the
+                  generated XML Schema are <codeph class="+ topic/ph pr-d/codeph ">xs:datetime</codeph>, <codeph class="+ topic/ph pr-d/codeph ">xs:date</codeph>
+                  and <codeph class="+ topic/ph pr-d/codeph ">xs:time</codeph>.</li>
+                <li class="- topic/li " id="li_inq_bgk_54b"><uicontrol class="+ topic/ph ui-d/uicontrol ">Custom format</uicontrol> - If selected, you can define a custom
+                  format for timestamp, date, and time values or choose one of the predefined
+                  formats. A preview of the values is presented when a format is used. The type used
+                  in the generated XML Schema is <codeph class="+ topic/ph pr-d/codeph ">xs:string</codeph>.</li>
+              </ul></p>
+            <p class="- topic/p " id="p_jnq_bgk_54b">
+              <table class="- topic/table " colsep="1" frame="all" id="table_knq_bgk_54b" rowsep="1">
+                <title class="- topic/title ">Pattern Letters</title>
+                <tgroup class="- topic/tgroup " cols="4">
+                  <colspec class="- topic/colspec " colname="col1" colnum="1" colwidth=".6*"/>
+                  <colspec class="- topic/colspec " colname="col2" colnum="2" colwidth="1.7*"/>
+                  <colspec class="- topic/colspec " colname="col3" colnum="3" colwidth="1.5*"/>
+                  <colspec class="- topic/colspec " colname="col4" colnum="4" colwidth="1.7*"/>
+                  <thead class="- topic/thead ">
+                    <row class="- topic/row ">
+                      <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="1">Letter</entry>
+                      <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="1">Date or Time Component</entry>
+                      <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="1">Presentation</entry>
+                      <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="1">Examples</entry>
+                    </row>
+                  </thead>
+                  <tbody class="- topic/tbody ">
+                    <row class="- topic/row ">
+                      <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2">G</entry>
+                      <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2">Era designator</entry>
+                      <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="2">Text</entry>
+                      <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="2">AD</entry>
+                    </row>
+                    <row class="- topic/row ">
+                      <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="3">y</entry>
+                      <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3">Year</entry>
+                      <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="3">Year</entry>
+                      <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="3">1996; 96</entry>
+                    </row>
+                    <row class="- topic/row ">
+                      <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="4">M</entry>
+                      <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="4">Month in year</entry>
+                      <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="4">Month</entry>
+                      <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="4">July; Jul; 07</entry>
+                    </row>
+                    <row class="- topic/row ">
+                      <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="5">w</entry>
+                      <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="5">Week in year</entry>
+                      <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="5">Number</entry>
+                      <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="5">27</entry>
+                    </row>
+                    <row class="- topic/row ">
+                      <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="6">W</entry>
+                      <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="6">Week in month</entry>
+                      <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="6">Number</entry>
+                      <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="6">2</entry>
+                    </row>
+                    <row class="- topic/row ">
+                      <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="7">D</entry>
+                      <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="7">Day in year</entry>
+                      <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="7">Number</entry>
+                      <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="7">189</entry>
+                    </row>
+                    <row class="- topic/row ">
+                      <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="8">d</entry>
+                      <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="8">Day in month</entry>
+                      <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="8">Number</entry>
+                      <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="8">10</entry>
+                    </row>
+                    <row class="- topic/row ">
+                      <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="9">F</entry>
+                      <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="9">Day of week in month</entry>
+                      <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="9">Number</entry>
+                      <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="9">2</entry>
+                    </row>
+                    <row class="- topic/row ">
+                      <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="10">E</entry>
+                      <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="10">Day in week</entry>
+                      <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="10">Text</entry>
+                      <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="10">Tuesday; Tue</entry>
+                    </row>
+                    <row class="- topic/row ">
+                      <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="11">a</entry>
+                      <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="11">Am / pm marker</entry>
+                      <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="11">Text</entry>
+                      <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="11">PM</entry>
+                    </row>
+                    <row class="- topic/row ">
+                      <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="12">H</entry>
+                      <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="12">Hour in day (0-23)</entry>
+                      <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="12">Number</entry>
+                      <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="12">0</entry>
+                    </row>
+                    <row class="- topic/row ">
+                      <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="13">k</entry>
+                      <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="13">Hour in day (1-24)</entry>
+                      <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="13">Number</entry>
+                      <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="13">24</entry>
+                    </row>
+                    <row class="- topic/row ">
+                      <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="14">K</entry>
+                      <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="14">Hour in am / pm (0-11)</entry>
+                      <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="14">Number</entry>
+                      <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="14">0</entry>
+                    </row>
+                    <row class="- topic/row ">
+                      <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="15">h</entry>
+                      <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="15">Hour in am / pm (1-12)</entry>
+                      <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="15">Number</entry>
+                      <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="15">12</entry>
+                    </row>
+                    <row class="- topic/row ">
+                      <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="16">m</entry>
+                      <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="16">Minute in hour</entry>
+                      <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="16">Number</entry>
+                      <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="16">30</entry>
+                    </row>
+                    <row class="- topic/row ">
+                      <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="17">s</entry>
+                      <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="17">Second in minute</entry>
+                      <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="17">Number</entry>
+                      <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="17">55</entry>
+                    </row>
+                    <row class="- topic/row ">
+                      <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="18">S</entry>
+                      <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="18">Millisecond</entry>
+                      <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="18">Number</entry>
+                      <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="18">978</entry>
+                    </row>
+                    <row class="- topic/row ">
+                      <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="19">z</entry>
+                      <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="19">Time zone</entry>
+                      <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="19">General time zone</entry>
+                      <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="19">PST; GMT-08:00</entry>
+                    </row>
+                    <row class="- topic/row ">
+                      <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="20">Z</entry>
+                      <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="20">Time zone</entry>
+                      <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="20">RFC 822 time zone</entry>
+                      <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="20">-0800</entry>
+                    </row>
+                  </tbody>
+                </tgroup>
+              </table>
+            </p>
+            <p class="- topic/p " id="p_lnq_bgk_54b">Pattern letters are usually repeated, as their number determines the exact
+                presentation:<ul class="- topic/ul " id="ul_rqq_5jy_y3b">
+                <li class="- topic/li " id="li_mnq_bgk_54b"><b class="+ topic/ph hi-d/b ">Text</b> - If the number of pattern letters is 4 or more, the full form is
+                  used. Otherwise, a short or abbreviated form is used if available.</li>
+                <li class="- topic/li " id="li_nnq_bgk_54b"><b class="+ topic/ph hi-d/b ">Number</b> - The number of pattern letters is the minimum number of digits,
+                  and shorter numbers are zero-padded to this amount.</li>
+                <li class="- topic/li " id="li_onq_bgk_54b"><b class="+ topic/ph hi-d/b ">Year</b> - If the number of pattern letters is 2, the year is truncated to 2
+                  digits. Otherwise, it is interpreted as a number.</li>
+                <li class="- topic/li " id="li_pnq_bgk_54b"><b class="+ topic/ph hi-d/b ">Month</b> - If the number of pattern letters is 3 or more, the month is
+                  interpreted as text. Otherwise, it is interpreted as a number.</li>
+                <li class="- topic/li " id="li_qnq_bgk_54b">
+                  <p class="- topic/p " id="p_rnq_bgk_54b"><b class="+ topic/ph hi-d/b ">General time zone</b> - Time zones are interpreted as text if they have
+                    names. For time zones representing a GMT offset value, the following syntax is
+                    used: <ul class="- topic/ul " id="ul_mpk_tc1_x3b">
+                      <li class="- topic/li " id="li_snq_bgk_54b"><b class="+ topic/ph hi-d/b ">GMTOffsetTimeZone</b> - GMT Sign Hours: Minutes</li>
+                      <li class="- topic/li " id="li_tnq_bgk_54b"><b class="+ topic/ph hi-d/b ">Sign</b> - one of + or -</li>
+                      <li class="- topic/li " id="li_unq_bgk_54b"><b class="+ topic/ph hi-d/b ">Hours</b> - one or two digits</li>
+                      <li class="- topic/li " id="li_vnq_bgk_54b"><b class="+ topic/ph hi-d/b ">Minutes</b> - two digits</li>
+                      <li class="- topic/li " id="li_wnq_bgk_54b"><b class="+ topic/ph hi-d/b ">Digit</b> - one of 0 1 2 3 4 5 6 7 8 9</li>
+                    </ul></p>
+                  <p class="- topic/p " id="p_xnq_bgk_54b">Hours must be between 0 and 23, and Minutes must be between 00 and 59. The
+                    format is locale independent and digits must be taken from the Basic Latin block
+                    of the Unicode standard.</p>
+                </li>
+                <li class="- topic/li " id="li_ynq_bgk_54b"><b class="+ topic/ph hi-d/b ">RFC 822 time zone</b>: The RFC 822 4-digit time zone format is used: <ul class="- topic/ul " id="ul_sqq_5jy_y3b">
+                    <li class="- topic/li " id="li_znq_bgk_54b"><b class="+ topic/ph hi-d/b ">RFC822TimeZone</b></li>
+                    <li class="- topic/li " id="li_a4q_bgk_54b"><b class="+ topic/ph hi-d/b ">TwoDigitHours</b> (must be between 00 and 23) </li>
+                  </ul></li>
+              </ul></p>
+          </dd>
+        </dlentry>
+      </dl></p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="preferences-xml.dita" mapclass="- map/topicref " product="author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XML Preferences</linktext></link><link class="- topic/link " format="dita" href="ant-preferences.dita" mapclass="- map/topicref " product="author developer editor author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Ant Preferences</linktext></link><link class="- topic/link " format="dita" href="preferences-certificates.dita" mapclass="- map/topicref " product="author developer editor author developer editor json author developer editor json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XML Signing Certificates Preferences</linktext></link></linkpool></related-links></topic>

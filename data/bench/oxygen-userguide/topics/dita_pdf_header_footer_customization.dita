@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dita_pdf_header_footer_customization" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Customizing the Header and Footer in PDF Output</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p ">This procedure should only be used for the <xref class="- topic/xref " href="dita-pdf-transformation-2.dita" keyref="dita-pdf-transformation" type="topic"><?ditaot usertext?><b class="+ topic/ph hi-d/b "><ph class="- topic/ph " keyref="pdf-fo-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse">DITA Map PDF - based on XSL-FO</ph></b> transformation scenario</xref>.</p>
+    <p class="- topic/p " id="p_epv_cgk_54b">The XSLT stylesheet <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>/plugins/org.dita.pdf2/xsl/fo/static-content.xsl</filepath> contains templates that output
+      the static header and footers for various parts of the PDF such as the prolog, table of
+      contents, front matter, or body.</p>
+    <p class="- topic/p " id="p_fpv_cgk_54b">The templates for generating a footer for pages in the body are called
+        <codeph class="+ topic/ph pr-d/codeph ">insertBodyOddFooter</codeph> or <codeph class="+ topic/ph pr-d/codeph ">insertBodyEvenFooter</codeph>.</p>
+    <p class="- topic/p " id="p_gpv_cgk_54b">These templates get the static content from resource files that depend on the language used
+      for generating the PDF. The default resource file is <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term " href="../glossary/dita-ot-dir.dita" keyref="glossentry_dita_ot_dir" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope" type="glossentry"><?ditaot gentext?>DITA-OT-DIR</term>/plugins/org.dita.pdf2/cfg/common/vars/en.xml</filepath>.
+      These resource files contain variables (such as <i class="+ topic/ph hi-d/i ">Body odd footer</i>) that can be set to
+      specific user values.</p>
+    <p class="- topic/p " id="p_hpv_cgk_54b">Instead of modifying these resource files directly, they can be overwritten with modified
+      versions of the resources in a PDF customization directory.<ol class="- topic/ol " id="ol_ipv_cgk_54b">
+        <li class="- topic/li " id="li_jpv_cgk_54b"><xref class="- topic/xref " href="dita_pdf_output_customization.dita" type="topic"><?ditaot usertext?>Create a customization directory</xref>
+          (if you have not already done so).</li>
+        <li class="- topic/li " id="li_kpv_cgk_54b">Locate the stylesheets and templates listed above in your customization directory and
+          modify them in whatever way necessary to achieve your specific goal.<note class="- topic/note " id="note_lpv_cgk_54b" type="tip">For
+            more information and examples, see the <xref class="- topic/xref " format="html" href="https://github.com/oxygenxml/com.oxygenxml.pdf2.ug/wiki" scope="external"><?ditaot usertext?>Oxygen PDF Customization Plugin project on GitHub</xref>.</note></li>
+        <li class="- topic/li " id="li_mpv_cgk_54b">Edit the <xref class="- topic/xref " href="dita-pdf-transformation-2.dita" keyref="dita-pdf-transformation" type="topic"><?ditaot usertext?><b class="+ topic/ph hi-d/b "><ph class="- topic/ph " keyref="pdf-fo-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse">DITA Map PDF - based on XSL-FO</ph></b> transformation scenario</xref>, go to the <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol>
+          tab, and set the <b class="+ topic/ph hi-d/b ">customization.dir</b> parameter to point to the location of your
+          customization directory.</li>
+      </ol></p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dita-pdf-output.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>XSL FO-based DITA to PDF Customization</linktext></link><link class="- topic/link " format="dita" href="dita_pdf_embed_logo.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Embedding a Company Logo</linktext></link><link class="- topic/link " format="dita" href="add-watermark-pdf-output.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Adding a Watermark to PDF Output</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " format="html" href="https://github.com/oxygenxml/com.oxygenxml.pdf2.ug/wiki" scope="external"/>
+      <link class="- topic/link " href="dita_pdf_output_customization.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Using a Customization Directory</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

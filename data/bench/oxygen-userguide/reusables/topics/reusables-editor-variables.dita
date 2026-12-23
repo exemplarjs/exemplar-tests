@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../../?><?path2project-uri ../../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="reusables-editor-variables" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Reusable Components in Editor Variables</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_y2j_bgk_54b"/>
+    <ul class="- topic/ul " id="ul_z2j_bgk_54b">
+      <li class="- topic/li " id="edVar-oxygenHome"><b class="+ topic/ph hi-d/b ">${oxygenHome}</b> - <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> installation folder as
+        URL.c</li>
+      <li class="- topic/li " id="edVar-oxygenInstallDir"><b class="+ topic/ph hi-d/b ">${oxygenInstallDir}</b> - <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        installation folder as file path.</li>
+      <li class="- topic/li " id="edVar-configured_ditaot_dir" product="author developer editor authorEclipse developerEclipse editorEclipse"><b class="+ topic/ph hi-d/b ">${configured.ditaot.dir}</b> - The default directory of the DITA Open Toolkit
+        distribution, as configured in the <xref class="- topic/xref " href="../../topics/preferences-dita.dita#preferences-dita/DITA-OT-section"><uicontrol class="+ topic/ph ui-d/uicontrol ">DITA</uicontrol> preferences page</xref>.</li>
+      <li class="- topic/li " id="edVar-framework"><b class="+ topic/ph hi-d/b ">${framework}</b> - The path (as URL) of the current
+          <filepath class="+ topic/ph sw-d/filepath ">framework</filepath> directory.</li>
+      <li class="- topic/li " id="edVar-framework-fr-name"><b class="+ topic/ph hi-d/b ">${framework(fr_name)}</b> - The path (as URL) of the
+          <i class="+ topic/ph hi-d/i ">fr_name</i> framework.</li>
+      <li class="- topic/li " id="edVar-frameworkDir-fr-name" product="author developer editor authorEclipse developerEclipse editorEclipse"><b class="+ topic/ph hi-d/b ">${frameworkDir(fr_name)}</b> - The path (as file path) of the <i class="+ topic/ph hi-d/i ">fr_name</i>
+          framework.<note class="- topic/note " id="note_afj_bgk_54b">Since multiple <term class="- topic/term ">frameworks</term> might have the same name (although
+          it is not recommended), for both <i class="+ topic/ph hi-d/i ">${framework(fr_name)}</i> and
+            <i class="+ topic/ph hi-d/i ">${frameworkDir(fr_name)}</i> editor variables <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> employs the
+          following algorithm when searching for a given <term class="- topic/term ">framework</term> name:<ul class="- topic/ul " id="ul_bfj_bgk_54b">
+            <li class="- topic/li " id="li_cfj_bgk_54b">All <term class="- topic/term ">frameworks</term> are sorted, from high to low, according to their <xref class="- topic/xref " href="../../topics/the-document-type-dialog.dita#the-document-type-dialog/dta_priority"><uicontrol class="+ topic/ph ui-d/uicontrol ">Priority</uicontrol></xref> setting from the <xref class="- topic/xref " href="../../topics/the-document-type-dialog.dita#the-document-type-dialog"><uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type</uicontrol> configuration dialog box</xref>. Only
+                <term class="- topic/term ">frameworks</term> that have the <uicontrol class="+ topic/ph ui-d/uicontrol ">Enabled</uicontrol> checkbox
+              selected are taken into account.</li>
+            <li class="- topic/li " id="li_dfj_bgk_54b">Next, if the two or more <term class="- topic/term ">frameworks</term> have the same name and priority, a
+              further sorting based on the <uicontrol class="+ topic/ph ui-d/uicontrol ">Storage</uicontrol> setting is made, in the
+              exact following order:<ul class="- topic/ul " id="ul_efj_bgk_54b">
+                <li class="- topic/li " id="li_ffj_bgk_54b"><term class="- topic/term ">Frameworks</term> stored in the internal <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+                  options.</li>
+                <li class="- topic/li " id="li_gfj_bgk_54b">Additional <term class="- topic/term ">frameworks</term> added in the <xref class="- topic/xref " href="../../topics/framework-location.dita#framework-location"><uicontrol class="+ topic/ph ui-d/uicontrol ">Locations</uicontrol> preferences page</xref>.</li>
+                <li class="- topic/li " id="li_hfj_bgk_54b"><term class="- topic/term ">Frameworks</term> installed using the add-ons support.</li>
+                <li class="- topic/li " id="li_ifj_bgk_54b"><term class="- topic/term ">Frameworks</term> found in the <xref class="- topic/xref " href="../../topics/framework-location.dita#framework-location">main
+                      <term class="- topic/term ">framework</term> location</xref> (<uicontrol class="+ topic/ph ui-d/uicontrol ">Default</uicontrol> or
+                    <uicontrol class="+ topic/ph ui-d/uicontrol ">Custom</uicontrol>).</li>
+              </ul></li>
+          </ul></note></li>
+      <li class="- topic/li " id="edVar-frameworks"><b class="+ topic/ph hi-d/b ">${frameworks}</b> - The path (as URL) of the
+          <filepath class="+ topic/ph sw-d/filepath ">frameworks</filepath> directory. When used to define references inside a
+        framework configuration, it expands to the parent folder of that specific framework folder.
+        Otherwise, it expands to the main frameworks folder defined in the <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type Association</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Locations</uicontrol>
+        </menucascade> preferences page.</li>
+      <li class="- topic/li " id="edVar-frameworkDir"><b class="+ topic/ph hi-d/b ">${frameworkDir}</b> - The path (as file path) of the current
+          <filepath class="+ topic/ph sw-d/filepath ">framework</filepath> directory.</li>
+      <li class="- topic/li " id="edVar-frameworksDir"><b class="+ topic/ph hi-d/b ">${frameworksDir}</b> - The path (as file path) of the
+          <filepath class="+ topic/ph sw-d/filepath ">frameworks</filepath> directory. When used to define references inside a
+        framework configuration, it expands to the parent folder of that specific framework folder.
+        Otherwise, it expands to the main <filepath class="+ topic/ph sw-d/filepath ">frameworks</filepath> folder defined in the <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type Association</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Locations</uicontrol>
+        </menucascade> preferences page.</li>
+      <li class="- topic/li " id="edVar-home"><b class="+ topic/ph hi-d/b ">${home}</b> - The path (as URL) of the user home folder.</li>
+      <li class="- topic/li " id="edVar-homeDir"><b class="+ topic/ph hi-d/b ">${homeDir}</b> - The path (as file path) of the user home
+        folder.</li>
+      <li class="- topic/li " id="edVar-pdu"><b class="+ topic/ph hi-d/b ">${pdu}</b> - The URL path to the folder that contains the current
+        project file (<filepath class="+ topic/ph sw-d/filepath ">.xpr</filepath>).</li>
+      <li class="- topic/li " id="edVar-pluginDir"><b class="+ topic/ph hi-d/b ">${pluginDir(pluginID)}</b> - Each plugin has an ID specified in
+        its <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath> file. This editor variable expands to the file path of
+        the folder that contains the <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath> file where that specific plugin
+        ID is located.</li>
+      <li class="- topic/li " id="edVar-pluginDirURL"><b class="+ topic/ph hi-d/b ">${pluginDirURL(pluginID)}</b> - Each plugin has an ID specified
+        in its <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath> file. This editor variable expands to the URL path of
+        the folder that contains the <filepath class="+ topic/ph sw-d/filepath ">plugin.xml</filepath> file where that specific plugin
+        ID is located.</li>
+      <li class="- topic/li " id="edVar-pd"><b class="+ topic/ph hi-d/b ">${pd}</b> - The file path to the folder that contains the current project
+        file (<filepath class="+ topic/ph sw-d/filepath ">.xpr</filepath>).</li>
+      <li class="- topic/li " id="edVar-pn"><b class="+ topic/ph hi-d/b ">${pn}</b> - Current project name.</li>
+      <li class="- topic/li " id="edVar-cfdu"><b class="+ topic/ph hi-d/b ">${cfdu}</b> - Current file folder as URL, that is the path of the
+        currently edited document up to the name of the parent folder, represented as a URL.</li>
+      <li class="- topic/li " id="edVar-cfd"><b class="+ topic/ph hi-d/b ">${cfd}</b> - Current file folder as file path, that is the path of the
+        currently edited document up to the name of the parent folder.</li>
+      <li class="- topic/li " id="edVar-cfn"><b class="+ topic/ph hi-d/b ">${cfn}</b> - Current file name without the extension and parent folder.
+        The current file is the one currently open and selected.</li>
+      <li class="- topic/li " id="edVar-cfne"><b class="+ topic/ph hi-d/b ">${cfne}</b> - Current file name with extension. The current file is the
+        one currently open and selected.</li>
+      <li class="- topic/li " id="edVar-comma"><b class="+ topic/ph hi-d/b ">${comma}</b> - Used to display a comma when the actual comma symbol
+        would be considered part of some sort of instruction or delimiter.</li>
+      <li class="- topic/li " id="edvar-cf"><b class="+ topic/ph hi-d/b ">${cf}</b> - Current file as file path, that is the absolute file path of
+        the currently edited document.</li>
+      <li class="- topic/li " id="edVar-activeConditionSet" product="author developer editor authorEclipse developerEclipse editorEclipse"><b class="+ topic/ph hi-d/b ">${activeConditionSet}</b> - Current active <xref class="- topic/xref " href="../../topics/condition-sets-management.dita#condition-sets-management" product="author editor authorEclipse editorEclipse">profiling condition set</xref> name. If there is no
+        active condition set, the variable will be replaced with an <i class="+ topic/ph hi-d/i ">empty string</i>.</li>
+      <li class="- topic/li " id="edVar-af"><b class="+ topic/ph hi-d/b ">${af}</b> - The local file path of the ZIP archive that includes the
+        currently edited document.</li>
+      <li class="- topic/li " id="edVar-afu"><b class="+ topic/ph hi-d/b ">${afu}</b> - The URL path of the ZIP archive that includes the currently
+        edited document.</li>
+      <li class="- topic/li " id="edVar-afd"><b class="+ topic/ph hi-d/b ">${afd}</b> - The local directory path of the ZIP archive that includes
+        the currently edited document.</li>
+      <li class="- topic/li " id="edVar-afdu"><b class="+ topic/ph hi-d/b ">${afdu}</b> - The URL path of the directory of the ZIP archive that
+        includes the currently edited document.</li>
+      <li class="- topic/li " id="edVar-afn"><b class="+ topic/ph hi-d/b ">${afn}</b> - The file name (without parent directory and without file
+        extension) of the zip archive that includes the currently edited file.</li>
+      <li class="- topic/li " id="edVar-afne"><b class="+ topic/ph hi-d/b ">${afne}</b> - The file name (with file extension, for example
+          <filepath class="+ topic/ph sw-d/filepath ">.zip</filepath> or <filepath class="+ topic/ph sw-d/filepath ">.epub</filepath>, but without parent directory) of
+        the zip archive that includes the currently edited file.</li>
+      <li class="- topic/li " id="edVar-author_name" product="author editor authorEclipse editorEclipse"><b class="+ topic/ph hi-d/b ">${author.name}</b> - Expands to the current author name that is set in the <xref class="- topic/xref " href="../../topics/preferences-track-changes.dita#preferences-track-changes"><uicontrol class="+ topic/ph ui-d/uicontrol ">Review</uicontrol> preferences page</xref>.</li>
+      <li class="- topic/li " id="edVar-currentFileURL"><b class="+ topic/ph hi-d/b ">${currentFileURL}</b> - Current file as URL, that is the
+        absolute file path of the currently edited document represented as URL.</li>
+      <li class="- topic/li " id="edVar-ps"><b class="+ topic/ph hi-d/b ">${ps}</b> - Path separator, which is the separator that can be used on
+        the current platform (Windows, macOS, Linux) between library files specified in the class
+        path.</li>
+      <li class="- topic/li " id="edvar-timestamp"><b class="+ topic/ph hi-d/b ">${timeStamp}</b> - The timestamp, which is the current time in
+        Unix format. For example, it can be used to save transformation results in multiple output
+        files on each transformation.</li>
+      <li class="- topic/li " id="edVar-caret"><b class="+ topic/ph hi-d/b ">${caret}</b> - The position where the cursor is located. This variable
+        can be used in a code template, in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode operations, or in a
+          <b class="+ topic/ph hi-d/b ">selection</b>
+        <term class="- topic/term ">plugin</term>.<note class="- topic/note " id="note_jfj_bgk_54b" product="author editor authorEclipse editorEclipse">The
+            <b class="+ topic/ph hi-d/b ">${caret}</b> editor variable is available only for parameters that take XML content
+          as values. It is replaced with the <b class="+ topic/ph hi-d/b ">${UNIQUE_CARET_MARKER_FOR_AUTHOR}</b> macro. The
+          default Author operations process this macro and position the cursor at the designated
+          offset.</note><note class="- topic/note " id="note_kfj_bgk_54b" product="author editor authorEclipse editorEclipse">The
+            <b class="+ topic/ph hi-d/b ">${caret}</b> editor variable can be used for setting a fixed cursor position inside
+          an XML fragment. To set the cursor position depending on the fragment inserted in the
+          document, you can use <b class="+ topic/ph hi-d/b ">AuthorDocumentFilter </b> and inside the
+            <b class="+ topic/ph hi-d/b ">insertFragment(AuthorDocumentFilterBypass, int, AuthorDocumentFragment)</b> method,
+          use the <b class="+ topic/ph hi-d/b ">AuthorDocumentFragment.setSuggestedRelativeCaretOffset(int)</b> API on the
+          given fragment. </note></li>
+      <li class="- topic/li " id="edvar-selection"><b class="+ topic/ph hi-d/b ">${selection}</b> - The currently selected text content in the
+        currently edited document. This variable can be used in a code template, in
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode operations, or in a <b class="+ topic/ph hi-d/b ">selection</b>
+        <term class="- topic/term ">plugin</term>.</li>
+      <li class="- topic/li " id="edVar-id"><b class="+ topic/ph hi-d/b ">${id}</b> - Application-level unique identifier. It is a short sequence
+        of 10-12 letters and digits that is not guaranteed to be universally unique.</li>
+      <li class="- topic/li " id="edvar-uuid"><b class="+ topic/ph hi-d/b ">${uuid}</b> - Universally unique identifier, a unique sequence of 32
+        hexadecimal digits generated by the Java <xref class="- topic/xref " format="html" href="http://docs.oracle.com/javase/7/docs/api/java/util/UUID.html" scope="external">UUID</xref> class.</li>
+      <li class="- topic/li " id="edvar-env"><b class="+ topic/ph hi-d/b ">${env(VAR_NAME)}</b> - Value of the <i class="+ topic/ph hi-d/i ">VAR_NAME</i> environment
+        variable. The environment variables are managed by the operating system. If you are looking
+        for Java System Properties, use the <b class="+ topic/ph hi-d/b ">${system(var.name)}</b> editor variable.</li>
+      <li class="- topic/li " id="edVar-system"><b class="+ topic/ph hi-d/b " id="java_system_properties">${system(var.name)}</b> - Value of the
+          <i class="+ topic/ph hi-d/i ">var.name</i> Java System Property. The Java system properties can be specified in the
+        command-line arguments of the Java runtime as <i class="+ topic/ph hi-d/i ">-Dvar.name=var.value</i>. If you are
+        looking for operating system environment variables, use the <b class="+ topic/ph hi-d/b ">${env(VAR_NAME)}</b> editor
+        variable instead.</li>
+      <li class="- topic/li " id="edVar-answer">
+        <p class="- topic/p " id="p_lfj_bgk_54b"><b class="+ topic/ph hi-d/b ">${answer(@id)}</b> - Used in conjunction with the <b class="+ topic/ph hi-d/b ">${ask}</b> editor variable. The
+            <b class="+ topic/ph hi-d/b ">@id</b> parameter is required and identifies the answer from the <b class="+ topic/ph hi-d/b ">${ask}</b> editor
+          variable with the same ID.</p>
+        <p class="- topic/p " id="p_mfj_bgk_54b"><b class="+ topic/ph hi-d/b ">Example:</b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_nfj_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd"&gt;
+&lt;topic id="topic_lcf_1c4_tdb"&gt;
+    &lt;title&gt;&lt;/title&gt;
+    &lt;body&gt;
+        &lt;data name="${ask('Set a data name', String, 'name', @name)}"&gt;&lt;/data&gt; 
+        &lt;p&gt;The name is: ${answer(@name)}&lt;/p&gt;
+    &lt;/body&gt;
+&lt;/topic&gt;</codeblock></p>
+        <p class="- topic/p " id="p_gvd_h4d_qfc">Here is a more complex example of using the answer to an ask in the
+          context of an XPath
+          evaluation:<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;topicref keys="${xpath_eval(tokenize('${answer(@firstTopic)}', '/')[last()]
+ ! substring-before(., '.dita'))}" href="${answer(@firstTopic)}"/&gt;</codeblock></p>
+      </li>
+      <li class="- topic/li " id="edVar-ask"><b class="+ topic/ph hi-d/b ">${ask('message', type, ('real_value1':'rendered_value1';
+          'real_value2':'rendered_value2'; ...), 'default_value', @id)}</b> - To prompt for values
+        at runtime, use the <i class="+ topic/ph hi-d/i ">ask('message', type, ('real_value1':'rendered_value1';
+          'real_value2':'rendered_value2'; ...), 'default-value'')</i> editor variable. You can set
+        the following parameters:<ul class="- topic/ul " id="ul_ofj_bgk_54b">
+          <li class="- topic/li " id="li_pfj_bgk_54b"><b class="+ topic/ph hi-d/b ">'message'</b> - The displayed message. Note the quotes that
+            enclose the message.</li>
+          <li class="- topic/li " id="li_qfj_bgk_54b"><b class="+ topic/ph hi-d/b ">'default-value'</b> - Optional parameter. Provides a default
+            value.</li>
+          <li class="- topic/li " id="li_rfj_bgk_54b"><b class="+ topic/ph hi-d/b ">@id</b> - Optional parameter. Used for identifying the variable
+            to reuse the answer using the <b class="+ topic/ph hi-d/b ">${answer(@id)}</b> editor variable.</li>
+          <li class="- topic/li " id="li_sfj_bgk_54b"><b class="+ topic/ph hi-d/b ">type</b> - Optional parameter (defaults to <b class="+ topic/ph hi-d/b ">generic</b>),
+            with one of the following values:<note class="- topic/note " id="note_tfj_bgk_54b">The title of the dialog box
+              will be determined by the type of parameter and as follows:<ul class="- topic/ul " id="ul_ufj_bgk_54b">
+                <li class="- topic/li " id="li_vfj_bgk_54b">For <i class="+ topic/ph hi-d/i ">url</i> and <i class="+ topic/ph hi-d/i ">relative_url</i> parameters, the title
+                  will be the name of the parameter and the value of the <i class="+ topic/ph hi-d/i ">'message'</i>.</li>
+                <li class="- topic/li " id="li_wfj_bgk_54b">For the other parameters listed below, the title will be the
+                  name of that respective parameter.</li>
+                <li class="- topic/li " id="li_xfj_bgk_54b">If no parameter is used, the title will be "Input".</li>
+              </ul></note><note class="- topic/note " id="note_y5r_l4n_y5b" type="notice">Editor variables that are used
+              within a parameter of another editor variable must be escaped within single quotes for
+              them to be properly expanded. For
+              example:<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">${ask( 'Provide a date',generic,'${date(yyyy-MM-dd'T'HH:MM)}')}</codeblock></note><table class="- topic/table " colsep="1" frame="all" id="table_yfj_bgk_54b" rowsep="1">
+              <tgroup class="- topic/tgroup " cols="2">
+                <colspec class="- topic/colspec " colname="col1" colnum="1" colwidth="1*"/>
+                <colspec class="- topic/colspec " colname="col2" colnum="2" colwidth="3.71*"/>
+                <thead class="- topic/thead ">
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="1">Parameter</entry>
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="1"/>
+                  </row>
+                </thead>
+                <tbody class="- topic/tbody ">
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2" morerows="2"><b class="+ topic/ph hi-d/b ">generic</b> (default)</entry>
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2"><b class="+ topic/ph hi-d/b ">Format</b>: <i class="+ topic/ph hi-d/i ">${ask('message', generic, 'default')}</i></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3"><b class="+ topic/ph hi-d/b ">Description:</b> The input is considered to be generic text that
+                      requires no special handling.</entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="4"><b class="+ topic/ph hi-d/b ">Example:</b><ul class="- topic/ul " id="ul_lm4_mvq_fnb">
+                        <li class="- topic/li " id="li_zfj_bgk_54b"><i class="+ topic/ph hi-d/i ">${ask('Hello world!')}</i> - The dialog box has a
+                            <i class="+ topic/ph hi-d/i ">Hello world!</i> message displayed.</li>
+                        <li class="- topic/li " id="li_agj_bgk_54b"><i class="+ topic/ph hi-d/i ">${ask('Hello world!', generic, 'Hello
+                            again!')}</i> - The dialog box has a <i class="+ topic/ph hi-d/i ">Hello world!</i> message
+                          displayed and the value displayed in the input box is <i class="+ topic/ph hi-d/i ">'Hello
+                            again!'</i>.</li>
+                      </ul></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="5" morerows="2"><b class="+ topic/ph hi-d/b ">url</b></entry>
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="5"><b class="+ topic/ph hi-d/b ">Format:</b>
+                      <i class="+ topic/ph hi-d/i ">${ask('message', url, 'default_value')}</i></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="6"><b class="+ topic/ph hi-d/b ">Description:</b> Input is considered a URL. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+                      checks that the provided URL is valid.</entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="7"><b class="+ topic/ph hi-d/b ">Example:</b><ul class="- topic/ul " id="ul_bgj_bgk_54b">
+                        <li class="- topic/li " id="li_cgj_bgk_54b"><i class="+ topic/ph hi-d/i ">${ask('Input URL', url)}</i> - The displayed
+                          dialog box has the name <i class="+ topic/ph hi-d/i ">Input URL</i>. The expected input type is
+                          URL.</li>
+                        <li class="- topic/li " id="li_dgj_bgk_54b"><i class="+ topic/ph hi-d/i ">${ask('Input URL', url,
+                            'http://www.example.com')}</i> - The displayed dialog box has the name
+                            <i class="+ topic/ph hi-d/i ">Input URL</i>. The expected input type is URL. The input field
+                          displays the default value <i class="+ topic/ph hi-d/i ">http://www.example.com</i>.</li>
+                      </ul></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="8" morerows="2"><b class="+ topic/ph hi-d/b ">relative_url</b></entry>
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="8"><b class="+ topic/ph hi-d/b ">Format:</b>
+                      <i class="+ topic/ph hi-d/i ">${ask('message', relative_url, 'default')}</i></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="9"><b class="+ topic/ph hi-d/b ">Description:</b> Input is considered a URL. This parameter provides a
+                      file chooser, along with a text field. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> tries to make
+                      the URL relative to that of the document you are editing.<note class="- topic/note " id="note_egj_bgk_54b">If the <i class="+ topic/ph hi-d/i ">$ask</i> editor variable is expanded in
+                        content that is not yet saved (such as an <i class="+ topic/ph hi-d/i ">untitled</i> file, whose path
+                        cannot be determined), then <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> will transform it into an
+                        absolute URL.</note></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="10">
+                      <p class="- topic/p " id="p_fgj_bgk_54b"><b class="+ topic/ph hi-d/b ">Example:</b></p>
+                      <p class="- topic/p " id="p_ggj_bgk_54b"><i class="+ topic/ph hi-d/i ">${ask('File location', relative_url,
+                          'C:/example.txt')}</i> - The dialog box has the name <i class="+ topic/ph hi-d/i ">'File
+                          location'</i>. The URL inserted in the input box is made relative to the
+                        currently edited document location. </p>
+                    </entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="11" morerows="2"><b class="+ topic/ph hi-d/b ">password</b></entry>
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="11"><b class="+ topic/ph hi-d/b ">Format</b>: <i class="+ topic/ph hi-d/i ">${ask('message', password, 'default')}</i></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="12"><b class="+ topic/ph hi-d/b ">Description:</b> The input is hidden with bullet characters.</entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="13"><b class="+ topic/ph hi-d/b ">Example:</b>
+                      <ul class="- topic/ul " id="ul_hgj_bgk_54b">
+                        <li class="- topic/li " id="li_igj_bgk_54b"><i class="+ topic/ph hi-d/i ">${ask('Input password', password)}</i> - The
+                          displayed dialog box has the name <i class="+ topic/ph hi-d/i ">'Input password'</i> and the input is
+                          hidden with bullet symbols.</li>
+                        <li class="- topic/li " id="li_jgj_bgk_54b"><i class="+ topic/ph hi-d/i ">${ask('Input password', password, 'abcd')}</i> -
+                          The displayed dialog box has the name <i class="+ topic/ph hi-d/i ">'Input password'</i> and the
+                          input hidden with bullet symbols. The input field already contains the
+                          default <b class="+ topic/ph hi-d/b ">abcd</b> value. </li>
+                      </ul></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="14" morerows="2"><b class="+ topic/ph hi-d/b ">combobox</b></entry>
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="14"><b class="+ topic/ph hi-d/b ">Format:</b>
+                      <i class="+ topic/ph hi-d/i ">${ask('message', combobox,
+                        ('real_value1':'rendered_value1';...;'real_valueN':'rendered_valueN'),
+                        'default')}</i></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="15"><b class="+ topic/ph hi-d/b ">Description:</b> Displays a dialog box that offers a drop-down menu.
+                      The drop-down menu is populated with the given <i class="+ topic/ph hi-d/i ">rendered_value</i> values.
+                      Choosing such a value will return its associated value
+                        (<i class="+ topic/ph hi-d/i ">real_value</i>).<note class="- topic/note " id="note_wgd_y1z_v4b">The list of
+                          <i class="+ topic/ph hi-d/i ">'real_value':'rendered_value'</i> pairs can be computed using
+                          <i class="+ topic/ph hi-d/i ">${xpath_eval()}</i>.</note><note class="- topic/note " id="note_kgj_bgk_54b">The
+                          <i class="+ topic/ph hi-d/i ">'default'</i> parameter specifies the default-selected value and can
+                        match either a key or a value.</note></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="16"><b class="+ topic/ph hi-d/b ">Example:</b><p class="- topic/p " id="p_lgj_bgk_54b">
+                        <ul class="- topic/ul " id="ul_mgj_bgk_54b">
+                          <li class="- topic/li " id="li_ngj_bgk_54b"><i class="+ topic/ph hi-d/i ">${ask('Operating System', combobox,
+                              ('win':'Microsoft Windows';'macos':'macOS';'lnx':'Linux/UNIX'),
+                              'macos')}</i> - The dialog box has the name <i class="+ topic/ph hi-d/i ">'Operating System'</i>.
+                            The drop-down menu displays the three given operating systems. The
+                            associated value will be returned based upon your selection. <note class="- topic/note " id="note_ogj_bgk_54b">In this example, the default value is indicated
+                              by the <i class="+ topic/ph hi-d/i ">osx</i> key. However, the same result could be obtained if
+                              the default value is indicated by <i class="+ topic/ph hi-d/i ">macOS</i>, as in the following
+                              example: <i class="+ topic/ph hi-d/i ">${ask('Operating System', combobox, ('win':'Microsoft
+                                Windows';'macos':'macOS';'lnx':'Linux/UNIX'),
+                            'macOS')}</i></note></li>
+                          <li class="- topic/li " id="li_pgj_bgk_54b"><i class="+ topic/ph hi-d/i ">${ask('Mobile OS', combobox,
+                              ('ios':'iOS';'and':'Android'), 'Android')}</i></li>
+                          <li class="- topic/li "><i class="+ topic/ph hi-d/i ">${ask('Mobile OS', combobox, (${xpath_eval(for $pair in (['ios',
+                              'iOS'], ['and', 'Android']) return "'" || $pair?1 || "':'" || $pair?2
+                              || "';")}), 'ios')}</i></li>
+                        </ul>
+                      </p></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="17" morerows="2"><b class="+ topic/ph hi-d/b ">editable_combobox</b></entry>
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="17"><b class="+ topic/ph hi-d/b ">Format:</b>
+                      <i class="+ topic/ph hi-d/i ">${ask('message', editable_combobox,
+                        ('real_value1':'rendered_value1';...;'real_valueN':'rendered_valueN'),
+                        'default')}</i></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="18"><b class="+ topic/ph hi-d/b ">Description:</b> Displays a dialog box that offers a drop-down menu
+                      with editable elements. The drop-down menu is populated with the given
+                        <i class="+ topic/ph hi-d/i ">rendered_value</i> values. Choosing such a value will return its
+                      associated real value (<i class="+ topic/ph hi-d/i ">real_value</i>) or the value inserted when you edit
+                      a list entry.<note class="- topic/note " id="note_yyq_kcz_v4b">The list of
+                          <i class="+ topic/ph hi-d/i ">'real_value':'rendered_value'</i> pairs can be computed using
+                          <i class="+ topic/ph hi-d/i ">${xpath_eval()}</i>.</note><note class="- topic/note " id="note_qgj_bgk_54b">The
+                          <i class="+ topic/ph hi-d/i ">'default'</i> parameter specifies the default-selected value and can
+                        match either a key or a value.</note></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="19"><b class="+ topic/ph hi-d/b ">Example:</b><p class="- topic/p ">
+                        <ul class="- topic/ul " id="ul_icq_4cz_v4b">
+                          <li class="- topic/li "><i class="+ topic/ph hi-d/i ">${ask('Operating System', editable_combobox, ('win':'Microsoft
+                              Windows';'macos':'macOS';'lnx':'Linux/UNIX'), 'macos')}</i> - The
+                            dialog box has the name <i class="+ topic/ph hi-d/i ">'Operating System'</i>. The drop-down menu
+                            displays the three given operating systems and also allows you to edit
+                            the entry. The associated value will be returned based upon your
+                            selection or the text you input. </li>
+                          <li class="- topic/li "><i class="+ topic/ph hi-d/i ">${ask('Operating System', editable_combobox, (${xpath_eval(for
+                              $pair in (['win', 'Microsoft Windows'], ['macos', 'macOS'], ['lnx',
+                              'Linux/UNIX']) return "'" || $pair?1 || "':'" || $pair?2 || "';")}),
+                              'ios')}</i></li>
+                        </ul>
+                      </p></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="20" morerows="2"><b class="+ topic/ph hi-d/b ">radio</b></entry>
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="20"><b class="+ topic/ph hi-d/b ">Format:</b>
+                      <i class="+ topic/ph hi-d/i ">${ask('message', radio,
+                        ('real_value1':'rendered_value1';...;'real_valueN':'rendered_valueN'),
+                        'default')}</i></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="21"><b class="+ topic/ph hi-d/b ">Description:</b> Displays a dialog box that offers a series of radio
+                      buttons. Each radio button displays a <i class="+ topic/ph hi-d/i ">'rendered_value</i> and will return
+                      an associated <i class="+ topic/ph hi-d/i ">real_value</i>.<note class="- topic/note " id="note_qzk_mcz_v4b">The list of
+                          <i class="+ topic/ph hi-d/i ">'real_value':'rendered_value'</i> pairs can be computed using
+                          <i class="+ topic/ph hi-d/i ">${xpath_eval()}</i>.</note><note class="- topic/note " id="note_sgj_bgk_54b">The
+                          <i class="+ topic/ph hi-d/i ">'default'</i> parameter specifies the default-selected value and can
+                        match either a key or a value.</note></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="22"><b class="+ topic/ph hi-d/b ">Example:</b><p class="- topic/p " id="p_tgj_bgk_54b">
+                        <ul class="- topic/ul ">
+                          <li class="- topic/li "><i class="+ topic/ph hi-d/i ">${ask('Operating System', radio, ('win':'Microsoft
+                              Windows';'macos':'macOS';'lnx':'Linux/UNIX'), 'macos')}</i> - The
+                            dialog box has the name <i class="+ topic/ph hi-d/i ">'Operating System'</i>. The radio button
+                            group allows you to choose between the three operating systems.<note class="- topic/note " id="note_t1g_pfz_v4b">In this example, <codeph class="+ topic/ph pr-d/codeph ">macOS</codeph> is the
+                              default-selected value and if selected, it would return <i class="+ topic/ph hi-d/i ">macos</i>
+                              for the output.</note></li>
+                          <li class="- topic/li "><i class="+ topic/ph hi-d/i ">${ask('Operating System', radio, (${xpath_eval(for $pair in
+                              (['win', 'Microsoft Windows'], ['macos', 'macOS'], ['lnx',
+                              'Linux/UNIX']) return "'" || $pair?1 || "':'" || $pair?2 || "';")}),
+                              'ios')}</i></li>
+                        </ul>
+                      </p></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="23" morerows="2"><b class="+ topic/ph hi-d/b ">textarea</b></entry>
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="23"><b class="+ topic/ph hi-d/b ">Format:</b>
+                      <i class="+ topic/ph hi-d/i ">${ask('message', textarea, 'default')}</i></entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="24"><b class="+ topic/ph hi-d/b ">Description:</b> The input is a text area that requires no special
+                      handling.</entry>
+                  </row>
+                  <row class="- topic/row ">
+                    <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="25"><b class="+ topic/ph hi-d/b ">Example:</b><p class="- topic/p " id="p_q2x_bsb_gfc">
+                        <ul class="- topic/ul " id="ul_r2x_bsb_gfc">
+                          <li class="- topic/li " id="li_s2x_bsb_gfc"><i class="+ topic/ph hi-d/i ">${ask('Hello world!', textarea, 'Hello
+                              again!')}</i> - The dialog box would have a <i class="+ topic/ph hi-d/i ">Hello world!</i>
+                            message displayed and the value of <i class="+ topic/ph hi-d/i ">Hello again!</i> would be
+                            displayed in the text area.</li>
+                        </ul>
+                      </p></entry>
+                  </row>
+                </tbody>
+              </tgroup>
+            </table></li>
+        </ul><p class="- topic/p " id="p_fzj_3nd_qfc">Here is an example of a complex XPath expression for constructing
+          a radio button
+          set:<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-bourne" xml:space="preserve">${ask('Bundle for keydefs', radio, (${xpath_eval(let $family := 'utah', $bundles := doc(environment-variable('HOME') || '/git/dita-author-tools/resource/properties/bundle-data.xml')/*/family[@name eq $family]/*, $pairs := $bundles ! concat('''',./@bundle-code, '''',':',  '''',./@map-filename,'''')  return string-join($pairs, ';'))}), @bundle-code)}</codeblock></p></li>
+      <li class="- topic/li " id="edVar-date"><b class="+ topic/ph hi-d/b ">${date(pattern)}</b> - Current date. The allowed patterns are
+        equivalent to the ones in the <xref class="- topic/xref " format="html" href="http://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html" scope="external">Java SimpleDateFormat class</xref>. <b class="+ topic/ph hi-d/b ">Example:</b>
+        <i class="+ topic/ph hi-d/i ">yyyy-MM-dd</i>.<note class="- topic/note " id="note_vgj_bgk_54b">This editor variable supports both the <b class="+ topic/ph hi-d/b ">xs:date</b> and
+            <b class="+ topic/ph hi-d/b ">xs:datetime</b> parameters. For details about <b class="+ topic/ph hi-d/b ">xs:date</b>, go to: <xref class="- topic/xref " format="html" href="http://www.w3.org/TR/xmlschema-2/#date" scope="external"/>. For
+          details about <b class="+ topic/ph hi-d/b ">xs:datetime</b>, go to: <xref class="- topic/xref " format="html" href="http://www.w3.org/TR/xmlschema-2/#dateTime" scope="external"/>.</note></li>
+      <li class="- topic/li " id="edVar-dbgXML"><b class="+ topic/ph hi-d/b ">${dbgXML}</b> - The local file path to the XML document that is
+        currently selected<ph class="- topic/ph " product="developer editor developerEclipse editorEclipse"> in the
+          Debugger source combo box (for tools started from the XSLT/XQuery Debugger)</ph>.</li>
+      <li class="- topic/li " id="edVar-dbgXSL"><b class="+ topic/ph hi-d/b ">${dbgXSL}</b> - The local file path to the XSL/XQuery document that
+        is currently selected<ph class="- topic/ph " product="developer editor developerEclipse editorEclipse"> in the
+          Debugger stylesheet combo box (for tools started from the XSLT/XQuery Debugger)</ph>.</li>
+      <li class="- topic/li " id="edVar-tsf"><b class="+ topic/ph hi-d/b ">${tsf}</b> - The transformation result file path. If the current opened
+        file has an associated scenario that specifies a transformation output file, this variable
+        expands to it.</li>
+      <li class="- topic/li " id="edVar-dsu"><b class="+ topic/ph hi-d/b ">${dsu}</b> - The path of the detected schema as a URL for the current
+        validated XML document.</li>
+      <li class="- topic/li " id="edVar-ds"><b class="+ topic/ph hi-d/b ">${ds}</b> - The path of the detected schema as a local file path for the
+        current validated XML document.</li>
+      <li class="- topic/li " id="edVar_cp"><b class="+ topic/ph hi-d/b ">${cp}</b> - Current page number. Used to display the current page number
+        on each printed page in the <b class="+ topic/ph hi-d/b ">Editor / Print</b> Preferences page.</li>
+      <li class="- topic/li " id="edVar_tp"><b class="+ topic/ph hi-d/b ">${tp}</b> - Total number of pages in the document. Used to display the
+        total number of pages on each printed page in the <b class="+ topic/ph hi-d/b ">Editor / Print</b> Preferences
+        page.</li>
+      <li class="- topic/li " id="edVar-xmlCatalogList"><b class="+ topic/ph hi-d/b ">${xmlCatalogFilesList}</b> - A list of file paths that point
+        to all known XML catalog files, separated by semi-colons (;).</li>
+      <li class="- topic/li " id="edVar-xpath"><b class="+ topic/ph hi-d/b ">${xpath_eval(expression)}</b> - Evaluates an XPath expression.
+        Depending on the context, the expression can be:<ul class="- topic/ul " id="ul_bby_sss_wn">
+          <li class="- topic/li " id="li_wgj_bgk_54b">
+            <p class="- topic/p " id="p_xgj_bgk_54b"><b class="+ topic/ph hi-d/b ">static</b> - When executed in a non-XML context. For example, you can use such
+              static expressions to perform string operations on other editor variables for
+              composing the name of the output file in a transformation scenario's <b class="+ topic/ph hi-d/b ">Output</b>
+              tab.</p>
+            <p class="- topic/p " id="p_ygj_bgk_54b"><b class="+ topic/ph hi-d/b ">Example:</b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_zgj_bgk_54b" outputclass="language-xml" xml:space="preserve">${xpath_eval(upper-case(substring('${cfn}', 1, 4)))}</codeblock></p>
+          </li>
+          <li class="- topic/li " id="li_ahj_bgk_54b">
+            <p class="- topic/p " id="p_bhj_bgk_54b"><b class="+ topic/ph hi-d/b ">dynamic</b> - When executed in an XML context. For example, you can use such
+              dynamic expression in a code template or as a value of a parameter of an
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode operation.</p>
+            <p class="- topic/p " id="p_chj_bgk_54b"><b class="+ topic/ph hi-d/b ">Example:</b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_dhj_bgk_54b" outputclass="language-xml" xml:space="preserve">${ask('Set new ID attribute', generic, '${xpath_eval(@id)}')}</codeblock></p>
+          </li>
+        </ul></li>
+      <li class="- topic/li " id="edVar-i18n"><b class="+ topic/ph hi-d/b ">${i18n(key)}</b> - Editor variable used only at
+        <term class="- topic/term ">framework</term>-level to allow translating names and descriptions of
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode actions in multiple actions.<ph class="- topic/ph " product="author editor authorEclipse editorEclipse"> For more details, see <xref class="- topic/xref " href="../../topics/localizing_frameworks.dita"/>.</ph></li>
+      <li class="- topic/li " id="make-relative">
+        <p class="- topic/p " id="p_ehj_bgk_54b"><b class="+ topic/ph hi-d/b ">${makeRelative(base,location)}</b> - Takes two URL-like paths as parameters and tries
+          to return a relative path. A use-case would be to insert content references to a certain
+          reusable component when defining code templates.</p>
+        <p class="- topic/p " id="p_fhj_bgk_54b"><b class="+ topic/ph hi-d/b ">Example:</b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ghj_bgk_54b" outputclass="language-xml" xml:space="preserve">${makeRelative(${currentFileURL}, ${dictionaryURL}#gogu)}</codeblock></p>
+      </li>
+      <li class="- topic/li " id="dita_dir"><b class="+ topic/ph hi-d/b ">${dita.dir.url}</b> - A special local contextual editor variable that
+        gets expanded only in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Libraries</uicontrol> dialog box that is accessible
+        from the <uicontrol class="+ topic/ph ui-d/uicontrol ">Advanced</uicontrol> tab of DITA transformation scenarios. The
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Libraries</uicontrol> dialog box allows you to specify additional libraries
+          (<xref class="- topic/xref " href="../../glossary/jar.dita" keyref="glossentry_jar" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse waCustom fusion fusion-cloud chemistry json"><term class="- topic/term ">JAR</term></xref> files or additional class paths) to
+        be used by the transformer. This <i class="+ topic/ph hi-d/i ">${dita.dir.url}</i> editor variable gets expanded to the
+        value of the <i class="+ topic/ph hi-d/i ">dita.dir</i> parameter from the <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab of the
+        DITA transformation scenario.</li>
+      <li class="- topic/li " id="root-map-file"><b class="+ topic/ph hi-d/b ">${rootMapFile}</b> - Will be expanded to the current root map file
+        path.</li>
+      <li class="- topic/li " id="root-map-dir"><b class="+ topic/ph hi-d/b ">${rootMapDir}</b> - Will be expanded to the current root map parent
+        directory file path.</li>
+      <li class="- topic/li " id="root-map-url"><b class="+ topic/ph hi-d/b ">${rootMapURL}</b> - Will be expanded to the current root map URL. For
+        example, if in the main DITA Map you define a key with a certain
+        value:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_hhj_bgk_54b" outputclass="language-xml" xml:space="preserve">  &lt;keydef keys="test"&gt;
+    &lt;topicmeta&gt;&lt;keywords&gt;&lt;keyword&gt;ABC&lt;/keyword&gt;&lt;/keywords&gt;&lt;/topicmeta&gt;
+  &lt;/keydef&gt;</codeblock>you
+        can modify a DITA-OT publishing parameter to have the value:
+          <codeph class="+ topic/ph pr-d/codeph ">${xpath_eval(doc('${rootMapURL}')//keydef[@keys='test']/keywords/keyword/text())}</codeph>.
+        It will be expanded to the value of that specified key name.</li>
+      <li class="- topic/li " id="root-map-dir-url"><b class="+ topic/ph hi-d/b ">${rootMapDirURL}</b> - Will be expanded to the current root map
+        parent directory URL.</li>
+    </ul>
+  </body>
+</topic>

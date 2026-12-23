@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="customize-content-completion" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Customizing the Content Completion Assistant Using a Configuration File</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Framework customization<indexterm class="- topic/indexterm ">Customizing the Content Completion
+            Assistant</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_qt1_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> gathers information from the associated schemas (DTDs, XML Schema,
+      RelaxNG) to determine the proposals that appear in the <xref class="- topic/xref " href="../glossary/content-completion-assistant.dita" keyref="glossentry_content-completion-assistant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Content Completion
+        Assistant</term></xref>. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> also includes support that allows you to
+      customize the <term class="- topic/term ">Content Completion Assistant</term> to suit your specific needs.</p>
+    <p class="- topic/p " id="p_rt1_dgk_54b">There are two ways to customize the <term class="- topic/term ">Content Completion Assistant</term> in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>:</p>
+    <ul class="- topic/ul " id="ul_st1_dgk_54b">
+      <li class="- topic/li " id="li_tt1_dgk_54b">You can add, modify, or remove actions that are proposed for each particular document type
+          (<xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref>) by using the <xref class="- topic/xref " href="the-content-completion-tab.dita#the-content-completion-tab" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Content
+            Completion</uicontrol> subtab in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type Association</uicontrol>
+          configuration dialog box</xref>. To access this subtab, <ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph>, go to
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Document Type Association</uicontrol>, use the <xref class="- topic/xref " href="preferences-document-type-association.dita#preferences-document-type-association" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol>, <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit</uicontrol>,
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Duplicate</uicontrol>, or <uicontrol class="+ topic/ph ui-d/uicontrol ">Extend</uicontrol> button</xref>, click
+        on the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> tab, and then the <uicontrol class="+ topic/ph ui-d/uicontrol ">Content
+          Completion</uicontrol> subtab.</li>
+      <li class="- topic/li " id="li_ut1_dgk_54b">You can use a <filepath class="+ topic/ph sw-d/filepath ">cc_config.xml</filepath> configuration file that is specific to
+        each document type (<term class="- topic/term ">framework</term>) to configure the values that are proposed in
+        certain contexts, to customize the attributes or elements that are proposed, or to customize
+        how certain aspects of the proposals are rendered in the interface. The rest of the topics
+        in this section explain how you can use this configuration file to customize the content
+        completion.</li>
+    </ul>
+    <section class="- topic/section " id="d2e47">
+      <title class="- topic/title ">Setting up the Content Completion Configuration File</title>
+      <p class="- topic/p " id="customize-cc-proposals-p">To customize the configuration file for the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="../glossary/content-completion-assistant.dita" keyref="glossentry_content-completion-assistant" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Content Completion
+          Assistant</term></xref>, follow these steps:<ol class="- topic/ol " id="ol_js3_4k5_kq">
+          <li class="- topic/li " id="li_n5j_bgk_54b">Create a new <filepath xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph sw-d/filepath ">resources</filepath> folder (if it does not already exist) in
+            the <filepath xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph sw-d/filepath ">frameworks</filepath> directory for the particular document type (for
+            example, <filepath xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph sw-d/filepath ">OXYGEN_INSTALL_DIR/frameworks/dita/resources</filepath>).</li>
+          <li class="- topic/li " id="li_o5j_bgk_54b"><ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>Open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph> and go to
+              <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Document Type Association</uicontrol>. Select the particular document type,
+            click the <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Edit</uicontrol> button, and in the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="document-type-classpath-tab.dita#document-type-classpath-tab" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Classpath</uicontrol> tab</xref> add a link to that
+              <filepath xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph sw-d/filepath ">resources</filepath> folder (if it does not already exist).</li>
+          <li class="- topic/li " id="li_p5j_bgk_54b">Create a new configuration file or edit an existing one.<ol class="- topic/ol " id="ol_q5j_bgk_54b">
+              <li class="- topic/li " id="li_r5j_bgk_54b">To easily create a new configuration file, you can use the
+                  <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">Content Completion Configuration</i> document template that is included in <ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> (<menucascade xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/menucascade " product="author developer editor json">
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">File</uicontrol>
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol>
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Framework templates</uicontrol>
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Oxygen Extensions</uicontrol>
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Content Completion Configuration</uicontrol>
+                </menucascade>). The document template includes details about how each element and
+                attribute is used in the configuration file.</li>
+              <li class="- topic/li " id="li_s5j_bgk_54b">If a configuration file (<filepath xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph sw-d/filepath ">cc_config.xml</filepath>) already exists for
+                the particular document type (in the <filepath xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph sw-d/filepath ">resources</filepath> folder), you can
+                modify this existing file. </li>
+              <li class="- topic/li " id="li_t5j_bgk_54b">
+                <p xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/p ">If you extend a framework, you need to copy the content of the
+                    <filepath class="+ topic/ph sw-d/filepath ">cc_config.xml</filepath> file from the base framework and modify it
+                  (e.g. create a <filepath class="+ topic/ph sw-d/filepath ">resources</filepath> folder in your framework extension
+                  folder and place the file there). You also need to make sure that the folder that
+                  contains the <filepath class="+ topic/ph sw-d/filepath ">cc_config.xml</filepath> file in your extension (e.g.
+                    <filepath class="+ topic/ph sw-d/filepath ">resources</filepath>) is listed in the <xref class="- topic/xref " href="document-type-classpath-tab.dita#document-type-classpath-tab" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Classpath</uicontrol> tab</xref> before the one from the base
+                  framework.</p>
+                <p xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/p ">If you only want to make small changes or add extra rules in your custom content
+                  completion configuration file, you need to name it
+                    <filepath class="+ topic/ph sw-d/filepath ">cc_config_ext.xml</filepath> and all the rules inside it are merged
+                  with the base <filepath class="+ topic/ph sw-d/filepath ">cc_config.xml</filepath> file. The merging is done by
+                  taking all the rules specified in the <filepath class="+ topic/ph sw-d/filepath ">cc_config_ext.xml</filepath> file
+                  into consideration after processing the set of rules from the base
+                    <filepath class="+ topic/ph sw-d/filepath ">cc_config.xml</filepath> file.</p>
+              </li>
+            </ol></li>
+          <li class="- topic/li " id="li_u5j_bgk_54b">Make the appropriate changes to your custom configuration file.</li>
+          <li class="- topic/li " id="li_v5j_bgk_54b">Save the file in the <filepath xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph sw-d/filepath ">resources</filepath> folder for the particular document
+            type, using the fixed name: <filepath xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph sw-d/filepath ">cc_config.xml</filepath> (for example,
+              <filepath xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph sw-d/filepath ">OXYGEN_INSTALL_DIR/frameworks/dita/resources/cc_config.xml</filepath>).</li>
+          <li class="- topic/li " id="li_w5j_bgk_54b">Restart the application and open an XML document. In the <term xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/term ">Content Completion
+              Assistant</term> you should see your customizations.<note class="- topic/note " id="note_x5j_bgk_54b" type="tip">In some cases,
+              you can simply use the <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Refresh16.png" placement="inline"/>Refresh
+                  (<shortcut class="+ topic/keyword ui-d/shortcut ">F5</shortcut>)</uicontrol> action to test your customizations, without
+              having to restart the application.</note><note class="- topic/note " id="note_y5j_bgk_54b" type="attention">In the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="document-type-classpath-tab.dita#document-type-classpath-tab" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Classpath</uicontrol> tab</xref>, if you have references to multiple
+                <filepath xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph sw-d/filepath ">resources</filepath> folders, each with its own
+                <filepath xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph sw-d/filepath ">cc_config.xml</filepath> file, the first reference listed in the
+                <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Classpath</uicontrol> tab takes precedence and the multiple configuration
+              files are not combined.</note></li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="section_v54_rr5_ypb">
+      <title class="- topic/title ">Resources</title>
+      <p class="- topic/p " id="p_w54_rr5_ypb">To see more ideas for various advanced customization possibilities
+        (including how to insert or reject proposals for the content completion assistant), watch
+        our Webinar: <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/events/2021/webinar_working_with_dita_in_oxygen_customizing_the_editing_experience.html" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Working with DITA in Oxygen - Customizing the Editing
+            Experience</b></xref>.</p>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg_customize_the_content_completion_assistant.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customize the Content Completion Assistant</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="configure-elements-attr-cc-individually.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Configuring the Proposals for Elements and Attributes</linktext></link><link class="- topic/link " format="dita" href="configuring-content-completion-proposals.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Configuring the Proposals for Attribute and Element Values</linktext></link><link class="- topic/link " format="dita" href="rendering-elements-cc-author.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing the Rendering of Elements</linktext></link><link class="- topic/link " format="dita" href="author-styleguide-annotations.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing Annotations in the Content Completion Assistant</linktext></link></linkpool></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="dg-configure-content-completion.dita" type="task"><?ditaot gentext?><linktext class="- topic/linktext ">Customizing the Content Completion Assistant for Author Mode Only</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

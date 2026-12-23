@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="mathjax-webhelp" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to View MathML Equations in HTML Output</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Author editing mode<indexterm class="- topic/indexterm ">MathML equations in HTML
+          output</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">XML documents<indexterm class="- topic/indexterm ">Author Mode editing<indexterm class="- topic/indexterm ">MathML equations in HTML
+              output</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">MathML equations in HTML output in Author mode</indexterm>
+      </keywords>
+      <keywords class="- topic/keywords ">
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_ns4_cgk_54b">By default, only <b class="+ topic/ph hi-d/b ">Firefox</b> can render <b class="+ topic/ph hi-d/b ">MathML</b> equations embedded in the
+        <b class="+ topic/ph hi-d/b ">HTML</b> code. <xref class="- topic/xref " format="html" href="http://www.mathjax.org/" scope="external"><?ditaot usertext?>MathJax</xref> is a solution to properly view MathML equations embedded in <b class="+ topic/ph hi-d/b ">HTML</b>
+      content in a variety of browsers.</p>
+    <p class="- topic/p " id="p_os4_cgk_54b">If you have DocBook or DITA content that has embedded <b class="+ topic/ph hi-d/b ">MathML</b> equations and you want to
+      properly view the equations in published HTML output types (WebHelp, CHM, EPUB, etc.), you
+      need to add a reference to the MathJax script in the <b class="+ topic/ph hi-d/b ">head</b> element of all HTML files
+      that have the equation embedded.</p>
+    <p class="- topic/p " id="p_ps4_cgk_54b">For example:
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qs4_cgk_54b" outputclass="language-bourne" xml:space="preserve">&lt;script type="text/javascript"
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"&gt;
+&lt;/script&gt;</codeblock></p>
+    <section class="- topic/section " id="section_dr4_xkq_jnb">
+      <title class="- topic/title ">Alternate Method for DITA</title>
+      <p class="- topic/p " id="p_rs4_cgk_54b">For DITA documents, you can also use the following procedure:<ol class="- topic/ol " id="ol_u34_ykq_jnb">
+          <li class="- topic/li " id="li_ss4_cgk_54b">Create an XML file that contains a script similar to the one shown in the example
+            above.</li>
+          <li class="- topic/li " id="li_ts4_cgk_54b">Edit the DITA Map transformation scenario and open the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab.</li>
+          <li class="- topic/li " id="li_us4_cgk_54b">Set the following parameter to point to the XML file created in step 1:<ul class="- topic/ul " id="ul_v34_ykq_jnb">
+              <li class="- topic/li " id="li_vs4_cgk_54b"><b class="+ topic/ph hi-d/b ">WebHelp Responsive Systems</b> - Set the <codeph class="+ topic/ph pr-d/codeph ">webhelp.fragment.head</codeph>
+                parameter to point to your XML file.</li>
+              <li class="- topic/li " id="li_xs4_cgk_54b"><b class="+ topic/ph hi-d/b ">Any other type of HTML-based publishing</b> - Set the <codeph class="+ topic/ph pr-d/codeph ">args.hdf</codeph>
+                parameter to point to your XML file.</li>
+            </ul></li>
+          <li class="- topic/li " id="li_ys4_cgk_54b">Run the transformation scenario.</li>
+        </ol></p>
+      <p class="- topic/p " id="p_zs4_cgk_54b"><b class="+ topic/ph hi-d/b ">Result:</b> The equation should now be properly rendered in other browsers, such as
+        Edge, IE, or Chrome.</p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr-misc-how-to.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Miscellaneous Customization Topics</linktext></link><link class="- topic/link " format="dita" href="flagging-dita-content.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Flag DITA Content in WebHelp Output</linktext></link><link class="- topic/link " format="dita" href="wh_disable-caching-in-webhelp-responsive.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Disable Caching in WebHelp Responsive Output</linktext></link></linkpool></related-links></topic>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Troubleshooting//EN?><?doctype-system troubleshooting.dtd?><troubleshooting xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic troubleshooting/troubleshooting " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic troubleshooting++task) (topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="machine-signature-mismatch" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Server Signature Mismatch Error</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Floating license servers<indexterm class="- topic/indexterm ">Server signature does not
+          match</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Server signature does not match</indexterm>
+        <indexterm class="- topic/indexterm ">Current license was already activated</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <troublebody class="- topic/body troubleshooting/troublebody ">
+    <condition class="- topic/section troubleshooting/condition " id="problem">
+      <title class="- topic/title ">Problem</title>
+      <p class="- topic/p " id="p_pln_bgk_54b">I receive an error indicating that <i class="+ topic/ph hi-d/i ">the current license was already
+          activated on a License Server</i> or that the <i class="+ topic/ph hi-d/i ">License Server's Signature does not
+          match</i>.</p>
+      <p class="- topic/p " id="p_qln_bgk_54b">During the license activation process, the license key becomes bound to
+        a particular license server deployment. This means that a code that uniquely identifies your
+        license server deployment (called <term class="- topic/term ">Server Signature</term>) is sent to the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Oxygen</uicontrol> servers, which in turn will sign the license key. The
+          <term class="- topic/term ">Server Signature</term> is computed from the list of network interfaces of the
+        server where you deployed the license.</p>
+      <p class="- topic/p " id="p_rln_bgk_54b">When starting the license server, if you receive an error stating that
+        your <term class="- topic/term ">Server Signature</term> does not match, there are several possible causes:</p>
+    </condition>
+    <troubleSolution class="- topic/bodydiv troubleshooting/troubleSolution ">
+      <cause class="- topic/section troubleshooting/cause " id="cause">
+        <title class="- topic/title ">Possible Cause 1</title>
+        <p class="- topic/p " id="p_sln_bgk_54b">The license key was moved to a new server that hosts your license
+          server.</p>
+      </cause>
+      <remedy class="- topic/section troubleshooting/remedy " id="solution">
+        <title class="- topic/title ">Solution</title>
+        <steps-informal class="- topic/section task/steps-informal ">
+          <p class="- topic/p " id="p_tln_bgk_54b">Revert to your previous configuration.</p>
+        </steps-informal>
+      </remedy>
+    </troubleSolution>
+    <troubleSolution class="- topic/bodydiv troubleshooting/troubleSolution ">
+      <cause class="- topic/section troubleshooting/cause " id="possible_cause_2">
+        <title class="- topic/title ">Possible Cause 2</title>
+        <p class="- topic/p " id="p_uln_bgk_54b">A new network interface was changed, added, or activated in the server
+          that hosts your license server.<note class="- topic/note " id="note_vln_bgk_54b">A specific example of when this
+            could happen is if the Bluetooth or the WiFi module is activated/deactivated.</note></p>
+      </cause>
+      <remedy class="- topic/section troubleshooting/remedy " id="solution2">
+        <title class="- topic/title ">Solution</title>
+        <steps-informal class="- topic/section task/steps-informal ">
+          <p class="- topic/p " id="p_wln_bgk_54b">If reverting is not possible, contact the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/support.html" keyref="url_support" product="editor editorEclipse author authorEclipse developer developerEclipse chemistry webhelp-responsive pdf-css feedback feedback-enterprise license-server json" scope="external"><?ditaot usertext?>Oxygen support
+              team</xref>.</p>
+        </steps-informal>
+      </remedy>
+    </troubleSolution>
+    <troubleSolution class="- topic/bodydiv troubleshooting/troubleSolution ">
+      <cause class="- topic/section troubleshooting/cause " id="possible_cause_3">
+        <title class="- topic/title ">Possible Cause 3</title>
+        <p class="- topic/p " id="p_xln_bgk_54b">The license server was restarted from a different location as the previous restart. For
+          example, some server configurations will have the Apache Tomcat server installed in a
+          versioned folder (<filepath class="+ topic/ph sw-d/filepath ">/usr/local/apache-tomcat-V.V.V</filepath>) with a symbolic
+          link to the typical folder (<filepath class="+ topic/ph sw-d/filepath ">/usr/local/tomcat</filepath>). The server can be
+          restarted from either location, but it is recommended to always restart from the typical
+          folder (<filepath class="+ topic/ph sw-d/filepath ">/usr/local/tomcat</filepath>) and always restart from the same
+          location.</p>
+      </cause>
+      <remedy class="- topic/section troubleshooting/remedy " id="solution3">
+        <title class="- topic/title ">Solution</title>
+        <steps-informal class="- topic/section task/steps-informal ">
+          <p class="- topic/p " id="p_yln_bgk_54b">The server simply needs to always be restarted from the same location.</p>
+        </steps-informal>
+      </remedy>
+    </troubleSolution>
+  </troublebody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="common-problems.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Misc Problems and Solutions</linktext></link><link class="- topic/link " format="dita" href="mac-touch-bar.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Mac Touch Bar Function Keys Do Not Work</linktext></link><link class="- topic/link " format="dita" href="chm-network-drive.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Navigation to a Web Page is Canceled when Viewing CHM on a Network Drive</linktext></link></linkpool></related-links></troubleshooting>

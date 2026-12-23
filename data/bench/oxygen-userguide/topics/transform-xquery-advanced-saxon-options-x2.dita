@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="transform-xquery-advanced-saxon-options" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Advanced Saxon HE/PE/EE XQuery Transformation Options</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_opd_cgk_54b">The XQuery transformation scenario allows you to configure advanced options that are specific
+      for the Saxon HE (Home Edition), PE (Professional Edition), and EE (Enterprise Edition)
+        engines.<ph class="- topic/ph " product="editor editorEclipse developer developerEclipse"> They are the same
+        options as <xref class="- topic/xref " href="preferences-xquery-saxon.dita" type="topic"><?ditaot usertext?>those in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Saxon
+            HE/PE/EE</uicontrol> preferences page</xref> but they are configured as a specific set
+        of transformation options for each transformation scenario, while the values set in the
+        preferences page apply as global options. The advanced options configured in a
+        transformation scenario override the <ph class="- topic/ph " product="developer editor"><xref class="- topic/xref " href="../glossary/global-options.dita" keyref="glossentry_global-options" linking="none" product="author developer editor json" type="glossentry"><?ditaot usertext?>global
+            options</xref></ph> defined in the preferences page.</ph>
+    </p>
+    <section class="- topic/section " id="saxonhepeee_options">
+      <title class="- topic/title ">Saxon-HE/PE/EE Options</title>
+      <p class="- topic/p " id="p_ppd_cgk_54b">The advanced options for Saxon <ph class="- topic/ph " keyref="saxon9FullVersion" product="author developer editor authorEclipse developerEclipse editorEclipse json">12.10</ph> Home Edition (HE),
+        Professional Edition (PE), and Enterprise Edition (EE) are as follows:<dl class="- topic/dl " id="dl_qpd_cgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_rpd_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Use a configuration file ("-config")</uicontrol></dt>
+          <dd class="- topic/dd ">Sets a Saxon <ph class="- topic/ph " keyref="saxon9FullVersion" product="author developer editor authorEclipse developerEclipse editorEclipse json">12.10</ph> configuration file that is used for
+            XQuery transformation and validation scenarios.</dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="optimization-level">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Enable Optimizations ("-opt")</uicontrol></dt>
+          <dd class="- topic/dd ">This option is selected by default, which means that optimization is enabled. If not
+            selected, the optimization is suppressed, which is helpful when reducing the compiling
+            time is important, optimization conflicts with debugging, or optimization causes
+            extension functions with side-effects to behave unpredictably.</dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_spd_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Use linked tree model ("-tree:linked")</uicontrol></dt>
+          <dd class="- topic/dd ">This option activates the linked tree model.</dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_upd_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Strip whitespaces ("-strip")</uicontrol></dt>
+          <dd class="- topic/dd ">Specifies how the <i class="+ topic/ph hi-d/i ">strip whitespaces</i> operation is handled. You can choose one of
+            the following values:<ul class="- topic/ul " id="ul_v4k_bgk_54b">
+              <li class="- topic/li " id="li_w4k_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">All ("all")</uicontrol> - Strips <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">all</i> whitespace text nodes from
+                source documents before any further processing, regardless of any
+                  <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">xml:space</xmlatt> attributes in the source document.</li>
+              <li class="- topic/li " id="li_x4k_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Ignore ("ignorable")</uicontrol> - Strips all <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">ignorable</i>
+                whitespace text nodes from source documents before any further processing,
+                regardless of any <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">xml:space</xmlatt> attributes in the source document.
+                Whitespace text nodes are ignorable if they appear in elements defined in the DTD or
+                schema as having element-only content.</li>
+              <li class="- topic/li " id="li_y4k_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">None ("none")</uicontrol> - Strips <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">no</i> whitespace before further
+                processing.</li>
+            </ul></dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_vpd_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Enable profiling ("-TP")</uicontrol></dt>
+          <dd class="- topic/dd ">If selected, profiling of the execution time in a query is enabled. The corresponding
+            text field is used to specify the path to the output file where the profiling
+            information will be saved. As long as the option is selected, and the output file
+            specified, it will gather timed tracing information and create a profile report to the
+            specified file.<note class="- topic/note " id="note_glf_vz3_t4b" product="author developer editor authorEclipse developerEclipse editorEclipse">The
+              profiling support works only if the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="output-xml-xquery.dita#output-xml-xquery/present-as-sequence" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Present as a sequence</uicontrol> transformation option</xref> is not
+              set.</note></dd>
+        </dlentry>
+        </dl></p>
+    </section>
+    <section class="- topic/section " id="saxonpeee_options">
+      <title class="- topic/title ">Saxon-PE/EE Options</title>
+      <p class="- topic/p " id="p_wpd_cgk_54b">The following advanced options are specific for Saxon <ph class="- topic/ph " keyref="saxon9FullVersion" product="author developer editor authorEclipse developerEclipse editorEclipse json">12.10</ph>
+        Professional Edition (PE) and Enterprise Edition (EE) only:<dl class="- topic/dl " id="dl_xpd_cgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_ypd_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Allow calls on extension functions ("-ext")</uicontrol></dt>
+          <dd class="- topic/dd ">If selected, calls on external functions are allowed. Selecting this option is not
+            recommended in an environment where untrusted stylesheets may be executed. It also
+            disables user-defined extension elements and the writing of multiple output files, both
+            of which carry similar security risks.</dd>
+        </dlentry>
+        </dl></p>
+    </section>
+    <section class="- topic/section " id="saxonee_options">
+      <title class="- topic/title ">Saxon-EE Options</title>
+      <p class="- topic/p " id="p_zpd_cgk_54b">The advanced options that are specific for Saxon <ph class="- topic/ph " keyref="saxon9FullVersion" product="author developer editor authorEclipse developerEclipse editorEclipse json">12.10</ph>
+        Enterprise Edition (EE) are as follows:<dl class="- topic/dl " id="dl_aqd_cgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_bqd_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Validation of the source file ("-val")</uicontrol></dt>
+          <dd class="- topic/dd ">Requests schema-based validation of the source file and of any files read using
+              <codeph class="+ topic/ph pr-d/codeph ">document()</codeph> or similar functions. It can have the following values:<ul class="- topic/ul " id="ul_dpk_bgk_54b">
+              <li class="- topic/li " id="li_epk_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Schema validation ("strict")</uicontrol> - This mode requires an XML
+                Schema and allows for parsing the source documents with strict schema-validation
+                enabled.</li>
+              <li class="- topic/li " id="li_fpk_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Lax schema validation ("lax")</uicontrol> - If an XML Schema is
+                provided, this mode allows for parsing the source documents with schema-validation
+                enabled but the validation will not fail if, for example, element declarations are
+                not found.</li>
+              <li class="- topic/li " id="li_gpk_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Disable schema validation</uicontrol> - This specifies that the source
+                documents should be parsed with schema-validation disabled.</li>
+            </ul></dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_cqd_cgk_54b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Validation errors in the result tree treated as warnings
+              ("-outval")</uicontrol></dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_z4k_bgk_54b">Normally, if validation of result documents is requested, a validation error is
+              fatal. Selecting this option causes such validation failures to be treated as
+              warnings.</p>
+            <p class="- topic/p " id="p_apk_bgk_54b">
+              <dl class="- topic/dl " id="dl_bpk_bgk_54b">
+                <dlentry class="- topic/dlentry " id="dlentry_cpk_bgk_54b">
+                  <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Write comments for non-fatal validation errors of the result
+                      document</uicontrol></dt>
+                  <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">The validation messages for non-fatal errors are written (wherever possible)
+                    as a comment in the result document itself.</dd>
+                </dlentry>
+              </dl>
+            </p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="enable-xquery-update-option">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Enable XQuery update ("-update:(on|off)")</uicontrol></dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_hpk_bgk_54b">This option controls whether or not XQuery update syntax is accepted. The default
+              value is off.</p>
+          </dd>
+        </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_it1_34v_z5b">
+          <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Backup files updated by XQuery ("-backup:(on|off)")</uicontrol></dt>
+          <dd class="- topic/dd ">If selected, backup versions for any XML files updated with an XQuery Update are
+            generated. This option is available when the <uicontrol class="+ topic/ph ui-d/uicontrol ">Enable XQuery update</uicontrol>
+            option is selected.</dd>
+        </dlentry>
+        </dl></p>
+    </section>
+    <section class="- topic/section " id="other_options">
+      <title class="- topic/title ">Other Options</title>
+      <p class="- topic/p " id="p_dqd_cgk_54b">
+        <dl class="- topic/dl " id="dl_eqd_cgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_fqd_cgk_54b">
+            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Initializer class</uicontrol></dt>
+            <dd class="- topic/dd ">Equivalent to the <codeph class="+ topic/ph pr-d/codeph ">-init</codeph> Saxon command-line argument. The value is
+              the name of a user-supplied class that implements the
+                <i class="+ topic/ph hi-d/i ">net.sf.saxon.lib.Initializer</i> interface. This initializer is called during the
+              initialization process, and may be used to set any options required on the
+              configuration programmatically. It is particularly useful for tasks such as
+              registering extension functions, collations, or external object models, especially in
+              Saxon-HE where the option cannot be set via a configuration file. Saxon only calls the
+              initializer when running from the command line, but the same code may be invoked to
+              perform initialization when running user application code.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="transforming-xml-documents-using-xquery.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Transforming XML Documents Using XQuery</linktext></link><link class="- topic/link " format="dita" href="transform-xquery-sequence-view.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Display XQuery Result in Sequence View</linktext></link><link class="- topic/link " format="dita" href="update-xml-documents-using-xquery.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Updating XML Documents using XQuery Update 1.0</linktext></link></linkpool></related-links></topic>

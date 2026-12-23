@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Troubleshooting//EN?><?doctype-system troubleshooting.dtd?><troubleshooting xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic troubleshooting/troubleshooting " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic troubleshooting++task) (topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="cannot-connect-to-svn-repository" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Cannot Connect to SVN Repository from Repositories View</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <troublebody class="- topic/body troubleshooting/troublebody ">
+    <condition class="- topic/section troubleshooting/condition " id="problem">
+      <title class="- topic/title ">Problem</title>
+      <p class="- topic/p " id="p_mdk_dgk_54b">I cannot connect to an SVN repository from the <uicontrol class="+ topic/ph ui-d/uicontrol ">Repositories</uicontrol> view of
+        SVN Client. How can I find more details about the error?</p>
+    </condition>
+    <troubleSolution class="- topic/bodydiv troubleshooting/troubleSolution ">
+      <remedy class="- topic/section troubleshooting/remedy " id="solution">
+        <title class="- topic/title ">Solution</title>
+        <steps-informal class="- topic/section task/steps-informal ">
+          <p class="- topic/p " id="p_ndk_dgk_54b">First check that you entered the correct URL of the repository in
+            the <uicontrol class="+ topic/ph ui-d/uicontrol ">Repositories</uicontrol> view. Also,  check that an SVN server is running
+            on the server machine specified in the repository URL and is accepting connections from
+            SVN clients. You can check that the SVN server accepts connections with the command-line
+            SVN client from CollabNet.</p>
+          <p class="- topic/p " id="p_odk_dgk_54b">If you try to access the repository with an <codeph class="+ topic/ph pr-d/codeph ">svn+ssh</codeph> URL, also check
+            that an SSH server is running on port 22 on the server machine specified in the URL.</p>
+          <p class="- topic/p " id="p_pdk_dgk_54b">If the above conditions are verified and you cannot connect to the SVN repository,
+            generate logging files on your computer and send them to <ph class="- topic/ph " keyref="supportEmail" product="author developer editor authorEclipse developerEclipse editorEclipse json">support@oxygenxml.com</ph>.
+            For generating the logging files, follow these steps:<ol class="- topic/ol " id="ol_wdj_44r_js">
+              <li class="- topic/li " id="li_qdk_dgk_54b">Create a text file called <filepath class="+ topic/ph sw-d/filepath ">logback.xml</filepath> in
+                the application installation folder with the following content:
+                <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rdk_dgk_54b" outputclass="language-ini" xml:space="preserve">&lt;configuration&gt;
+    &lt;appender name="R2" class="ch.qos.logback.core.rolling.RollingFileAppender"&gt;
+        &lt;file&gt;${user.home}/Desktop/oxygenLog/oxygen.log&lt;/file&gt;
+        &lt;rollingPolicy class="ch.qos.logback.core.rolling.FixedWindowRollingPolicy"&gt;
+            &lt;fileNamePattern&gt;${user.home}/Desktop/oxygenLog/oxygen%i.log.gz&lt;/fileNamePattern&gt;
+            &lt;minIndex&gt;1&lt;/minIndex&gt;
+            &lt;maxIndex&gt;20&lt;/maxIndex&gt;
+        &lt;/rollingPolicy&gt;
+        &lt;triggeringPolicy class="ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy"&gt;
+            &lt;maxFileSize&gt;12MB&lt;/maxFileSize&gt;
+        &lt;/triggeringPolicy&gt;
+        &lt;encoder&gt;
+            &lt;pattern&gt;%r %marker %p [ %t ] %c - %m%n&lt;/pattern&gt;
+        &lt;/encoder&gt;
+    &lt;/appender&gt; 
+    
+    &lt;root level="debug"&gt;
+        &lt;appender-ref ref="R2" /&gt;
+    &lt;/root&gt;
+&lt;/configuration&gt;</codeblock></li>
+              <li class="- topic/li " id="li_sdk_dgk_54b">Restart the application.</li>
+              <li class="- topic/li " id="li_tdk_dgk_54b">Reproduce the error.</li>
+              <li class="- topic/li " id="li_udk_dgk_54b">Close the application.</li>
+              <li class="- topic/li " id="li_vdk_dgk_54b">Delete the <filepath class="+ topic/ph sw-d/filepath ">logback.xml</filepath> file because it
+                might cause performance issues if you leave it in the installation folder. <note class="- topic/note " id="note_wdk_dgk_54b" type="important">The logging mode may severely decrease the
+                  performance of the application. Therefore, do not forget to delete the
+                    <filepath class="+ topic/ph sw-d/filepath ">logback.xml</filepath> file when you are done with the
+                  procedure.</note></li>
+            </ol></p>
+          <p class="- topic/p " id="p_xdk_dgk_54b"><b class="+ topic/ph hi-d/b ">Result:</b> The resulting logging files are named <filepath class="+ topic/ph sw-d/filepath ">oxygen.log</filepath>
+            and <filepath class="+ topic/ph sw-d/filepath ">oxygen#.log.qz</filepath> (for example, <filepath class="+ topic/ph sw-d/filepath ">oxygen.log</filepath>,
+              <filepath class="+ topic/ph sw-d/filepath ">oxygen1.log.gz</filepath>, <filepath class="+ topic/ph sw-d/filepath ">oxygen2.log.gz</filepath>, etc.) and
+            are located in the <filepath class="+ topic/ph sw-d/filepath ">Desktop\oxygenLog</filepath> folder.</p>
+        </steps-informal>
+      </remedy>
+    </troubleSolution>
+  </troublebody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="common-problems.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Misc Problems and Solutions</linktext></link><link class="- topic/link " format="dita" href="troubleshooting-blank-window.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Blank Window is Shown When Starting the App Over an RDP Connection on Linux</linktext></link><link class="- topic/link " format="dita" href="troubleshooting-cannot-open-files-mac.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Cannot Open Files from Desktop/Downloads/OneDrive on macOS</linktext></link></linkpool></related-links></troubleshooting>

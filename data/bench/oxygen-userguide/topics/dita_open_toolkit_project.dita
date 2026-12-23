@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dita_open_toolkit_project" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">DITA Open Toolkit Project</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+    <body class="- topic/body ">
+    <p class="- topic/p " id="p_wrn_dgk_54b">The <i class="+ topic/ph hi-d/i ">DITA Open Toolkit</i> project file allows you to define all
+      your DITA map input and filter pairs and to produce the desired output formats by applying the
+      publishing engine over this single project file: <xref class="- topic/xref " format="html" href="https://www.dita-ot.org/dev/topics/using-project-files.html" scope="external"/>.</p>
+    <p class="- topic/p " id="p_xrn_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> has special support for creating, editing, validating, and publishing
+      DITA Open Toolkit project files represented in XML format. It can also use such files to
+      detect connections between DITA resources in the entire project and to apply root map and
+      filter pairs when editing.</p>
+    </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dita-ot-support.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA Open Toolkit Support</linktext></link><link class="- topic/link " format="dita" href="use-new-dita-ot.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse" role="previous" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Using an External DITA Open Toolkit in Oxygen XML Editor</linktext></link></linkpool></related-links><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dita_open_toolkit_project_edit" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Editing DITA Open Toolkit Project Files</title>
+    <body class="- topic/body ">
+      <p class="- topic/p " id="p_yrn_dgk_54b">The <xref class="- topic/xref " href="new-dialog-sa.dita#new-dialog-sa" product="author editor" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">New Document</uicontrol> wizard</xref> includes a template to help you
+        create DITA Open Toolkit project files (with an <filepath class="+ topic/ph sw-d/filepath ">.xml</filepath> file extension).
+        The template is located in the <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Framework templates</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA-OT</uicontrol>
+        </menucascade> folder. There is also a sample project file that can be found in the
+        application samples folder:
+          <filepath class="+ topic/ph sw-d/filepath ">OXYGEN_INSTALL_DIR/samples/dita/smartphone/smartphoneProjectFile.xml</filepath>.</p>
+      <p class="- topic/p " id="p_bsn_dgk_54b">When working with a DITA-OT project file in the <b class="+ topic/ph hi-d/b ">Author</b> visual
+        editing mode, you can see a compact representation of the file by default. You can switch to
+        the <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit</uicontrol> style in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Styles</uicontrol> toolbar drop-down
+        menu to edit the file using form controls and inline buttons. The additional <uicontrol class="+ topic/ph ui-d/uicontrol ">View
+          as YAML</uicontrol> style can be selected to see a visual representation of the same
+        document in YAML. Content for all additional project files included in the current edited
+        file will appear expanded in place. The included content is read-only by default but can be
+        directly edited if the <uicontrol class="+ topic/ph ui-d/uicontrol ">Allow referenced content to be edited</uicontrol> checkbox
+        is selected in the <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Options</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Editor</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit Modes</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol>
+        </menucascade>preferences page.</p>
+      <section class="- topic/section " id="section_rm5_fvt_qpb">
+        <title class="- topic/title ">DITA-OT Project File Content Completion</title>
+        <p class="- topic/p " id="p_zrn_dgk_54b">Content completion is available according to the associated schema and
+          it is enhanced with proposals for ID references, available transformation types, parameter
+          names, and values.</p>
+      </section>
+      <section class="- topic/section " id="section_i45_hvt_qpb">
+        <title class="- topic/title ">DITA-OT Project File Validation</title>
+        <p class="- topic/p " id="p_asn_dgk_54b">The default automatic validation support for DITA-OT project files has
+          enhanced Schematron rules that report invalid references to non-existing contexts. The
+          default validation is based on a validation scenario named <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA-OT
+            Project</uicontrol> that is included in the DITA-OT project framework.</p>
+        <p class="- topic/p " id="p_aph_fxt_qpb">The DITA-OT Project framework also includes a <i class="+ topic/ph hi-d/i ">validation
+            scenario</i> named <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA-OT Project Validation and Completeness
+            Check</uicontrol>. It contains validation units that automatically validate the project
+          file based on the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA-OT Project</uicontrol> scenario and also a manual
+          validation unit based on the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA-OT Project Validation and Completeness
+            Check</uicontrol>
+          <i class="+ topic/ph hi-d/i ">validation engine</i> that validates all contexts recursively.</p>
+        <p class="- topic/p " id="p_o5w_bzt_qpb">When <xref class="- topic/xref " href="create-validation-scenario.dita" type="task"><?ditaot usertext?>creating a
+            validation scenario</xref>, or <xref class="- topic/xref " href="edit-validation-scenario.dita" type="task"><?ditaot usertext?>editing an
+            existing scenario</xref> for a DITA-OT project file, you can select <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA-OT
+            Project Validation and Completeness Check</uicontrol> engine in the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Validation engine</uicontrol> column and clicking the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Options16.png" placement="inline"/>Settings</uicontrol> button for that engine opens the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Configure validation engine</uicontrol> dialog box where you can configure
+          options for validating the DITA-OT project.</p>
+        <p class="- topic/p " id="p_ptc_l15_qpb">
+          <fig class="- topic/fig " id="fig_uw2_l15_qpb">
+            <title class="- topic/title ">Configure Validation Engine Dialog Box for DITA-OT Project Validation</title>
+            <image class="- topic/image " href="../img/DITA-OT_configure_validation.png" placement="inline"/>
+          </fig>
+        </p>
+        <p class="- topic/p " id="p_gy1_vb5_qpb">The options available in this dialog box include:</p>
+        <p class="- topic/p " id="p_g4x_nb5_qpb">
+          <dl class="- topic/dl " id="dl_bsb_4b5_qpb">
+            <dlentry class="- topic/dlentry " id="dlentry_lzd_qb5_qpb">
+                            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Apply default validation scenarios on referenced DITA
+                                resources</uicontrol></dt>
+                            <dd class="- topic/dd ">This option specifies the level of validation that applies to
+                              referenced DITA files:<ul class="- topic/ul " id="ul_bfw_1kx_js">
+                                <li class="- topic/li " id="li_twl_dgk_54b">If the checkbox is left unchecked (default
+                                  setting), the DITA files will be validated using the rules defined
+                                  in the DTD or XML Schema declared in the document.</li>
+                                <li class="- topic/li " id="li_uwl_dgk_54b">If the checkbox is selected, the DITA files
+                                  will be validated using rules defined in their associated <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="validation-scenario.dita#validation-scenario" type="concept"><?ditaot usertext?>validation scenario</xref>.</li>
+                              </ul></dd>
+                          </dlentry>
+            <dlentry class="- topic/dlentry " id="dlentry_o4b_rb5_qpb">
+                            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Check the existence of referenced non-DITA
+                                resources</uicontrol></dt>
+                            <dd class="- topic/dd ">
+                              <p class="- topic/p " id="p_xwl_dgk_54b">Extends the validation of referenced resources
+                                to non-DITA files.</p>
+                              <p class="- topic/p " id="p_ywl_dgk_54b">
+                                <dl class="- topic/dl " id="dl_zwl_dgk_54b">
+                                  <dlentry class="- topic/dlentry " id="dlentry_axl_dgk_54b">
+                                    <dt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Include remote resources</uicontrol></dt>
+                                    <dd xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/dd ">Select this option if you want to check that remote
+                                      referenced binary resources (such as images, movie clips, ZIP
+                                      archives) exist at the specified location.</dd>
+                                  </dlentry>
+                                </dl>
+                              </p>
+                            </dd>
+                          </dlentry>
+            <dlentry class="- topic/dlentry " id="dlentry_uyy_rb5_qpb">
+                            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Report references to resources outside of the DITA map
+                                folder</uicontrol></dt>
+                            <dd class="- topic/dd ">If selected, it will report any references to DITA resources that
+                              are located outside the <xref class="- topic/xref " href="../glossary/root-map_glossentry.dita" keyref="glossentry_root-map" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webhelp-responsive ope" type="glossentry"><?ditaot usertext?><term class="- topic/term ">main
+                                  DITA map</term></xref> folder.</dd>
+                          </dlentry>
+            <dlentry class="- topic/dlentry " id="dlentry_k4h_sb5_qpb">
+                            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Report links to topics not referenced in DITA
+                                maps</uicontrol></dt>
+                            <dd class="- topic/dd ">Checks that all the topics referenced by other topics are also
+                              linked in the <term class="- topic/term ">DITA map</term>. Also reports related links
+                              defined in relationship tables whose target topics are not referenced
+                              in the DITA Map.</dd>
+                          </dlentry>
+            <dlentry class="- topic/dlentry " id="dlentry_ym2_tb5_qpb">
+                            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Report multiple references to the same
+                              topic</uicontrol></dt>
+                            <dd class="- topic/dd ">
+                              <p class="- topic/p " id="p_exl_dgk_54b">If selected, it will report warnings when a
+                                topic is referenced multiple times in the <term xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/term ">DITA map</term>,
+                                unless a unique <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">copy-to</xmlatt> attribute is used on the
+                                  <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement> element for any topic that is
+                                referenced multiple times.</p>
+                              <p class="- topic/p " id="p_fxl_dgk_54b">For example, it will <b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">not</b> report a warning
+                                if there is a topic referenced twice, but the second
+                                  <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement> has a <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">copy-to</xmlatt>
+                                attribute
+                                set:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_gxl_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;topicref href="topic.dita"/&gt;
+.....
+ &lt;topicref href="topic.dita" copy-to="topic2.dita"/&gt;</codeblock></p>
+                              <p class="- topic/p " id="p_hxl_dgk_54b">On the other hand, it <b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">will</b> report a
+                                warning if there is a topic referenced twice and none of the
+                                reference-type elements has a <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">copy-to</xmlatt> attribute set
+                                or both of them have the <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">copy-to</xmlatt> attribute set to
+                                the same
+                                value:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ixl_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;topicref href="topic.dita" copy-to="topic2.dita"/&gt;
+......
+ &lt;topicref href="topic.dita" copy-to="topic2.dita"/&gt;</codeblock></p>
+                            </dd>
+                          </dlentry>
+            <dlentry class="- topic/dlentry " id="dlentry_t3t_tb5_qpb">
+                            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Check for duplicate topic IDs within the DITA map
+                                context</uicontrol></dt>
+                            <dd class="- topic/dd ">Checks for multiple topics with the same ID in the context of the
+                              entire map.</dd>
+                          </dlentry>
+            <dlentry class="- topic/dlentry " id="dlentry_lh2_xb5_qpb">
+                            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Report duplicate key definitions</uicontrol></dt>
+                            <dd class="- topic/dd ">
+                              <p class="- topic/p " id="p_lxl_dgk_54b">Checks the <term xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/term ">DITA map</term> for multiple
+                                key references with the same key defined for them. This is helpful
+                                because if you have two different resources with the same value for
+                                the <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keys</xmlatt> attribute, all references will point to
+                                the first one encountered and the other will be ignored.</p>
+                              <p class="- topic/p " id="p_mxl_dgk_54b">
+                                <note class="- topic/note " id="note_nxl_dgk_54b" product="author editor authorEclipse editorEclipse"> This option
+                                  takes <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="dita-keyscopes.dita#dita-keyscopes" type="topic"><?ditaot usertext?><term class="- topic/term ">key scopes</term></xref> into account. For example, if
+                                  you have something like
+                                  this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_oxl_dgk_54b" outputclass="language-xml" xml:space="preserve">&lt;topicref href="t2.dita" keys="k2"/&gt;
+    &lt;topicgroup keyscope="ks"&gt;
+        &lt;topicref href="t2.dita" keys="k2"/&gt;    
+    &lt;/topicgroup&gt;</codeblock>it will not report the "k2" key as
+                                  a duplicate because it is defined in a <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="dita-keyscopes.dita#dita-keyscopes" type="topic"><?ditaot usertext?><term class="- topic/term ">key
+                                      scope</term></xref> on the second occurrence.</note>
+                              </p>
+                            </dd>
+                          </dlentry>
+            <dlentry class="- topic/dlentry " id="dlentry_dr3_yb5_qpb">
+                            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Report unreferenced key definitions</uicontrol></dt>
+                            <dd class="- topic/dd ">Checks the entire <term class="- topic/term ">DITA map</term> and reports any key
+                              definitions that are not referenced anywhere. Note that if the
+                                <uicontrol class="+ topic/ph ui-d/uicontrol ">Use DITAVAL filters</uicontrol> option is selected, this
+                              check will search for unreferenced key definitions based upon your
+                              selected filter.</dd>
+                          </dlentry>
+            <dlentry class="- topic/dlentry " id="dlentry_tdq_yb5_qpb">
+                            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Report unreferenced reusable elements</uicontrol></dt>
+                            <dd class="- topic/dd ">Checks the entire <term class="- topic/term ">DITA map</term> and reports any detected
+                              reusable elements that are not referenced anywhere. It looks for
+                              elements that have an <i class="+ topic/ph hi-d/i ">ID</i> specified in the following types of
+                              topic references:<ul class="- topic/ul " id="ul_rxl_dgk_54b">
+                                <li class="- topic/li " id="li_sxl_dgk_54b">Any <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement> that
+                                  contains a <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">processing-role</xmlatt> attribute set to
+                                    <b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">resource-only</b>.</li>
+                                <li class="- topic/li " id="li_txl_dgk_54b">Any other referenced topic that contains
+                                  elements that are reused elsewhere through a
+                                    <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conref</xmlatt> or <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">conkeyref</xmlatt>.</li>
+                              </ul></dd>
+                          </dlentry>
+            <dlentry class="- topic/dlentry " id="dlentry_v1y_yb5_qpb">
+                            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Report table layout problems</uicontrol></dt>
+                            <dd class="- topic/dd ">Looks for table layout problems. The types of errors that may be
+                              reported include:<ul class="- topic/ul " id="ul_abb_gky_y3b">
+                                <li class="- topic/li " id="li_uxl_dgk_54b">If a row has fewer cells than the number of
+                                  columns detected.</li>
+                                <li class="- topic/li " id="li_vxl_dgk_54b">For a <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">CALS</i> table, if a cell has a
+                                  vertical span greater than the available rows count.</li>
+                                <li class="- topic/li " id="li_wxl_dgk_54b">For a <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">CALS</i> table, if the number of
+                                    <xmlelement xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">colspecs</xmlelement> is different than the number
+                                  of columns detected from the table <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">cols</xmlatt>
+                                  attribute.</li>
+                                <li class="- topic/li " id="li_xxl_dgk_54b">For a <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">CALS</i> table, if the number of
+                                  columns detected from the table <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">cols</xmlatt> attribute is
+                                  different than the number of columns detected in the table
+                                  structure.</li>
+                                <li class="- topic/li " id="li_yxl_dgk_54b">For a <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">CALS</i> table, if the value of the
+                                    <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">cols</xmlatt>, <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">rowsep</xmlatt>, or
+                                    <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">colsep</xmlatt> attributes are not numeric.</li>
+                                <li class="- topic/li " id="li_zxl_dgk_54b">For a <i xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/i ">CALS</i> table, if the
+                                    <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">namest</xmlatt>, <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">nameend</xmlatt>, or
+                                    <xmlatt xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">colname</xmlatt> attributes point to an incorrect column
+                                  name.</li>
+                              </ul></dd>
+                          </dlentry>
+            <dlentry class="- topic/dlentry " id="dlentry_n3h_zb5_qpb">
+                            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Identify possible conflicts in profile attribute
+                                values</uicontrol></dt>
+                            <dd class="- topic/dd ">When the profiling attributes of a topic contain values that are not
+                              found in parent topic profiling attributes, the content of the topic
+                              is overshadowed when generating profiled output. This option reports
+                              these possible conflicts.</dd>
+                          </dlentry>
+            <dlentry class="- topic/dlentry " id="dlentry_dyx_zb5_qpb">
+                            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Report attributes and values that conflict with profiling
+                                preferences</uicontrol></dt>
+                            <dd class="- topic/dd ">Looks for profiling attributes and values that are not defined<ph class="- topic/ph " product="author editor authorEclipse editorEclipse"> in the <xref class="- topic/xref " format="dita" href="preferences-profiling-conditions.dita#preferences-profiling-conditions" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Profiling / Conditional Text</uicontrol> preferences
+                                  page</xref> (you can click the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/Options16.png" id="image_rv2_rhq_js" placement="inline"/>Profiling Preferences</uicontrol> button to
+                                open this preferences page)</ph>. It also checks if profiling
+                              attributes defined as <i class="+ topic/ph hi-d/i ">single-value</i> have multiple values set in
+                              the searched topics.</dd>
+                          </dlentry>
+            <dlentry class="- topic/dlentry " id="dlentry_wf2_1c5_qpb">
+                            <dt class="- topic/dt "><uicontrol class="+ topic/ph ui-d/uicontrol ">Additional Schematron checks</uicontrol></dt>
+                            <dd class="- topic/dd ">Allows you to select a Schematron file that <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+                              will use for the validation of DITA resources. <ph class="- topic/ph " product="author developer editor authorEclipse developerEclipse editorEclipse json">You can
+        specify the path by using the text field, its history drop-down, the <xref class="- topic/xref " href="editor-variables.dita#editor-variables" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/InsertEditorVariables16.png" placement="inline"/>Insert Editor
+          Variables</uicontrol></xref> button, or the browsing actions in the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/BrowseDrop.png" placement="inline"/>Browse</uicontrol> drop-down list.</ph><p class="- topic/p " id="p_rp3_1fs_mwb">
+                                <note class="- topic/note " id="note_bd4_1fs_mwb" othertype="Advanced Tip" type="other">Some APIs are available that retrieve information about DITA keys
+                                  that are referenced within a topic. The APIs can be called from
+                                  XSLT Stylesheets (including XML Refactoring operations) or
+                                  Schematron schemas. For details, see <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/dita/extensions/DITAXSLTExtensionFunctionUtil.html" scope="external"><?ditaot usertext?>API Documentation:
+                                    DITAXSLTExtensionFunctionUtil</xref>.</note>
+                              </p></dd>
+                          </dlentry>
+          </dl>
+        </p>
+      </section>
+    </body>
+  </topic>
+  <topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dita_open_toolkit_project_publish" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Publishing DITA Open Toolkit Project Files</title>
+    <body class="- topic/body ">
+      <p class="- topic/p " id="p_csn_dgk_54b">Once a DITA-OT project file is opened in the application, two
+      predefined publishing scenarios become available in the <xref class="- topic/xref " href="configure-transformation-dialog.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Configure Transformation
+          Scenario(s)</uicontrol> dialog box</xref>:<ul class="- topic/ul " id="ul_fwd_4x1_mjb">
+        <li class="- topic/li " id="li_xx3_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Publish DITA-OT Project (all deliverables)</uicontrol> - Runs the publishing
+          engine and produces output for all deliverables defined in the project file.</li>
+        <li class="- topic/li " id="li_yx3_bgk_54b"><uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Publish DITA-OT Project (select deliverable)</uicontrol> - Runs the
+          publishing engine and produces output for only one deliverable specified by the end-user.</li>
+      </ul></p>
+      <p class="- topic/p " id="p_dsn_dgk_54b">Some of the allowed transformation parameters that are relevant to
+      the DITA-OT project file include:<ul class="- topic/ul " id="ul_p4v_kgz_jkb">
+        <li class="- topic/li " id="li_zx3_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">project.file</b> - Specifies the path to the project file.</li>
+        <li class="- topic/li " id="li_ay3_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">dita-ot.dir</b> - Specifies the directory where DITA-OT, used in the transformation, is
+          installed.</li>
+        <li class="- topic/li " id="li_by3_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">additional.args</b> - Specifies the additional arguments used in transformation.</li>
+        <li class="- topic/li " id="li_cy3_bgk_54b"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">deliverable.id</b> - Specifies the id of the deliverable. This parameter is only
+          available in the <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Publish DITA-OT Project (select deliverable)</uicontrol>
+          transformation.</li>
+        <li class="- topic/li " id="li_cy3_bgk_54c"><b xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph hi-d/b ">jvm.args</b> - Specifies the JVM arguments used by the
+          transformation for each deliverable. This can be used to increase the memory allocation
+          used by the transformation.<p xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/p "><b class="+ topic/ph hi-d/b ">Example:</b> To set the JVM memory allocation to 5 GB for
+            publishing deliverables, append the following value to the existing ones:
+            <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_bt1_cpk_nwb" outputclass="language-ini" xml:space="preserve">-Xmx5G</codeblock></p><p xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/p ">If
+            the "pdf-css-html5" (based on Chemistry PDF CSS processor) deliverable publication fails
+            with an Out Of Memory Error, try appending the <codeph class="+ topic/ph pr-d/codeph ">baseJVMArgLine</codeph> parameter
+            to the "jvm.args" parameter value. For
+            example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_fmc_4pk_nwb" outputclass="language-ini" xml:space="preserve">-DbaseJVMArgLine=-Xmx5G</codeblock></p>
+        </li>
+      </ul></p>
+      <p class="- topic/p ">When editing DITA OT project files in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> visual editing
+        mode, each presented deliverable has an inline button that can be used to individually
+        publish it.</p>
+    </body>
+  </topic>
+  <topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dita_open_toolkit_project_main" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Main Files Support for DITA Open Toolkit Project Files </title>
+    <body class="- topic/body ">
+      <p class="- topic/p " id="p_esn_dgk_54b">If you enable <xref class="- topic/xref " href="dita-main-files.dita" type="topic"><?ditaot usertext?>main files support at
+          project level</xref>, you can choose to detect all top-level DITA Open Toolkit project
+        files and to add them to the Main Files folder. You could also manually add the top-level
+        files for your DITA-OT project in the Main Files folder. The benefit of this is that
+        whenever you rename or move files in the <uicontrol class="+ topic/ph ui-d/uicontrol " product="author editor">Project</uicontrol> view, the references to those resources will automatically be
+          updated.<note class="- topic/note " id="note_fsn_dgk_54b" type="tip">The <xref class="- topic/xref " href="dita-resource-hierarchy-view.dita" type="topic"><?ditaot usertext?>Referenced/Dependent Resources view</xref> also
+          works for DITA-OT project files.</note></p>
+      <section class="- topic/section " id="section_xw2_sjz_jkb">
+        <title class="- topic/title ">Editing Contexts Detected from DITA Open Toolkit Project Files</title>
+        <p class="- topic/p " id="p_gsn_dgk_54b">Once a DITA-OT project file is added to the Main Files folder, the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Context</uicontrol> drop-down menu on the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Maps
+            Manager</uicontrol> toolbar will contain context DITA maps defined in the project file
+          and the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ProfilingDrop.png" id="image_r4g_tjz_jkb" placement="inline"/>Profiling/Conditional Text</uicontrol> menu will contain filter pairs gathered from
+          the project file. When you select one of them in the drop-down menu, the application
+          gathers the keys from the context DITA map and applies the filters specified in that
+          context.</p>
+      </section>
+    </body>
+  </topic>
+</topic>

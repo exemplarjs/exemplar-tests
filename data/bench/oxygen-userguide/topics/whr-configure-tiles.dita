@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr-configure-tiles" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Configure the Tiles on the WebHelp Responsive Main Page</title>
+  <titlealts class="- topic/titlealts ">
+    <navtitle class="- topic/navtitle ">How to Configure the Tiles</navtitle>
+  </titlealts>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">Customizing the tiles</indexterm></indexterm>
+        
+      </keywords>
+      <keywords class="- topic/keywords ">
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_uzn_cgk_54b">The <i class="+ topic/ph hi-d/i ">tiles</i> version of the main page of the WebHelp Responsive output displays a tile
+      for each topic found on the first level of the <xref class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA
+          map</term></xref>. However, you might want to customize the way they look or even to hide
+      some of them.</p>
+    <p class="- topic/p " id="p_vzn_cgk_54b">Depending on your particular setup, you can choose to customize the tiles either by setting
+      metadata information in the <term class="- topic/term ">DITA map</term> or by customizing the CSS that is associated
+      with the <term class="- topic/term ">DITA map</term>.</p>
+    <section class="- topic/section " id="how_to_hide_some_of_the_tiles">
+      <title class="- topic/title ">How to Hide Some of the Tiles</title>
+      <p class="- topic/p " id="p_wzn_cgk_54b">If your documentation is very large or there is a large number of topics on the first
+        level, you might want to hide some of the tiles. Also, this might be useful if you only want
+        to display the topics in the first page that are most relevant to your intended
+        audience.</p>
+      <p class="- topic/p " id="p_xzn_cgk_54b">There are two methods for doing this. One of them involves editing the <term class="- topic/term ">DITA
+          map</term> and marking the topics that do not need to be displayed as tiles, and another
+        one that uses a small CSS customization level to hide some tiles identified by the ID of the
+        topic.</p>
+      <sectiondiv class="- topic/sectiondiv "><b class="+ topic/ph hi-d/b ">Editing the DITA Map</b><p class="- topic/p " id="p_yzn_cgk_54b">To edit the metadata in the <term class="- topic/term ">DITA map</term> to
+          control which topics on the first level of the <term class="- topic/term ">DITA map</term> will not be displayed
+          as a tile, follow these steps:<ol class="- topic/ol " id="ol_zzn_cgk_54b">
+            <li class="- topic/li " id="li_a14_cgk_54b">Open the <term class="- topic/term ">DITA map</term> in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> editing mode of
+                <ph class="- topic/ph " keyref="product" product="author developer editor authorEclipse developerEclipse editorEclipse">Oxygen XML Editor</ph>.</li>
+            <li class="- topic/li " id="li_b14_cgk_54b">Add the following metadata information in the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement> element (or
+              any of its specializations) for each first-level topic that you do not want to be
+              displayed as a
+              tile:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_c14_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;topicmeta&gt;
+  &lt;data name="wh-tile"&gt;
+    &lt;data name="hide" value="yes"/&gt;        
+  &lt;/data&gt;
+&lt;/topicmeta&gt;</codeblock></li>
+          </ol></p></sectiondiv>
+      <sectiondiv class="- topic/sectiondiv "><b class="+ topic/ph hi-d/b ">Customizing the CSS</b><p class="- topic/p " id="p_d14_cgk_54b">To customize the CSS to control which topics on the
+          first level of the <term class="- topic/term ">DITA map</term> will not be displayed as a tile, follow these steps:<ol class="- topic/ol " id="ol_e14_cgk_54b">
+            <li class="- topic/li " id="li_f14_cgk_54b">Make sure you set an ID on the topic you want to hide.</li>
+            <li class="- topic/li " id="li_g14_cgk_54b">Create a new CSS file that contains a rule that hides the tile generated for the
+              topic (identified in the following example by the topic ID
+                <codeph class="+ topic/ph pr-d/codeph ">growing-flowers</codeph>). The CSS file should have content that is similar
+              to
+              this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_h14_cgk_54b" outputclass="language-css" xml:space="preserve">.wh_tile [data-id='growing-flowers'] {
+  display:none;
+}</codeblock></li>
+            <li class="- topic/li " id="li_i14_cgk_54b">Reference the CSS file in a <term class="- topic/term ">WebHelp Responsive</term> transformation using
+                <xref class="- topic/xref " href="webhelp-customizing-with-css.dita#whr-custom-css-pt-oxy" type="topic"><?ditaot usertext?>an <term class="- topic/term ">Oxygen
+                  Publishing Template</term></xref> or <xref class="- topic/xref " href="webhelp-customizing-with-css.dita#whr-custom-css-param-oxy" type="topic"><?ditaot usertext?>the
+                  <codeph class="+ topic/ph pr-d/codeph ">args.css</codeph> parameter</xref>.</li>
+          </ol></p></sectiondiv>
+    </section>
+    <section class="- topic/section " id="how_to_add_an_image_to_the_tiles">
+      <title class="- topic/title ">How to Add an Image to the Tiles</title>
+      <p class="- topic/p " id="p_j14_cgk_54b">There are two methods that you can use to add an image to a tile. One of them involves
+        editing the <term class="- topic/term ">DITA map</term>, and the other uses a CSS customization.</p>
+      <sectiondiv class="- topic/sectiondiv "><b class="+ topic/ph hi-d/b ">Editing the DITA Map</b><p class="- topic/p " id="p_k14_cgk_54b">To edit the metadata in the <term class="- topic/term ">DITA map</term> to
+          set an image to be displayed in a tile, follow these steps:<ol class="- topic/ol " id="ol_l14_cgk_54b">
+            <li class="- topic/li " id="li_m14_cgk_54b">Open the <term class="- topic/term ">DITA map</term> in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol> editing mode of
+                <ph class="- topic/ph " keyref="product" product="author developer editor authorEclipse developerEclipse editorEclipse">Oxygen XML Editor</ph>.</li>
+            <li class="- topic/li " id="li_n14_cgk_54b">Add the following metadata information in the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement> element (or
+              any of its specializations) for each first-level topic that will have an image
+              displayed in the corresponding
+                tile:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_o14_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;topicmeta&gt;
+  &lt;data name="wh-tile"&gt;
+    &lt;data name="image" href="img/tile-image.png" format="png"&gt;
+     &lt;data name="attr-width" value="64"/&gt;
+     &lt;data name="attr-height" value="64"/&gt;
+    &lt;/data&gt;
+  &lt;/data&gt;  
+&lt;/topicmeta&gt;</codeblock><note class="- topic/note " id="note_p14_cgk_54b">The
+                  <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">attr-width</xmlatt> and <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">attr-height</xmlatt> attributes can be
+                used to control the size of the image, but they are optional.</note></li>
+          </ol></p></sectiondiv>
+      <sectiondiv class="- topic/sectiondiv "><b class="+ topic/ph hi-d/b ">Customizing the CSS</b><p class="- topic/p " id="p_q14_cgk_54b">To customize the CSS to set an image to be displayed
+          in a tile, follow these steps:<ol class="- topic/ol " id="ol_r14_cgk_54b">
+            <li class="- topic/li " id="li_s14_cgk_54b">Make sure you set an ID on the topic that you want the tile to include an
+              image.</li>
+            <li class="- topic/li " id="li_t14_cgk_54b">Create a new CSS file that contains a rule that associates an image with a specific
+              tile. The CSS file should have content that is similar to
+              this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_u14_cgk_54b" outputclass="language-css" xml:space="preserve">.wh_tile[data-id='growing-flowers']&gt; div {
+    background-image:url('resources/flower.png');
+}</codeblock></li>
+            <li class="- topic/li " id="li_v14_cgk_54b">Reference the CSS file in a <term class="- topic/term ">WebHelp Responsive</term> transformation using
+                <xref class="- topic/xref " href="webhelp-customizing-with-css.dita#whr-custom-css-pt-oxy" type="topic"><?ditaot usertext?>an <term class="- topic/term ">Oxygen
+                  Publishing Template</term></xref> or <xref class="- topic/xref " href="webhelp-customizing-with-css.dita#whr-custom-css-param-oxy" type="topic"><?ditaot usertext?>the
+                  <codeph class="+ topic/ph pr-d/codeph ">args.css</codeph> parameter</xref>.</li>
+          </ol></p></sectiondiv>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr_how_to_change_an_html_layout_page.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Change the Main Page Layout</linktext></link><link class="- topic/link " format="dita" href="whr-custom-footer.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Create a Custom Footer</linktext></link></linkpool></related-links></topic>

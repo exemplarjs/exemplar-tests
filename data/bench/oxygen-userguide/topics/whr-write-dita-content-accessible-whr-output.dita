@@ -1,0 +1,422 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><dita xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" ditaarch:DITAArchVersion="2.0"><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr-write-dita-content-accessible-whr-output" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Writing Guidelines for Accessible Documentation</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_nnm_cgk_54b">To create accessible content, good authoring practices involve following guidelines, such as
+      marking table headers, using semantic elements where available, and using alternative text for
+      images.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr-accessibility.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Accessibility</linktext></link><link class="- topic/link " format="dita" href="whr-vpat.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>WebHelp Responsive VPAT Accessibility Conformance Report</linktext></link><linkpool class="- topic/linkpool "><link class="- topic/link " format="dita" href="whr-write-dita-content-accessible-whr-output.dita#whr-accessible-images" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Accessible Images</linktext></link><link class="- topic/link " format="dita" href="whr-write-dita-content-accessible-whr-output.dita#whr_accessible_image_maps" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Accessible Image Maps</linktext></link><link class="- topic/link " format="dita" href="whr-write-dita-content-accessible-whr-output.dita#whr_acceessible_tables" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Accessible Tables</linktext></link></linkpool></linkpool></related-links><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr-accessible-images" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Accessible Images</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_onm_cgk_54b">Images must have text alternatives that describe the information or function represented by
+      them.</p>
+    <section class="- topic/section " id="section_mtm_jrm_sdb">
+      <title class="- topic/title ">Short Text Equivalents for Images</title>
+      <p class="- topic/p " id="p_pnm_cgk_54b">When using the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">image</xmlelement> element, specify a short alternative text
+        with the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">alt</xmlelement> element.</p>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qnm_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;image href="puffin.jpg"&gt;
+  &lt;alt&gt;Puffin figure&lt;/alt&gt;
+&lt;/image&gt;</codeblock>
+    </section>
+    <section class="- topic/section " id="section_ikt_tqm_sdb">
+      <title class="- topic/title ">Long Descriptions of Images</title>
+      <p class="- topic/p " id="p_rnm_cgk_54b">For complex images, when a short text equivalent does not suffice to adequately convey the
+        function or role of an image, provide additional information in a file designated by the
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">longdescref</xmlelement> element.</p>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_snm_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;image href="puffin.jpg"&gt;
+  &lt;alt&gt;Puffin figure&lt;/alt&gt;
+  &lt;longdescref href="http://www.example.org/birds/puffin.html"
+               scope="external"
+               format="html"/&gt;
+&lt;/image&gt;</codeblock>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr-write-dita-content-accessible-whr-output.dita#whr-write-dita-content-accessible-whr-output" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Writing Guidelines for Accessible Documentation</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " format="html" href="https://www.oxygenxml.com/dita/1.3/specs/langRef/base/image.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">Darwin Information Typing Architecture (DITA) Specification
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">image</xmlelement> element</linktext></link>
+      <link class="- topic/link " format="html" href="https://www.w3.org/WAI/tutorials/images/decision-tree/" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">Web Accessibility Tutorials: Alt Decision Tree</linktext></link>
+    </linklist>
+  </related-links>
+</topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr_accessible_image_maps" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Accessible Image Maps</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <bodydiv class="- topic/bodydiv ">
+      <p class="- topic/p " id="p_tnm_cgk_54b">For image maps, text alternatives are needed on both the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">image</xmlelement>
+        element itself (to describe the informative context) and on each of the
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">area</xmlelement> elements (to convey the link destination or the action that
+        will be initiated if the link is followed). The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xref</xmlelement> content within
+        the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">area</xmlelement> element contains the intended alternative text or hover
+        text for that image map area.</p>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_unm_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;imagemap id="gear_pump_map"&gt;
+  &lt;image href="../images/Gear_pump_exploded.png" id="gear_pump_exploded"&gt;
+    &lt;alt&gt;Gear Pump&lt;/alt&gt;
+  &lt;/image&gt;
+  &lt;area&gt;
+    &lt;shape&gt;circle&lt;/shape&gt;
+      &lt;coords&gt;172, 265, 14&lt;/coords&gt;
+      &lt;xref href="parts/bushings.dita#bushings_topic/bushings" 
+            format="dita"&gt;Bushings&lt;/xref&gt;
+  &lt;/area&gt;
+  &lt;area&gt;
+      &lt;shape&gt;circle&lt;/shape&gt;
+      &lt;coords&gt;324, 210, 14&lt;/coords&gt;
+      &lt;xref href="parts/ports.dita#ports_topic/sucction_port" format="dita"
+        &gt;Suction Port&lt;/xref&gt;
+   &lt;/area&gt;
+&lt;/imagemap&gt;</codeblock>
+    </bodydiv>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr-write-dita-content-accessible-whr-output.dita#whr-write-dita-content-accessible-whr-output" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Writing Guidelines for Accessible Documentation</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " format="html" href="https://www.oxygenxml.com/dita/1.3/specs/langRef/base/imagemap.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">Darwin Information Typing Architecture (DITA) Specification
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">imagemap</xmlelement> element</linktext></link>
+    </linklist>
+  </related-links>
+</topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr_acceessible_tables" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Accessible Tables</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_vnm_cgk_54b">Accessible HTML tables need markup that indicates header cells and data cells and defines
+      their relationship. Header cells must be marked with <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">th</xmlelement>, and data
+      cells with <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">td</xmlelement>, to make tables accessible. For more complex tables,
+      explicit associations may be needed using <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">scope</xmlatt>, <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">id</xmlatt>, and
+        <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">headers</xmlatt> attributes.</p>
+    <p class="- topic/p " id="p_wnm_cgk_54b">When you implement the table, it is best to use the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">table</xmlelement> element
+      (CALS table or OASIS Table Exchange Model). The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">table</xmlelement> element
+      includes all that you need to make a fully accessible table.</p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr-write-dita-content-accessible-whr-output.dita#whr-write-dita-content-accessible-whr-output" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Writing Guidelines for Accessible Documentation</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="whr-write-dita-content-accessible-whr-output.dita#whr_accessible_tables_header_top_row" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Table with Header Cells in the Top Row Only</linktext></link><link class="- topic/link " format="dita" href="whr-write-dita-content-accessible-whr-output.dita#whr_accessible_tables_header_first_column" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Table with Header Cells in the First Column Only</linktext></link><link class="- topic/link " format="dita" href="whr-write-dita-content-accessible-whr-output.dita#whr_accessible_tables_header_top_row_first_column" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Table with Header Cells in the Top Row and First Column</linktext></link></linkpool></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " format="html" href="https://www.oxygenxml.com/dita/1.3/specs/langRef/base/table.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">Darwin Information Typing Architecture (DITA) Specification
+            <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">table</xmlelement> element</linktext></link>
+    </linklist>
+  </related-links>
+<topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr_accessible_tables_header_top_row" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Table with Header Cells in the Top Row Only</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_xnm_cgk_54b">For this type of table, you have to embed the table rows in the
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">thead</xmlelement> element.</p>
+    <table class="- topic/table " colsep="1" frame="all" id="table_azh_wzm_sdb" rowsep="1">
+      <title class="- topic/title "> Example: Oxygen Events</title>
+      <tgroup class="- topic/tgroup " cols="3">
+        <colspec class="- topic/colspec " colname="col1" colnum="1" colwidth="1*"/>
+        <colspec class="- topic/colspec " colname="col2" colnum="2" colwidth="1.1*"/>
+        <colspec class="- topic/colspec " colname="col3" colnum="3" colwidth="1*"/>
+        <thead class="- topic/thead ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="1" valign="top">Event</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="1" valign="top">Date</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="1">Location</entry>
+          </row>
+        </thead>
+        <tbody class="- topic/tbody ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2">Evolution of TC 2018</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2">May 31 - June 1, 2018</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="2">Sofia, Bulgaria</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="3">Markup UK</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3">June 9 - 10, 2018</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="3">London, United Kingdom</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="4">Balisage 2018 - The Markup Conference</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="4">July 31 - August 3, 2018</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="4">Rockville, Maryland, USA</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+    <p class="- topic/p " id="p_ynm_cgk_54b">
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_znm_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;table colsep="1" rowsep="1" frame="all"&gt;
+  &lt;title&gt;
+    &lt;b&gt;Oxygen Events&lt;/b&gt;
+  &lt;/title&gt;
+  &lt;tgroup cols="3"&gt;
+    &lt;colspec colname="COLSPEC0" colwidth="1*"/&gt;
+    &lt;colspec colname="COLSPEC1" colwidth="1.1*"/&gt;
+    &lt;colspec colname="newCol3" colwidth="1*"/&gt;
+    &lt;thead&gt;
+      &lt;row&gt;
+        &lt;entry colname="COLSPEC0" valign="top"&gt;Event&lt;/entry&gt;
+        &lt;entry colname="COLSPEC1" valign="top"&gt;Date&lt;/entry&gt;
+        &lt;entry&gt;Location&lt;/entry&gt;
+      &lt;/row&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;row&gt;
+        &lt;entry&gt;Evolution of TC 2018&lt;/entry&gt;
+        &lt;entry&gt;May 31 - June 1, 2018&lt;/entry&gt;
+        &lt;entry&gt;Sofia, Bulgaria&lt;/entry&gt;
+      &lt;/row&gt;
+      &lt;row&gt;
+        &lt;entry&gt;Markup UK&lt;/entry&gt;
+        &lt;entry&gt;June 9 - 10, 2018&lt;/entry&gt;
+        &lt;entry&gt;London, United Kingdom&lt;/entry&gt;
+      &lt;/row&gt;
+      &lt;row&gt;
+        &lt;entry&gt;Balisage 2018 - The Markup Conference&lt;/entry&gt;
+        &lt;entry&gt;July 31 - August 3, 2018&lt;/entry&gt;
+        &lt;entry&gt;Rockville, Maryland, USA&lt;/entry&gt;
+      &lt;/row&gt;
+    &lt;/tbody&gt;
+  &lt;/tgroup&gt;
+&lt;/table&gt;</codeblock>
+    </p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr-write-dita-content-accessible-whr-output.dita#whr_acceessible_tables" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Accessible Tables</linktext></link><link class="- topic/link " format="dita" href="whr-write-dita-content-accessible-whr-output.dita#whr_accessible_tables_header_first_column" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Table with Header Cells in the First Column Only</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr_accessible_tables_header_first_column" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Table with Header Cells in the First Column Only</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_a4m_cgk_54b">For this type of table, you have to set the <codeph class="+ topic/ph pr-d/codeph ">rowheader="firstcol"</codeph> attribute
+      on the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">table</xmlelement> element to identify the header column.</p>
+    <table class="- topic/table " colsep="1" frame="all" id="table_azh_wzm_sdb" rowheader="firstcol" rowsep="1">
+      <title class="- topic/title "> Example: Oxygen Events </title>
+      <tgroup class="- topic/tgroup " cols="4">
+        <colspec class="- topic/colspec " colname="col1" colnum="1" colwidth="1*"/>
+        <colspec class="- topic/colspec " colname="col2" colnum="2" colwidth="1.1*"/>
+        <colspec class="- topic/colspec " colname="col3" colnum="3" colwidth="1*"/>
+        <colspec class="- topic/colspec " colname="col4" colnum="4" colwidth="1*"/>
+        <tbody class="- topic/tbody ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="1">Event</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="1">Evolution of TC 2018</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="1">Markup UK</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="1">Balisage 2018 - The Markup Conference</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2">Date</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2">May 31 - June 1, 2018</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="2">June 9 - 10, 2018</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="2">July 31 - August 3, 2018</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="3">Location</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3">Sofia, Bulgaria</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="3">London, United Kingdom</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="3">Rockville, Maryland, USA</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+    <p class="- topic/p " id="p_b4m_cgk_54b">
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_c4m_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;table rowheader="firstcol" colsep="1" rowsep="1" frame="all"&gt;
+  &lt;title&gt;
+    &lt;b&gt;Oxygen Events&lt;/b&gt;
+  &lt;/title&gt;
+  &lt;tgroup cols="4"&gt;
+    &lt;colspec colname="COLSPEC0" colwidth="1*"/&gt;
+    &lt;colspec colname="COLSPEC1" colwidth="1.1*"/&gt;
+    &lt;colspec colname="newCol3" colwidth="1*"/&gt;
+    &lt;colspec colname="newCol4" colwidth="1*"/&gt;
+    &lt;tbody&gt;
+      &lt;row&gt;
+        &lt;entry&gt;Event&lt;/entry&gt;
+        &lt;entry&gt;Evolution of TC 2018&lt;/entry&gt;
+        &lt;entry&gt;Markup UK&lt;/entry&gt;
+        &lt;entry&gt;Balisage 2018 - The Markup Conference&lt;/entry&gt;
+      &lt;/row&gt;
+      &lt;row&gt;
+        &lt;entry&gt;Date&lt;/entry&gt;
+        &lt;entry&gt;May 31 - June 1, 2018&lt;/entry&gt;
+        &lt;entry&gt;June 9 - 10, 2018&lt;/entry&gt;
+        &lt;entry&gt;July 31 - August 3, 2018&lt;/entry&gt;
+      &lt;/row&gt;
+      &lt;row&gt;
+        &lt;entry&gt;Location&lt;/entry&gt;
+        &lt;entry&gt;Sofia, Bulgaria&lt;/entry&gt;
+        &lt;entry&gt;London, United Kingdom&lt;/entry&gt;
+        &lt;entry&gt;Rockville, Maryland, USA&lt;/entry&gt;
+      &lt;/row&gt;
+    &lt;/tbody&gt;
+  &lt;/tgroup&gt;
+&lt;/table&gt;</codeblock>
+    </p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr-write-dita-content-accessible-whr-output.dita#whr_acceessible_tables" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Accessible Tables</linktext></link><link class="- topic/link " format="dita" href="whr-write-dita-content-accessible-whr-output.dita#whr_accessible_tables_header_top_row" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Table with Header Cells in the Top Row Only</linktext></link><link class="- topic/link " format="dita" href="whr-write-dita-content-accessible-whr-output.dita#whr_accessible_tables_header_top_row_first_column" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Table with Header Cells in the Top Row and First Column</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="whr_accessible_tables_header_top_row_first_column" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Table with Header Cells in the Top Row and First Column</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_d4m_cgk_54b">For this type of table, you can use <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">thead</xmlelement> to identify header rows
+      and <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">rowheader</xmlatt> to identify a header column.</p>
+    <p class="- topic/p " id="p_e4m_cgk_54b">
+      <table class="- topic/table " colsep="1" frame="all" id="table_dqk_n24_vdb" rowheader="firstcol" rowsep="1">
+        <title class="- topic/title ">Example: Bus Timetable</title>
+        <tgroup class="- topic/tgroup " cols="6">
+          <colspec class="- topic/colspec " colname="col1" colnum="1"/>
+          <colspec class="- topic/colspec " colname="col2" colnum="2"/>
+          <colspec class="- topic/colspec " colname="col3" colnum="3"/>
+          <colspec class="- topic/colspec " colname="col4" colnum="4"/>
+          <colspec class="- topic/colspec " colname="col5" colnum="5"/>
+          <colspec class="- topic/colspec " colname="col6" colnum="6"/>
+          <thead class="- topic/thead ">
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="1"/>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="1">Monday</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="1">Tuesday</entry>
+              <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="1">Wednesday</entry>
+              <entry class="- topic/entry " colname="col5" dita-ot:x="5" dita-ot:y="1">Thursday</entry>
+              <entry class="- topic/entry " colname="col6" dita-ot:x="6" dita-ot:y="1">Friday</entry>
+            </row>
+          </thead>
+          <tbody class="- topic/tbody ">
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="2">09:00 - 11:00</entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2">Closed</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="2">Open</entry>
+              <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="2">Open</entry>
+              <entry class="- topic/entry " colname="col5" dita-ot:x="5" dita-ot:y="2">Closed</entry>
+              <entry class="- topic/entry " colname="col6" dita-ot:x="6" dita-ot:y="2">Closed</entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="3">11:00 - 13:00</entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3">Open</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="3">Open</entry>
+              <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="3">Closed</entry>
+              <entry class="- topic/entry " colname="col5" dita-ot:x="5" dita-ot:y="3">Closed</entry>
+              <entry class="- topic/entry " colname="col6" dita-ot:x="6" dita-ot:y="3">Closed</entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="4">13:00 - 15:00</entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="4">Open</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="4">Open</entry>
+              <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="4">Open</entry>
+              <entry class="- topic/entry " colname="col5" dita-ot:x="5" dita-ot:y="4">Closed</entry>
+              <entry class="- topic/entry " colname="col6" dita-ot:x="6" dita-ot:y="4">Closed</entry>
+            </row>
+            <row class="- topic/row ">
+              <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="5">15:00 - 17:00</entry>
+              <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="5">Closed</entry>
+              <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="5">Closed</entry>
+              <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="5">Closed</entry>
+              <entry class="- topic/entry " colname="col5" dita-ot:x="5" dita-ot:y="5">Open</entry>
+              <entry class="- topic/entry " colname="col6" dita-ot:x="6" dita-ot:y="5">Open</entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </p>
+    <p class="- topic/p " id="p_f4m_cgk_54b">
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_g4m_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;table id="table_dqk_n24_vdb" rowheader="firstcol" colsep="1" rowsep="1" frame="all"&gt;
+   &lt;title&gt;Example: Bus Timetable&lt;/title&gt;
+   &lt;tgroup cols="6"&gt;
+     &lt;colspec colnum="1" colname="col1"/&gt;
+     &lt;colspec colnum="2" colname="col2"/&gt;
+     &lt;colspec colnum="3" colname="col3"/&gt;
+     &lt;colspec colnum="4" colname="col4"/&gt;
+     &lt;colspec colnum="5" colname="col5"/&gt;
+     &lt;colspec colnum="6" colname="col6"/&gt;
+     &lt;thead&gt;
+       &lt;row&gt;
+        &lt;entry/&gt;
+        &lt;entry&gt;Monday&lt;/entry&gt;
+        &lt;entry&gt;Tuesday&lt;/entry&gt;
+        &lt;entry&gt;Wednesday&lt;/entry&gt;
+        &lt;entry&gt;Thursday&lt;/entry&gt;
+        &lt;entry&gt;Friday&lt;/entry&gt;
+       &lt;/row&gt;
+     &lt;/thead&gt;
+     &lt;tbody&gt;
+      &lt;row&gt;
+        &lt;entry&gt;09:00 - 11:00&lt;/entry&gt;
+        &lt;entry&gt;Closed&lt;/entry&gt;
+        &lt;entry&gt;Open&lt;/entry&gt;
+        &lt;entry&gt;Open&lt;/entry&gt;
+        &lt;entry&gt;Closed&lt;/entry&gt;
+        &lt;entry&gt;Closed&lt;/entry&gt;
+      &lt;/row&gt;
+      &lt;row&gt;
+        &lt;entry&gt;11:00 - 13:00&lt;/entry&gt;
+        &lt;entry&gt;Open&lt;/entry&gt;
+        &lt;entry&gt;Open&lt;/entry&gt;
+        &lt;entry&gt;Closed&lt;/entry&gt;
+        &lt;entry&gt;Closed&lt;/entry&gt;
+        &lt;entry&gt;Closed&lt;/entry&gt;
+      &lt;/row&gt;
+      &lt;row&gt;
+        &lt;entry&gt;13:00 - 15:00&lt;/entry&gt;
+        &lt;entry&gt;Open&lt;/entry&gt;
+        &lt;entry&gt;Open&lt;/entry&gt;
+        &lt;entry&gt;Open&lt;/entry&gt;
+        &lt;entry&gt;Closed&lt;/entry&gt;
+        &lt;entry&gt;Closed&lt;/entry&gt;
+      &lt;/row&gt;
+      &lt;row&gt;
+        &lt;entry&gt;15:00 - 17:00&lt;/entry&gt;
+        &lt;entry&gt;Closed&lt;/entry&gt;
+        &lt;entry&gt;Closed&lt;/entry&gt;
+        &lt;entry&gt;Closed&lt;/entry&gt;
+        &lt;entry&gt;Open&lt;/entry&gt;
+        &lt;entry&gt;Open&lt;/entry&gt;
+      &lt;/row&gt;
+    &lt;/tbody&gt;
+  &lt;/tgroup&gt;
+&lt;/table&gt;</codeblock>
+    </p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr-write-dita-content-accessible-whr-output.dita#whr_acceessible_tables" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Accessible Tables</linktext></link><link class="- topic/link " format="dita" href="whr-write-dita-content-accessible-whr-output.dita#whr_accessible_tables_header_first_column" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Table with Header Cells in the First Column Only</linktext></link></linkpool></related-links></topic></topic></topic></dita>

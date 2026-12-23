@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-subject-selector" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Subject Selector</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">CSS subject selector</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_sdc_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> supports the subject selector described in CSS Level 4 (currently a
+      working draft at W3C <xref class="- topic/xref " format="html" href="http://www.w3.org/TR/selectors4/" scope="external"/>). This selector matches a structure of the document, but unlike a
+      compound selector, the styling properties are applied to the subject element (the one marked
+      with "!") instead of the last element from the path.</p>
+    <p class="- topic/p " id="p_tdc_dgk_54b"><cite class="- topic/cite ">The subject of the selector can be explicitly identified by appending an exclamation
+        mark (!) to one of the compound selectors in a selector. Although the element structure that
+        the selector represents is the same with or without the exclamation mark, indicating the
+        subject in this way can change which compound selector represents the subject in that
+        structure. </cite></p>
+    <p class="- topic/p " id="p_udc_dgk_54b"><b class="+ topic/ph hi-d/b "><u class="+ topic/ph hi-d/u ">Example:</u></b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_vdc_dgk_54b" outputclass="language-css" xml:space="preserve">table! &gt; caption {
+  border: 1px solid red;
+}</codeblock></p>
+    <p class="- topic/p " id="p_wdc_dgk_54b">A border will be drawn to the table elements that contain a caption, as direct child. </p>
+    <p class="- topic/p " id="p_xdc_dgk_54b">This is different
+      from:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ydc_dgk_54b" outputclass="language-css" xml:space="preserve">table &gt; caption {
+  border: 1px solid red;
+}</codeblock></p>
+    <p class="- topic/p " id="p_zdc_dgk_54b">This draws a border around the caption.</p>
+    <section class="- topic/section " id="d2e52">
+      <title class="- topic/title ">Taking Processing Instructions into Account in CSS Subject Selectors</title>
+      <p class="- topic/p " id="p_l1j_bgk_54b">You can test for the existence of specific processing instructions (<codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">PI</codeph>) in
+        the child hierarchy of a subject selector.</p>
+      <p class="- topic/p " id="p_m1j_bgk_54b">For
+        example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_n1j_bgk_54b" outputclass="language-css" xml:space="preserve">@namespace oxy "http://www.oxygenxml.com/extensions/author";
+
+chapter! &gt; oxy|processing-instruction[important][level="high"]{
+  color:red;
+}</codeblock></p>
+      <p class="- topic/p " id="p_o1j_bgk_54b">This would change the color of a DocBook chapter to red if it contains the
+          <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">important</codeph> processing
+        instruction:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_p1j_bgk_54b" outputclass="language-xml" xml:space="preserve">&lt;chapter&gt;
+   &lt;title&gt;A title&lt;/title&gt;
+   &lt;?important level='high'?&gt;
+&lt;/chapter&gt;</codeblock></p>
+    </section>
+    <section class="- topic/section " id="d2e54">
+      <title class="- topic/title ">Descendant Selectors Limitation</title>
+      <note class="- topic/note " id="note_q1j_bgk_54b" type="important">The current implementation has a known limitation. The general
+        descendant selectors are taken into account as direct child selectors. For example, the
+        following two CSS selectors are considered
+        equivalent:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_r1j_bgk_54b" outputclass="language-ini" xml:space="preserve">a:has(b c)</codeblock>and:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_s1j_bgk_54b" outputclass="language-ini" xml:space="preserve">a:has(b&gt;c)</codeblock></note>
+    </section>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dg-supported-selectors.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Supported CSS Selectors</linktext></link><link class="- topic/link " format="dita" href="dg-namespace-selectors.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Namespace Selector</linktext></link><link class="- topic/link " format="dita" href="has-selector.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>:has Relational Pseudo-Class</linktext></link></linkpool><link class="- topic/link " href="has-selector.dita#has-selector" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">:has Relational Pseudo-Class</linktext></link>
+  </related-links>
+</topic>

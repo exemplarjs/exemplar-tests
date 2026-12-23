@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Concept//EN?><?doctype-system concept.dtd?><concept xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic concept/concept " ditaarch:DITAArchVersion="1.3" domains="(topic concept) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="components-validation-plugin" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Components Validation Plugin Extension</title>
+  <shortdesc class="- topic/shortdesc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> allows you to
+    customize the menus, toolbars, and other components by enabling or filtering them from the user
+    interface.</shortdesc>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Plugin extensions<indexterm class="- topic/indexterm ">Components Validation</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Components Validation plugin extension</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <conbody class="- topic/body  concept/conbody ">
+    <p class="- topic/p " id="p_bk2_dgk_54b">This <term class="- topic/term ">plugin</term> provides the following API:</p>
+    <p class="- topic/p " id="p_ck2_dgk_54b">
+      <dl class="- topic/dl " id="dl_dk2_dgk_54b">
+        <dlentry class="- topic/dlentry " id="dlentry_ek2_dgk_54b">
+          <dt class="- topic/dt "><b class="+ topic/ph hi-d/b "><term class="- topic/term ">ComponentsValidatorPluginExtension</term> interface</b></dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_fk2_dgk_54b">There is one method that must be implemented:</p>
+            <p class="- topic/p " id="p_gk2_dgk_54b">
+              <dl class="- topic/dl " id="dl_hk2_dgk_54b">
+                <dlentry class="- topic/dlentry " id="dlentry_ik2_dgk_54b">
+                  <dt class="- topic/dt "><term class="- topic/term ">getComponentsValidator()</term></dt>
+                  <dd class="- topic/dd ">Returns a <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/exml/ComponentsValidator.html" scope="external"><?ditaot usertext?><term class="- topic/term ">ro.sync.exml.ComponentsValidator</term></xref> implementation class
+                    used for validating the menus, toolbars, and their actions.</dd>
+                </dlentry>
+              </dl>
+            </p>
+          </dd>
+        </dlentry>
+        <dlentry class="- topic/dlentry " id="dlentry_jk2_dgk_54b">
+          <dt class="- topic/dt "><b class="+ topic/ph hi-d/b "><term class="- topic/term ">ComponentsValidator</term> interface</b></dt>
+          <dd class="- topic/dd ">
+            <p class="- topic/p " id="p_kk2_dgk_54b">Provides methods to filter various features from being added to the GUI of <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>:</p>
+            <p class="- topic/p " id="p_lk2_dgk_54b">
+              <dl class="- topic/dl " id="dl_mk2_dgk_54b">
+                <dlentry class="- topic/dlentry " id="dlentry_nk2_dgk_54b">
+                  <dt class="- topic/dt "><term class="- topic/term ">validateMenuOrTaggedAction(String[] menuOrActionPath)</term></dt>
+                  <dd class="- topic/dd "> Checks if a menu or a tag action from a menu is allowed and returns a
+                      <codeph class="+ topic/ph pr-d/codeph ">boolean</codeph> value. A tag is used to uniquely identifying an
+                    action. The <term class="- topic/term ">String[]</term> argument is the tag of the menu / action and
+                    the tags of its parent menus if any. </dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_ok2_dgk_54b">
+                  <dt class="- topic/dt "><term class="- topic/term ">validateToolbarTaggedAction(String[] toolbarOrAction)</term></dt>
+                  <dd class="- topic/dd "> Checks if an action from a toolbar is allowed and returns a
+                      <term class="- topic/term ">boolean</term> value. The <term class="- topic/term ">String[]</term> argument is the tag of
+                    the action from a toolbar and the tag of its parent toolbar if any.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_pk2_dgk_54b">
+                  <dt class="- topic/dt "><term class="- topic/term ">validateComponent(String key)</term></dt>
+                  <dd class="- topic/dd "> Checks if the given component is allowed and returns a
+                      <codeph class="+ topic/ph pr-d/codeph ">boolean</codeph> value. The <term class="- topic/term ">String</term> argument is the tag
+                    identifying the component. You can remove toolbars entirely using this
+                    callback.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_qk2_dgk_54b">
+                  <dt class="- topic/dt "><term class="- topic/term ">validateAccelAction(String category, String tag)</term></dt>
+                  <dd class="- topic/dd ">Checks if the given accelerator action is allowed to appear in the GUI and
+                    returns a <codeph class="+ topic/ph pr-d/codeph ">boolean</codeph> value. An accelerator action can be uniquely
+                    identified so it will be removed both from toolbars or menus. The first argument
+                    represents the action category, the second is the tag of the action.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_rk2_dgk_54b">
+                  <dt class="- topic/dt "><term class="- topic/term ">validateContentType(String contentType)</term></dt>
+                  <dd class="- topic/dd ">Checks if the given content type is allowed and returns a
+                      <codeph class="+ topic/ph pr-d/codeph ">boolean</codeph> value. The <term class="- topic/term ">String</term> argument represents
+                    the content type. You can instruct <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> to ignore content
+                    types such as <codeph class="+ topic/ph pr-d/codeph ">text / xsl</codeph> or <codeph class="+ topic/ph pr-d/codeph ">text /
+                    xquery</codeph>.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_sk2_dgk_54b">
+                  <dt class="- topic/dt "><term class="- topic/term ">validateOptionPane(String optionPaneKey)</term></dt>
+                  <dd class="- topic/dd ">Checks if the given options page can be added in the preferences option tree
+                    and returns a <codeph class="+ topic/ph pr-d/codeph ">boolean</codeph> value. The <term class="- topic/term ">String</term> argument
+                    is the option pane key.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_tk2_dgk_54b">
+                  <dt class="- topic/dt "><term class="- topic/term ">validateOption(String optionKey)</term></dt>
+                  <dd class="- topic/dd ">Checks if the given option can be added in the option page and returns a
+                      <codeph class="+ topic/ph pr-d/codeph ">boolean</codeph> value. The <term class="- topic/term ">String</term> argument is the option
+                    key. This method is mostly used for internal use and it is not called for each
+                    option in a preferences page.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_uk2_dgk_54b">
+                  <dt class="- topic/dt "><term class="- topic/term ">validateLibrary(String library)</term></dt>
+                  <dd class="- topic/dd ">Checks if the given library is allowed to appear listed in the
+                      <uicontrol class="+ topic/ph ui-d/uicontrol ">About</uicontrol> dialog box and returns a <codeph class="+ topic/ph pr-d/codeph ">boolean</codeph>
+                    value. The <term class="- topic/term ">String</term> argument is the library. This method is mostly
+                    for internal use.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_vk2_dgk_54b">
+                  <dt class="- topic/dt "><term class="- topic/term ">validateNewEditorTemplate(EditorTemplate editorTemplate)</term></dt>
+                  <dd class="- topic/dd ">Checks if the given template for a new editor is allowed and returns a
+                      <codeph class="+ topic/ph pr-d/codeph ">boolean</codeph> value. The <term class="- topic/term ">EditorTemplate</term> argument is
+                    the editor template. An <term class="- topic/term ">EditorTemplate</term> is used to create an editor
+                    for a given extension. You can thus filter what appears in the list of the
+                      <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol> dialog box.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_wk2_dgk_54b" product="developer editor">
+                  <dt class="- topic/dt "><term class="- topic/term ">isDebuggerperspectiveAllowed()</term></dt>
+                  <dd class="- topic/dd ">Checks if the debugger <xref class="- topic/xref " href="../glossary/perspective.dita" keyref="glossentry_perspective" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse" type="glossentry"><?ditaot usertext?><term class="- topic/term ">perspective</term></xref> is allowed and returns a
+                      <codeph class="+ topic/ph pr-d/codeph ">boolean</codeph> value.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_xk2_dgk_54b">
+                  <dt class="- topic/dt "><term class="- topic/term ">validateSHMarker(String marker)</term></dt>
+                  <dd class="- topic/dd ">Checks if the given marker is allowed and returns a <codeph class="+ topic/ph pr-d/codeph ">boolean</codeph>
+                    value. The <term class="- topic/term ">String</term> argument represents the syntax highlight marker
+                    to be checked. If you decide to filter certain content types, you can also
+                    filter the syntax highlight options so that the content type is no longer
+                    present in the Preferences options tree.</dd>
+                </dlentry>
+                <dlentry class="- topic/dlentry " id="dlentry_yk2_dgk_54b">
+                  <dt class="- topic/dt "><term class="- topic/term ">validateToolbarComposite(String toolbarCompositeTag)</term></dt>
+                  <dd class="- topic/dd ">Checks if the toolbar composite is available. A toolbar composite is a toolbar
+                    component such as a drop-down menu.</dd>
+                </dlentry>
+              </dl>
+            </p>
+          </dd>
+        </dlentry>
+      </dl>
+    </p>
+    <note class="- topic/note " id="note_zk2_dgk_54b" type="tip">The best way to decide what to filter is to observe the values that <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> passes when these callbacks are called. You have to create an
+      implementation for this interface that lists in the console all values received by each
+      function. Then you can decide on the values to filter and act accordingly.</note>
+  </conbody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="pluginTypes.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Types of Plugin Extensions Available with the SDK</linktext></link><link class="- topic/link " format="dita" href="additional-xproc-engine.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Additional XProc Engine Plugin Extension</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> contributes a     folder that contains an external XProc engine.</desc></link><link class="- topic/link " format="dita" href="contribute-new-languages-extension.dita" mapclass="- map/topicref " product="author developer editor author developer editor author developer editor" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Contribute Additional Languages Plugin Extension</linktext><?ditaot genshortdesc?><desc class="- topic/desc ">This type of <xref class="- topic/xref " href="../glossary/plugin.dita" keyref="glossentry_plugin" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugin</term></xref> allows you to     contribute new translation languages to the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> UI.</desc></link></linkpool></related-links></concept>

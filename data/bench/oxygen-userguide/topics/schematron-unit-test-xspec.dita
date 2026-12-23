@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="schematron-unit-test-xspec" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Schematron Unit Test (XSpec)</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Schematron<indexterm class="- topic/indexterm ">Unit test (XSpec)</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_qfh_cgk_54b">XSpec is a behavior driven development (BDD) <term class="- topic/term ">framework</term> for
+        XSLT, XQuery, and Schematron. XSpec consists of syntax for describing the behavior of your
+        XSLT, XQuery, or Schematron code, and some code that enables you to test your code against
+        those descriptions.</p>
+    <section class="- topic/section " id="creating_an_xslt_unit_test">
+      <title class="- topic/title ">Creating a Schematron Unit Test</title>
+      <p class="- topic/p " id="p_rfh_cgk_54b">To create a Schematron Unit Test, go to <menucascade class="+ topic/ph ui-d/menucascade ">
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">File</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">New</uicontrol>
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Schematron Unit Test</uicontrol>
+        </menucascade>. This is simple document template to help you get started.</p>
+    </section>
+    <section class="- topic/section " id="running_an_xslt_unit_test">
+      <title class="- topic/title ">Running a Schematron Unit Test</title>
+      <p class="- topic/p " id="p_sfh_cgk_54b">To run a Unit Test, open the XSpec file in an editor and click
+            <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/ApplyStyleSheet16.png" placement="inline"/>Apply Transformation
+          Scenario(s)</uicontrol> on the main toolbar. This will run the built-in <uicontrol class="+ topic/ph ui-d/uicontrol ">Run
+          XSpec Test</uicontrol> transformation scenario that is defined in the XSpec <xref class="- topic/xref " href="../glossary/framework.dita" keyref="glossentry_framework" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">framework</term></xref>.</p>
+    </section>
+    <section class="- topic/section " id="testing_a_stylesheet">
+      <title class="- topic/title ">Testing a Stylesheet</title>
+      <p class="- topic/p " id="p_tfh_cgk_54b">An XSpec file contains one or more test scenarios. </p>
+      <p class="- topic/p " id="p_ufh_cgk_54b"><u class="+ topic/ph hi-d/u "><b class="+ topic/ph hi-d/b ">Example</b></u></p>
+      <p class="- topic/p " id="p_vfh_cgk_54b">Suppose you have this Schematron rule that says sections should have a
+        title:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_wfh_cgk_54b" outputclass="language-xml" xml:space="preserve">  &lt;sch:pattern&gt;
+    &lt;sch:rule context="section"&gt;
+      &lt;sch:assert test="title" id="a002"&gt;
+        section should have a title
+      &lt;/sch:assert&gt;
+    &lt;/sch:rule&gt;
+  &lt;/sch:pattern&gt;</codeblock></p>
+      <p class="- topic/p " id="p_xfh_cgk_54b">The XSpec test could look like
+        this:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_yfh_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;x:description xmlns:x="http://www.jenitennison.com/xslt/xspec" schematron="demo-01.sch"&gt;
+    &lt;x:scenario label="section should have a title"&gt;
+      &lt;x:context&gt;
+        &lt;article&gt;
+          &lt;section&gt;
+            &lt;title&gt;Introduction&lt;/title&gt;
+            &lt;p&gt;This is an example.&lt;/p&gt;
+          &lt;/section&gt;
+          &lt;section&gt;
+            &lt;p&gt;This is an example.&lt;/p&gt;
+          &lt;/section&gt;
+        &lt;/article&gt;
+      &lt;/x:context&gt;
+      
+      &lt;x:expect-not-assert id="a002" location="/article[1]/section[1]"/&gt;
+      &lt;x:expect-assert id="a002" location="/article[1]/section[2]"/&gt;
+    &lt;/x:scenario&gt;
+&lt;/x:description&gt;</codeblock></p>
+      <p class="- topic/p " id="p_zfh_cgk_54b">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">sch:assert</xmlelement> with the <codeph class="+ topic/ph pr-d/codeph ">id="a002"</codeph> is not expected to be
+        triggered on the first section since it includes a title. This requirement is expressed with
+        the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">x:expect-not-assert</xmlelement> element.</p>
+      <p class="- topic/p " id="p_agh_cgk_54b">Since the second section does not have a title, you would expect the Schematron rule to be
+        triggered and this requirement is expressed with the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">x:expect-assert</xmlelement>
+        element.</p>
+      <p class="- topic/p " id="p_bgh_cgk_54b">For more details about how to write Schematron tests and various samples, see <xref class="- topic/xref " format="html" href="https://github.com/xspec/xspec/wiki/Writing-Scenarios-for-Schematron#writing-tests" scope="external"/>.</p>
+    </section>
+    <section class="- topic/section " id="adding_a_catalog_to_an_xspec_transformation">
+      <title class="- topic/title ">Adding a Catalog to an XSpec Transformation</title>
+      <p class="- topic/p " id="p_cgh_cgk_54b">If your Schematron needs a catalog, you can add one to the XSpec transformation by doing
+        one of the following:<ul class="- topic/ul " id="ul_dgh_cgk_54b">
+        <li class="- topic/li " id="li_vxj_bgk_54b">If you are using a <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="grouping-documents-xml-projects.dita#grouping-documents-xml-projects" type="topic"><?ditaot usertext?>project</xref> in <ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, create a <filepath xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph sw-d/filepath ">catalog.xml</filepath>
+          file in the project directory. This catalog will then be loaded automatically.</li>
+        <li class="- topic/li " id="li_wxj_bgk_54b"><xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="edit-scenario-dialog.dita#edit-scenario-dialog" type="topic"><?ditaot usertext?>Edit</xref> the
+            <uicontrol xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph ui-d/uicontrol ">Run XSpec Test</uicontrol> transformation scenario, go to the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " href="ant-transformation-parameters-tab.dita#ant-transformation-parameters-tab" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab</xref>, and set the value of the
+            <codeph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="+ topic/ph pr-d/codeph ">catalog</codeph> parameter to the location of your catalog file.</li>
+      </ul></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="editing-schematron.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing Schematron Schemas</linktext></link><link class="- topic/link " format="dita" href="schematron-quick-assist-support.dita" mapclass="- map/topicref " product="editor editorEclipse developer developerEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Quick Assist Support in Schematron Documents</linktext></link></linkpool></related-links></topic>

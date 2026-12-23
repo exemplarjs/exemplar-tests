@@ -1,0 +1,536 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><dita xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" ditaarch:DITAArchVersion="2.0"><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_tables" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Tables</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph><indexterm class="- topic/indexterm ">Tables</indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_dv5_cgk_54b">Tables are widely used in technical documentation. This section contains information about
+      the CSS rules that are used to style them and how to fix some problems.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_styling_the_contents.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Styling the Content</linktext></link><link class="- topic/link " format="dita" href="dcpp_videos.dita#dcpp_videos" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Videos</linktext></link><link class="- topic/link " format="dita" href="dcpp_programming.dita#dcpp_programming" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Programming Elements</linktext></link><linkpool class="- topic/linkpool "><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_tables___built_in_css_0" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Tables - Built-in CSS</linktext></link><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_how_to_avoid_table_exceeding_page" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Avoid a Table Exceeding the Page Width</linktext></link><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_how_to_deal_with_wide_tables" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Handle Wide Tables - Page Rotation</linktext></link><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_how_to_fix_text_bleeding_from_table_cells" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Fix Text Bleeding From Table Cells</linktext></link><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_how_to_fix_small_images_in_table" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Fix Small Images in Table</linktext></link><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_how_to_center_tables" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Center Tables</linktext></link><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_how_to_remove_the_table_nn_label" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Remove the Table NN Label</linktext></link><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_how_to_customize_rows_columns_and_cells" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Customize Rows, Columns and Cells</linktext></link><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_how_to_add_stripes_to_a_table" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Add Stripes to a Table</linktext></link><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_how_to_display_borders_on_a_split_cell" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Display Borders on a Split Cell</linktext></link><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_how_to_rotate_the_contents_from_a_table_cell" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Rotate Content from a Table Cell</linktext></link><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_how_to_add_horizontal_lines_to_a_choice_table" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="child" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>How to Add Horizontal Lines to a Choice Table</linktext></link></linkpool></linkpool></related-links><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_tables___built_in_css_0" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">Tables - Built-in CSS</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+    <body class="- topic/body ">
+        <p class="- topic/p " id="p_qv5_cgk_54b">There is a combination of CSS files that address tables: <ul class="- topic/ul " id="ul_bqs_yrl_nhb">
+				<li class="- topic/li " id="li_rv5_cgk_54b"><filepath class="+ topic/ph sw-d/filepath ">[PLUGIN_DIR]/css/core/-table-html-cals.css</filepath></li>
+				<li class="- topic/li " id="li_sv5_cgk_54b"><filepath class="+ topic/ph sw-d/filepath ">[PLUGIN_DIR]/css/print/p-tables.css</filepath></li>
+			</ul></p>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_tables" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Tables</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_avoid_table_exceeding_page" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">How to Avoid a Table Exceeding the Page Width</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph><indexterm class="- topic/indexterm ">Tables<indexterm class="- topic/indexterm ">Layout</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+    <p class="- topic/p " id="p_ex5_cgk_54b">The DITA specification indicates that tables should have a fixed layout.
+      This can be done in two different ways:<ol class="- topic/ol " id="ol_jxr_nsf_zkb">
+        <li class="- topic/li " id="li_fx5_cgk_54b"><b class="+ topic/ph hi-d/b ">Using proportional or relative measures</b> - It includes percent
+          values and shares values (i.e. "3*" or "12*").</li>
+        <li class="- topic/li " id="li_gx5_cgk_54b">
+          <p class="- topic/p " id="p_hx5_cgk_54b"><b class="+ topic/ph hi-d/b ">Using fixed measures</b> - It includes all the values followed by
+            units (i.e. <i class="+ topic/ph hi-d/i ">in</i>, <i class="+ topic/ph hi-d/i ">pt</i>, <i class="+ topic/ph hi-d/i ">px</i>, and others).</p>
+        </li>
+      </ol><note class="- topic/note " id="note_ix5_cgk_54b" type="important">
+        <ul class="- topic/ul " id="ul_crz_wxr_2yb">
+          <li class="- topic/li ">Although the specification allows you to combine these values, it is <b class="+ topic/ph hi-d/b ">highly
+              recommend</b> that you only use one method at a time. Combining both methods could
+            lead to a table exceeding the page width and will make the content unreadable.</li>
+          <li class="- topic/li ">If all of the column width values are not declared in the table, the shares values
+            (e.g. "2.5*") will not be used.</li>
+        </ul>
+      </note></p>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_tables" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Tables</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_deal_with_wide_tables" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Handle Wide Tables - Page Rotation</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Tables<indexterm class="- topic/indexterm ">Wide</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Tables<indexterm class="- topic/indexterm ">Rotate</indexterm></indexterm></indexterm>
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_dw5_cgk_54b">Some of the tables can have a large number of columns. In this case, the table may bleed out
+      of the page. One solution is to use landscape pages for these tables. </p>
+    <p class="- topic/p " id="p_ew5_cgk_54b">Setting the attribute <codeph class="+ topic/ph pr-d/codeph ">orient = 'land'</codeph> attribute on the
+      table element will force the table to be on a new landscape page. </p>
+    <p class="- topic/p " id="p_fw5_cgk_54b">Another solution is to use automatic detection of wide tables (5 or more columns):</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_gw5_cgk_54b" outputclass="language-css" xml:space="preserve">*[class~="topic/table"][data-cols='5'],
+*[class~="topic/table"][data-cols='6'],
+*[class~="topic/table"][data-cols='7'],
+*[class~="topic/table"][data-cols='8'],
+*[class~="topic/table"][data-cols='9'],
+*[class~="topic/table"][data-cols='10'] {
+  page: landscape-page;
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  break-before: avoid;
+}</codeblock>
+    <note class="- topic/note " id="note_hw5_cgk_54b">The <codeph class="+ topic/ph pr-d/codeph ">landscape-page</codeph> page layout is defined in the
+        <filepath class="+ topic/ph sw-d/filepath ">[PLUGIN_DIR]/css/print/p-pages-and-headers.css</filepath> file. </note>
+    <p class="- topic/p " id="p_iw5_cgk_54b">If you want to rotate the entire topic that contains the big table, use:</p>
+  <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_jw5_cgk_54b" outputclass="language-css" xml:space="preserve">*[class~="topic/table"][data-cols='5'],
+*[class~="topic/table"][data-cols='6'],
+*[class~="topic/table"][data-cols='7'],
+*[class~="topic/table"][data-cols='8'], 
+*[class~="topic/table"][data-cols='9'], 
+*[class~="topic/table"][data-cols='10'] {
+  max-width: 100%;
+  table-layout:auto;
+}
+
+*[class~="topic/topic"]:has(*[class~="topic/body"] &gt; *[class~="topic/table"][data-cols='5']),
+*[class~="topic/topic"]:has(*[class~="topic/body"] &gt; *[class~="topic/table"][data-cols='6']),
+*[class~="topic/topic"]:has(*[class~="topic/body"] &gt; *[class~="topic/table"][data-cols='7']),
+*[class~="topic/topic"]:has(*[class~="topic/body"] &gt; *[class~="topic/table"][data-cols='8']),
+*[class~="topic/topic"]:has(*[class~="topic/body"] &gt; *[class~="topic/table"][data-cols='9']),
+*[class~="topic/topic"]:has(*[class~="topic/body"] &gt; *[class~="topic/table"][data-cols='10']),
+*[class~="topic/topic"]:has(*[class~="topic/body"] &gt; * &gt; *[class~="topic/table"][data-cols='5']),
+*[class~="topic/topic"]:has(*[class~="topic/body"] &gt; * &gt; *[class~="topic/table"][data-cols='6']),
+*[class~="topic/topic"]:has(*[class~="topic/body"] &gt; * &gt; *[class~="topic/table"][data-cols='7']),
+*[class~="topic/topic"]:has(*[class~="topic/body"] &gt; * &gt; *[class~="topic/table"][data-cols='8']),
+*[class~="topic/topic"]:has(*[class~="topic/body"] &gt; * &gt; *[class~="topic/table"][data-cols='9']),
+*[class~="topic/topic"]:has(*[class~="topic/body"] &gt; * &gt; *[class~="topic/table"][data-cols='10']),
+*[class~="topic/topic"]:has(*[class~="topic/body"] &gt; * &gt; * &gt; *[class~="topic/table"][data-cols='5']),
+*[class~="topic/topic"]:has(*[class~="topic/body"] &gt; * &gt; * &gt; *[class~="topic/table"][data-cols='6']),
+*[class~="topic/topic"]:has(*[class~="topic/body"] &gt; * &gt; * &gt; *[class~="topic/table"][data-cols='7']),
+*[class~="topic/topic"]:has(*[class~="topic/body"] &gt; * &gt; * &gt; *[class~="topic/table"][data-cols='8']),
+*[class~="topic/topic"]:has(*[class~="topic/body"] &gt; * &gt; * &gt; *[class~="topic/table"][data-cols='9']),
+*[class~="topic/topic"]:has(*[class~="topic/body"] &gt; * &gt; * &gt; *[class~="topic/table"][data-cols='10']) {
+  page: landscape-page;
+}</codeblock>
+    <note class="- topic/note " id="note_vyg_gz4_3qb" type="tip">It is also possible to import the
+        <filepath class="+ topic/ph sw-d/filepath ">[PLUGIN_DIR]/css/print/p-optional-auto-rotate-wide-tables.css</filepath>
+      stylesheet into your custom CSS. </note>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_tables" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Tables</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_fix_text_bleeding_from_table_cells" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">How to Fix Text Bleeding From Table Cells</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph><indexterm class="- topic/indexterm ">Tables<indexterm class="- topic/indexterm ">Text
+              bleeding</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+        <p class="- topic/p " id="p_qw5_cgk_54b">Slim tables or tables that have many columns make the text from the cells be confined to
+      a small horizontal space. Sometimes this causes long words to bleed outside the cell
+      boundaries. </p>
+		<p class="- topic/p " id="p_rw5_cgk_54b">By default, the built-in CSS automatically activates the hyphenation for the text inside tables
+      as long as your topics have the language specified.</p>
+    <p class="- topic/p " id="p_sw5_cgk_54b">In case the text is still bleeding outside the boundaries, you can also use the
+        <codeph class="+ topic/ph pr-d/codeph ">overflow-wrap</codeph> property to force the word to
+      break:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_tw5_cgk_54b" outputclass="language-css" xml:space="preserve">*[class ~= "topic/table"] {
+  overflow-wrap: break-word;
+}</codeblock></p>
+    </body>
+    <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_tables" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Tables</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="dcpp_hyphenation.dita#dcpp_hyphenation" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Hyphenation</linktext></link>
+      <link class="- topic/link " href="dcpp_hyphenation.dita#dcpp_how_to_control_hyphenation_for_an_element" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">How to Enable/Disable Hyphenation for an Element</linktext></link>
+    </linklist>
+    </related-links>
+</topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_fix_small_images_in_table" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">How to Fix Small Images in Table</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Tables<indexterm class="- topic/indexterm ">Small images</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+        <p class="- topic/p ">Tables contained in the output of <ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph> (and <ph class="- topic/ph " keyref="single-topic-pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css ope">DITA PDF - based on HTML5 &amp; CSS</ph>) transformations have an automatic layout
+      by default. This means that DITA-OT defines a preferred size on them, optimizing their
+      width/height inside the content to make them as small as possible.</p>
+    <p class="- topic/p ">If, for example, you have a two-column table <b class="+ topic/ph hi-d/b ">without defined column widths</b> and one
+      column contains images while the other column contains text, the table in the generated PDF
+      will have its first column shrunk with smaller images and an enlarged second column (to occupy
+      the least amount of space in the output).</p>
+    <p class="- topic/p ">To avoid this, you must <i class="+ topic/ph hi-d/i ">unset</i> the default image <codeph class="+ topic/ph pr-d/codeph ">max-width</codeph> so that the
+      original size of the image will be used
+      instead:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_djg_lwp_qpb" outputclass="language-css" xml:space="preserve">*[class ~= "topic/image"] {
+  max-width: unset;
+}</codeblock></p>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_tables" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Tables</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_center_tables" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">How to Center Tables</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Tables<indexterm class="- topic/indexterm ">Centering</indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+        <p class="- topic/p " id="p_qz5_cgk_54b">You can center the tables by using margins <codeph class="+ topic/ph pr-d/codeph ">auto</codeph>, while the table caption (title) can be centered using the <codeph class="+ topic/ph pr-d/codeph ">text-align</codeph> property:</p>
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rz5_cgk_54b" outputclass="language-css" xml:space="preserve">*[class ~= "topic/table"] {
+    margin-left:auto;
+    margin-right:auto;
+    width: 50%;
+    border: 1pt solid blue;
+}
+*[class ~= "topic/table"] *[class ~= "topic/title"]{
+    text-align:center;
+}</codeblock>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_tables" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Tables</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_remove_the_table_nn_label" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">How to Remove the Table NN Label</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+    <body class="- topic/body ">
+        <p class="- topic/p " id="p_dz5_cgk_54b">For the <uicontrol class="+ topic/ph ui-d/uicontrol " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</uicontrol> transformation
+      scenario, the label for a table's title is wrapped in a <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">span</xmlelement> element
+      with the class: <codeph class="+ topic/ph pr-d/codeph ">table--title-label</codeph>.</p>
+		<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ez5_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;table class="- topic/table table "&gt;
+  &lt;caption class="- topic/title title tablecap"&gt;
+    &lt;span class="table--title-label"&gt;Table
+      &lt;span class="table--title-label-number"&gt;1&lt;/span&gt;
+      &lt;span class="table--title-label-punctuation"&gt;. &lt;/span&gt;
+    &lt;/span&gt;
+    &lt;span class="table--title"&gt;
+      &lt;span class="- topic/ph topic/title-wrapper ph title-wrapper"&gt;Lorem Tablesum&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/caption&gt;
+  ...
+&lt;/table&gt;</codeblock>
+		<p class="- topic/p " id="p_fz5_cgk_54b">To hide it, set its display to <i class="+ topic/ph hi-d/i ">none</i>:</p>
+		<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_gz5_cgk_54b" outputclass="language-css" xml:space="preserve">.table--title-label {
+  display:none;
+}</codeblock>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_tables" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Tables</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_customize_rows_columns_and_cells" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">How to Customize Rows, Columns and Cells</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Tables<indexterm class="- topic/indexterm ">Customize<indexterm class="- topic/indexterm ">Rows</indexterm></indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Tables<indexterm class="- topic/indexterm ">Customize<indexterm class="- topic/indexterm ">Columns</indexterm></indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Tables<indexterm class="- topic/indexterm ">Customize<indexterm class="- topic/indexterm ">Cells</indexterm></indexterm></indexterm></indexterm>
+        
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+    <section class="- topic/section " id="section_psy_c1t_hvb">
+      <title class="- topic/title ">Common Use-Cases</title>
+      <p class="- topic/p ">Here are some common table use-cases and the CSS selectors for customizing table rows,
+        columns, and cells. These example uses the <codeph class="+ topic/ph pr-d/codeph ">background-color</codeph> CSS property
+        but any CSS property can be used (border, margin, padding, etc.).<ul class="- topic/ul " id="ul_pfn_d1t_hvb">
+          <li class="- topic/li ">Select all non-header
+            cells:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_t1j_tys_hvb" outputclass="language-css" xml:space="preserve">*[class ~= "topic/tbody"] *[class ~= "topic/entry"] {
+  background-color: lightgray;
+}</codeblock></li>
+          <li class="- topic/li ">Select some table rows (using <codeph class="+ topic/ph pr-d/codeph ">:nth-of-type()</codeph>
+            pseudo-class):<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_cyr_1zs_hvb" outputclass="language-css" xml:space="preserve">/* Select all even rows. */
+*[class ~= "topic/tbody"] *[class ~= "topic/row"]:nth-of-type(even) {
+  background-color: lightgray;
+}
+/* Select the fourth row. */
+*[class ~= "topic/tbody"] *[class ~= "topic/row"]:nth-of-type(4) {
+  background-color: yellow;
+}</codeblock></li>
+          <li class="- topic/li ">Select specific table columns (using <codeph class="+ topic/ph pr-d/codeph ">:nth-of-type()</codeph>
+            pseudo-class):<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ryw_3zs_hvb" outputclass="language-css" xml:space="preserve">/* Select all odd columns. */
+*[class ~= "topic/tbody"] *[class ~= "topic/entry"]:nth-of-type(odd) {
+  background-color: lightgray;
+}
+/* Select the second column. */
+*[class ~= "topic/tbody"] *[class ~= "topic/entry"]:nth-of-type(2) {
+  background-color: yellow;
+}</codeblock></li>
+        </ul></p>
+    </section>
+    <section class="- topic/section " id="section_ir3_21t_hvb">
+      <title class="- topic/title ">Applying Properties to Specific Elements</title>
+      <p class="- topic/p ">If you need to apply some properties to specific elements, you can use the DITA
+          <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">outputclass</xmlatt>
+        attribute:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_qr2_j1t_hvb" outputclass="language-xml" xml:space="preserve">&lt;table frame="none"&gt;
+    &lt;title&gt;Flowers&lt;/title&gt;
+    &lt;tgroup cols="3"&gt;
+        &lt;colspec colname="c1" colnum="1" colwidth="171pt"/&gt;
+        &lt;colspec colname="c2" colnum="2" colwidth="99pt"/&gt;
+        &lt;colspec colname="c3" colnum="3" colwidth="150pt"/&gt;
+        &lt;thead&gt;
+            &lt;row&gt;
+                &lt;entry&gt;Flower&lt;/entry&gt;
+                &lt;entry&gt;Type&lt;/entry&gt;
+                &lt;entry&gt;Soil&lt;/entry&gt;
+            &lt;/row&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;row&gt;
+                &lt;entry&gt;Chrysanthemum&lt;/entry&gt;
+                &lt;entry outputclass="colored"&gt;perennial&lt;/entry&gt;
+                &lt;entry&gt;well drained&lt;/entry&gt;
+            &lt;/row&gt;
+            &lt;row&gt;
+                &lt;entry&gt;Gardenia&lt;/entry&gt;
+                &lt;entry&gt;perennial&lt;/entry&gt;
+                &lt;entry&gt;acidic&lt;/entry&gt;
+            &lt;/row&gt;
+            &lt;row outputclass="colored"&gt;
+                &lt;entry&gt;Gerbera&lt;/entry&gt;
+                &lt;entry&gt;annual&lt;/entry&gt;
+                &lt;entry&gt;sandy, well-drained&lt;/entry&gt;
+            &lt;/row&gt;
+        &lt;/tbody&gt;
+    &lt;/tgroup&gt;
+&lt;/table&gt;</codeblock>In this case, the selector will be based on this
+          <codeph class="+ topic/ph pr-d/codeph ">outputclass</codeph>:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_x5r_k1t_hvb" outputclass="language-css" xml:space="preserve">*[class ~= "topic/table"] *[outputclass ~= "colored"] {
+  background-color: yellow;
+}</codeblock></p>
+    </section>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_tables" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Tables</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_add_stripes_to_a_table" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">How to Add Stripes to a Table</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Tables<indexterm class="- topic/indexterm ">Zebra stripes</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Tables<indexterm class="- topic/indexterm ">Stripes</indexterm></indexterm></indexterm>
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+		<p class="- topic/p " id="p_d1v_cgk_54b">To create a striped look for your tables, you can use the following CSS rules:</p>
+		<p class="- topic/p " id="p_e1v_cgk_54b"><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_f1v_cgk_54b" outputclass="language-css" xml:space="preserve">/* Header background and foreground */
+*[class ~= "topic/table"][outputclass ~= "stripes"] &gt; *[class ~= "topic/thead"] &gt; *[class ~= "topic/row"]  {
+    background-color: blue;
+    color:white;
+}
+
+/* A default background for the entire table body */
+*[class ~= "topic/table"][outputclass ~= "stripes"] &gt; *[class ~= "topic/tbody"] {
+    background-color: #eeeeee;
+}
+
+/* Color for the stripes */
+*[class ~= "topic/table"][outputclass ~= "stripes"] &gt; *[class ~= "topic/tbody"] &gt; *[class ~= "topic/row"]:nth-child(odd) {
+    background-color: cyan;
+}
+
+/* Border for the cells */
+*[class ~= "topic/table"][outputclass ~= "stripes"] *[class ~= "topic/entry"]  {
+    border: blue;
+}</codeblock>The above rules assume that tables that are to be painted with stripes are
+			marked with an <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">outputclass</xmlatt>
+			attribute:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_g1v_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;table outputclass="stripes"&gt;...&lt;/table&gt;</codeblock></p>
+		<p class="- topic/p " id="p_h1v_cgk_54b">If you want to make all tables look the same, you can ignore this attribute and remove
+			the <codeph class="+ topic/ph pr-d/codeph ">[outputclass ~= "stripes"]</codeph> simple selector from the above
+			rules.</p>
+		<p class="- topic/p " id="p_i1v_cgk_54b">
+      <note class="- topic/note " id="note_znh_qlg_34b" type="caution">Applying stripes and thin cell borders can cause
+        rendering issues in the PDF renderer on screen display devices. For more information, see
+          <xref class="- topic/xref " href="dcpp_disappearing_thin_lines_or_cell_borders_in_pdf.dita" type="troubleshooting"><?ditaot gentext?>Disappearing Thin Lines or Cell Borders</xref>.</note>
+    </p>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_tables" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Tables</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_display_borders_on_a_split_cell" specializations="@props/deliveryTarget">
+    <title class="- topic/title ">How to Display Borders on a Split Cell</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Tables<indexterm class="- topic/indexterm ">Split
+            Cell<indexterm class="- topic/indexterm ">Borders</indexterm></indexterm></indexterm></indexterm>
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    <body class="- topic/body ">
+        <p class="- topic/p ">By default, if a cell extends onto a second page, its bottom and top borders are
+      discarded. To display these borders, you need to add the following property in your CSS
+      customization:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rc5_4sr_lsb" outputclass="language-css" xml:space="preserve">*[class ~= "topic/entry"] {
+  -oxy-borders-conditionality: retain;
+}</codeblock></p>
+    </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_tables" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Tables</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_rotate_the_contents_from_a_table_cell" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Rotate Content from a Table Cell</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p ">In DITA CALS tables, you can rotate the content of a cell by setting the
+        <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">rotate</xmlatt> attribute to <codeph class="+ topic/ph pr-d/codeph ">1</codeph>.</p>
+    <p class="- topic/p ">In the following example, the <codeph class="+ topic/ph pr-d/codeph ">Sport</codeph>, <codeph class="+ topic/ph pr-d/codeph ">All terrain</codeph>, and
+        <codeph class="+ topic/ph pr-d/codeph ">Family</codeph> header cells are rotated.</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_pl4_gmb_crb" outputclass="language-xml" xml:space="preserve">&lt;table frame="all" rowsep="1" colsep="1" id="table_d1p_flb_crb"&gt;
+  &lt;title&gt;Car Features&lt;/title&gt;
+  &lt;tgroup cols="4"&gt;
+    &lt;colspec colname="c1" colnum="1" colwidth="14*"/&gt;
+    &lt;colspec colname="c2" colnum="2" colwidth="1*" align="center"/&gt;
+    &lt;colspec colname="c3" colnum="3" colwidth="1*" align="center"/&gt;
+    &lt;colspec colname="c4" colnum="4" colwidth="1*" align="center"/&gt;
+    &lt;thead&gt;
+      &lt;row&gt;
+        &lt;entry morerows="1"&gt;Car Name&lt;/entry&gt;
+        &lt;entry namest="c2" nameend="c4"&gt;Features&lt;/entry&gt;
+      &lt;/row&gt;
+      &lt;row&gt;
+        &lt;entry rotate="1"&gt;Sport&lt;/entry&gt;
+        &lt;entry rotate="1"&gt;All terrain&lt;/entry&gt;
+        &lt;entry rotate="1"&gt;Family&lt;/entry&gt;
+      &lt;/row&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;row&gt;
+        &lt;entry&gt;Tesla Model S&lt;/entry&gt;
+        &lt;entry&gt;X&lt;/entry&gt;
+        &lt;entry/&gt;
+        &lt;entry&gt;X&lt;/entry&gt;
+      &lt;/row&gt;
+...</codeblock>
+    
+    <table class="- topic/table " colsep="1" frame="all" id="table_d1p_flb_crb" rowsep="1">
+      <title class="- topic/title ">Car Features</title>
+      <tgroup class="- topic/tgroup " cols="4">
+        <colspec class="- topic/colspec " colname="col1" colnum="1" colwidth="14*"/>
+        <colspec align="center" class="- topic/colspec " colname="col2" colnum="2" colwidth="3*"/>
+        <colspec align="center" class="- topic/colspec " colname="col3" colnum="3" colwidth="3*"/>
+        <colspec align="center" class="- topic/colspec " colname="col4" colnum="4" colwidth="3*"/>
+        <thead class="- topic/thead ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="1" morerows="1">Car Name</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:morecols="2" dita-ot:x="2" dita-ot:y="1" nameend="col4" namest="col2">Features</entry>
+          </row>
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="2" rotate="1">Sport</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="2" rotate="1">All terrain</entry>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="2" rotate="1">Family</entry>
+          </row>
+        </thead>
+        <tbody class="- topic/tbody ">
+          <row class="- topic/row ">
+            <entry class="- topic/entry " colname="col1" dita-ot:x="1" dita-ot:y="3">Tesla Model S</entry>
+            <entry class="- topic/entry " colname="col2" dita-ot:x="2" dita-ot:y="3">X</entry>
+            <entry class="- topic/entry " colname="col3" dita-ot:x="3" dita-ot:y="3"/>
+            <entry class="- topic/entry " colname="col4" dita-ot:x="4" dita-ot:y="3">X</entry>
+          </row>
+        </tbody>
+      </tgroup>
+    </table>
+    
+    <p class="- topic/p ">The resulting output will be:</p>
+    <image class="- topic/image " href="../img/dcpp_how_to_rotate_the_contents_from_a_table_cell.png" id="image_n4j_1gd_crb" placement="break"/>
+    <p class="- topic/p ">The built-in CSS matches the cells with this attribute and applies the following
+      properties:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_rxd_slb_crb" outputclass="language-css" xml:space="preserve">*[class~="topic/entry"][rotate='1'] {
+  transform: rotate(270deg);
+
+  /* Avoid wrapping, including hyphenation */
+  white-space:pre;
+  hyphens:manual;
+
+  /* The rotated content will start from the lower side of the cell */
+  vertical-align:bottom;
+}</codeblock>
+    <p class="- topic/p ">To change the vertical alignment of the content (for example, to move it to the middle of the
+      cell), use the following in your CSS customization:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_idq_fgd_crb" outputclass="language-css" xml:space="preserve">*[class~="topic/entry"][rotate='1'] {
+  vertical-align:middle;
+}</codeblock>
+    <p class="- topic/p " id="p_a5q_ghp_crb">The resulting output will be:</p>
+    <image class="- topic/image " href="../img/dcpp_how_to_rotate_the_contents_from_a_table_cell_middle.png" id="image_vpn_phd_crb" placement="break"/>
+    <p class="- topic/p ">To make the text wrap (for instance, the "All terrain" could be split on two lines), you need
+      to inhibit the whitespace preservation from the built-in CSS. In this case, all spaces will
+      create a line break in the rotated layout. Thus, you can add this in your customization:</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_a1j_vhd_crb" outputclass="language-css" xml:space="preserve">*[class~="topic/entry"][rotate='1'] {
+  vertical-align:middle;
+  white-space:normal;
+}</codeblock>
+    <p class="- topic/p " id="p_awv_ghp_crb">The resulting output will be:</p>
+    <image class="- topic/image " href="../img/dcpp_how_to_rotate_the_contents_from_a_table_cell_wrap.png" id="image_al5_mkd_crb" placement="break"/>
+    <p class="- topic/p ">
+      <note class="- topic/note " id="note_hpp_ykd_crb">The padding and borders set on the table cells are not rotated
+        (only the content of the cell is rotated). You can use <codeph class="+ topic/ph pr-d/codeph ">padding-left</codeph> (for
+        instance) to move the labels to the horizontal
+        axis.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_vqh_xld_crb" outputclass="language-css" xml:space="preserve">*[class~="topic/entry"][rotate='1'] {
+  padding-left:2em;
+}</codeblock></note>
+    </p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_tables" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Tables</linktext></link></linkpool></related-links></topic><topic class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dcpp_how_to_add_horizontal_lines_to_a_choice_table" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Add Horizontal Lines to a Choice Table</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_qy5_cgk_54b">To add horizontal lines that separate the options within a
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">choicetable</xmlelement>, you can use borders set on each of the rows. The
+      following CSS styles the top header and the first column with some background colors. In a
+      choice table, the first column represents the choice labels.</p>
+    <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_ry5_cgk_54b" outputclass="language-css" xml:space="preserve">*[class~="task/choptionhd"],
+*[class~="task/choptionhd"],
+*[class~="task/chdeschd"],
+*[class~="task/choption"] {
+	background-color: #EEEEEE;	
+	text-align: left;
+}
+
+*[class~="task/choicetable"] {
+	border: 2pt solid #EEEEEE;
+}
+
+*[class~="task/choicetable"] *[class~="task/chrow"],
+*[class~="task/choicetable"] *[class~="task/chhead"]{
+	border-bottom: 2pt solid #EEEEEE;
+} 
+
+*[class~="task/choicetable"] *[class~="topic/stentry"] {
+	border-bottom: none;
+	border-right: none;
+}</codeblock>
+		<note class="- topic/note " id="note_sy5_cgk_54b">Using the frame attribute on the choice table will make these selectors apply partially.
+			Please make sure you are designing your customization CSS taking into account all possible
+			values for the frame attribute.</note>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_tables.dita#dcpp_tables" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Tables</linktext></link></linkpool></related-links></topic></topic></dita>

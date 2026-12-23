@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="scripting_oxygen_xml_refactoring" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">XML Refactoring</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <note class="- topic/note " id="note_clx_dgk_54b" type="attention">
+      <ul class="- topic/ul " id="ul_xnq_q2r_jnb">
+        <li class="- topic/li " id="li_dlx_dgk_54b"><ph class="- topic/ph ">This script is
+          bundled with the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/xml_scripting/download.html" scope="external"><?ditaot usertext?>all platforms distribution</xref> of <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>. To run the script, you are required to purchase a special <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_scripting.html" scope="external"><?ditaot usertext?>scripting commercial license</xref>.</ph></li>
+        <li class="- topic/li " id="li_elx_dgk_54b">To execute an XQuery refactoring operation using this script, in additional to the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_scripting.html" scope="external"><?ditaot usertext?>scripting
+            commercial license</xref>, you are required to purchase a <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/buy_saxon.html" scope="external"><?ditaot usertext?>Saxon
+            EE license</xref>.</li>
+      </ul>
+    </note>
+    <p class="- topic/p " id="p_flx_dgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol ">XML Refactoring</uicontrol> script
+        (<codeph class="+ topic/ph pr-d/codeph ">xmlRefactoring.sh</codeph>, found in the <filepath class="+ topic/ph sw-d/filepath ">scripts</filepath> subfolder
+      inside <b class="+ topic/ph hi-d/b ">Oxygen's</b> installation directory) can be used to execute <xref class="- topic/xref " href="refactoring-xml-documents.dita" type="topic"><?ditaot usertext?>XML refactoring operations</xref>. You can run a
+      refactoring operation by specifying the operation id of the operation. If, in addition to the
+      refactoring operations provided by <ph class="- topic/ph " id="ph_kkk_4gf_k4b" keyref="product" product="editor">Oxygen XML Editor</ph> in the <filepath class="+ topic/ph sw-d/filepath " id="filepath_m55_4gf_k4b">OXYGEN_INSTALL_DIR/refactoring</filepath> folder and in framework
+      configurations, you want to run a custom refactoring operation, you have to specify the
+      directory that contains it, using the <codeph class="+ topic/ph pr-d/codeph " id="codeph_u4g_jgf_k4b">od</codeph> (operations
+      directory) argument.</p>
+    <section class="- topic/section " id="section_gbd_tzb_vmb">
+      <title class="- topic/title ">Arguments for the XML Refactoring Script</title>
+      <p class="- topic/p " id="p_glx_dgk_54b">
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_hlx_dgk_54b" outputclass="language-bourne" xml:space="preserve">sh scripts/xmlRefactoring.sh  -id operationId -i inputFilesOrDirectories [-f filesFilter] 
+[-od operationsDirectory] [-p param1=value1...] [-v]</codeblock>
+      </p>
+      <p class="- topic/p " id="p_ilx_dgk_54b">
+        <dl class="- topic/dl " id="dl_jlx_dgk_54b">
+          <dlentry class="- topic/dlentry " id="dlentry_klx_dgk_54b">
+            <dt class="- topic/dt ">-id operationId</dt>
+            <dd class="- topic/dd ">The ID of the refactoring operation to be executed.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_llx_dgk_54b">
+            <dt class="- topic/dt ">-i inputFilesOrDirectories</dt>
+            <dd class="- topic/dd ">A list of space-separated input files or directories that the refactoring operation
+              is applied to.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_mlx_dgk_54b">
+            <dt class="- topic/dt ">-f filesFilter</dt>
+            <dd class="- topic/dd ">Specifies a filter for the input files by using a file pattern. For example, to
+              restrict the operation to only analyze build files, you could use <filepath class="+ topic/ph sw-d/filepath " id="filepath_kkr_vgf_k4b">build*.xml</filepath> for the file pattern.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_nlx_dgk_54b">
+            <dt class="- topic/dt ">-od operationsDirectory</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_olx_dgk_54b">A directory that contains additional refactoring operations.</p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_plx_dgk_54b">
+            <dt class="- topic/dt ">-p param1=value1...</dt>
+            <dd class="- topic/dd ">A list of space-separated pairs of a parameter's name and value used by the
+              refactoring operation.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_qlx_dgk_54b">
+            <dt class="- topic/dt ">-v</dt>
+            <dd class="- topic/dd ">This argument can be specified to activate verbose logging.</dd>
+          </dlentry>
+        </dl>
+      </p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="scripting_oxygen.dita" mapclass="- map/topicref bookmap/chapter " product="author developer editor authorEclipse developerEclipse editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Scripting Oxygen</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Details about the scripting possibilities that are available with <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></desc></link><link class="- topic/link " format="dita" href="scripting_oxygen_validate.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Validate</linktext></link><link class="- topic/link " format="dita" href="scripting_oxygen_dita_translation_package_builder.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA Translation Package Builder</linktext></link></linkpool></related-links></topic>

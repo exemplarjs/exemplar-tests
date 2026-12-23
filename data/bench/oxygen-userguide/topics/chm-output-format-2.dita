@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="chm-output-format" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">DITA Map CHM (Compiled HTML Help) Transformation</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Transformation Scenarios<indexterm class="- topic/indexterm ">DITA Map to CHM (Compiled
+          Help</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">DITA Map to CHM (Compiled Help) transformation</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_u1l_cgk_54b">To perform a <i class="+ topic/ph hi-d/i ">Compiled HTML Help (CHM)</i> transformation, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> needs
+        <codeph class="+ topic/ph pr-d/codeph ">Microsoft HTML Help Workshop</codeph> to be installed on your computer. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> automatically detects if <codeph class="+ topic/ph pr-d/codeph ">HTML Help Workshop</codeph> is installed
+      and uses it. <note class="- topic/note " id="note_v1l_cgk_54b"><codeph class="+ topic/ph pr-d/codeph ">HTML Help Workshop</codeph> might fail if the files used for
+        transformation contain accents in their names, due to different encodings used when writing
+        the <i class="+ topic/ph hi-d/i ">.hhp</i> and <i class="+ topic/ph hi-d/i ">.hhc</i> files. If the transformation fails to produce the CHM output
+        but the <i class="+ topic/ph hi-d/i ">.hhp</i> (HTML Help Project) file is already generated, you can manually try to
+        build the CHM output using <codeph class="+ topic/ph pr-d/codeph ">HTML Help Workshop</codeph>.</note></p>
+    <section class="- topic/section " id="changing_the_output_encoding">
+      <title class="- topic/title ">Changing the Output Encoding</title>
+    </section>
+    <p class="- topic/p " id="p_w1l_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> uses the <codeph class="+ topic/ph pr-d/codeph ">htmlhelp.locale</codeph> parameter to correctly
+      display specific characters of different languages in the output of the <i class="+ topic/ph hi-d/i ">Compiled HTML
+        Help (CHM)</i> transformation. By default, the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Map CHM</uicontrol>
+      transformation scenario that comes bundled with <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> has the
+        <codeph class="+ topic/ph pr-d/codeph ">htmlhelp.locale</codeph> parameter set to <codeph class="+ topic/ph pr-d/codeph ">en-US</codeph>. </p>
+    <p class="- topic/p " id="p_x1l_cgk_54b">To customize this parameter, follow this procedure:</p>
+    <p class="- topic/p " id="p_y1l_cgk_54b">
+      <ol class="- topic/ol " id="ol_z1l_cgk_54b">
+        <li class="- topic/li " id="li_abl_cgk_54b">Use the <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/TransformConfig16.png" id="image_hcv_gwv_sr" placement="inline"/>Configure Transformation Scenario(s) (<shortcut class="+ topic/keyword ui-d/shortcut " product="author developer editor">Ctrl + Shift
+                    + C (Command + Shift + C on macOS)</shortcut></uicontrol><uicontrol class="+ topic/ph ui-d/uicontrol ">)</uicontrol> action from the
+          toolbar or the <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Document</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Transformation</uicontrol>
+          </menucascade> menu.</li>
+        <li class="- topic/li " id="li_bbl_cgk_54b">Select the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Map CHM</uicontrol> transformation scenario and click the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit</uicontrol> button.</li>
+        <li class="- topic/li " id="li_cbl_cgk_54b"> In the <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameter</uicontrol> tab, search for the
+            <codeph class="+ topic/ph pr-d/codeph ">htmlhelp.locale</codeph> parameter and change its value to the desired language
+            tag.<note class="- topic/note " id="note_dbl_cgk_54b">The format of the <codeph class="+ topic/ph pr-d/codeph ">htmlhelp.locale</codeph> parameter is
+              <codeph class="+ topic/ph pr-d/codeph ">LL-CC</codeph>, where <codeph class="+ topic/ph pr-d/codeph ">LL</codeph> represents the language code
+              (<codeph class="+ topic/ph pr-d/codeph ">en</codeph>, for example) and <codeph class="+ topic/ph pr-d/codeph ">CC</codeph> represents the country code
+              (<codeph class="+ topic/ph pr-d/codeph ">US</codeph>, for example). The language codes are contained in the
+              <codeph class="+ topic/ph pr-d/codeph ">ISO 639-1</codeph> standard and the country codes are contained in the
+              <codeph class="+ topic/ph pr-d/codeph ">ISO 3166-1</codeph> standard. For further details about language tags, go to
+              <xref class="- topic/xref " format="txt" href="http://www.rfc-editor.org/rfc/rfc5646.txt" scope="external"/>.</note></li>
+      </ol>
+    </p>
+    <section class="- topic/section " id="section_g5w_mph_43b">
+      <title class="- topic/title ">Customizing the CHM Output</title>
+      <p class="- topic/p " id="p_ebl_cgk_54b">There are several possibilities available for customizing the CHM output:<ul class="- topic/ul " id="ul_k3p_rph_43b">
+          <li class="- topic/li " id="li_fbl_cgk_54b">You can use a custom CSS stylesheet to customize how the HTML content is rendered in
+            the output:<ol class="- topic/ol " id="ol_trv_fqh_43b">
+              <li class="- topic/li " id="li_gbl_cgk_54b">Create the custom CSS.</li>
+              <li class="- topic/li " id="li_hbl_cgk_54b">Select the <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA Map CHM</uicontrol> transformation scenario and click
+                the <uicontrol class="+ topic/ph ui-d/uicontrol ">Edit</uicontrol> button.</li>
+              <li class="- topic/li " id="li_ibl_cgk_54b">In the <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameter</uicontrol> tab, set the <codeph class="+ topic/ph pr-d/codeph ">args.css</codeph>
+                parameter to point to the location of your custom CSS and make sure the
+                  <codeph class="+ topic/ph pr-d/codeph ">args.copy.css</codeph> parameter is set to <b class="+ topic/ph hi-d/b ">yes</b> to instruct the
+                transformation to copy the custom CSS to the output folder.</li>
+              <li class="- topic/li " id="li_jbl_cgk_54b">Run the transformation.</li>
+            </ol></li>
+          <li class="- topic/li " id="li_kbl_cgk_54b">If you are familiar with XSLT, there are two XSLT stylesheets that
+            are used in the transformation to compile various settings and components in the CHM
+            output. They are found in the following directory:
+              <filepath class="+ topic/ph sw-d/filepath ">OXYGEN_INSTALL_DIR/frameworks/dita/DITA-OT/plugins/org.dita.htmlhelp/xsl/map2htmlhelp</filepath>.
+            The files are as follows:<ul class="- topic/ul " id="ul_wvw_xrh_43b">
+              <li class="- topic/li " id="li_lbl_cgk_54b"><b class="+ topic/ph hi-d/b ">map2hhcImpl.xsl</b> - This file is used to compile the
+                table of contents.</li>
+              <li class="- topic/li " id="li_mbl_cgk_54b"><b class="+ topic/ph hi-d/b ">map2hhpImpl.xsl</b> - This file contains information for
+                compiling the CHM and various settings that are read by the <term class="- topic/term ">HTML Help
+                  Workshop</term> when creating the output.</li>
+            </ul></li>
+        </ul></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="author-dita-map-transformation-scenarios-2.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA Map Transformation Scenarios</linktext></link><link class="- topic/link " format="dita" href="dita_map_markdown_transformation.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA Map Markdown Transformation</linktext></link><link class="- topic/link " format="dita" href="dita-map-metrics-report-2.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>DITA Map Metrics Report Transformation</linktext></link></linkpool></related-links></topic>

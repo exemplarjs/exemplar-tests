@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="open-local-file-from-cmd" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Opening Local Files at Start-up</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Open file at start-up</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_udt_bgk_54b">There are two possibilities for opening local files at startup from a command line by adding
+      their file paths as parameters:<ul class="- topic/ul " id="ul_vdt_bgk_54b">
+        <li class="- topic/li " id="li_wdt_bgk_54b"><b class="+ topic/ph hi-d/b ">scriptName [pathToXMLFile1] [pathToXMLFile2]</b><ul class="- topic/ul " id="ul_xdt_bgk_54b">
+            <li class="- topic/li " id="li_ydt_bgk_54b"><b class="+ topic/ph hi-d/b ">scriptName</b> is the name of the startup script for your platform (<ph class="- topic/ph " product="editor">oxygen.bat</ph>
+               on Windows,<ph class="- topic/ph " product="editor">
+                <filepath class="+ topic/ph sw-d/filepath ">oxygen.sh</filepath>
+              </ph>
+               on macOS and Linux).</li>
+            <li class="- topic/li " id="li_zdt_bgk_54b"><b class="+ topic/ph hi-d/b ">pathToXMLFileN</b> is the name of a local XML file.</li>
+          </ul></li>
+        <li class="- topic/li " id="li_a2t_bgk_54b" product="editor developer">
+          <p class="- topic/p " id="p_b2t_bgk_54b">An XML file and a schema file to be associated automatically to the file and used for
+            validation and content completion:</p>
+          <p class="- topic/p " id="p_c2t_bgk_54b"><codeph class="+ topic/ph pr-d/codeph ">scriptName -instance pathToXMLFile -schema pathToSchemaFile -schemaType
+              XML_SCHEMA|DTD_SCHEMA|RNG_SCHEMA|RNC_SCHEMA -dtName documentTypeName</codeph><ul class="- topic/ul " id="ul_uvt_gcd_y3b">
+              <li class="- topic/li " id="li_d2t_bgk_54b"><b class="+ topic/ph hi-d/b ">scriptName</b> is the name of the startup script for your platform
+                  (<filepath class="+ topic/ph sw-d/filepath ">oxygen.bat</filepath> on Windows, or <filepath class="+ topic/ph sw-d/filepath ">oxygen.sh</filepath> on
+                macOS and Linux).</li>
+              <li class="- topic/li " id="li_e2t_bgk_54b"><b class="+ topic/ph hi-d/b ">pathToXMLFile</b> is the name of a local XML file.</li>
+              <li class="- topic/li " id="li_f2t_bgk_54b"><b class="+ topic/ph hi-d/b ">pathToSchemaFile</b> is the name of the schema that you want to associate to
+                the XML file, the four constants (XML_SCHEMA, DTD_SCHEMA, RNG_SCHEMA, RNC_SCHEMA)
+                are the possible schema types (XML Schema, DTD, Relax NG schema in full syntax,
+                Relax NG schema in compact syntax).</li>
+              <li class="- topic/li " id="li_g2t_bgk_54b"><b class="+ topic/ph hi-d/b ">documentTypeName</b> specifies the name of the document type that has the
+                schema defined. If the document type is already set in preferences, its schema and
+                type are updated.</li>
+            </ul></p>
+        </li>
+      </ul></p>
+    <note class="- topic/note " id="note_h2t_bgk_54b" type="tip">You can use the <i class="+ topic/ph hi-d/i ">-h</i> or <i class="+ topic/ph hi-d/i ">--help</i> parameters to see more detailed
+      information about possible values. </note>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="opening-existing-documents.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Opening Documents</linktext></link><link class="- topic/link " format="dita" href="opening-current-document-in-browser.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Opening the Current Document in a System Application</linktext></link><link class="- topic/link " format="dita" href="opening-document-from-cli.dita" mapclass="- map/topicref " product="author developer editor author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Opening a Document at a Specific Location Using a Command-Line Interface</linktext></link></linkpool>
+      <link class="- topic/link " href="opening-document-from-cli.dita#opening-document-from-cli" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Opening a Document at a Specific Location Using a Command-Line Interface</linktext></link>
+  </related-links>
+</topic>

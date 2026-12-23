@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="open-save-Unicode-documents" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Opening and Saving Documents with Unsupported Characters</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Special characters<indexterm class="- topic/indexterm ">Unsupported characters</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Special characters<indexterm class="- topic/indexterm ">Unrecognized characters</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_or5_bgk_54b">When loading documents, <ph class="- topic/ph " product="author developer editor json"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> reads the document prolog to determine the specified encoding
+        type.</ph>
+       This encoding is then used to
+      instruct the Java Encoder to load support for and to save the document using the specified
+      code chart. <ph class="- topic/ph " product="author developer editor json">When the encoding type cannot be
+        determined, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> displays the <uicontrol class="+ topic/ph ui-d/uicontrol ">Available Java
+          Encodings</uicontrol> dialog box that provides a list of all encodings supported by the
+        Java platform.</ph></p>
+    <section class="- topic/section " id="opening_documents_with_unsupported_characters_fbr" product="author developer editor json">
+      <title class="- topic/title ">Opening Documents with Unsupported Characters</title>
+      <p class="- topic/p " id="p_pr5_bgk_54b">When opening a document in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, if it contains
+        characters that are not supported by the specified encoding standard (these unrecognized
+        characters are rendered as an empty box <image class="- topic/image " href="../img/Unrecognized_Char.png" placement="inline"/>), the
+        application determines how to handle them based upon the setting specified in the <xref class="- topic/xref " href="preferences-encoding.dita#preferences-encoding/encoding-errors-handling" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Encoding Errors Handling</uicontrol> option in the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Encoding</uicontrol> preferences page</xref>. The default setting is
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">REPORT</uicontrol>, which means an error message is displayed for characters
+        that cannot be represented in the specified encoding. If the option is set to
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">REPLACE</uicontrol>, the character is replaced with a standard replacement
+        character for the particular encoding. If the option is set to
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">IGNORE</uicontrol>, the error is ignored and the character is not rendered.</p>
+    </section>
+    <section class="- topic/section " id="saving_documents_with_unsupported_characters">
+      <title class="- topic/title ">Saving Documents with Unsupported Characters</title>
+      <p class="- topic/p " id="p_qr5_bgk_54b" product="author developer editor json">When saving a document edited in
+        the <uicontrol class="+ topic/ph ui-d/uicontrol ">Text</uicontrol><ph class="- topic/ph " product="developer editor json">,
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Grid</uicontrol>,</ph> or <uicontrol class="+ topic/ph ui-d/uicontrol ">Design</uicontrol> modes, if it contains
+        characters that are not supported by the encoding declared in the document prolog, <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> displays a notification that you need to resolve the conflict before
+        saving the document.</p>
+      <p class="- topic/p " id="p_rr5_bgk_54b" product="author editor json">When saving a document edited in the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, all characters that fall outside the detected encoding
+        will be automatically converted to hexadecimal character entities.</p>
+      <p class="- topic/p " id="p_sr5_bgk_54b">When saving a document with UTF-16 encoding, the saved document has a
+        Byte Order Mark (BOM) that specifies the byte order of the document content. The default
+        byte order is platform-dependent. That means that a UTF-16 document created on a Windows
+        platform (where the default byte order mark is <i class="+ topic/ph hi-d/i ">UnicodeLittle</i>) has a different BOM
+        than one created on a macOS platform (where the byte order mark is <i class="+ topic/ph hi-d/i ">UnicodeBig</i>). The
+        byte order and the BOM of an existing document are preserved when the document is edited and
+        saved. <ph class="- topic/ph " product="author developer editor json"> This behavior can be changed in <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> from the <xref class="- topic/xref " href="preferences-encoding.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Encoding</uicontrol> preferences page</xref>.</ph></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="working-with-special-characters.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Working with Special Characters and Encoding</linktext></link><link class="- topic/link " format="dita" href="working-with-unicode.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Unicode Support</linktext></link><link class="- topic/link " format="dita" href="unicode-font-support.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Unicode Fallback Font Support</linktext></link></linkpool></related-links></topic>

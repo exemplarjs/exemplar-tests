@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="embed-sqf-in-rng-xsd" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Embedding Schematron Quick Fixes in Relax NG or XML Schema</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Schematron Quick Fixes<indexterm class="- topic/indexterm ">Embedded</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">SQF<indexterm class="- topic/indexterm ">Embedded</indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_wrh_cgk_54b">Schematron <xref class="- topic/xref " href="../glossary/quick-fix.dita" keyref="glossentry_quick-fix" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse" type="glossentry"><?ditaot usertext?><term class="- topic/term ">Quick Fixes</term></xref> can be
+      embedded into an XML Schema through annotations (using the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">appinfo</xmlelement>
+      element), or in a Schematron rule embedded in the RELAX NG Schema. For more information about
+      embedding Schematron in XML Schema or Relax NG, see <xref class="- topic/xref " href="combined_RNG_and_SCH.dita#combined_RNG_and_SCH" type="topic"><?ditaot gentext?>Embedding Schematron Rules in XML Schema or RELAX NG</xref>.</p>
+    <p class="- topic/p " id="p_xrh_cgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> is able to extract and use the embedded Schematron <term class="- topic/term ">Quick
+        Fixes</term>. To make the embedded Schematron <term class="- topic/term ">Quick Fixes</term> available, follow
+      these steps:<ol class="- topic/ol " id="ol_yrh_cgk_54b">
+        <li class="- topic/li " id="li_zrh_cgk_54b">Define a <xref class="- topic/xref " href="validating-XML-documents-against-schema.dita#validating-XML-documents-against-schema" type="topic"><?ditaot usertext?>validation against a schema</xref>.</li>
+        <li class="- topic/li " id="li_ash_cgk_54b">For the <uicontrol class="+ topic/ph ui-d/uicontrol ">Schema type</uicontrol>, choose <userinput class="+ topic/ph sw-d/userinput ">XML Schema</userinput> or
+            <userinput class="+ topic/ph sw-d/userinput ">Relax NG</userinput>.</li>
+        <li class="- topic/li " id="li_bsh_cgk_54b">Select the <uicontrol class="+ topic/ph ui-d/uicontrol ">Embedded Schematron rules</uicontrol> option.</li>
+      </ol></p>
+    <p class="- topic/p " id="p_csh_cgk_54b"><b class="+ topic/ph hi-d/b ">Example: Embedded Schematron Quick Fix in XML
+      Schema</b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_dsh_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;xsd:appinfo&gt;
+  &lt;sch:pattern&gt;
+    &lt;sch:rule context="..."&gt;
+      &lt;sch:assert test="..." sqf:fix="fixId"&gt;Message.&lt;/sch:assert&gt;
+        &lt;sqf:fix id="fixId"&gt;
+          ......
+        &lt;/sqf:fix&gt;
+    &lt;/sch:rule&gt;
+  &lt;/sch:pattern&gt;
+&lt;/xsd:appinfo&gt;</codeblock></p>
+    <p class="- topic/p " id="p_esh_cgk_54b"><b class="+ topic/ph hi-d/b ">Example: Embedded Schematron Quick Fix in Relax
+      NG</b><codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_fsh_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;grammar 
+    xmlns="http://relaxng.org/ns/structure/1.0"
+    xmlns:sch="http://purl.oclc.org/dsdl/schematron" &gt;
+    &lt;sch:pattern&gt;
+      &lt;sch:rule context="..."&gt;
+        &lt;sch:assert test="..." sqf:fix="fixId"&gt;Message.&lt;/sch:assert&gt;
+          &lt;sqf:fix id="fixId"&gt;
+            .....
+        &lt;/sqf:fix&gt;
+      &lt;/sch:rule&gt;
+     &lt;/sch:pattern&gt;
+     &lt;start&gt;
+      ..............
+     &lt;/start&gt;
+&lt;/grammar&gt;</codeblock></p>
+    <note class="- topic/note " id="note_gsh_cgk_54b" type="tip">For more extensive examples, see the samples in the
+          <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term>/samples/schematron</filepath> folder.</note>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="editing-schematron-quick-fixes.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Editing Schematron Quick Fixes</linktext></link><link class="- topic/link " format="dita" href="search-and-refactor-sqf.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Searching and Refactoring Operations in SQF</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="combined_RNG_and_SCH.dita#combined_RNG_and_SCH" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Embedding Schematron Rules in XML Schema or RELAX NG</linktext></link>
+      <link class="- topic/link " href="customizing-sqf.dita#customizing-sqf" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Defining Schematron Quick Fixes</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

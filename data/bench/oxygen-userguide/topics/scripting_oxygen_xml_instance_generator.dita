@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="scripting_oxygen_xml_instance_generator" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">XML Instance Generator</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <note class="- topic/note " id="note_s4x_dgk_54b" type="attention"><ph class="- topic/ph " id="ph-scripting-note">This script is
+          bundled with the <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="html" href="https://www.oxygenxml.com/xml_scripting/download.html" scope="external"><?ditaot usertext?>all platforms distribution</xref> of <ph xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>. To run the script, you are required to purchase a special <xref xmlns:conref="http://dita-ot.sourceforge.net/ns/200704/conref" class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_scripting.html" scope="external"><?ditaot usertext?>scripting commercial license</xref>.</ph></note>
+    <p class="- topic/p " id="p_t4x_dgk_54b">You can generate multiple XML documents from an XML Schema from <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> by using the <menucascade class="+ topic/ph ui-d/menucascade ">
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Tools</uicontrol>
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Generate Sample XML Files</uicontrol>
+      </menucascade> main menu action. The settings dialog box has an <uicontrol class="+ topic/ph ui-d/uicontrol ">Export
+        settings</uicontrol> option that can be used to export the settings to an XML configuration
+      file. Once the settings are exported, you can use the <filepath class="+ topic/ph sw-d/filepath ">xmlGenerator.sh</filepath>
+      script (found in the <filepath class="+ topic/ph sw-d/filepath ">scripts</filepath> subfolder inside <b class="+ topic/ph hi-d/b ">Oxygen's</b>
+      installation directory) to generate multiple XML instance files from the command line.</p>
+    <example class="- topic/example " id="example_u4x_dgk_54b">
+      <title class="- topic/title ">Sample Command-Line Arguments for the Generate Sample XML Files Script</title>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_v4x_dgk_54b" outputclass="language-ini" xml:space="preserve">sh scripts/xmlGenerator.sh path/to/config/file [-verbose]</codeblock>
+    </example>
+    <section class="- topic/section " id="section_gbd_tzb_vmb">
+      <title class="- topic/title ">Extended Version of the Script and its Arguments</title>
+      <p class="- topic/p " id="p_w4x_dgk_54b">
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_aj5_gdy_34b" outputclass="language-bourne" xml:space="preserve">sh scripts/xmlGenerator.sh [[path_to_config_file] [-s XML_schema_path -r root [-n ns] [-o output_dir] 
+[-f instance_name] [-i num_of_instances]] [-verbose]]</codeblock>
+      </p>
+      <p class="- topic/p " id="p_x4x_dgk_54b">
+        <dl class="- topic/dl " id="dl_bj5_gdy_34b">
+          <dlentry class="- topic/dlentry " id="dlentry_y4x_dgk_54b">
+            <dt class="- topic/dt ">path_to_config_file</dt>
+            <dd class="- topic/dd ">The path to the file that contains the configuration to be used.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_z4x_dgk_54b">
+            <dt class="- topic/dt ">-s XML_schema_path</dt>
+            <dd class="- topic/dd ">The path to the XML schema to be used for generating the XML file(s). This argument
+              can also be provided as a URL.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_apx_dgk_54b">
+            <dt class="- topic/dt ">-n ns</dt>
+            <dd class="- topic/dd ">The namespace used for the XML namespace declaration.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_bpx_dgk_54b">
+            <dt class="- topic/dt ">-r root</dt>
+            <dd class="- topic/dd ">
+              <p class="- topic/p " id="p_cpx_dgk_54b">The root element for the generated file(s).</p>
+            </dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_dpx_dgk_54b">
+            <dt class="- topic/dt ">-o output_dir</dt>
+            <dd class="- topic/dd ">The output directory to be used for storing the generated file(s).</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_epx_dgk_54b">
+            <dt class="- topic/dt ">-f instance_name</dt>
+            <dd class="- topic/dd ">The pattern name to be used for the generated file(s). It is usually the name plus
+              extension.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_fpx_dgk_54b">
+            <dt class="- topic/dt ">-i num_of_instances</dt>
+            <dd class="- topic/dd ">The number of XML files to be generated.</dd>
+          </dlentry>
+          <dlentry class="- topic/dlentry " id="dlentry_gpx_dgk_54b">
+            <dt class="- topic/dt ">-verbose</dt>
+            <dd class="- topic/dd ">This argument can be specified to activate verbose logging.</dd>
+          </dlentry>
+        </dl>
+        <note class="- topic/note " id="note_hfv_nfy_34b">Any value specified by the <b class="+ topic/ph hi-d/b ">-s</b>, <b class="+ topic/ph hi-d/b ">-n</b>, <b class="+ topic/ph hi-d/b ">-r</b>,
+            <b class="+ topic/ph hi-d/b ">-o</b>, <b class="+ topic/ph hi-d/b ">-f</b>, or <b class="+ topic/ph hi-d/b ">-i</b> arguments overrides the corresponding value from the
+          configuration file, if that file is specified in the <b class="+ topic/ph hi-d/b ">path_to_config_file</b>
+          argument.</note>
+      </p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="scripting_oxygen.dita" mapclass="- map/topicref bookmap/chapter " product="author developer editor authorEclipse developerEclipse editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Scripting Oxygen</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Details about the scripting possibilities that are available with <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></desc></link><link class="- topic/link " format="dita" href="scripting_oxygen_wsdl_documentation.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>WSDL Documentation (Deprecated)</linktext></link><link class="- topic/link " format="dita" href="scripting_oxygen_flatten_xml_schema.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Flatten XML Schema</linktext></link></linkpool></related-links></topic>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="index-japanese-content-webhelp" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Index Japanese Content</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">Optimizing Japanese content
+          indexing</indexterm></indexterm>
+        
+      </keywords>
+      <keywords class="- topic/keywords ">
+        
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_pf4_cgk_54b">To optimize the indexing of Japanese content in WebHelp pages, the
+        <term class="- topic/term ">Lucene Kuromoji Japanese analyzer</term> can be used. This analyzer is included in the
+        <b class="+ topic/ph hi-d/b ">Oxygen XML Editor/Author</b> installation kit.<note class="- topic/note " id="note_qf4_cgk_54b" type="restriction">The <term class="- topic/term ">Kuromoji</term> analyzer does not work if your WebHelp
+        output is accessed locally. In this scenario, a warning message will be displayed informing
+        you that the <term class="- topic/term ">Kuromoji</term> analyzer is disabled. It is possible to hide this warning
+        message by using a transformation parameter named
+          <codeph class="+ topic/ph pr-d/codeph ">webhelp.enable.search.kuromoji.js</codeph>. By default, its value is <b class="+ topic/ph hi-d/b ">yes</b>,
+        which means the <term class="- topic/term ">Kuromoji</term> analyzer is enabled by default. To hide the warning
+        message, set the value of that parameter to <b class="+ topic/ph hi-d/b ">no</b> using either of the methods listed
+        below. When it is set to <b class="+ topic/ph hi-d/b ">no</b>, the <term class="- topic/term ">Kuromoji</term> analyzer is disabled even if
+        you deploy your WebHelp output on a web server.</note></p>
+    <section class="- topic/section " id="using_oxygen_template">
+      <title class="- topic/title ">Using a Publishing Template</title>
+      <p class="- topic/p " id="p_rf4_cgk_54b">To add a logo in the title area of your WebHelp output using an <xref class="- topic/xref " collection-type="sequence" href="whr-publishing-template-2.dita" keyref="wh-publishing-template" type="topic"><?ditaot usertext?><term class="- topic/term ">Oxygen Publishing Template</term></xref>, follow
+        this procedure:<ol class="- topic/ol " id="ol_sf4_cgk_54b">
+          <li class="- topic/li " id="li_tf4_cgk_54b">If you have not already created a Publishing Template, see <xref class="- topic/xref " href="ope-create-publishing-template.dita" type="topic"><?ditaot usertext?>How to Create a Publishing
+            Template</xref>.</li>
+          <li class="- topic/li " id="li_uf4_cgk_54b">Open the <xref class="- topic/xref " href="whr_publishing_template_contents.dita#template_descritpor_file" type="topic"><?ditaot usertext?>template descriptor file</xref> associated with your publishing template and add the
+              <codeph class="+ topic/ph pr-d/codeph ">default.language</codeph> parameter in the <term class="- topic/term ">parameters</term> section
+            with its value set to
+            <codeph class="+ topic/ph pr-d/codeph ">ja-jp</codeph>.<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_vf4_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;publishing-template&gt;
+    ...
+    &lt;webhelp&gt;
+        ...                
+        &lt;parameters&gt;
+            &lt;parameter name="default.language" value="ja-jp"/&gt;
+        &lt;/parameters&gt;
+    &lt;/webhelp&gt;</codeblock></li>
+          <li class="- topic/li " id="li_wf4_cgk_54b">Open the <term class="- topic/term ">DITA Map WebHelp Responsive</term> transformation scenario.</li>
+          <li class="- topic/li " id="li_xf4_cgk_54b">Click the <uicontrol class="+ topic/ph ui-d/uicontrol ">Choose Custom Publishing Template</uicontrol> link and select
+            your template.</li>
+          <li class="- topic/li " id="li_yf4_cgk_54b">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">OK</uicontrol> to save the changes to the transformation
+            scenario.</li>
+          <li class="- topic/li " id="li_zf4_cgk_54b">Run the transformation scenario.</li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="using_oxygen_xml_editorauthor">
+      <title class="- topic/title ">Using a Transformation Scenario in Oxygen XML Editor/Author</title>
+      <p class="- topic/p " id="p_ag4_cgk_54b">To activate the Japanese indexing in your WebHelp output using a transformation scenario
+        from within <b class="+ topic/ph hi-d/b ">Oxygen XML Editor/Author</b>, follow this procedure:<ol class="- topic/ol " id="ol_bg4_cgk_54b">
+          <li class="- topic/li " id="li_cg4_cgk_54b">Edit a <uicontrol class="+ topic/ph ui-d/uicontrol ">DITA to WebHelp</uicontrol> transformation scenario and in the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab, set the value of the
+              <codeph class="+ topic/ph pr-d/codeph ">default.language</codeph> parameter to
+              <codeph class="+ topic/ph pr-d/codeph ">ja-jp</codeph>.<note class="- topic/note " id="note_dg4_cgk_54b">Alternatively, you could set the
+                <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">xml:lang</xmlatt> attribute on the root of the <xref class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA map</term></xref> and the referenced topics
+              to <codeph class="+ topic/ph pr-d/codeph ">ja-jp</codeph>. Another alternative for DITA output is to use the
+                <codeph class="+ topic/ph pr-d/codeph ">webhelp.search.japanese.dictionary</codeph> parameter to specify a path to a
+              Japanese dictionary that will be used by the <i class="+ topic/ph hi-d/i ">Kuromoji</i> morphological engine
+              (note that the encoding for the dictionary must be <b class="+ topic/ph hi-d/b ">UTF8</b>).</note></li>
+          <li class="- topic/li " id="li_eg4_cgk_54b">Run the WebHelp transformation scenario to generate the output.</li>
+        </ol></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr_searching.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Searching the Output</linktext></link></linkpool></related-links></topic>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Troubleshooting//EN?><?doctype-system troubleshooting.dtd?><troubleshooting xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic troubleshooting/troubleshooting " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic troubleshooting++task) (topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="dcpp_fixing_error_parsing_css_file" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Error Parsing CSS File - Caused by a Networking Problem</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Troubleshooting<indexterm class="- topic/indexterm ">Error parsing</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Troubleshooting<indexterm class="- topic/indexterm ">I/O exception</indexterm></indexterm></indexterm>
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse"><ph class="- topic/ph " keyref="pdf-html5-transformation" product="author developer editor authorEclipse developerEclipse editorEclipse pdf-css webhelp-responsive ope">DITA Map PDF - based on HTML5 &amp; CSS</ph>
+          <indexterm class="- topic/indexterm ">Troubleshooting<indexterm class="- topic/indexterm ">Unknown host</indexterm></indexterm></indexterm>
+        
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <troublebody class="- topic/body troubleshooting/troublebody ">
+    <condition class="- topic/section troubleshooting/condition " id="problem">
+      <title class="- topic/title ">Problem</title>
+      <p class="- topic/p " id="p_hlv_cgk_54b">My custom styles are not applied and in the transformation results
+        console, I get an error containing one of the following: <codeph class="+ topic/ph pr-d/codeph ">I/O exception</codeph>,
+          <codeph class="+ topic/ph pr-d/codeph ">Unknown host</codeph>, <codeph class="+ topic/ph pr-d/codeph ">Error parsing</codeph>.</p>
+    </condition>
+    <troubleSolution class="- topic/bodydiv troubleshooting/troubleSolution ">
+      <cause class="- topic/section troubleshooting/cause " id="cause">
+        <title class="- topic/title ">Cause</title>
+        <p class="- topic/p " id="p_ilv_cgk_54b">One of the CSS files contains references to resources from another
+          website that is currently inaccessible. These resources may include: <ul class="- topic/ul " id="ul_bbj_4fs_g2b">
+            <li class="- topic/li " id="li_jlv_cgk_54b">Fonts</li>
+            <li class="- topic/li " id="li_klv_cgk_54b">Images</li>
+            <li class="- topic/li " id="li_llv_cgk_54b">Other CSS files</li>
+          </ul><note class="- topic/note " id="note_mlv_cgk_54b">If you exported one of the built-in publishing templates
+            from the transformation scenario dialog, it is possible that the associated CSS files
+            use an imported Google Font.</note>
+        </p>
+      </cause>
+      <remedy class="- topic/section troubleshooting/remedy " id="remedy">
+        <title class="- topic/title ">Remedy</title>
+        <steps class="- topic/ol task/steps ">
+          <step class="- topic/li task/step ">
+            <cmd class="- topic/ph task/cmd ">Check your proxy settings (ask the system administrator for help).</cmd>
+          </step>
+          <step class="- topic/li task/step ">
+            <cmd class="- topic/ph task/cmd ">If the server is still inaccessible from the transformation process, download the
+              remote resources using a web browser, save them in the customization CSS file folder,
+              and refer them directly from your CSS.</cmd>
+            <info class="- topic/itemgroup task/info ">
+              <note class="- topic/note " id="note_nlv_cgk_54b">If the problem is caused by a remote font, see <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/doc/ug-chemistry/topics/ch_fonts.html#ariaid-title6" scope="external"><?ditaot usertext?>Using Local Fonts</xref>.</note>
+            </info>
+          </step>
+        </steps>
+      </remedy>
+    </troubleSolution>
+  </troublebody>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="dcpp_troubleshooting.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Troubleshooting</linktext><?ditaot usershortdesc?><desc class="- topic/desc ">Information about fixing publishing issues</desc></link><link class="- topic/link " format="dita" href="dcpp_cannot_render_cgm_images.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="previous" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Cannot Render CGM Images</linktext></link><link class="- topic/link " format="dita" href="dcpp_failed_to_run_pipeline_the_entity_cannot_not_be_resolved_through_catalogs.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="next" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Failed to Run Pipeline: The Entity Cannot Be Resolved Through Catalogs</linktext></link></linkpool></related-links></troubleshooting>

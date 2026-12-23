@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" id="automated-tests" ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" class="- topic/topic " specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Creating and Running Automated Tests</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Oxygen SDK<indexterm class="- topic/indexterm ">Automated tests</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Plugins<indexterm class="- topic/indexterm ">Automated tests</indexterm></indexterm>
+        <indexterm class="- topic/indexterm ">Automated tests</indexterm>
+      </keywords>
+    </metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p id="p_yy2_dgk_54b" class="- topic/p ">If you have developed complex custom <xref keyref="glossentry_plugin" class="- topic/xref " href="../glossary/plugin.dita" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">plugins</term></xref> or <xref keyref="glossentry_framework" class="- topic/xref " href="../glossary/framework.dita" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom fusion fusion-cloud chemistry pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">frameworks</term></xref> (document types), the best way to test your implementation
+      and ensure that further changes will not interfere with the current behavior is to make
+      automated tests for your customization.</p>
+    <p id="p_zy2_dgk_54b" class="- topic/p ">An <ph class="- topic/ph "><ph keyref="product" class="- topic/ph " product="editor">Oxygen XML Editor</ph></ph> standalone installation includes a main
+        <filepath class="+ topic/ph sw-d/filepath ">oxygen.jar</filepath> library located in the <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term></filepath>. That <xref keyref="glossentry_jar" class="- topic/xref " href="../glossary/jar.dita" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse waCustom fusion fusion-cloud chemistry json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">JAR</term></xref> library contains a base class for testing
+      developer customizations named:
+        <codeph class="+ topic/ph pr-d/codeph ">ro.sync.exml.workspace.api.PluginWorkspaceTCBase</codeph>.</p>
+    <p id="p_az2_dgk_54b" class="- topic/p ">To develop <i class="+ topic/ph hi-d/i ">JUnit</i> tests for your customizations using the Eclipse workbench, follow
+      these steps:</p>
+    <ol id="ol_g45_pdc_mh" class="- topic/ol ">
+      <li id="li_bz2_dgk_54b" class="- topic/li ">Create a new Eclipse Java project and copy the entire contents of the
+            <filepath class="+ topic/ph sw-d/filepath "><term class="- topic/term ">[OXYGEN_INSTALL_DIR]</term></filepath> folder to
+        the new project under the <filepath class="+ topic/ph sw-d/filepath ">oxygen</filepath> sub-directory.</li>
+      <li id="li_cz2_dgk_54b" class="- topic/li ">Add all <term class="- topic/term ">JAR</term> libraries present in the
+          <filepath class="+ topic/ph sw-d/filepath ">./oxygen/lib</filepath> directory to the <uicontrol class="+ topic/ph ui-d/uicontrol ">Java Build
+          Path</uicontrol>-&gt;<uicontrol class="+ topic/ph ui-d/uicontrol ">Libraries</uicontrol> tab. Make sure that the main
+          <term class="- topic/term ">JAR</term> library <filepath class="+ topic/ph sw-d/filepath ">oxygen.jar</filepath> or
+          <filepath class="+ topic/ph sw-d/filepath ">oxygenAuthor.jar</filepath> is the first one in the Java classpath by moving it
+        up in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Order and Export</uicontrol> tab.</li>
+      <li id="li_dz2_dgk_54b" class="- topic/li ">Click <uicontrol class="+ topic/ph ui-d/uicontrol ">Add Library</uicontrol> and add the <xref href="https://github.com/junit-team/junit/wiki/Download-and-Install" format="html" scope="external" class="- topic/xref "><?ditaot usertext?><i class="+ topic/ph hi-d/i ">JUnit</i></xref> and <xref href="https://sourceforge.net/projects/jfcunit/" format="html" scope="external" class="- topic/xref "><?ditaot usertext?><i class="+ topic/ph hi-d/i ">JFCUnit</i></xref> libraries.</li>
+      <li id="li_ez2_dgk_54b" class="- topic/li ">Create a new Java class that extends
+          <codeph class="+ topic/ph pr-d/codeph ">ro.sync.exml.workspace.api.PluginWorkspaceTCBase</codeph>.</li>
+      <li id="li_fz2_dgk_54b" class="- topic/li ">Pass the following parameters to the constructor of the super class: <ul id="ul_dnz_3fc_mh" class="- topic/ul ">
+          <li id="li_gz2_dgk_54b" class="- topic/li "><uicontrol class="+ topic/ph ui-d/uicontrol ">File installationFolder</uicontrol> - The file path to
+            the main application installation directory. If not specified, it defaults to the folder
+            where the test is started. According to step 1, it should be
+            <filepath class="+ topic/ph sw-d/filepath ">oxygen</filepath>.</li>
+          <li id="li_hz2_dgk_54b" class="- topic/li "><uicontrol class="+ topic/ph ui-d/uicontrol ">File frameworksFolder</uicontrol> - The file path to
+            the <filepath class="+ topic/ph sw-d/filepath ">frameworks</filepath> directory. It can point to a custom
+              <term class="- topic/term ">framework</term> directory where it resides. According to step 1, it should be
+              <filepath class="+ topic/ph sw-d/filepath ">oxygen/frameworks</filepath>.</li>
+          <li id="li_iz2_dgk_54b" class="- topic/li "><uicontrol class="+ topic/ph ui-d/uicontrol ">File pluginsFolder</uicontrol> - The file path to the
+              <filepath class="+ topic/ph sw-d/filepath ">plugins</filepath> directory. It can point to a custom <term class="- topic/term ">plugin</term>
+            directory where it resides. According to step 1, it should be
+              <filepath class="+ topic/ph sw-d/filepath ">oxygen/plugins</filepath>.</li>
+          <li id="li_jz2_dgk_54b" class="- topic/li "><uicontrol class="+ topic/ph ui-d/uicontrol ">File optionsFolder</uicontrol> - The folder that
+            contains the application options. If not specified, the application will auto-detect the
+            location based on the started product ID.</li>
+          <li id="li_kz2_dgk_54b" class="- topic/li "><uicontrol class="+ topic/ph ui-d/uicontrol ">String licenseKey</uicontrol> - The license key used to
+            license the test class.</li>
+          <li id="li_lz2_dgk_54b" class="- topic/li "><uicontrol class="+ topic/ph ui-d/uicontrol ">int productID</uicontrol> - The ID of the product and
+            should be one of the following:
+              <codeph class="+ topic/ph pr-d/codeph ">PluginWorkspaceTCBase.XML_AUTHOR_PRODUCT</codeph>,
+              <codeph class="+ topic/ph pr-d/codeph ">PluginWorkspaceTCBase.XML_EDITOR_PRODUCT</codeph>, or
+              <codeph class="+ topic/ph pr-d/codeph ">PluginWorkspaceTCBase.XML_DEVELOPER_PRODUCT</codeph>.</li>
+        </ul></li>
+      <li id="li_mz2_dgk_54b" class="- topic/li ">Create test methods that use the API in the base class to open XML
+        files and perform various actions on them.<ph product="developer editor" class="- topic/ph "> Your test class
+          could look something like
+        this:</ph><codeblock outputclass="language-java" product="developer editor" id="codeblock_nz2_dgk_54b" xml:space="preserve" class="+ topic/pre pr-d/codeblock ">public class MyTestClass extends PluginWorkspaceTCBase {
+
+/**
+ * Constructor.
+ */
+public MyTestClass() throws Exception {
+    super(null, new File("frameworks"), new File("plugins"), null, 
+"------START-LICENSE-KEY------\n" + 
+    "\n" + 
+    "Registration_Name=Developer\n" + 
+    "\n" + 
+    "Company=\n" + 
+    "\n" + 
+    "Category=Enterprise\n" + 
+    "\n" + 
+    "Component=XML-Editor, XSLT-Debugger, Saxon-SA\n" + 
+    "\n" + 
+    "Version=14\n" + 
+    "\n" + 
+    "Number_of_Licenses=1\n" + 
+    "\n" + 
+    "Date=09-04-2012\n" + 
+    "\n" + 
+    "Trial=31\n" + 
+    "\n" + 
+    "SGN=MCwCFGNoEGJSeiC3XCYIyalvjzHhGhhqAhRNRDpEu8RIWb8icCJO7HqfVP4++A\\=\\=\n" + 
+    "\n" + 
+"-------END-LICENSE-KEY-------", 
+   PluginWorkspaceTCBase.XML_AUTHOR_PRODUCT);
+}
+
+/**
+  * &lt;p&gt;&lt;b&gt;Description:&lt;/b&gt; TC for opening a file and using a bold operation&lt;/p&gt;
+  * &lt;p&gt;&lt;b&gt;Bug ID:&lt;/b&gt; EXM-20417&lt;/p&gt;
+  *
+  * @author radu_coravu
+  *
+  * @throws Exception
+  */
+public void testOpenFileAndBoldEXM_20417() throws Exception {
+    WSEditor ed = open(new File
+("D:/projects/eXml/test/authorExtensions/dita/sampleSmall.xml").toURL());
+    //Move caret
+    moveCaretRelativeTo("Context", 1, false);
+    
+    //Insert &lt;b&gt;
+    invokeAuthorExtensionActionForID("bold");
+    assertEquals("&lt;?xml version=\"1.0\" encoding=\"utf-8\"?&gt;\n" + 
+        "&lt;!DOCTYPE task PUBLIC \"-//OASIS//DTD DITA Task//EN\" \"task.dtd\"&gt;\n" + 
+        "&lt;task id=\"taskId\"&gt;\n" + 
+        "    &lt;title&gt;Task &lt;b&gt;title&lt;/b&gt;&lt;/title&gt;\n" + 
+        "    &lt;prolog/&gt;\n" + 
+        "    &lt;taskbody&gt;\n" + 
+        "        &lt;context&gt;\n" + 
+        "            &lt;p&gt;Context for the current task&lt;/p&gt;\n" + 
+        "        &lt;/context&gt;\n" + 
+        "        &lt;steps&gt;\n" + 
+        "            &lt;step&gt;\n" + 
+        "                &lt;cmd&gt;Task step.&lt;/cmd&gt;\n" + 
+        "            &lt;/step&gt;\n" + 
+        "        &lt;/steps&gt;\n" + 
+        "    &lt;/taskbody&gt;\n" + 
+        "&lt;/task&gt;\n" + 
+        "", getCurrentEditorXMLContent());
+  }
+}</codeblock></li>
+    </ol>
+  </body>
+</topic>

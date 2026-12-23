@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="exclude-topics-webhelp" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Exclude Certain DITA Topics from Search Results</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm " product="author developer editor authorEclipse developerEclipse editorEclipse">WebHelp Responsive <indexterm class="- topic/indexterm ">Excluding topics from search
+          results</indexterm></indexterm>
+        
+      </keywords>
+      <keywords class="- topic/keywords ">
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_g24_cgk_54b">There are several ways to exclude certain DITA resources from your WebHelp system's search
+      results. This is useful if you have topics in your <xref class="- topic/xref " href="../glossary/ditamap.dita" keyref="glossentry_ditamap" linking="none" product="author developer editor authorEclipse developerEclipse editorEclipse webauthor waCustom pdf-css webhelp-responsive ope json" type="glossentry"><?ditaot usertext?><term class="- topic/term ">DITA map</term></xref> structure that you do not want to be included in search
+      results for your WebHelp system. The first method involves setting a parameter in the WebHelp
+      transformation scenario and the second involves setting an attribute for each DITA topic
+      reference that you want to exclude.</p>
+    <section class="- topic/section " id="transformation_parameter_method">
+      <title class="- topic/title ">Transformation Parameter Method</title>
+      <p class="- topic/p " id="p_h24_cgk_54b">To exclude DITA topics from WebHelp search results using a transformation parameter, follow
+        these steps:<ol class="- topic/ol " id="ol_i24_cgk_54b">
+          <li class="- topic/li " id="li_j24_cgk_54b">
+            <p class="- topic/p " id="p_k24_cgk_54b">Create a simple text file that will contain your excluded file patterns. Each pattern
+              must be on a new line. The patterns are considered to be relative to the output
+              directory and they accept wildcards such as <userinput class="+ topic/ph sw-d/userinput ">'*'</userinput> (matches zero
+              or more characters) or <userinput class="+ topic/ph sw-d/userinput ">'?'</userinput> (matches one character). For more
+              information about the patterns, see <xref class="- topic/xref " format="html" href="https://ant.apache.org/manual/dirtasks.html#patterns" scope="external"/>.</p>
+            <p class="- topic/p " id="p_l24_cgk_54b"><b class="+ topic/ph hi-d/b ">Example:</b> Suppose that in your project, you want to exclude all files located
+              in the <filepath class="+ topic/ph sw-d/filepath ">resources</filepath> directory and all files located in the
+                <filepath class="+ topic/ph sw-d/filepath ">topics</filepath> directory that have a <filepath class="+ topic/ph sw-d/filepath ">.bak</filepath> file
+              extension. You could create a simple text file (for example, named
+                <filepath class="+ topic/ph sw-d/filepath ">exclude.properties</filepath>), and add the following
+              lines:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_m24_cgk_54b" outputclass="language-ini" xml:space="preserve">resources/*
+topics/*.bak</codeblock></p>
+          </li>
+          <li class="- topic/li " id="li_n24_cgk_54b">Set the <codeph class="+ topic/ph pr-d/codeph ">webhelp.search.custom.excludes.file</codeph> parameter to specify the
+            path to the file that contains the excluded file patterns (for example,
+              <filepath class="+ topic/ph sw-d/filepath ">exclude.properties</filepath> in step 1). The parameter can be specified in
+            the <xref class="- topic/xref " href="whr_publishing_template_contents.dita#transformation_parameters" type="topic"><?ditaot usertext?><i class="+ topic/ph hi-d/i ">parameters</i> section of the template descriptor file</xref> associated with
+            your publishing template or in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> tab of the
+            transformation scenario dialog box in <b class="+ topic/ph hi-d/b ">Oxygen XML Editor/Author</b>.</li>
+          <li class="- topic/li " id="li_o24_cgk_54b">Run the transformation.</li>
+        </ol></p>
+    </section>
+    <section class="- topic/section " id="search_attribute_method">
+      <title class="- topic/title ">Search Attribute Method</title>
+      <p class="- topic/p " id="p_p24_cgk_54b">The WebHelp <uicontrol class="+ topic/ph ui-d/uicontrol ">Search</uicontrol> engine does not index DITA topics that have the
+          <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">search</xmlatt> attribute set to <codeph class="+ topic/ph pr-d/codeph ">no</codeph>.</p>
+      <p class="- topic/p " id="p_q24_cgk_54b">To exclude DITA topics from WebHelp search results using this attribute, follow these steps:<ol class="- topic/ol " id="ol_r24_cgk_54b">
+          <li class="- topic/li " id="li_s24_cgk_54b"> Edit the <term class="- topic/term ">DITA map</term> and for any <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement> that you
+            want to exclude from search results, set the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">search</xmlatt> attribute to
+              <codeph class="+ topic/ph pr-d/codeph ">no</codeph>. For
+            example:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_t24_cgk_54b" outputclass="language-xml" xml:space="preserve">&lt;topicref href="../topics/internal-topic1.dita" search="no"/&gt;</codeblock></li>
+          <li class="- topic/li " id="li_u24_cgk_54b"> Save your changes to the <term class="- topic/term ">DITA map</term>. </li>
+          <li class="- topic/li " id="li_v24_cgk_54b"> Run your WebHelp system transformation.</li>
+        </ol></p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr_searching.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Searching the Output</linktext></link></linkpool></related-links></topic>

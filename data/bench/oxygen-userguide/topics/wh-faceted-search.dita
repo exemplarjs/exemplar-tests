@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="wh-faceted-search" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">How to Configure Faceted Search in WebHelp Output</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        
+        
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+    
+  <body class="- topic/body ">
+    
+    <p class="- topic/p ">A <term class="- topic/term ">faceted search</term> is a powerful tool that allows users to refine search results
+      by selecting filters or facets. <term class="- topic/term ">Facets</term> are predefined categories that are
+      associated with search results. By selecting one or more facets, users can narrow down their
+      search results to a specific category or set of categories.</p>
+    <section class="- topic/section " id="section_rj3_v22_ryb">
+      <title class="- topic/title ">Configure Oxygen Feedback as an External Search Engine</title>
+      <p class="- topic/p " id="p_scq_w22_ryb">To enable faceted searches, you need to have a search engine that
+        supports this functionality. The <b class="+ topic/ph hi-d/b ">Oxygen Feedback</b> search engine implements faceted
+        searches and can be easily configured as a search engine for WebHelp, see <xref class="- topic/xref " href="whr-feedback-system.dita" type="topic"><?ditaot gentext?>Adding Oxygen Feedback to WebHelp Responsive Documentation</xref> for more details.<note class="- topic/note " id="note_vqc_x22_ryb" type="attention">The default search engine that comes embedded in the WebHelp Responsive
+          output does not support faceted searches.</note></p>
+    </section>
+    <section class="- topic/section " id="section_mbz_cf2_ryb">
+      <title class="- topic/title ">Defining Facets Using a DITA Subject Scheme Map</title>
+      <p class="- topic/p " id="p_tbq_ff2_ryb">A <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/dita/1.3/specs/archSpec/base/subject-scheme-maps-and-usage.html" scope="external"><?ditaot usertext?>subject scheme map</xref> can be used to define controlled
+        values and subject definitions. <term class="- topic/term ">Subject definitions</term> are classifications and
+        sub-classifications that compose a tree. Subject definitions provide semantics that can be
+        used in conjunction with taxonomies and ontologies.</p>
+      <p class="- topic/p " id="p_hsy_ff2_ryb">The <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">subjectdef</xmlelement> element is used to define both a
+        subject category and a list of controlled values. The parent
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">subjectdef</xmlelement> element defines the category, and the children
+          <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">subjectdef</xmlelement> elements define the controlled values.</p>
+      <p class="- topic/p " id="p_xzh_gf2_ryb">The following example defines the "Operating system" category, with
+        "Linux" and "Windows" sub-categories. The controlled values (facet values) are: "RedHat
+        Linux", "SUSE Linux", "Windows 7", and "Windows
+        10".<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;subjectScheme&gt;
+    ...
+    &lt;hasInstance&gt;            
+        &lt;subjectdef keys="os" navtitle="Operating system"&gt;
+            &lt;subjectdef keys="linux" navtitle="Linux"&gt;
+                &lt;subjectdef keys="redhat" navtitle="RedHat Linux"/&gt;
+                &lt;subjectdef keys="suse" navtitle="SUSE Linux"/&gt;
+            &lt;/subjectdef&gt;
+            &lt;subjectdef keys="windows" navtitle="Windows"&gt;
+                &lt;subjectdef keys="win7" navtitle="Windows 7"/&gt;
+                &lt;subjectdef keys="win10" navtitle="Windows 10"/&gt;
+            &lt;/subjectdef&gt;    
+        &lt;/subjectdef&gt;
+    &lt;/hasInstance&gt;
+    ...
+&lt;/subjectScheme&gt;</codeblock></p>
+    </section>
+    <section class="- topic/section " id="section_aqr_rf2_ryb">
+      <title class="- topic/title ">Associating Faceted Values With a Topic Using a DITA Classification Map</title>
+      <p class="- topic/p " id="p_lwg_tf2_ryb"><xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/dita/1.3/specs/archSpec/base/classification-maps.html" scope="external"><?ditaot usertext?>The classification domain</xref> provides elements that
+        enable map authors to indicate information about the subject matter of DITA topics. The
+        subjects are defined in subject scheme maps, and the subjects are referenced using the
+          <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">keyref</xmlatt> attribute.</p>
+      <p class="- topic/p " id="p_ykp_tf2_ryb">The following example shows you how to associate a faceted value with a
+        topic:<codeblock class="+ topic/pre pr-d/codeblock " outputclass="language-xml" xml:space="preserve">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Classification Map//EN" "classifyMap.dtd"&gt;
+&lt;map&gt;
+    &lt;title&gt;Classification map&lt;/title&gt;
+    &lt;topicref keyref="how-to-install-on-suse.dita"&gt;
+      &lt;topicsubject keyref="linux"&gt;
+        &lt;subjectref keyref="suse"/&gt;
+      &lt;/topicsubject&gt;
+    &lt;/topicref&gt;
+  
+    &lt;topicref keyref="how-to-install-win7.dita"&gt;
+      &lt;topicsubject keyref="windows"&gt;
+        &lt;subjectref keyref="win7"/&gt;
+      &lt;/topicsubject&gt;
+    &lt;/topicref&gt;
+&lt;/map&gt;</codeblock></p>
+      <p class="- topic/p " id="p_mg4_5f2_ryb">
+        <note class="- topic/note ">The facet information cascades into child <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">topicref</xmlelement>
+          elements.</note>
+      </p>
+    </section>
+    <section class="- topic/section " id="section_yzc_2g2_ryb">
+      <title class="- topic/title ">Refining the Search Results by Using Facets in the Search Page</title>
+      <p class="- topic/p " id="p_mms_gg2_ryb">The configured facets are displayed in the search page, allowing you to
+        narrow down the results.</p>
+      <p class="- topic/p " id="p_xls_hg2_ryb">When a user selects a facet, the search results are updated to only
+        include the topics that match the selected facets. If multiple facet values are selected
+        from the same category/facet, the search results display all topics with at least one facet.
+        On the other hand, if multiple facet values from distinct facets are selected, the search
+        results display all topics with all selected facet values.</p>
+    </section>
+   
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="whr_searching.dita" mapclass="- map/topicref " product="author authorEclipse editor editorEclipse developer developerEclipse author authorEclipse editor editorEclipse developer developerEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Searching the Output</linktext></link></linkpool>
+    <link class="- topic/link " href="whr-feedback-system.dita" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Adding Oxygen Feedback to WebHelp Responsive Documentation</linktext></link>
+  </related-links>
+</topic>

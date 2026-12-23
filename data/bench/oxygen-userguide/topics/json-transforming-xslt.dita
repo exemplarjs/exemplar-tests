@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="json-transforming-xslt" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Transforming JSON Documents with XSLT</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_tdg_cgk_54b">There are several methods that can be used to transform JSON documents
+      through XSLT processing.</p>
+    <section class="- topic/section " id="section_kz5_nl5_5zb">
+      <title class="- topic/title ">Transforming a JSON Document Directly with XSLT</title>
+      <p class="- topic/p " id="p_lz5_nl5_5zb">
+        <ol class="- topic/ol " id="ol_r2q_pl5_5zb">
+          <li class="- topic/li " id="li_s2q_pl5_5zb"><xref class="- topic/xref " href="defining-new-transformation-scenario.dita" product="developer editor developerEclipse editorEclipse" type="topic"><?ditaot usertext?>Create a new transformation
+              scenario</xref> using one of the following types of transformations:<ul class="- topic/ul " id="ul_xr3_fp5_5zb">
+              <li class="- topic/li " id="li_yr3_fp5_5zb"><xref class="- topic/xref " href="json-transformation-with-xslt.dita" product="developer editor developerEclipse editorEclipse" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">JSON
+                    Transformation with XSLT</uicontrol><?ditaot genshortdesc?><desc class="- topic/desc ">This type of transformation specifies the transformation parameters and location of an     XSLT stylesheet that is applied to the edited JSON document. This scenario is useful when you     develop a JSON document and the XSLT document is in its final form.</desc></xref> - This scenario is useful if you want to develop a JSON
+                document and the XSLT document is in its final form.</li>
+              <li class="- topic/li " id="li_njf_jp5_5zb"><xref class="- topic/xref " href="xslt-transformation-on-json.dita" product="developer editor developerEclipse editorEclipse" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">XSLT
+                    Transformation on JSON</uicontrol><?ditaot genshortdesc?><desc class="- topic/desc ">This type of transformation specifies the parameters and location of a JSON document     that the edited XSLT stylesheet is applied on. This scenario is useful when you develop an XSLT     document and the JSON document is in its final form.</desc></xref> - This scenario is useful if you want to develop an XSLT
+                document and the JSON document is in its final form.</li>
+            </ul></li>
+          <li class="- topic/li " id="li_epj_pp5_5zb">Configure the transformation scenario to suit your needs. In the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">XSLT</uicontrol> tab, make sure you select the JSON file in the
+              <uicontrol class="+ topic/ph ui-d/uicontrol ">JSON URL</uicontrol> field and the XSL file in the <uicontrol class="+ topic/ph ui-d/uicontrol ">XSL
+              URL</uicontrol> field.</li>
+          <li class="- topic/li " id="li_fkk_mr5_5zb">Run the transformation.</li>
+        </ol>
+      </p>
+    </section>
+    <section class="- topic/section " id="section_kwf_zhg_5zb">
+      <title class="- topic/title ">Transforming Multiple JSON Documents at Once</title>
+      <p class="- topic/p " id="p_pvd_c3g_5zb">It is also possible to transform multiple JSON documents at once with
+        XSLT processing. To achieve this, select the JSON documents in the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Project</uicontrol> view, right-click, and apply or configure a transformation
+        scenario.</p>
+    </section>
+    <section class="- topic/section " id="section_cr2_gl5_5zb">
+      <title class="- topic/title ">Transforming a JSON Document Using XSLT and XPath Functions</title>
+      <p class="- topic/p " id="p_dr2_gl5_5zb">
+        <ol class="- topic/ol " id="ol_udg_cgk_54b">
+          <li class="- topic/li " id="li_vdg_cgk_54b">Create an XSLT 3.0 stylesheet that has the
+              <codeph class="+ topic/ph pr-d/codeph ">xsl:initial-template</codeph>. <ph class="- topic/ph " product="developer editor developerEclipse editorEclipse">You can use one of the
+              following two templates available in the New Document Wizard.</ph><ul class="- topic/ul " id="ul_wdg_cgk_54b" product="developer editor developerEclipse editorEclipse">
+              <li class="- topic/li " id="li_xdg_cgk_54b"><b class="+ topic/ph hi-d/b ">XSLT Stylesheet for JSON</b> - Processes a JSON document by
+                using a <xref class="- topic/xref " format="html" href="https://www.w3.org/TR/xpath-functions-31/#func-json-doc" scope="external"><?ditaot usertext?><codeph class="+ topic/ph pr-d/codeph ">json-doc()</codeph> function</xref> and
+                matches the JSON properties from the JSON map.</li>
+              <li class="- topic/li " id="li_ydg_cgk_54b"><b class="+ topic/ph hi-d/b ">XSLT Stylesheet for JSON to XML</b> - Processes a JSON
+                document by using a <xref class="- topic/xref " format="html" href="https://www.w3.org/TR/xpath-functions-31/#func-json-to-xml" scope="external"><?ditaot usertext?><codeph class="+ topic/ph pr-d/codeph ">json-to-xml()</codeph> function</xref> and matches the
+                converted XML content.</li>
+            </ul></li>
+          <li class="- topic/li " id="li_zdg_cgk_54b">Create a new <uicontrol class="+ topic/ph ui-d/uicontrol ">XSLT transformation</uicontrol> scenario
+            for your stylesheet.</li>
+          <li class="- topic/li " id="li_a2g_cgk_54b">Reference the JSON document that you want to transform using one
+            of these two methods:<ul class="- topic/ul " id="ul_b2g_cgk_54b">
+              <li class="- topic/li " id="li_c2g_cgk_54b">In the transformation scenario, click the
+                  <uicontrol class="+ topic/ph ui-d/uicontrol ">Parameters</uicontrol> button in the <uicontrol class="+ topic/ph ui-d/uicontrol ">XSLT</uicontrol> tab
+                and add a parameter that specifies the URL to your JSON document in its value. For
+                example, if you are transforming one of the built-in templates mentioned above, the
+                  <codeph class="+ topic/ph pr-d/codeph ">input</codeph> parameter is added by default and you could specify the URL
+                in its value.</li>
+              <li class="- topic/li " id="li_d2g_cgk_54b">Specify the URL to your JSON document in the stylesheet you
+                created. For example, if you use one of the built-in templates mentioned above, you
+                would specify the URL in the value of the <codeph class="+ topic/ph pr-d/codeph ">input</codeph> parameter (in the
+                  <codeph class="+ topic/ph pr-d/codeph ">xsl:param</codeph> element).</li>
+            </ul></li>
+          <li class="- topic/li " id="li_e2g_cgk_54b">Run the transformation.</li>
+        </ol>
+      </p>
+    </section>
+    <p class="- topic/p " id="p_enc_nl5_5zb">
+      <note class="- topic/note " id="note_f2g_cgk_54b" type="tip">There are some sample files in the
+          <filepath class="+ topic/ph sw-d/filepath ">[OXYGEN_INSTALL_DIR]/samples/json/transform</filepath> folder that can be used
+        to transform a JSON document to XML or HTML.</note>
+    </p>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="json-transforming.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Transforming and Querying JSON Documents</linktext></link><link class="- topic/link " format="dita" href="json-transforming-xquery.dita" mapclass="- map/topicref " product="developer editor developerEclipse editorEclipse json author developer editor authorEclipse developerEclipse editorEclipse json editor author editorEclipse authorEclipse developer developerEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Transforming JSON Documents with XQuery</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " format="html" href="http://dev.saxonica.com/blog/mike/2017/11/transforming-json.html" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">Blog: Transforming JSON</linktext></link>
+      <link class="- topic/link " format="html" href="https://www.w3.org/TR/xpath-functions-31/#json-functions" scope="external"><?ditaot usertext?><linktext class="- topic/linktext ">XSLT Functions on JSON Data</linktext></link>
+    </linklist>
+  </related-links>
+</topic>

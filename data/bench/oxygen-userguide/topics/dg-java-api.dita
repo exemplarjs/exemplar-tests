@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-java-api" specializations="@props/deliveryTarget">
+  <title class="- topic/title "> Customizing Author Operations </title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_l4b_dgk_54b"><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+      <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode has a built-in set of operations covering the insertion of
+      text and XML fragments (see the <xref class="- topic/xref " href="dg-default-author-operations.dita#dg-default-author-operations" type="topic"><?ditaot usertext?>Author Default
+        Operations</xref>) and the execution of XPath expressions on the current document edited in
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode. However, there are situations where you need to extend
+      this set. The following examples are just a few of the possible situations:<ul class="- topic/ul " id="ul_ew3_fh3_ns">
+        <li class="- topic/li " id="li_m4b_dgk_54b">You need to enter an element whose attributes will be edited by the user through a
+          graphical user interface.</li>
+        <li class="- topic/li " id="li_n4b_dgk_54b">The user must send selected element content (or the whole document) to a+ server for
+          some kind of processing.</li>
+        <li class="- topic/li " id="li_o4b_dgk_54b">Content authors need to extract pieces of information from a server and insert it
+          directly into the edited XML document.</li>
+        <li class="- topic/li " id="li_p4b_dgk_54b">You need to apply an XPath expression on the current document and process the nodes of
+          the resulting node set.</li>
+      </ul></p>
+    <p class="- topic/p " id="p_q4b_dgk_54b">To extend the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+      <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode functionality through Java, you will need the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_sdk.html" scope="external"><?ditaot usertext?>Oxygen
+        SDK</xref> available <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/developer.html" scope="external"><?ditaot usertext?>on the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> website</xref>. It includes the source code of
+      the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode operations in the built-in document types and the
+      full documentation (in Javadoc format) of the public API available for
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode custom actions.</p>
+    <p class="- topic/p " id="p_r4b_dgk_54b">The subsequent Java examples make use of AWT classes. If you are developing extensions for
+      the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> XML Editor plugin for Eclipse, you will have to use their SWT
+      counterparts.</p>
+    <note class="- topic/note " id="note_s4b_dgk_54b" type="attention">Make sure the Java classes of your custom
+        <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode operations are compiled with the same Java version used
+      by <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>. Otherwise, the classes may not be loaded by the Java virtual
+      machine. For example, if you run a version of <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> with a Java 11 virtual
+      machine but the Java classes of your custom <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode operations are
+      compiled with a Java 12 or later virtual machine, then the custom operations cannot be loaded
+      and used by the Java 11 virtual machine. </note>
+    <note class="- topic/note " id="note_t4b_dgk_54b" type="important">From a legal standpoint, you can freely develop and share extensions using
+      the <b class="+ topic/ph hi-d/b ">Oxygen SDK</b> ONLY if you have a legal, active license to use <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+      and ONLY if such extensions are used from inside <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>. To use such
+      extensions outside of <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> (for example, a 3rd-party application that has
+        <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> built in to it), an additional license must be purchased to use the
+      SDK according the <xref class="- topic/xref " format="html" href="https://www.oxygenxml.com/oxygen_sdk/licensing.html" scope="external"><?ditaot usertext?><b class="+ topic/ph hi-d/b ">Oxygen XML SDK Licensing Policy</b></xref> .</note>
+  </body>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="customize-author-mode-with-sdk.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Framework Java Extensibility Guide</linktext></link><link class="- topic/link " format="dita" href="configuring-xml-node-renderer-customizer.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing XML Node Rendering</linktext></link><link class="- topic/link " format="dita" href="author-action-event-handler.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Handling Author Mode Action Events</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="dg-step-by-step-example.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="child" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Example 1 - Simple Use of a Dialog Box from an Author Mode Operation</linktext></link><link class="- topic/link " format="dita" href="dg-operations-with-arguments.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="child" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Example 2 - Operations with Arguments - Report from Database Operation</linktext></link></linkpool></linkpool>
+    <linklist class="- topic/linklist "><title class="- topic/title ">Related Information:</title><link class="- topic/link " format="html" href="https://www.oxygenxml.com/InstData/Editor/SDK/javadoc/ro/sync/ecss/extensions/api/AuthorOperation.html" scope="external"/>
+      <link class="- topic/link " href="extending-oxygen.dita" product="author editor" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Extending Oxygen With the SDK</linktext></link></linklist>
+  </related-links>
+</topic>

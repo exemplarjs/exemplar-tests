@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="delete-resources-working-copy" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Delete Resources</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">SVN Client<indexterm class="- topic/indexterm ">Working copy resource management<indexterm class="- topic/indexterm ">Delete
+              resources</indexterm></indexterm></indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_ixh_dgk_54b">The <uicontrol class="+ topic/ph ui-d/uicontrol "><image class="- topic/image " href="../img/SVNDelete16.gif" id="image_uvd_tbp_5r" placement="inline"/>Delete</uicontrol>
+      action is available in the contextual menu of the <xref class="- topic/xref " href="working-copy-view.dita" type="topic"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Working Copy</uicontrol> view</xref>. When you delete an item from the working
+      copy, it is marked as <i class="+ topic/ph hi-d/i ">deleted</i> (scheduled for deletion from repository upon the next
+      commit) and removed from the file system. Depending on the state of each item, you are
+      prompted to confirm the operation.</p>
+    <p class="- topic/p " id="p_jxh_dgk_54b">If a resource is deleted from the file system without Subversion's knowledge, the resource is
+      marked as <i class="+ topic/ph hi-d/i ">missing</i> ( <image class="- topic/image " href="../img/SVNWCMissing10.png" placement="inline"/> ) in your working
+      copy. You can decide what you want to do with a <i class="+ topic/ph hi-d/i ">missing</i> item:<ul class="- topic/ul " id="ul_kxh_dgk_54b">
+        <li class="- topic/li " id="li_lxh_dgk_54b">In the case of a commit, any <i class="+ topic/ph hi-d/i ">missing</i> item is first automatically deleted
+          and then committed.<note class="- topic/note " id="note_mxh_dgk_54b">Not any <i class="+ topic/ph hi-d/i ">missing</i> item can be committed as
+              <i class="+ topic/ph hi-d/i ">deleted</i>, and removed from the repository. For example, you cannot commit
+            an item that no longer exists on the disk and that was scheduled for addition ( <image class="- topic/image " href="../img/SVNWCAdded10.png" id="image_nfh_4jp_5r" placement="inline"/> ) previously, since this item
+            does not exist in the repository, but you can use the <uicontrol class="+ topic/ph ui-d/uicontrol ">Delete</uicontrol>
+            action instead.</note></li>
+        <li class="- topic/li " id="li_nxh_dgk_54b">If you want to recover <i class="+ topic/ph hi-d/i ">missing</i> items, either <xref class="- topic/xref " href="update-working-copy.dita" type="topic"><?ditaot usertext?>update</xref> the items themselves or one of their
+          parent directories. This fetches their latest version from the repository.</li>
+      </ul></p>
+    <p class="- topic/p " id="p_oxh_dgk_54b">You can also delete conflicting items (file content conflicts, property conflicts,
+      tree-conflicts) and Syncro SVN Client automatically marks them as resolved.<note class="- topic/note " id="note_pxh_dgk_54b">It is
+        recommended that you resolve conflicts manually to avoid loosing any important remote
+        modifications.</note></p>
+    <p class="- topic/p " id="p_qxh_dgk_54b">Finally, you can change your mind and <xref class="- topic/xref " href="revert-changes.dita" type="topic"><?ditaot usertext?>revert</xref> the
+      deleted items to their initial, pristine, state.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="manage-working-copy-resources.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Manage Working Copy Resources</linktext></link><link class="- topic/link " format="dita" href="ignore-resources-working-copy.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Ignore Resources Not Under Version Control</linktext></link><link class="- topic/link " format="dita" href="copy-resources-working-copy.dita" mapclass="- map/topicref " product="author developer editor author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Copy Resources</linktext></link></linkpool></related-links></topic>

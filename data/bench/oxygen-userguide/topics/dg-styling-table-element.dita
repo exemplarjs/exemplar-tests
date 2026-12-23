@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="dg-styling-table-element" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Configuring Tables</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <p class="- topic/p " id="p_ejb_dgk_54b">There are standard CSS properties used to indicate what elements are tables, table rows and
+      table cells. What CSS is missing is the possibility to indicate the cell spanning, row
+      separators or the column widths. <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph> offers support for adding extensions
+      to solve these problems.</p>
+    <p class="- topic/p " id="p_fjb_dgk_54b">The table in this example is a simple one. The header must be formatted in a different way
+      than the ordinary rows, so it will have a background color.</p>
+    <p class="- topic/p " id="p_gjb_dgk_54b">
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_hjb_dgk_54b" outputclass="language-css" xml:space="preserve">table{
+    display:table;
+    border:1px solid navy;
+    margin:1em;
+    max-width:1000px;
+    min-width:150px;
+}
+
+table[width]{
+  width:attr(width, length);
+}
+
+tr, header{
+    display:table-row;
+}
+
+header{
+    background-color: silver;
+    color:inherit
+}
+
+td{
+  display:table-cell;
+  border:1px solid navy;
+  padding:1em;
+}</codeblock>
+    </p>
+    <p class="- topic/p " id="p_ijb_dgk_54b">Suppose that in the schema, the <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">td</xmlelement> tag has the attributes
+        <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">row_span</xmlatt> and <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">column_span</xmlatt> that are not automatically
+      recognized by <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>, a Java extension will be implemented that will provide
+      information about the cell spanning. See the section <xref class="- topic/xref " href="dg-table-cell-spanning-provider.dita" type="task"><?ditaot usertext?>Configuring a Table Cell Span
+      Provider</xref>.</p>
+    <p class="- topic/p " id="p_jjb_dgk_54b">Suppose the column widths are specified by the <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">width</xmlatt> attribute of the
+      <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">customcol</xmlelement> elements that are not automatically recognized by <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>. It is necessary to implement a Java extension that will provide
+      information about the column widths. For more information, see <xref class="- topic/xref " href="dg-table-column-width-provider.dita" type="task"><?ditaot usertext?>Configuring a Table Column Width
+      Provider</xref>.</p>
+    <p class="- topic/p " id="p_kjb_dgk_54b">The table from the example does not make use of the attributes <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">colsep</xmlatt> and
+        <xmlatt class="+ topic/keyword markup-d/markupname xml-d/xmlatt ">rowsep</xmlatt> (which are automatically recognized) but if you want the rows to be
+      separated by horizontal lines, it is necessary to implement a Java extension that will provide
+      information about the row and column separators. For more information, see <xref class="- topic/xref " href="dg-table-rowsep-colsep-provider.dita" type="task"><?ditaot gentext?>Configuring a Table Cell Row and Column Separator Provider</xref>.</p>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="customize-author-mode-with-sdk.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Framework Java Extensibility Guide</linktext></link><link class="- topic/link " format="dita" href="dg-author-extension-state-listener.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Configuring a State Listener for Author Mode</linktext></link><link class="- topic/link " format="dita" href="custom-attribute-value-editor.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Customizing Attribute Value Editors</linktext></link><linkpool class="- topic/linkpool " collection-type="sequence"><link class="- topic/link " format="dita" href="dg-table-column-width-provider.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="child" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Configuring a Table Column Width Provider</linktext></link><link class="- topic/link " format="dita" href="dg-table-cell-spanning-provider.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="child" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Configuring a Table Cell Span Provider</linktext></link><link class="- topic/link " format="dita" href="dg-table-rowsep-colsep-provider.dita" mapclass="- map/topicref " product="editor author editorEclipse authorEclipse author authorEclipse editor editorEclipse" role="child" scope="local" type="task"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Configuring a Table Cell Row and Column Separator Provider</linktext></link></linkpool></linkpool></related-links></topic>

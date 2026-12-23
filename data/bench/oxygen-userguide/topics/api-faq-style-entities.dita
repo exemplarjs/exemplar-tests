@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="api-faq-style-entities" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Use Custom Rendering Styles for Entity References, Comments, or PIs</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <section class="- topic/section " id="problem">
+      <title class="- topic/title ">Use Case</title>
+      <p class="- topic/p " id="p_grg_dgk_54b">You want to display entity references in the
+          <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode without the distinct gray background and tag
+        markers.</p>
+    </section>
+    <section class="- topic/section " id="solution">
+      <title class="- topic/title ">Solution</title>
+      <p class="- topic/p " id="p_hrg_dgk_54b">There is a built-in CSS stylesheet in the <ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        libraries that is used when styling content in the <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, no
+        matter what CSS you use. This CSS has the following
+        content:<codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_irg_dgk_54b" outputclass="language-css" xml:space="preserve">@namespace oxy url('http://www.oxygenxml.com/extensions/author');
+@namespace xi "http://www.w3.org/2001/XInclude";
+@namespace xlink "http://www.w3.org/1999/xlink";
+@namespace svg "http://www.w3.org/2000/svg";
+@namespace mml "http://www.w3.org/1998/Math/MathML";
+
+oxy|document {
+    display:block !important;
+}
+
+oxy|cdata {
+    display:morph !important;
+    white-space:pre-wrap !important;
+    border-width:0px !important;
+    margin:0px !important;
+    padding: 0px !important;
+}
+
+oxy|processing-instruction {
+    display:block !important;
+    color: rgb(139, 38, 201) !important;
+    white-space:pre-wrap !important;
+    border-width:0px !important;
+    margin:0px !important;
+    padding: 0px !important;
+}
+
+oxy|comment {
+    display:morph !important;
+    color: rgb(0, 100, 0) !important;
+    background-color:rgb(255, 255, 210) !important;
+    white-space:pre-wrap !important;
+    border-width:0px !important;
+    margin:0px !important;
+    padding: 0px !important;
+}
+
+oxy|reference:before,
+oxy|entity[href]:before{  
+  link: attr(href) !important;
+  text-decoration: underline !important;
+  color: navy !important;
+  
+  margin: 2px !important;
+  padding: 0px !important;  
+}
+
+oxy|reference:before {
+  display: morph !important;
+  content: url(../images/editContent.gif) !important;  
+}
+
+oxy|entity[href]:before{
+  display: morph !important;
+  content: url(../images/editContent.gif) !important;
+}
+
+oxy|reference,
+oxy|entity {
+    editable:false !important;
+    background-color: rgb(240, 240, 240) !important;
+    margin:0px !important;
+    padding: 0px !important;
+}
+
+oxy|reference {
+    display:morph !important;
+}
+
+oxy|entity {
+    display:morph !important;
+}
+
+oxy|entity[href] {
+  border: 1px solid rgb(175, 175, 175) !important;
+  padding: 0.2em !important;
+}
+
+xi|include {
+    display:block !important;
+    margin-bottom: 0.5em !important;
+    padding: 2px !important;
+}
+xi|include:before,
+xi|include:after{
+    display:inline !important;
+    background-color:inherit !important;
+    color:#444444 !important;
+    font-weight:bold !important;
+}
+
+xi|include:before {
+    content:url(../images/link.gif) attr(href)  !important;
+    link: attr(href) !important;
+}
+xi|include[xpointer]:before {
+    content:url(../images/link.gif) attr(href) " " attr(xpointer) !important;
+    link: oxy_concat(attr(href), "#", attr(xpointer)) !important;
+}
+
+xi|fallback {
+    display:morph !important;
+    margin: 2px !important;
+    border: 1px solid #CB0039 !important;
+}
+
+xi|fallback:before {
+    display:morph !important;
+    content:"XInclude fallback: " !important;
+    color:#CB0039 !important;
+}
+
+oxy|doctype {
+    display:block !important;
+    background-color: transparent !important;
+    color:blue !important;
+    border-width:0px !important;
+    margin:0px !important;
+    padding: 2px !important;
+}
+
+oxy|error {
+    display:morph !important;
+    editable:false !important;
+    white-space:pre !important;
+    color: rgb(178, 0, 0) !important;
+    font-weight:bold !important;
+}
+
+*[xlink|href]:before {
+    content:url(../images/link.gif);
+    link: attr(xlink|href) !important;
+}
+
+/*No direct display of the MathML and SVG images.*/
+svg|svg{
+    display:inline !important;
+    white-space: trim-when-ws-only;
+}
+svg|svg svg|*{
+    display:none !important;
+    white-space:normal;
+}
+
+mml|math{
+    display:inline !important;
+    white-space: trim-when-ws-only;
+}
+mml|math mml|*{
+    display:none !important;
+    white-space: normal;
+}</codeblock></p>
+      <p class="- topic/p " id="p_jrg_dgk_54b">In the CSS used for rendering the XML in <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, do the following:<ol class="- topic/ol " id="ol_krg_dgk_54b">
+          <li class="- topic/li " id="li_lrg_dgk_54b">Import the special <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode namespace.</li>
+          <li class="- topic/li " id="li_mrg_dgk_54b">Use a special selector to customize the <codeph class="+ topic/ph pr-d/codeph ">entity</codeph> node.</li>
+        </ol><b class="+ topic/ph hi-d/b ">Example:</b></p>
+      <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_nrg_dgk_54b" outputclass="language-css" xml:space="preserve">@namespace oxy url('http://www.oxygenxml.com/extensions/author');
+oxy|entity {
+   background-color: inherit !important;
+   margin:0px !important;
+   padding: 0px !important;
+    -oxy-display-tags:none;
+}</codeblock>
+      <p class="- topic/p " id="p_org_dgk_54b">You can overwrite styles in the predefined CSS to customize style comments, processing
+        instructions, and <i class="+ topic/ph hi-d/i ">CData</i> sections. You can also customize the way
+        <xmlelement class="+ topic/keyword markup-d/markupname xml-d/xmlelement ">xi:include</xmlelement> elements are rendered.</p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="api_faq_introduction.dita" mapclass="- map/topicref " product="author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>SDK Common Use Cases</linktext></link><link class="- topic/link " format="dita" href="api_faq_split_on_enter.dita" mapclass="- map/topicref " product="author editor author developer editor author developer editor" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Split Paragraph on Enter (Instead of Showing Content Completion List)</linktext></link></linkpool></related-links></topic>

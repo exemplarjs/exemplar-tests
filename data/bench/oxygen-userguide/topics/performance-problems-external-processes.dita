@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Troubleshooting//EN?><?doctype-system troubleshooting.dtd?><troubleshooting xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic troubleshooting/troubleshooting " ditaarch:DITAArchVersion="1.3" domains="(topic task) (topic troubleshooting++task) (topic task) (topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d) (topic task strictTaskbody-c)" id="performance-problems-external-processes" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Out of Memory on External Processes</title>
+  <prolog class="- topic/prolog ">
+    <metadata class="- topic/metadata ">
+      <keywords class="- topic/keywords ">
+        <indexterm class="- topic/indexterm ">Error: OutOfMemory</indexterm>
+      </keywords>
+    <prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata>
+  </prolog>
+  <troublebody class="- topic/body troubleshooting/troublebody "><condition class="- topic/section troubleshooting/condition " id="problem">
+      <title class="- topic/title ">Problem</title>
+      <p class="- topic/p " id="p_xyj_dgk_54b"><ph class="- topic/ph "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph></ph> throws an <i class="+ topic/ph hi-d/i ">Out Of Memory</i> error when trying to
+        generate PDF output with the built-in Apache FOP processor.</p>
+    </condition><troubleSolution class="- topic/bodydiv troubleshooting/troubleSolution ">
+      <cause class="- topic/section troubleshooting/cause " id="cause">
+        <title class="- topic/title ">Cause</title>
+        <p class="- topic/p " id="p_yyj_dgk_54b">The amount of allocated memory might be insufficient.</p>
+      </cause><remedy class="- topic/section troubleshooting/remedy " id="solution">
+      <title class="- topic/title ">Solutions</title>
+        <steps-unordered class="- topic/ul task/steps-unordered ">
+          <step class="- topic/li task/step ">
+            <cmd class="- topic/ph task/cmd "><ph class="- topic/ph "><xref class="- topic/xref " collection-type="sequence" href="preferences.dita" keyref="options_preferences" type="topic"><?ditaot usertext?>Open the
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences</uicontrol> dialog box <menucascade class="+ topic/ph ui-d/menucascade " product="author developer editor svnClient json">
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">(Options</uicontrol>
+            <uicontrol class="+ topic/ph ui-d/uicontrol ">Preferences)</uicontrol>
+          </menucascade></xref></ph>, go to <menucascade class="+ topic/ph ui-d/menucascade ">
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">XML</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">PDF Output</uicontrol>
+                <uicontrol class="+ topic/ph ui-d/uicontrol ">FO Processors</uicontrol>
+              </menucascade>, and increase the value of the <xref class="- topic/xref " href="preferences-fo-processors.dita#preferences-fo-processors/memory-available-fop" type="dlentry"><?ditaot usertext?><uicontrol class="+ topic/ph ui-d/uicontrol ">Memory available to the Apache FOP</uicontrol> option</xref>.</cmd>
+          </step>
+          <step class="- topic/li task/step ">
+            <cmd class="- topic/ph task/cmd ">For external XSL-FO processors, XSLT processors, and external tools, the maximum
+              value of the allocated memory is set in the command line of the tool using the
+                <b class="+ topic/ph hi-d/b ">-Xmx</b> parameter set to the Java virtual machine.</cmd>
+          </step>
+        </steps-unordered>
+    </remedy></troubleSolution></troublebody>
+  <related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="performance-problems.dita" mapclass="- map/topicref " product="author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Performance Problems and Solutions</linktext></link><link class="- topic/link " format="dita" href="display-problems-linux.dita" mapclass="- map/topicref " product="author developer editor svnClient json author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="previous" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Display Problems on Linux or Solaris</linktext></link><link class="- topic/link " format="dita" href="too-many-nested-apply-templates.dita" mapclass="- map/topicref " product="author developer editor json author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor authorEclipse developerEclipse editorEclipse svnClient json author developer editor svnClient authorEclipse developerEclipse editorEclipse json" role="next" scope="local" type="troubleshooting"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Too many nested apply-templates calls Error When Running a Transformation</linktext></link></linkpool>
+    <linklist class="- topic/linklist ">
+      <title class="- topic/title ">Related Information:</title>
+      <link class="- topic/link " href="preferences-fo-processors.dita#preferences-fo-processors" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">FO Processors Preferences</linktext></link>
+      <link class="- topic/link " href="preferences-custom-engines.dita#preferences-custom-engines" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">Custom Engines Preferences</linktext></link>
+      <link class="- topic/link " href="preferences-external-tools.dita" keyref="options_external-tools" product="author developer editor" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">External Tools Preferences</linktext></link>
+      <link class="- topic/link " href="enable-debugging-fop.dita#enable-debugging-fop" product="author developer editor authorEclipse developerEclipse editorEclipse" type="topic"><?ditaot gentext?><linktext class="- topic/linktext ">How to Enable Debugging for FO Processor Transformations</linktext></link>
+    </linklist>
+  </related-links>
+</troubleshooting>

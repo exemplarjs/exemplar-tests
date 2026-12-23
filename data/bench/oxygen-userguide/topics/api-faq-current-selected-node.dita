@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><?path2project ../?><?path2project-uri ../?><?path2rootmap-uri?><?doctype-public -//OASIS//DTD DITA Topic//EN?><?doctype-system topic.dtd?><topic xmlns:dita-ot="http://dita-ot.sourceforge.net/ns/201007/dita-ot" xmlns:ditaarch="http://dita.oasis-open.org/architecture/2005/" class="- topic/topic " ditaarch:DITAArchVersion="1.3" domains="(topic abbrev-d) a(props deliveryTarget) (topic equation-d) (topic hazard-d) (topic hi-d) (topic indexing-d) (topic markup-d) (topic mathml-d) (topic pr-d) (topic relmgmt-d) (topic sw-d) (topic svg-d) (topic ui-d) (topic ut-d) (topic markup-d xml-d)" id="api-faq-current-selected-node" specializations="@props/deliveryTarget">
+  <title class="- topic/title ">Obtain the Currently Selected Element Using the Author API</title><prolog class="- topic/prolog "><metadata class="- topic/metadata "><prodinfo class="- topic/prodinfo "><prodname class="- topic/prodname "><data class="- topic/data "><ph class="- topic/ph " keyref="product" product="editor">Oxygen XML Editor</ph>
+        </data>
+      </prodname></prodinfo></metadata></prolog>
+  <body class="- topic/body ">
+    <section class="- topic/section " id="question">
+      <title class="- topic/title ">Use Case</title>
+      <p class="- topic/p " id="p_q4g_dgk_54b">In <uicontrol class="+ topic/ph ui-d/uicontrol ">Author</uicontrol> mode, if an element is fully selected,
+        you want to perform an action on it. If not, you want to perform an action on the node that
+        is located at the cursor position.</p>
+    </section>
+    <section class="- topic/section " id="answer">
+      <title class="- topic/title ">Solution</title>
+      <p class="- topic/p " id="p_r4g_dgk_54b">When an element is fully selected by the user the selection start and end offsets are
+        actually outside of the node's offset bounds. So using
+          <i class="+ topic/ph hi-d/i ">AuthorDocumentController.getNodeAtOffset</i> will actually return the parent of the
+        selected node. A special API is available that makes it easier for you to determine this
+        situation: <i class="+ topic/ph hi-d/i ">WSAuthorEditorPageBase.getFullySelectedNode()</i>.</p>
+      <p class="- topic/p " id="p_s4g_dgk_54b">
+        <codeblock class="+ topic/pre pr-d/codeblock " id="codeblock_t4g_dgk_54b" outputclass="language-java" xml:space="preserve">AuthorDocumentController controller = authorPageAccess.getDocumentController();
+AuthorAccess authorAccess = authorPageAccess.getAuthorAccess();
+int caretOffset = authorAccess.getEditorAccess().getCaretOffset();
+
+    AuthorElement nodeAtCaret = 
+(AuthorElement) authorAccess.getEditorAccess().getFullySelectedNode();
+    if (nodeAtCaret == null) {
+     //We have no fully selected node. We can look at the cursor offset.
+     nodeAtCaret = (AuthorElement) 
+authorAccess.getDocumentController().getNodeAtOffset(caretOffset);
+    //Or we could look at the selection start and end, see which node is 
+the parent of each offset and get the closest common ancestor.
+}</codeblock>
+      </p>
+    </section>
+  </body>
+<related-links class="- topic/related-links "><linkpool class="- topic/linkpool " mapkeyref="com.oxygenxml.usermanual"><link class="- topic/link " format="dita" href="api_faq_introduction.dita" mapclass="- map/topicref " product="author developer editor author developer editor" role="parent" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>SDK Common Use Cases</linktext></link><link class="- topic/link " format="dita" href="api_faq_multiple_rendering_same_document.dita" mapclass="- map/topicref " product="author editor author developer editor author developer editor" role="previous" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Multiple Rendering Modes for the Same Document in Author Mode</linktext></link><link class="- topic/link " format="dita" href="sdk-open-custom-protocal.dita" mapclass="- map/topicref " product="author developer editor author developer editor" role="next" scope="local" type="topic"><?ditaot usertext?><linktext class="- topic/linktext "><?ditaot gentext?>Open a Document from Another Application</linktext></link></linkpool></related-links></topic>
