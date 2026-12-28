@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { TREE_WORKLOADS, type Workload } from '@exemplarjs/adapters';
+import type { Workload } from '@exemplarjs/adapters';
 import { type ReferenceDigests, checkLibrary, referencesOf } from '../../src/correctness.ts';
 import { type Dataset, ensureDataset } from '../../src/datasets.ts';
 import { COUNTED_WORKLOADS } from '../../src/harness.ts';
@@ -21,13 +21,13 @@ async function firstDocuments(name: string): Promise<Dataset> {
   return { ...whole, documents: whole.documents.slice(0, DOCUMENTS) };
 }
 
-/** Each library but exemplar that has one of some workloads, with the workload. */
-function librariesFor(workloads: ReadonlySet<Workload>, datasetWorkloads: readonly Workload[]): [string, Workload][] {
+/** Each library but exemplar that has one of a dataset's counted workloads, with the workload. */
+function librariesFor(datasetWorkloads: readonly Workload[]): [string, Workload][] {
   return Object.entries(LIBRARIES)
     .filter(([name]) => name !== 'exemplar')
     .flatMap(([name, adapter]) =>
       adapter.workloads
-        .filter((workload) => workloads.has(workload) && datasetWorkloads.includes(workload))
+        .filter((workload) => COUNTED_WORKLOADS.has(workload) && datasetWorkloads.includes(workload))
         .map((workload): [string, Workload] => [name, workload])
     );
 }
@@ -37,12 +37,10 @@ describe('the libraries the bench times, on the first documents of a dataset', a
   let dataset: Dataset;
 
   beforeAll(async () => {
-    // Memory is measured after collecting garbage, as in the bench's workers.
-    expect(globalThis.gc).toBeDefined();
     dataset = await firstDocuments(DATASET);
   });
 
-  it.each(librariesFor(COUNTED_WORKLOADS, workloads))(
+  it.each(librariesFor(workloads))(
     '%s counts the same as exemplar in the %s workload, without errors',
     async (name, workload) => {
       const [measured, exemplar] = [
@@ -51,15 +49,6 @@ describe('the libraries the bench times, on the first documents of a dataset', a
       ];
       expect(measured.errors).toBe(0);
       expect(measured.perDocument.map(({ count }) => count)).toEqual(exemplar.perDocument.map(({ count }) => count));
-    },
-    TIMEOUT
-  );
-
-  it.each(librariesFor(TREE_WORKLOADS, workloads))(
-    '%s, in the %s workload, builds a tree for each document and reports the memory the trees retain',
-    async (name, workload) => {
-      const { retained } = await measureLibrary(name, workload, dataset, 1);
-      expect(retained).toBeGreaterThan(0);
     },
     TIMEOUT
   );

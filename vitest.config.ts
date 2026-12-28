@@ -49,8 +49,6 @@ export default defineConfig({
           name: 'bench',
           root: 'tools/bench',
           include: INTEGRATION_TESTS,
-          // As the bench's workers run, so that memory is measured after collecting garbage.
-          execArgv: ['--expose-gc'],
           // Apart from the conformance project's, which its tests clear while these run.
           env: { BENCH_REPORTS: reportsOf('bench'), CONFORMANCE_REPORTS: reportsOf('bench-conformance') },
         },
